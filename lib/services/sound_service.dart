@@ -47,7 +47,7 @@ class AudioSoundService implements SoundService {
       final player = _players[sound] ??= AudioPlayer();
       await player.stop();
       await player.play(
-        AssetSource('sounds/${sound.name}.mp3'),
+        AssetSource('sounds/${sound.name}.wav'),
         mode: PlayerMode.lowLatency,
       );
     } on Object catch (error) {

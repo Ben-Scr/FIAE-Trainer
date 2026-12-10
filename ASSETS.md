@@ -8,6 +8,7 @@
 | `tool/icon/app_icon.png`, `tool/icon/logo.png` | für dieses Projekt mit Higgsfield (GPT Image 2.6) generiert | eigen |
 | `assets/images/flame.svg` | für dieses Projekt erstellt | eigen |
 | `assets/images/empty_search.svg` | für dieses Projekt erstellt | eigen |
-| `assets/sounds/*.mp3` | für dieses Projekt mit Higgsfield (Mirelo Text to Audio) generiert | eigen |
+| `assets/sounds/select.wav` | für dieses Projekt mit Higgsfield (Mirelo Text to Audio) generiert, nach WAV umgewandelt | eigen |
+| `assets/sounds/correct.wav`, `wrong.wav`, `complete.wav` | für dieses Projekt per Skript synthetisiert (Sinustöne mit Obertönen) | eigen |
 
 Jede neu übernommene Datei wird hier mit Quelle und Lizenz eingetragen.
