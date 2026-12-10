@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Hintergrund des Startbildschirms. Entspricht dem Hintergrund der App
+         (lib/theme/app_theme.dart), damit der Übergang in die Startanimation
+         nahtlos ist. -->
+    <color name="launch_background">#F4F3EF</color>
+</resources>

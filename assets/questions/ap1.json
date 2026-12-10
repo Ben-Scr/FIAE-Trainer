@@ -1,0 +1,859 @@
+{
+  "id": "ap1",
+  "title": "Einrichten eines IT-gestützten Arbeitsplatzes",
+  "short": "AP1",
+  "weight": 20,
+  "examMinutes": 90,
+  "categories": [
+    {
+      "id": "netzwerk",
+      "title": "Netzwerk",
+      "icon": "lan",
+      "topics": [
+        {
+          "id": "osi",
+          "title": "OSI-Modell",
+          "notes": [
+            "Das OSI-Modell hat 7 Schichten: Bitübertragung, Sicherung, Vermittlung, Transport, Sitzung, Darstellung, Anwendung.",
+            "Merksatz von unten nach oben: „Please Do Not Throw Salami Pizza Away“ (Physical, Data Link, Network, Transport, Session, Presentation, Application).",
+            "Geräte: Hub und Repeater arbeiten auf Schicht 1, Switch und Bridge auf Schicht 2, Router auf Schicht 3.",
+            "Adressen: MAC-Adresse auf Schicht 2, IP-Adresse auf Schicht 3, Port auf Schicht 4.",
+            "Dateneinheiten: Bit (1), Frame (2), Paket (3), Segment bei TCP bzw. Datagramm bei UDP (4).",
+            "Das TCP/IP-Modell fasst die Schichten zu 4 zusammen: Netzzugang, Internet, Transport, Anwendung."
+          ],
+          "questions": [
+            {
+              "id": "ap1-osi-001",
+              "type": "single",
+              "question": "Auf welcher Schicht des OSI-Modells arbeitet ein Router?",
+              "options": [
+                "Schicht 1 – Bitübertragung",
+                "Schicht 2 – Sicherung",
+                "Schicht 3 – Vermittlung",
+                "Schicht 4 – Transport"
+              ],
+              "correct": [
+                2
+              ],
+              "explanation": "Ein Router entscheidet anhand der IP-Adresse, in welches Netz ein Paket weitergeleitet wird. IP-Adressen und die Wegewahl (Routing) gehören zur Vermittlungsschicht, also Schicht 3.",
+              "hints": {
+                "1": "Auf Schicht 2 arbeitet der Switch: Er leitet Frames anhand der MAC-Adresse innerhalb eines Netzes weiter.",
+                "3": "Schicht 4 kümmert sich um Ports und die Ende-zu-Ende-Verbindung (TCP/UDP), nicht um die Wegewahl zwischen Netzen."
+              }
+            },
+            {
+              "id": "ap1-osi-002",
+              "type": "single",
+              "question": "Welches Protokoll gehört zur Transportschicht (Schicht 4)?",
+              "options": [
+                "IP",
+                "TCP",
+                "HTTP",
+                "Ethernet"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "TCP stellt eine zuverlässige Ende-zu-Ende-Verbindung zwischen zwei Anwendungen her und adressiert sie über Ports. Genau das ist die Aufgabe der Transportschicht. Das zweite wichtige Protokoll dieser Schicht ist UDP.",
+              "hints": {
+                "0": "IP adressiert Rechner und Netze und gehört zur Vermittlungsschicht (Schicht 3).",
+                "2": "HTTP ist ein Anwendungsprotokoll (Schicht 7) und nutzt TCP als Transport.",
+                "3": "Ethernet regelt den Zugriff auf das Übertragungsmedium und liegt auf den Schichten 1 und 2."
+              }
+            },
+            {
+              "id": "ap1-osi-003",
+              "type": "single",
+              "question": "Anhand welcher Adresse leitet ein Switch Daten an den richtigen Port weiter?",
+              "options": [
+                "MAC-Adresse",
+                "IP-Adresse",
+                "Portnummer",
+                "Hostname"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Ein Switch merkt sich in seiner MAC-Adresstabelle, an welchem Port welche MAC-Adresse erreichbar ist, und schickt einen Frame nur an diesen Port. Er arbeitet damit auf Schicht 2 und muss die IP-Adresse gar nicht auswerten.",
+              "hints": {
+                "1": "Die IP-Adresse wertet der Router auf Schicht 3 aus, ein normaler Layer-2-Switch nicht.",
+                "2": "Portnummern (z. B. 443) gehören zu TCP/UDP auf Schicht 4 und haben nichts mit den physischen Ports des Switches zu tun."
+              }
+            },
+            {
+              "id": "ap1-osi-004",
+              "type": "order",
+              "question": "Ordne die Schichten des OSI-Modells von Schicht 1 (oben) bis Schicht 7 (unten).",
+              "items": [
+                "Bitübertragung",
+                "Sicherung",
+                "Vermittlung",
+                "Transport",
+                "Sitzung",
+                "Darstellung",
+                "Anwendung"
+              ],
+              "explanation": "Die unteren vier Schichten kümmern sich um den Transport der Daten: Bitübertragung (Kabel, Signale), Sicherung (MAC-Adressen, Switch), Vermittlung (IP-Adressen, Router) und Transport (TCP, UDP). Die oberen drei gehören zur Anwendung: Sitzung, Darstellung und Anwendung (z. B. HTTP)."
+            }
+          ]
+        },
+        {
+          "id": "ip",
+          "title": "IP-Adressierung",
+          "notes": [
+            "Eine IPv4-Adresse hat 32 Bit, eine IPv6-Adresse 128 Bit.",
+            "Nutzbare Hosts je Subnetz: 2^Hostbits − 2, weil Netz- und Broadcastadresse wegfallen. Ein /24-Netz hat 254, ein /26-Netz 62 Hosts.",
+            "Private IPv4-Bereiche: 10.0.0.0/8, 172.16.0.0/12 und 192.168.0.0/16.",
+            "Netzadresse: alle Hostbits 0. Broadcastadresse: alle Hostbits 1.",
+            "127.0.0.1 ist die Loopback-Adresse, 169.254.0.0/16 der APIPA-Bereich ohne DHCP-Server.",
+            "IPv6 wird hexadezimal in 8 Blöcken geschrieben; führende Nullen entfallen, eine Folge von Nullblöcken wird einmal mit :: abgekürzt."
+          ],
+          "questions": [
+            {
+              "id": "ap1-ip-001",
+              "type": "single",
+              "question": "Wie viele nutzbare Hostadressen hat ein IPv4-Subnetz mit der Präfixlänge /26?",
+              "options": [
+                "30",
+                "62",
+                "64",
+                "126"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Bei /26 bleiben 32 − 26 = 6 Bit für Hosts. Das ergibt 2⁶ = 64 Adressen. Davon sind die Netzadresse und die Broadcastadresse nicht vergebbar, also bleiben 64 − 2 = 62 Hosts.",
+              "hints": {
+                "0": "30 Hosts passen zu /27 (5 Hostbits: 32 − 2).",
+                "2": "64 ist die Gesamtzahl der Adressen. Netz- und Broadcastadresse müssen noch abgezogen werden.",
+                "3": "126 Hosts passen zu /25 (7 Hostbits: 128 − 2)."
+              }
+            },
+            {
+              "id": "ap1-ip-002",
+              "type": "single",
+              "question": "Welche der folgenden IPv4-Adressen liegt in einem privaten Adressbereich?",
+              "options": [
+                "11.0.0.1",
+                "172.20.5.1",
+                "172.32.0.1",
+                "192.169.1.1"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Private Bereiche sind 10.0.0.0/8, 172.16.0.0/12 (172.16.0.0 bis 172.31.255.255) und 192.168.0.0/16. Die Adresse 172.20.5.1 liegt im zweiten Bereich. Private Adressen werden im Internet nicht geroutet und brauchen NAT.",
+              "hints": {
+                "0": "Privat ist nur 10.x.x.x, die 11.x.x.x-Adressen sind öffentlich.",
+                "2": "Der private Bereich endet bei 172.31.255.255, 172.32.0.1 liegt knapp außerhalb.",
+                "3": "Privat ist 192.168.x.x, nicht 192.169.x.x."
+              },
+              "source": "RFC 1918"
+            },
+            {
+              "id": "ap1-ip-003",
+              "type": "single",
+              "question": "Wie lang ist eine IPv6-Adresse?",
+              "options": [
+                "32 Bit",
+                "48 Bit",
+                "64 Bit",
+                "128 Bit"
+              ],
+              "correct": [
+                3
+              ],
+              "explanation": "IPv6-Adressen haben 128 Bit und werden in acht Blöcken zu je vier Hexadezimalziffern geschrieben. Der große Adressraum war der Hauptgrund für die Einführung, weil die 32 Bit von IPv4 nicht mehr ausreichen.",
+              "hints": {
+                "0": "32 Bit ist die Länge einer IPv4-Adresse.",
+                "1": "48 Bit ist die Länge einer MAC-Adresse.",
+                "2": "64 Bit ist nur die übliche Länge des Netzpräfixes bzw. des Interface-Identifiers, also die Hälfte der Adresse."
+              }
+            },
+            {
+              "id": "ap1-ip-004",
+              "type": "single",
+              "question": "Welche Subnetzmaske entspricht der Präfixlänge /24?",
+              "options": [
+                "255.0.0.0",
+                "255.255.0.0",
+                "255.255.255.0",
+                "255.255.255.128"
+              ],
+              "correct": [
+                2
+              ],
+              "explanation": "/24 bedeutet: Die ersten 24 Bit der Maske sind gesetzt. Das sind drei volle Oktette mit je acht Einsen, also 255.255.255, das letzte Oktett bleibt 0. Im Netz stehen damit 254 Hostadressen zur Verfügung.",
+              "hints": {
+                "1": "255.255.0.0 hat nur 16 gesetzte Bit und entspricht /16.",
+                "3": "255.255.255.128 hat 25 gesetzte Bit und entspricht /25."
+              }
+            },
+            {
+              "id": "ap1-ip-005",
+              "type": "single",
+              "question": "Welche Aufgabe hat ein DHCP-Server?",
+              "options": [
+                "Er löst Hostnamen in IP-Adressen auf.",
+                "Er vergibt automatisch IP-Konfigurationen an Clients.",
+                "Er übersetzt private in öffentliche Adressen.",
+                "Er filtert unerwünschten Datenverkehr."
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "DHCP (Dynamic Host Configuration Protocol) teilt einem Gerät beim Verbinden automatisch IP-Adresse, Subnetzmaske, Standardgateway und DNS-Server zu. So muss niemand die Adressen von Hand eintragen, und doppelte Adressen werden vermieden.",
+              "hints": {
+                "0": "Die Namensauflösung übernimmt DNS.",
+                "2": "Die Adressübersetzung übernimmt NAT, meist im Router.",
+                "3": "Das Filtern ist Aufgabe einer Firewall."
+              }
+            },
+            {
+              "id": "ap1-ip-006",
+              "type": "number",
+              "question": "Wie viele nutzbare Hostadressen hat ein IPv4-Subnetz mit der Präfixlänge /28?",
+              "answer": 14,
+              "explanation": "Bei /28 bleiben 32 − 28 = 4 Bit für den Hostanteil, also 2⁴ = 16 Adressen. Die erste ist die Netzadresse, die letzte die Broadcast-Adresse. Nutzbar sind deshalb 16 − 2 = 14 Adressen."
+            }
+          ]
+        },
+        {
+          "id": "dienste",
+          "title": "Dienste und Ports",
+          "notes": [
+            "DHCP vergibt IP-Adresse, Subnetzmaske, Gateway und DNS-Server automatisch. Ablauf: Discover, Offer, Request, Acknowledge.",
+            "DNS löst Namen in IP-Adressen auf (Port 53).",
+            "Wichtige Ports: FTP 20/21, SSH 22, SMTP 25, HTTP 80, POP3 110, IMAP 143, HTTPS 443, RDP 3389.",
+            "TCP ist verbindungsorientiert und zuverlässig (Drei-Wege-Handshake), UDP verbindungslos und schneller.",
+            "NAT übersetzt private in öffentliche Adressen."
+          ],
+          "questions": [
+            {
+              "id": "ap1-net-001",
+              "type": "single",
+              "question": "Welchen Standardport nutzt HTTPS?",
+              "options": [
+                "22",
+                "25",
+                "80",
+                "443"
+              ],
+              "correct": [
+                3
+              ],
+              "explanation": "HTTPS ist HTTP über eine mit TLS verschlüsselte Verbindung und läuft standardmäßig auf TCP-Port 443. Anhand der Portnummer erkennt der Server, für welchen Dienst eine Verbindung gedacht ist.",
+              "hints": {
+                "0": "Port 22 gehört zu SSH.",
+                "1": "Port 25 gehört zu SMTP (E-Mail-Versand).",
+                "2": "Port 80 ist unverschlüsseltes HTTP."
+              }
+            },
+            {
+              "id": "ap1-net-002",
+              "type": "single",
+              "question": "Wofür wird DNS benötigt?",
+              "options": [
+                "Für die Zuordnung von Namen zu IP-Adressen",
+                "Für die Verschlüsselung von Webseiten",
+                "Für die automatische Vergabe von IP-Adressen",
+                "Für die Zeitsynchronisation"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Menschen merken sich Namen wie www.example.com, Rechner kommunizieren über IP-Adressen. Das Domain Name System übersetzt zwischen beiden, ähnlich wie ein Telefonbuch. Fällt DNS aus, sind Webseiten per Namen nicht mehr erreichbar, per IP-Adresse aber weiterhin.",
+              "hints": {
+                "1": "Die Verschlüsselung übernimmt TLS.",
+                "2": "Das ist die Aufgabe von DHCP.",
+                "3": "Die Zeit wird über NTP synchronisiert."
+              }
+            },
+            {
+              "id": "ap1-net-003",
+              "type": "single",
+              "question": "Warum wird für Videotelefonie meist UDP statt TCP verwendet?",
+              "options": [
+                "UDP verschlüsselt die Daten automatisch.",
+                "UDP ist verbindungslos und wartet nicht auf verlorene Pakete.",
+                "UDP garantiert die richtige Reihenfolge der Pakete.",
+                "UDP hat größere Paketgrößen."
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "UDP verzichtet auf Verbindungsaufbau, Empfangsbestätigungen und erneutes Senden. Das spart Zeit. Bei Echtzeit-Anwendungen ist ein kurzer Aussetzer weniger störend als eine Verzögerung, die durch das Nachliefern verlorener Pakete entstünde.",
+              "hints": {
+                "0": "Weder UDP noch TCP verschlüsseln von sich aus.",
+                "2": "Reihenfolge und Vollständigkeit garantiert TCP, nicht UDP."
+              }
+            },
+            {
+              "id": "ap1-net-004",
+              "type": "match",
+              "question": "Welcher Standardport gehört zu welchem Protokoll?",
+              "pairs": [
+                [
+                  "HTTP",
+                  "Port 80"
+                ],
+                [
+                  "HTTPS",
+                  "Port 443"
+                ],
+                [
+                  "SSH",
+                  "Port 22"
+                ],
+                [
+                  "SMTP",
+                  "Port 25"
+                ],
+                [
+                  "DNS",
+                  "Port 53"
+                ]
+              ],
+              "explanation": "Die Ports bis 1023 sind fest bekannten Diensten zugeordnet. Anhand der Portnummer erkennt ein Server, für welchen Dienst eine eingehende Verbindung gedacht ist, und Firewalls geben gezielt einzelne Ports frei."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sicherheit",
+      "title": "IT-Sicherheit",
+      "icon": "shield",
+      "topics": [
+        {
+          "id": "schutz",
+          "title": "Schutzziele und Datensicherung",
+          "notes": [
+            "Die drei Schutzziele: Vertraulichkeit, Integrität, Verfügbarkeit. Oft ergänzt um Authentizität.",
+            "Vollsicherung: alles. Differenziell: alles seit der letzten Vollsicherung. Inkrementell: alles seit der letzten Sicherung gleich welcher Art.",
+            "Wiederherstellung: differenziell braucht Vollsicherung plus letzte differenzielle, inkrementell braucht Vollsicherung plus alle inkrementellen.",
+            "3-2-1-Regel: 3 Kopien, 2 verschiedene Medien, 1 Kopie außer Haus.",
+            "Symmetrische Verschlüsselung nutzt einen gemeinsamen Schlüssel (z. B. AES), asymmetrische ein Schlüsselpaar (z. B. RSA).",
+            "Digitale Signatur: mit dem privaten Schlüssel signieren, mit dem öffentlichen prüfen. Ein Hash sichert die Integrität.",
+            "RAID 0 hat keine Redundanz, RAID 1 spiegelt, RAID 5 verträgt den Ausfall einer Platte. RAID ersetzt kein Backup."
+          ],
+          "questions": [
+            {
+              "id": "ap1-sec-001",
+              "type": "multiple",
+              "question": "Welche drei Begriffe sind die grundlegenden Schutzziele der Informationssicherheit?",
+              "options": [
+                "Vertraulichkeit",
+                "Integrität",
+                "Verfügbarkeit",
+                "Skalierbarkeit",
+                "Wirtschaftlichkeit"
+              ],
+              "correct": [
+                0,
+                1,
+                2
+              ],
+              "explanation": "Vertraulichkeit (nur Befugte können Daten lesen), Integrität (Daten sind vollständig und unverändert) und Verfügbarkeit (Systeme und Daten sind nutzbar, wenn sie gebraucht werden) bilden die drei Grundwerte. Im Englischen heißt das CIA-Triade: Confidentiality, Integrity, Availability.",
+              "hints": {
+                "3": "Skalierbarkeit ist eine Qualitätseigenschaft von Systemen, aber kein Schutzziel.",
+                "4": "Wirtschaftlichkeit ist ein betriebliches Ziel und kein Schutzziel der Informationssicherheit."
+              }
+            },
+            {
+              "id": "ap1-sec-002",
+              "type": "single",
+              "question": "Was wird bei einer differenziellen Datensicherung gesichert?",
+              "options": [
+                "Immer alle Daten",
+                "Alle Änderungen seit der letzten Vollsicherung",
+                "Nur die Änderungen seit der letzten Sicherung, egal welcher Art",
+                "Nur die Systemdateien"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Die differenzielle Sicherung bezieht sich immer auf die letzte Vollsicherung. Sie wird deshalb von Tag zu Tag größer, dafür braucht man zur Wiederherstellung nur zwei Sätze: die Vollsicherung und die letzte differenzielle Sicherung.",
+              "hints": {
+                "0": "Das beschreibt die Vollsicherung.",
+                "2": "Das beschreibt die inkrementelle Sicherung. Sie ist klein und schnell, aber zur Wiederherstellung braucht man die Vollsicherung und alle Inkremente danach."
+              }
+            },
+            {
+              "id": "ap1-sec-003",
+              "type": "single",
+              "question": "Anna will Ben eine vertrauliche Nachricht mit asymmetrischer Verschlüsselung senden. Mit welchem Schlüssel verschlüsselt sie?",
+              "options": [
+                "Mit ihrem privaten Schlüssel",
+                "Mit ihrem öffentlichen Schlüssel",
+                "Mit Bens öffentlichem Schlüssel",
+                "Mit Bens privatem Schlüssel"
+              ],
+              "correct": [
+                2
+              ],
+              "explanation": "Was mit einem öffentlichen Schlüssel verschlüsselt wurde, lässt sich nur mit dem zugehörigen privaten Schlüssel entschlüsseln. Verschlüsselt Anna mit Bens öffentlichem Schlüssel, kann also nur Ben die Nachricht lesen.",
+              "hints": {
+                "0": "Mit dem eigenen privaten Schlüssel signiert man. Jeder mit Annas öffentlichem Schlüssel könnte das lesen, vertraulich wäre es nicht.",
+                "3": "Bens privaten Schlüssel kennt nur Ben. Anna darf ihn nie besitzen."
+              }
+            },
+            {
+              "id": "ap1-sec-004",
+              "type": "single",
+              "question": "Was versteht man unter Phishing?",
+              "options": [
+                "Das Überlasten eines Servers mit Anfragen",
+                "Das Erschleichen von Zugangsdaten über gefälschte Nachrichten oder Webseiten",
+                "Das Verschlüsseln von Daten, um Lösegeld zu erpressen",
+                "Das Mitschneiden von Tastatureingaben"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Beim Phishing geben sich Angreifer als vertrauenswürdiger Absender aus, etwa als Bank oder IT-Abteilung, und verleiten das Opfer dazu, Passwörter auf einer nachgebauten Seite einzugeben. Der Angriff zielt auf den Menschen, nicht auf eine technische Lücke.",
+              "hints": {
+                "0": "Das ist ein DoS- bzw. DDoS-Angriff.",
+                "2": "Das ist Ransomware.",
+                "3": "Das macht ein Keylogger."
+              }
+            },
+            {
+              "id": "ap1-sec-005",
+              "type": "single",
+              "question": "Was besagt die 3-2-1-Regel der Datensicherung?",
+              "options": [
+                "3 Kopien, auf 2 verschiedenen Medien, 1 davon außer Haus",
+                "3 Sicherungen pro Tag, 2 pro Woche, 1 pro Monat",
+                "3 Administratoren, 2 Passwörter, 1 Tresor",
+                "3 Vollsicherungen, 2 differenzielle, 1 inkrementelle"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Drei Kopien schützen vor dem Ausfall einzelner Datenträger, zwei unterschiedliche Medientypen vor einem gemeinsamen technischen Fehler, und die ausgelagerte Kopie vor Ereignissen am Standort wie Brand, Diebstahl oder Wasserschaden."
+            },
+            {
+              "id": "ap1-sec-006",
+              "type": "single",
+              "question": "Warum werden Passwörter als Hashwert und nicht im Klartext gespeichert?",
+              "options": [
+                "Weil Hashwerte weniger Speicherplatz brauchen",
+                "Weil sich aus dem Hashwert das Passwort nicht zurückrechnen lässt",
+                "Weil Hashwerte sich wieder entschlüsseln lassen",
+                "Weil die Anmeldung dadurch schneller wird"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Eine Hashfunktion ist eine Einwegfunktion: Aus der Eingabe entsteht immer derselbe Wert, der Rückweg ist praktisch nicht möglich. Bei der Anmeldung wird das eingegebene Passwort gehasht und mit dem gespeicherten Wert verglichen. Wird die Datenbank gestohlen, liegen die Passwörter nicht offen.",
+              "hints": {
+                "2": "Genau das geht nicht. Entschlüsseln kann man nur Verschlüsseltes, ein Hash ist keine Verschlüsselung."
+              }
+            },
+            {
+              "id": "ap1-sec-007",
+              "type": "match",
+              "question": "Welche Maßnahme dient vor allem welchem Schutzziel?",
+              "pairs": [
+                [
+                  "Vertraulichkeit",
+                  "Daten verschlüsseln"
+                ],
+                [
+                  "Integrität",
+                  "Prüfsumme der Datei vergleichen"
+                ],
+                [
+                  "Verfügbarkeit",
+                  "Server redundant auslegen"
+                ]
+              ],
+              "explanation": "Verschlüsselung verhindert, dass Unbefugte mitlesen (Vertraulichkeit). Eine Prüfsumme zeigt, ob Daten verändert wurden (Integrität). Redundanz sorgt dafür, dass ein Dienst auch beim Ausfall einer Komponente erreichbar bleibt (Verfügbarkeit)."
+            }
+          ]
+        },
+        {
+          "id": "datenschutz",
+          "title": "Datenschutz",
+          "notes": [
+            "Die DSGVO schützt personenbezogene Daten, also Daten, die sich auf eine identifizierbare Person beziehen.",
+            "Grundsätze: Rechtmäßigkeit, Zweckbindung, Datenminimierung, Richtigkeit, Speicherbegrenzung, Integrität und Vertraulichkeit.",
+            "Rechte der Betroffenen: Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit, Widerspruch.",
+            "Datenschutz schützt Personen, Datensicherheit schützt Daten durch technische und organisatorische Maßnahmen (TOM)."
+          ],
+          "questions": [
+            {
+              "id": "ap1-ds-001",
+              "type": "multiple",
+              "question": "Welche Angaben sind personenbezogene Daten im Sinne der DSGVO?",
+              "options": [
+                "Name und Anschrift eines Kunden",
+                "Die IP-Adresse eines Nutzers",
+                "Der Jahresumsatz einer GmbH",
+                "Die E-Mail-Adresse einer Mitarbeiterin",
+                "Eine anonymisierte Besucherstatistik"
+              ],
+              "correct": [
+                0,
+                1,
+                3
+              ],
+              "explanation": "Personenbezogen sind alle Informationen, die sich auf eine identifizierte oder identifizierbare natürliche Person beziehen. Dazu zählen auch Kennungen wie IP-Adressen, weil sie sich einer Person zuordnen lassen.",
+              "hints": {
+                "2": "Eine GmbH ist eine juristische Person. Die DSGVO schützt nur natürliche Personen.",
+                "4": "Anonymisierte Daten lassen keinen Rückschluss auf eine Person mehr zu und fallen nicht unter die DSGVO."
+              },
+              "source": "Art. 4 Nr. 1 DSGVO"
+            },
+            {
+              "id": "ap1-ds-002",
+              "type": "single",
+              "question": "Worin unterscheiden sich Datenschutz und Datensicherheit?",
+              "options": [
+                "Datenschutz schützt Personen vor dem Missbrauch ihrer Daten, Datensicherheit schützt Daten vor Verlust und Manipulation.",
+                "Datenschutz betrifft nur Papierakten, Datensicherheit nur digitale Daten.",
+                "Es sind zwei Begriffe für dasselbe.",
+                "Datenschutz ist freiwillig, Datensicherheit gesetzlich vorgeschrieben."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Datenschutz ist ein rechtliches Thema: Er regelt, wer welche personenbezogenen Daten wofür verarbeiten darf. Datensicherheit ist ein technisches und organisatorisches Thema: Sie schützt alle Daten, auch nicht personenbezogene, etwa durch Backups, Verschlüsselung und Zugriffsrechte."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "systeme",
+      "title": "Hardware & Systeme",
+      "icon": "memory",
+      "topics": [
+        {
+          "id": "zahlen",
+          "title": "Zahlensysteme und Speichergrößen",
+          "notes": [
+            "Dual hat die Basis 2, Oktal 8, Dezimal 10, Hexadezimal 16 (A = 10 bis F = 15).",
+            "Eine Hexziffer entspricht genau 4 Bit, zwei Hexziffern einem Byte.",
+            "1 Byte = 8 Bit. Mit n Bit lassen sich 2^n Werte darstellen.",
+            "Dezimalpräfixe (SI): 1 kB = 1000 Byte, 1 MB = 1000 kB. Binärpräfixe (IEC): 1 KiB = 1024 Byte, 1 MiB = 1024 KiB.",
+            "Übertragungsraten werden in Bit pro Sekunde angegeben, Dateigrößen in Byte: durch 8 teilen bzw. mit 8 malnehmen.",
+            "Bildspeicher unkomprimiert: Breite × Höhe × Farbtiefe in Bit, geteilt durch 8 ergibt Byte."
+          ],
+          "questions": [
+            {
+              "id": "ap1-zahl-001",
+              "type": "single",
+              "question": "Welchen Dezimalwert hat die Binärzahl 1011 0110?",
+              "options": [
+                "166",
+                "178",
+                "182",
+                "214"
+              ],
+              "correct": [
+                2
+              ],
+              "explanation": "Die Stellenwerte von links sind 128, 64, 32, 16, 8, 4, 2, 1. Gesetzt sind 128 + 32 + 16 + 4 + 2 = 182.",
+              "hints": {
+                "0": "166 wäre 1010 0110. Das Bit mit dem Wert 16 fehlt in dieser Rechnung."
+              }
+            },
+            {
+              "id": "ap1-zahl-002",
+              "type": "single",
+              "question": "Wie viele Byte sind 1 KiB (Kibibyte)?",
+              "options": [
+                "1000 Byte",
+                "1024 Byte",
+                "8000 Byte",
+                "8192 Byte"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Die Binärpräfixe Ki, Mi, Gi rechnen mit Potenzen von 2: 1 KiB = 2¹⁰ = 1024 Byte. Die SI-Präfixe k, M, G rechnen mit Potenzen von 10: 1 kB = 1000 Byte. Deshalb zeigt ein Betriebssystem bei einer „500-GB-Festplatte“ nur rund 465 GiB an.",
+              "hints": {
+                "0": "1000 Byte sind 1 kB (Kilobyte) nach dem SI-System.",
+                "3": "8192 ist die Zahl der Bit in 1 KiB (1024 × 8), gefragt war nach Byte."
+              }
+            },
+            {
+              "id": "ap1-zahl-003",
+              "type": "single",
+              "question": "Welchen Dezimalwert hat die Hexadezimalzahl 2F?",
+              "options": [
+                "32",
+                "45",
+                "47",
+                "215"
+              ],
+              "correct": [
+                2
+              ],
+              "explanation": "Die linke Stelle zählt 16er, die rechte Einer. F steht für 15. Also 2 × 16 + 15 = 47.",
+              "hints": {
+                "0": "32 ist nur der Anteil der linken Stelle (2 × 16). Das F (15) kommt noch dazu."
+              }
+            },
+            {
+              "id": "ap1-zahl-004",
+              "type": "single",
+              "question": "Wie viele verschiedene Werte lassen sich mit 8 Bit darstellen?",
+              "options": [
+                "8",
+                "64",
+                "255",
+                "256"
+              ],
+              "correct": [
+                3
+              ],
+              "explanation": "Jedes Bit verdoppelt die Zahl der Möglichkeiten: 2⁸ = 256. Die Werte reichen bei vorzeichenlosen Zahlen von 0 bis 255.",
+              "hints": {
+                "2": "255 ist der größte darstellbare Wert. Weil die 0 mitzählt, sind es 256 verschiedene Werte."
+              }
+            },
+            {
+              "id": "ap1-zahl-005",
+              "type": "single",
+              "question": "Wie lange dauert die Übertragung einer 100 MB großen Datei bei einer Datenrate von 50 Mbit/s?",
+              "options": [
+                "2 Sekunden",
+                "8 Sekunden",
+                "16 Sekunden",
+                "50 Sekunden"
+              ],
+              "correct": [
+                2
+              ],
+              "explanation": "Dateigrößen stehen in Byte, Datenraten in Bit. Zuerst umrechnen: 100 MB × 8 = 800 Mbit. Dann teilen: 800 Mbit ÷ 50 Mbit/s = 16 Sekunden.",
+              "hints": {
+                "0": "Hier wurde nicht von Byte in Bit umgerechnet. 1 Byte sind 8 Bit."
+              }
+            },
+            {
+              "id": "ap1-zahl-006",
+              "type": "number",
+              "question": "Welchen Dezimalwert hat die Binärzahl 1101?",
+              "answer": 13,
+              "explanation": "Die Stellen haben von rechts nach links die Werte 1, 2, 4 und 8. Gesetzt sind die Stellen 8, 4 und 1: 8 + 4 + 0 + 1 = 13."
+            },
+            {
+              "id": "ap1-zahl-007",
+              "type": "number",
+              "question": "Eine Datei ist 2 GB groß (1 GB = 1.000 MB). Wie viele Sekunden dauert der Download bei einer Datenrate von 100 Mbit/s?",
+              "answer": 160,
+              "unit": "s",
+              "explanation": "Zuerst in Bit umrechnen: 2 GB = 2.000 MB, und 2.000 MB × 8 = 16.000 Mbit. Dann durch die Datenrate teilen: 16.000 Mbit ÷ 100 Mbit/s = 160 Sekunden."
+            }
+          ]
+        },
+        {
+          "id": "hardware",
+          "title": "Hardware",
+          "notes": [
+            "Die CPU rechnet, der RAM ist der flüchtige Arbeitsspeicher, SSD und HDD speichern dauerhaft.",
+            "SSDs haben keine beweglichen Teile und sind schneller und robuster als HDDs.",
+            "Das BIOS bzw. UEFI startet die Hardware und übergibt an den Bootloader.",
+            "Eine USV überbrückt Stromausfälle und schützt vor Spannungsschwankungen.",
+            "Leistungsaufnahme mal Zeit ergibt Energie: Watt × Stunden = Wh, geteilt durch 1000 = kWh."
+          ],
+          "questions": [
+            {
+              "id": "ap1-hw-001",
+              "type": "single",
+              "question": "Zwei Festplatten mit je 4 TB werden als RAID 1 betrieben. Wie viel Speicher ist nutzbar?",
+              "options": [
+                "2 TB",
+                "4 TB",
+                "6 TB",
+                "8 TB"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "RAID 1 spiegelt die Daten: Beide Platten enthalten dasselbe. Nutzbar ist deshalb nur die Kapazität einer Platte. Dafür darf eine Platte ausfallen, ohne dass Daten verloren gehen.",
+              "hints": {
+                "3": "8 TB wären es bei RAID 0, das die Platten zusammenfasst, aber keinerlei Ausfallsicherheit bietet."
+              }
+            },
+            {
+              "id": "ap1-hw-002",
+              "type": "single",
+              "question": "Welcher Speicher verliert seinen Inhalt, wenn der Strom abgeschaltet wird?",
+              "options": [
+                "SSD",
+                "Festplatte (HDD)",
+                "Arbeitsspeicher (RAM)",
+                "USB-Stick"
+              ],
+              "correct": [
+                2
+              ],
+              "explanation": "RAM ist flüchtiger Speicher. Er ist sehr schnell und hält die Daten laufender Programme, braucht dafür aber dauerhaft Strom. SSD, Festplatte und USB-Stick sind nichtflüchtig und behalten ihre Daten auch ohne Strom."
+            },
+            {
+              "id": "ap1-hw-003",
+              "type": "single",
+              "question": "Wozu dient eine USV?",
+              "options": [
+                "Sie beschleunigt die Stromversorgung des Servers.",
+                "Sie überbrückt Stromausfälle, damit Systeme geordnet heruntergefahren werden können.",
+                "Sie schützt vor Schadsoftware.",
+                "Sie kühlt den Serverraum."
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Eine unterbrechungsfreie Stromversorgung puffert mit Akkus kurze Ausfälle und Spannungsschwankungen. Sie überbrückt typischerweise einige Minuten. Das reicht, um Daten zu sichern und Server kontrolliert herunterzufahren, und dient damit der Verfügbarkeit und Integrität."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "projekt",
+      "title": "Projekt & Wirtschaft",
+      "icon": "chart",
+      "topics": [
+        {
+          "id": "pm",
+          "title": "Projektmanagement",
+          "notes": [
+            "Ein Projekt ist einmalig, zeitlich begrenzt, hat ein klares Ziel und begrenzte Mittel.",
+            "Das magische Dreieck: Zeit, Kosten, Leistung (Qualität und Umfang). Wer an einer Ecke zieht, verändert die anderen.",
+            "Ziele sollen SMART sein: spezifisch, messbar, attraktiv bzw. akzeptiert, realistisch, terminiert.",
+            "Netzplan: Der kritische Pfad ist der längste Weg; seine Vorgänge haben keinen Puffer.",
+            "Gesamtpuffer = spätester Anfang − frühester Anfang.",
+            "Das Gantt-Diagramm zeigt Vorgänge als Balken über der Zeit."
+          ],
+          "questions": [
+            {
+              "id": "ap1-pm-001",
+              "type": "single",
+              "question": "Ziele sollen nach der SMART-Regel formuliert sein. Wofür steht das M?",
+              "options": [
+                "Motivierend",
+                "Messbar",
+                "Machbar",
+                "Minimal"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "SMART steht für spezifisch, messbar, attraktiv (oder akzeptiert), realistisch und terminiert. Messbar bedeutet: Es gibt ein Kriterium, an dem sich am Ende eindeutig prüfen lässt, ob das Ziel erreicht wurde, zum Beispiel „Antwortzeit unter 2 Sekunden“.",
+              "hints": {
+                "2": "Die Machbarkeit steckt im R für realistisch."
+              }
+            },
+            {
+              "id": "ap1-pm-002",
+              "type": "single",
+              "question": "Was beschreibt der kritische Pfad in einem Netzplan?",
+              "options": [
+                "Die Vorgänge mit den höchsten Kosten",
+                "Die kürzeste Folge von Vorgängen vom Start zum Ende",
+                "Die Folge von Vorgängen ohne Pufferzeit, die die Projektdauer bestimmt",
+                "Die Vorgänge mit dem größten Risiko"
+              ],
+              "correct": [
+                2
+              ],
+              "explanation": "Auf dem kritischen Pfad haben alle Vorgänge einen Gesamtpuffer von null. Er ist der längste Weg durch den Netzplan und legt damit die Mindestdauer des Projekts fest. Verzögert sich ein Vorgang auf diesem Pfad, verschiebt sich das Projektende.",
+              "hints": {
+                "1": "Es ist der längste Weg, nicht der kürzeste: Das Projekt ist erst fertig, wenn auch die längste Kette abgeschlossen ist."
+              }
+            },
+            {
+              "id": "ap1-pm-003",
+              "type": "multiple",
+              "question": "Welche drei Größen bilden das magische Dreieck des Projektmanagements?",
+              "options": [
+                "Zeit",
+                "Kosten",
+                "Qualität bzw. Leistungsumfang",
+                "Teamgröße",
+                "Marktanteil"
+              ],
+              "correct": [
+                0,
+                1,
+                2
+              ],
+              "explanation": "Zeit, Kosten und Qualität hängen voneinander ab: Wer eine Größe ändert, beeinflusst mindestens eine der anderen. Soll ein Projekt früher fertig werden, kostet es mehr oder der Umfang muss sinken."
+            },
+            {
+              "id": "ap1-pm-004",
+              "type": "order",
+              "question": "Bringe die Phasen eines Projekts in die richtige Reihenfolge.",
+              "items": [
+                "Projektauftrag und Ziele klären",
+                "Arbeitspakete, Termine und Kosten planen",
+                "Umsetzen und Fortschritt steuern",
+                "Abnahme und Abschlussbericht"
+              ],
+              "explanation": "Ein Projekt beginnt mit der Definition: Was soll erreicht werden und wer ist Auftraggeber? Darauf folgt die Planung, dann die Durchführung mit laufender Kontrolle. Am Ende stehen die Abnahme durch den Auftraggeber und der Abschluss mit Rückblick."
+            }
+          ]
+        },
+        {
+          "id": "wirtschaft",
+          "title": "Wirtschaftlichkeit",
+          "notes": [
+            "Angebotsvergleich: Listenpreis − Rabatt = Zieleinkaufspreis; − Skonto = Bareinkaufspreis; + Bezugskosten = Bezugspreis.",
+            "Skonto ist ein Nachlass für schnelle Zahlung, Rabatt ein Nachlass auf den Listenpreis.",
+            "Amortisationszeit = Investition ÷ jährlicher Rückfluss.",
+            "Fixkosten fallen unabhängig von der Menge an, variable Kosten steigen mit der Menge.",
+            "Bei einer Nutzwertanalyse werden Kriterien gewichtet, bewertet und die Produkte aufsummiert."
+          ],
+          "questions": [
+            {
+              "id": "ap1-wi-001",
+              "type": "single",
+              "question": "Ein Notebook kostet laut Liste 1.000 €. Der Lieferant gewährt 10 % Rabatt und 2 % Skonto. Wie hoch ist der Bareinkaufspreis?",
+              "options": [
+                "880 €",
+                "882 €",
+                "900 €",
+                "918 €"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Die Nachlässe werden nacheinander gerechnet. Erst der Rabatt: 1.000 € − 10 % = 900 € (Zieleinkaufspreis). Dann das Skonto vom verminderten Betrag: 900 € − 2 % = 882 € (Bareinkaufspreis).",
+              "hints": {
+                "0": "Rabatt und Skonto dürfen nicht zu 12 % addiert werden. Das Skonto bezieht sich auf den bereits rabattierten Preis.",
+                "2": "900 € ist der Zieleinkaufspreis. Das Skonto fehlt noch."
+              }
+            },
+            {
+              "id": "ap1-wi-002",
+              "type": "single",
+              "question": "Wofür eignet sich eine Nutzwertanalyse?",
+              "options": [
+                "Für die Berechnung der Abschreibung",
+                "Für den Vergleich von Alternativen anhand gewichteter Kriterien",
+                "Für die Planung der Projektdauer",
+                "Für die Ermittlung des Deckungsbeitrags"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Bei der Nutzwertanalyse werden Kriterien festgelegt und gewichtet, jede Alternative wird je Kriterium bewertet, und die gewichteten Punkte werden addiert. So lassen sich auch Eigenschaften vergleichen, die sich nicht in Euro ausdrücken lassen, etwa Bedienbarkeit oder Service."
+            },
+            {
+              "id": "ap1-wi-003",
+              "type": "number",
+              "question": "Der Bezugspreis eines Monitors beträgt 200 €. Kalkuliert wird mit 25 % Handlungskosten und danach 10 % Gewinn. Wie hoch ist der Barverkaufspreis?",
+              "answer": 275,
+              "unit": "€",
+              "explanation": "Die Zuschläge bauen aufeinander auf. Bezugspreis 200 € + 25 % Handlungskosten (50 €) = 250 € Selbstkosten. Darauf 10 % Gewinn (25 €) = 275 € Barverkaufspreis."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

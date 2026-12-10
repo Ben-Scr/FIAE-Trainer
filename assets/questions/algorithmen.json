@@ -1,0 +1,863 @@
+{
+  "id": "algorithmen",
+  "title": "Entwicklung und Umsetzung von Algorithmen",
+  "short": "Algorithmen",
+  "weight": 10,
+  "examMinutes": 90,
+  "categories": [
+    {
+      "id": "logik",
+      "title": "Programmlogik",
+      "icon": "code",
+      "topics": [
+        {
+          "id": "kontrolle",
+          "title": "Kontrollstrukturen",
+          "notes": [
+            "Drei Grundbausteine: Sequenz, Verzweigung (if, switch) und Schleife.",
+            "Kopfgesteuerte Schleife (while): Bedingung wird vorher geprüft, läuft eventuell gar nicht. Fußgesteuerte (do-while): läuft mindestens einmal.",
+            "Die Zählschleife (for) passt, wenn die Zahl der Durchläufe vorher feststeht.",
+            "Schreibtischtest: Variablenwerte Schritt für Schritt in einer Tabelle mitführen.",
+            "Arrays beginnen in den meisten Sprachen bei Index 0; der letzte Index ist Länge − 1.",
+            "Modulo (%) liefert den Rest einer Ganzzahldivision, etwa zum Prüfen auf gerade Zahlen.",
+            "UND ist nur wahr, wenn beide Seiten wahr sind; ODER, wenn mindestens eine wahr ist."
+          ],
+          "questions": [
+            {
+              "id": "al-ktrl-001",
+              "type": "single",
+              "question": "Welche Schleife wird in jedem Fall mindestens einmal durchlaufen?",
+              "options": [
+                "Kopfgesteuerte Schleife (while)",
+                "Fußgesteuerte Schleife (do-while)",
+                "Zählschleife (for)",
+                "Keine davon"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Die fußgesteuerte Schleife prüft ihre Bedingung erst am Ende. Der Rumpf läuft also einmal, bevor überhaupt geprüft wird. Typischer Einsatz: eine Eingabe so lange wiederholen, bis sie gültig ist.",
+              "hints": {
+                "0": "Die kopfgesteuerte Schleife prüft zuerst. Ist die Bedingung von Anfang an falsch, läuft der Rumpf gar nicht.",
+                "2": "Auch die Zählschleife prüft vor dem ersten Durchlauf, zum Beispiel läuft „für i von 5 bis 1“ ohne Schrittweite gar nicht."
+              }
+            },
+            {
+              "id": "al-ktrl-002",
+              "type": "single",
+              "question": "Welchen Wert hat summe nach diesem Pseudocode?\n\nsumme := 0\nfür i von 1 bis 4\n    summe := summe + i\nende für",
+              "options": [
+                "4",
+                "6",
+                "10",
+                "24"
+              ],
+              "correct": [
+                2
+              ],
+              "explanation": "Die Schleife läuft für i = 1, 2, 3 und 4. Dabei wird addiert: 0 + 1 = 1, dann 3, dann 6, dann 10.",
+              "hints": {
+                "1": "6 kommt heraus, wenn die Schleife schon bei 3 endet. „Bis 4“ schließt die 4 mit ein.",
+                "3": "24 wäre das Produkt 1 × 2 × 3 × 4. Hier wird addiert."
+              }
+            },
+            {
+              "id": "al-ktrl-003",
+              "type": "single",
+              "question": "Was ergibt 17 mod 5?",
+              "options": [
+                "2",
+                "3",
+                "3,4",
+                "12"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Modulo liefert den Rest der ganzzahligen Division. 5 passt dreimal in 17 (3 × 5 = 15), es bleibt ein Rest von 2. Häufige Anwendung: Mit x mod 2 = 0 prüft man, ob eine Zahl gerade ist.",
+              "hints": {
+                "1": "3 ist das Ergebnis der ganzzahligen Division (17 div 5), nicht der Rest.",
+                "2": "3,4 ist die normale Division. Modulo liefert nur den Rest."
+              }
+            },
+            {
+              "id": "al-ktrl-004",
+              "type": "single",
+              "question": "Wie oft wird der Schleifenrumpf durchlaufen?\n\ni := 10\nsolange i > 0\n  i := i - 3\nende solange",
+              "options": [
+                "3-mal",
+                "4-mal",
+                "5-mal",
+                "10-mal"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Vor jedem Durchlauf wird die Bedingung geprüft. i hat nacheinander die Werte 10, 7, 4 und 1, jedes Mal ist i > 0, also vier Durchläufe. Nach dem vierten ist i = −2 und die Schleife endet.",
+              "hints": {
+                "0": "Auch bei i = 1 ist die Bedingung i > 0 noch erfüllt. Das ist der vierte Durchlauf."
+              }
+            },
+            {
+              "id": "al-ktrl-005",
+              "type": "single",
+              "question": "Welcher Ausdruck ist gleichwertig zu NICHT (A UND B)?",
+              "options": [
+                "(NICHT A) UND (NICHT B)",
+                "(NICHT A) ODER (NICHT B)",
+                "A ODER B",
+                "NICHT A UND B"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Nach den De-Morgan-Regeln wird beim Auflösen der Klammer jeder Teil verneint und der Operator getauscht: aus UND wird ODER. „Nicht beides zugleich“ heißt: Mindestens eines von beiden ist falsch.",
+              "hints": {
+                "0": "Das wäre gleichwertig zu NICHT (A ODER B): Beide müssen falsch sein."
+              }
+            },
+            {
+              "id": "al-ktrl-006",
+              "type": "single",
+              "question": "Was liefert der Aufruf f(4)?\n\nfunktion f(n)\n  wenn n <= 1 dann\n    gib 1 zurück\n  sonst\n    gib n * f(n - 1) zurück\nende funktion",
+              "options": [
+                "4",
+                "10",
+                "24",
+                "Die Funktion endet nie."
+              ],
+              "correct": [
+                2
+              ],
+              "explanation": "Die Funktion ruft sich selbst mit kleinerem n auf, bis die Abbruchbedingung n <= 1 greift: f(4) = 4 · f(3) = 4 · 3 · f(2) = 4 · 3 · 2 · f(1) = 4 · 3 · 2 · 1 = 24. Das ist die Fakultät von 4.",
+              "hints": {
+                "1": "10 wäre die Summe 4 + 3 + 2 + 1. Hier wird aber multipliziert.",
+                "3": "Die Abbruchbedingung n <= 1 beendet die Rekursion. Ohne sie liefe sie endlos."
+              }
+            },
+            {
+              "id": "al-ktrl-007",
+              "type": "number",
+              "question": "Welchen Wert hat summe am Ende?\n\nsumme := 0\nfür i von 1 bis 5\n  wenn i mod 2 = 1 dann\n    summe := summe + i\n  ende wenn\nende für",
+              "answer": 9,
+              "explanation": "Die Bedingung i mod 2 = 1 ist für ungerade Zahlen erfüllt. Addiert werden also nur 1, 3 und 5: 1 + 3 + 5 = 9. Bei i = 2 und i = 4 passiert nichts."
+            },
+            {
+              "id": "al-ktrl-008",
+              "type": "number",
+              "question": "Was ergibt die ganzzahlige Division 17 div 5?",
+              "answer": 3,
+              "explanation": "Bei der ganzzahligen Division wird der Nachkommateil abgeschnitten: 5 passt dreimal in 17 (3 × 5 = 15). Der Rest von 2 ist das Ergebnis von 17 mod 5."
+            }
+          ]
+        },
+        {
+          "id": "suchen",
+          "title": "Suchen und Sortieren",
+          "notes": [
+            "Lineare Suche: jedes Element der Reihe nach prüfen, Aufwand O(n). Funktioniert auch unsortiert.",
+            "Binäre Suche: Suchbereich jeweils halbieren, Aufwand O(log n). Setzt sortierte Daten voraus.",
+            "Bubblesort vergleicht Nachbarn und tauscht sie; nach jedem Durchlauf steht das größte Element am Ende. Aufwand O(n²).",
+            "Selectionsort sucht jeweils das kleinste Element und setzt es nach vorn, Insertionsort fügt jedes Element in den sortierten Teil ein. Beide O(n²).",
+            "Quicksort und Mergesort teilen das Problem und erreichen im Mittel O(n log n).",
+            "Rekursion: Eine Funktion ruft sich selbst auf und braucht eine Abbruchbedingung."
+          ],
+          "questions": [
+            {
+              "id": "al-such-001",
+              "type": "single",
+              "question": "Welche Voraussetzung muss für die binäre Suche erfüllt sein?",
+              "options": [
+                "Die Daten müssen sortiert sein.",
+                "Die Daten müssen eindeutig sein.",
+                "Die Anzahl der Elemente muss eine Zweierpotenz sein.",
+                "Die Daten müssen Zahlen sein."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Die binäre Suche vergleicht mit dem mittleren Element und verwirft dann die Hälfte, in der der gesuchte Wert nicht liegen kann. Dieser Schluss ist nur möglich, wenn die Daten sortiert sind.",
+              "hints": {
+                "2": "Die Größe ist egal, bei ungerader Anzahl wird die Mitte einfach abgerundet.",
+                "3": "Es reicht, dass sich die Elemente vergleichen und ordnen lassen, etwa Namen alphabetisch."
+              }
+            },
+            {
+              "id": "al-such-002",
+              "type": "single",
+              "question": "Wie viele Vergleiche braucht die binäre Suche in einer sortierten Liste mit 1000 Elementen höchstens (ungefähr)?",
+              "options": [
+                "10",
+                "100",
+                "500",
+                "1000"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Jeder Vergleich halbiert den Suchbereich: 1000, 500, 250, 125 und so weiter. Nach etwa 10 Halbierungen bleibt ein Element übrig, denn 2¹⁰ = 1024. Der Aufwand wächst logarithmisch, also O(log n).",
+              "hints": {
+                "2": "500 wäre der Durchschnitt bei der linearen Suche, die Element für Element prüft.",
+                "3": "1000 ist der schlechteste Fall der linearen Suche."
+              }
+            },
+            {
+              "id": "al-such-003",
+              "type": "single",
+              "question": "Welche Laufzeit hat Bubblesort im schlechtesten Fall?",
+              "options": [
+                "O(n)",
+                "O(n log n)",
+                "O(n²)",
+                "O(log n)"
+              ],
+              "correct": [
+                2
+              ],
+              "explanation": "Bubblesort vergleicht benachbarte Elemente und tauscht sie bei Bedarf. Im schlechtesten Fall sind n Durchläufe mit jeweils bis zu n Vergleichen nötig, also wächst der Aufwand quadratisch. Doppelt so viele Daten bedeuten etwa viermal so viel Arbeit.",
+              "hints": {
+                "0": "O(n) erreicht Bubblesort nur im besten Fall, wenn die Liste schon sortiert ist und der Algorithmus das erkennt.",
+                "1": "O(n log n) schaffen effizientere Verfahren wie Mergesort."
+              }
+            },
+            {
+              "id": "al-such-004",
+              "type": "single",
+              "question": "Wie viele Vergleiche braucht die lineare Suche in einer Liste mit n Elementen im schlechtesten Fall?",
+              "options": [
+                "1",
+                "log₂ n",
+                "n",
+                "n²"
+              ],
+              "correct": [
+                2
+              ],
+              "explanation": "Die lineare Suche prüft ein Element nach dem anderen. Steht das gesuchte Element ganz am Ende oder gar nicht in der Liste, müssen alle n Elemente verglichen werden. Dafür braucht die Liste nicht sortiert zu sein.",
+              "hints": {
+                "1": "log₂ n gilt für die binäre Suche, die eine sortierte Liste voraussetzt."
+              }
+            },
+            {
+              "id": "al-such-005",
+              "type": "single",
+              "question": "Die Liste [5, 3, 8, 1] wird mit Bubblesort aufsteigend sortiert. Wie sieht sie nach dem ersten vollständigen Durchlauf aus?",
+              "options": [
+                "[1, 3, 5, 8]",
+                "[3, 5, 1, 8]",
+                "[3, 5, 8, 1]",
+                "[1, 5, 3, 8]"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Bubblesort vergleicht benachbarte Paare und tauscht, wenn das linke größer ist. 5 und 3 tauschen: [3, 5, 8, 1]. 5 und 8 bleiben. 8 und 1 tauschen: [3, 5, 1, 8]. Nach dem ersten Durchlauf steht das größte Element sicher am Ende.",
+              "hints": {
+                "0": "Das ist erst das Endergebnis nach weiteren Durchläufen.",
+                "2": "Der letzte Vergleich fehlt: 8 und 1 werden noch getauscht."
+              }
+            },
+            {
+              "id": "al-such-006",
+              "type": "order",
+              "question": "Ordne die Laufzeitklassen von der schnellsten (oben) zur langsamsten (unten) für große n.",
+              "items": [
+                "O(1)",
+                "O(log n)",
+                "O(n)",
+                "O(n log n)",
+                "O(n²)"
+              ],
+              "explanation": "O(1) ist unabhängig von der Datenmenge, etwa der Zugriff auf ein Array-Element. O(log n) hat die binäre Suche, O(n) die lineare Suche, O(n log n) gute Sortierverfahren wie Mergesort und O(n²) einfache wie Bubblesort."
+            }
+          ]
+        },
+        {
+          "id": "strukturen",
+          "title": "Datenstrukturen",
+          "notes": [
+            "Array: feste Größe, direkter Zugriff über den Index.",
+            "Liste: wächst dynamisch; in einer verketteten Liste ist Einfügen billig, der Zugriff über den Index langsam.",
+            "Stack (Stapel): LIFO – zuletzt hinein, zuerst heraus (push, pop).",
+            "Queue (Warteschlange): FIFO – zuerst hinein, zuerst heraus.",
+            "Map bzw. Dictionary: speichert Schlüssel-Wert-Paare, Schlüssel sind eindeutig.",
+            "Ein Baum ist hierarchisch; im binären Suchbaum liegen kleinere Werte links, größere rechts."
+          ],
+          "questions": [
+            {
+              "id": "al-ds-001",
+              "type": "single",
+              "question": "Nach welchem Prinzip arbeitet ein Stack (Stapel)?",
+              "options": [
+                "FIFO: Das zuerst abgelegte Element wird zuerst entnommen.",
+                "LIFO: Das zuletzt abgelegte Element wird zuerst entnommen.",
+                "Die Elemente werden nach Größe sortiert entnommen.",
+                "Die Elemente werden zufällig entnommen."
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "LIFO steht für Last In, First Out. Wie bei einem Tellerstapel legt man oben ab (push) und nimmt oben weg (pop). Typische Anwendungen sind die Rückgängig-Funktion und der Aufrufstapel bei Funktionsaufrufen.",
+              "hints": {
+                "0": "FIFO beschreibt die Queue (Warteschlange)."
+              }
+            },
+            {
+              "id": "al-ds-002",
+              "type": "single",
+              "question": "In eine leere Queue werden nacheinander A, B und C eingefügt. Welches Element wird als erstes entnommen?",
+              "options": [
+                "A",
+                "B",
+                "C",
+                "Das ist zufällig."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Eine Queue arbeitet nach FIFO (First In, First Out), wie eine Schlange an der Kasse: Wer zuerst kam, ist zuerst dran. A wurde zuerst eingefügt und wird deshalb zuerst entnommen.",
+              "hints": {
+                "2": "C käme bei einem Stack zuerst, der nach LIFO arbeitet."
+              }
+            },
+            {
+              "id": "al-ds-003",
+              "type": "single",
+              "question": "Ein Array beginnt mit dem Index 0. Welchen Wert hat zahlen[2]?\n\nzahlen := [4, 8, 15, 16]",
+              "options": [
+                "4",
+                "8",
+                "15",
+                "16"
+              ],
+              "correct": [
+                2
+              ],
+              "explanation": "Bei nullbasierter Zählung hat das erste Element den Index 0, das zweite den Index 1 und das dritte den Index 2. zahlen[2] ist also 15. Der höchste gültige Index ist die Länge minus 1, hier 3.",
+              "hints": {
+                "1": "8 steht an Index 1. Der Index 0 zählt mit."
+              }
+            },
+            {
+              "id": "al-ds-004",
+              "type": "number",
+              "question": "Auf einem leeren Stack werden diese Operationen ausgeführt. Welcher Wert liegt danach oben?\n\npush(3)\npush(7)\npop()\npush(5)\npush(2)\npop()",
+              "answer": 5,
+              "explanation": "Ein Stack arbeitet nach LIFO. Nach push(3) und push(7) liegt 7 oben, pop() entfernt die 7. Dann kommen 5 und 2 dazu, pop() entfernt die 2. Übrig bleiben 3 und darüber 5."
+            },
+            {
+              "id": "al-ds-005",
+              "type": "match",
+              "question": "Welches Zugriffsprinzip gehört zu welcher Datenstruktur?",
+              "pairs": [
+                [
+                  "Stack",
+                  "LIFO: zuletzt abgelegt, zuerst entnommen"
+                ],
+                [
+                  "Queue",
+                  "FIFO: zuerst abgelegt, zuerst entnommen"
+                ],
+                [
+                  "Array",
+                  "Direkter Zugriff über einen Index"
+                ]
+              ],
+              "explanation": "Stack und Queue erlauben den Zugriff nur an festgelegten Enden und unterscheiden sich in der Reihenfolge der Entnahme. Ein Array erlaubt dagegen den direkten Zugriff auf jedes Element über seine Position."
+            }
+          ]
+        },
+        {
+          "id": "fehler",
+          "title": "Fehler und Ausnahmen",
+          "notes": [
+            "Syntaxfehler findet der Compiler, Laufzeitfehler treten bei der Ausführung auf, logische Fehler liefern falsche Ergebnisse ohne Absturz.",
+            "Ausnahmen werden mit try abgefangen, in catch behandelt; finally läuft in jedem Fall.",
+            "Eingaben immer prüfen, bevor sie verarbeitet werden.",
+            "Typische Laufzeitfehler: Division durch null, Zugriff außerhalb der Arraygrenzen, Zugriff auf null."
+          ],
+          "questions": [
+            {
+              "id": "al-err-001",
+              "type": "single",
+              "question": "Ein Programm läuft ohne Fehlermeldung, berechnet aber einen falschen Rabatt. Um welche Art von Fehler handelt es sich?",
+              "options": [
+                "Syntaxfehler",
+                "Laufzeitfehler",
+                "Logischer Fehler",
+                "Compilerfehler"
+              ],
+              "correct": [
+                2
+              ],
+              "explanation": "Bei einem logischen Fehler ist der Code formal korrekt und läuft durch, tut aber nicht das Gewünschte, etwa wegen einer falschen Formel oder Bedingung. Solche Fehler findet kein Compiler, sondern nur ein Test mit erwarteten Ergebnissen.",
+              "hints": {
+                "0": "Ein Syntaxfehler verstößt gegen die Regeln der Sprache und verhindert schon das Übersetzen.",
+                "1": "Ein Laufzeitfehler bricht das Programm während der Ausführung ab, zum Beispiel bei einer Division durch 0."
+              }
+            },
+            {
+              "id": "al-err-002",
+              "type": "single",
+              "question": "Wozu dient ein try-catch-Block?",
+              "options": [
+                "Er beschleunigt die Ausführung des Codes.",
+                "Er fängt Ausnahmen ab, damit das Programm kontrolliert reagieren kann.",
+                "Er verhindert, dass Fehler überhaupt auftreten.",
+                "Er prüft den Code auf Syntaxfehler."
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Im try-Block steht der Code, der fehlschlagen kann, etwa das Öffnen einer Datei. Tritt eine Ausnahme auf, springt die Ausführung in den passenden catch-Block. Dort kann das Programm reagieren, statt abzustürzen, zum Beispiel mit einer Meldung an den Benutzer.",
+              "hints": {
+                "2": "Die Fehler treten weiterhin auf. Sie werden nur behandelt."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oop",
+      "title": "Objektorientierung",
+      "icon": "category",
+      "topics": [
+        {
+          "id": "prinzipien",
+          "title": "OOP-Prinzipien",
+          "notes": [
+            "Eine Klasse ist der Bauplan, ein Objekt eine Instanz davon.",
+            "Kapselung: Attribute sind privat, der Zugriff läuft über Methoden (Getter und Setter).",
+            "Vererbung: Die Unterklasse übernimmt Attribute und Methoden der Oberklasse („ist ein“).",
+            "Polymorphie: Derselbe Methodenaufruf verhält sich je nach Objekttyp unterschiedlich.",
+            "Überschreiben: gleiche Signatur in der Unterklasse. Überladen: gleicher Name, andere Parameter.",
+            "Abstrakte Klassen lassen sich nicht instanziieren. Ein Interface legt nur fest, welche Methoden es geben muss.",
+            "Der Konstruktor wird beim Erzeugen eines Objekts aufgerufen. Statische Elemente gehören zur Klasse, nicht zum Objekt."
+          ],
+          "questions": [
+            {
+              "id": "al-oop-001",
+              "type": "single",
+              "question": "Was versteht man in der Objektorientierung unter Kapselung?",
+              "options": [
+                "Eine Klasse erbt von einer anderen.",
+                "Die Daten eines Objekts sind nur über definierte Methoden zugänglich.",
+                "Eine Methode hat mehrere Parameter.",
+                "Mehrere Klassen liegen in einer Datei."
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Die Attribute sind private und werden nur über Methoden (zum Beispiel Getter und Setter) gelesen und geändert. So kann die Klasse ungültige Werte abweisen, und ihr Innenleben lässt sich ändern, ohne dass anderer Code angepasst werden muss.",
+              "hints": {
+                "0": "Das ist Vererbung."
+              }
+            },
+            {
+              "id": "al-oop-002",
+              "type": "single",
+              "question": "Eine Variable vom Typ Tier enthält ein Objekt der Unterklasse Hund. Beim Aufruf von gibLaut() wird die Methode von Hund ausgeführt. Wie heißt dieses Prinzip?",
+              "options": [
+                "Kapselung",
+                "Polymorphie",
+                "Abstraktion",
+                "Überladung"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Polymorphie heißt Vielgestaltigkeit: Derselbe Aufruf führt je nach tatsächlichem Objekttyp zu unterschiedlichem Verhalten. Welche Methode läuft, entscheidet sich erst zur Laufzeit. Der aufrufende Code muss die konkreten Unterklassen deshalb nicht kennen.",
+              "hints": {
+                "3": "Überladung bedeutet mehrere Methoden mit gleichem Namen, aber unterschiedlichen Parametern in einer Klasse. Hier wird eine geerbte Methode überschrieben."
+              }
+            },
+            {
+              "id": "al-oop-003",
+              "type": "single",
+              "question": "Welche Aussage über eine abstrakte Klasse ist richtig?",
+              "options": [
+                "Von ihr können keine Objekte erzeugt werden.",
+                "Sie darf keine Attribute haben.",
+                "Von ihr kann nicht geerbt werden.",
+                "Alle ihre Methoden müssen abstrakt sein."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Eine abstrakte Klasse ist eine unvollständige Vorlage. Sie kann fertige Methoden und Attribute enthalten, aber auch abstrakte Methoden ohne Rumpf, die erst eine Unterklasse ausfüllt. Deshalb lässt sich nur von einer konkreten Unterklasse ein Objekt erzeugen.",
+              "hints": {
+                "2": "Im Gegenteil: Sie ist gerade dafür da, dass von ihr geerbt wird.",
+                "3": "Sie darf normale und abstrakte Methoden mischen. Nur abstrakte Methoden zu haben ist typisch für ein Interface."
+              }
+            },
+            {
+              "id": "al-oop-004",
+              "type": "single",
+              "question": "Welche Aufgabe hat ein Konstruktor?",
+              "options": [
+                "Er gibt den Speicher eines Objekts frei.",
+                "Er versetzt ein neues Objekt beim Erzeugen in einen gültigen Anfangszustand.",
+                "Er vergleicht zwei Objekte.",
+                "Er wandelt ein Objekt in Text um."
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Der Konstruktor wird automatisch aufgerufen, wenn ein Objekt erzeugt wird. Er belegt die Attribute mit Startwerten, oft aus übergebenen Parametern. So existiert kein Objekt in einem unvollständigen Zustand.",
+              "hints": {
+                "0": "Das Aufräumen übernimmt je nach Sprache ein Destruktor oder die automatische Speicherbereinigung."
+              }
+            },
+            {
+              "id": "al-oop-005",
+              "type": "single",
+              "question": "Worin unterscheiden sich Überladen und Überschreiben einer Methode?",
+              "options": [
+                "Überladen: gleicher Name, andere Parameterliste in derselben Klasse. Überschreiben: Unterklasse ersetzt eine geerbte Methode mit gleicher Signatur.",
+                "Überladen geschieht in der Unterklasse, Überschreiben in derselben Klasse.",
+                "Es gibt keinen Unterschied.",
+                "Überschreiben ändert den Namen der Methode."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Beim Überladen gibt es mehrere Methoden gleichen Namens, die sich in Anzahl oder Typ der Parameter unterscheiden. Welche gemeint ist, steht beim Übersetzen fest. Beim Überschreiben definiert die Unterklasse eine geerbte Methode neu. Welche Version läuft, entscheidet sich zur Laufzeit anhand des Objekts."
+            },
+            {
+              "id": "al-oop-006",
+              "type": "single",
+              "question": "Was legt ein Interface (Schnittstelle) fest?",
+              "options": [
+                "Welche Methoden eine Klasse anbieten muss, ohne ihre Umsetzung vorzugeben",
+                "Die Startwerte aller Attribute",
+                "Wie viele Objekte einer Klasse es geben darf",
+                "Die Oberfläche eines Programms"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Ein Interface ist ein Vertrag: Es nennt Methodensignaturen, die jede implementierende Klasse bereitstellen muss. Der aufrufende Code hängt dann nur vom Interface ab, und die konkrete Klasse lässt sich austauschen, zum Beispiel beim Testen.",
+              "hints": {
+                "3": "Gemeint ist hier nicht die Benutzeroberfläche (User Interface), sondern die Programmierschnittstelle."
+              }
+            },
+            {
+              "id": "al-oop-007",
+              "type": "single",
+              "question": "Was gilt für ein statisches Attribut (Klassenattribut)?",
+              "options": [
+                "Jedes Objekt hat eine eigene Kopie.",
+                "Es existiert einmal pro Klasse und wird von allen Objekten geteilt.",
+                "Es kann nie geändert werden.",
+                "Es ist immer öffentlich."
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Ein statisches Attribut gehört zur Klasse, nicht zum einzelnen Objekt. Alle Objekte sehen denselben Wert. Ein typisches Beispiel ist ein Zähler, der festhält, wie viele Objekte bereits erzeugt wurden.",
+              "hints": {
+                "2": "Unveränderlich ist eine Konstante. Statisch und konstant sind zwei verschiedene Eigenschaften."
+              }
+            },
+            {
+              "id": "al-oop-008",
+              "type": "match",
+              "question": "Welche Beschreibung gehört zu welchem Begriff der Objektorientierung?",
+              "pairs": [
+                [
+                  "Vererbung",
+                  "Eine Unterklasse übernimmt Attribute und Methoden der Oberklasse"
+                ],
+                [
+                  "Kapselung",
+                  "Attribute sind von außen nur über Methoden erreichbar"
+                ],
+                [
+                  "Polymorphie",
+                  "Derselbe Methodenaufruf verhält sich je nach Objekt unterschiedlich"
+                ],
+                [
+                  "Abstraktion",
+                  "Nur die für die Aufgabe wesentlichen Merkmale werden modelliert"
+                ]
+              ],
+              "explanation": "Diese vier Begriffe gelten als Grundprinzipien der Objektorientierung. Vererbung vermeidet doppelten Code, Kapselung schützt den inneren Zustand, Polymorphie macht Code austauschbar und Abstraktion hält Modelle überschaubar."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "datenbanken",
+      "title": "Datenbanken",
+      "icon": "database",
+      "topics": [
+        {
+          "id": "sql",
+          "title": "SQL",
+          "notes": [
+            "Reihenfolge im Befehl: SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY.",
+            "WHERE filtert Zeilen vor der Gruppierung, HAVING filtert Gruppen danach.",
+            "Aggregatfunktionen: COUNT, SUM, AVG, MIN, MAX.",
+            "INNER JOIN liefert nur Zeilen mit Treffer in beiden Tabellen, LEFT JOIN alle Zeilen der linken Tabelle.",
+            "DML: SELECT, INSERT, UPDATE, DELETE. DDL: CREATE, ALTER, DROP. DCL: GRANT, REVOKE.",
+            "UPDATE und DELETE ohne WHERE betreffen alle Zeilen.",
+            "LIKE mit % für beliebig viele und _ für genau ein Zeichen. Auf NULL wird mit IS NULL geprüft, nicht mit =.",
+            "DISTINCT entfernt doppelte Zeilen, ORDER BY sortiert aufsteigend (ASC) oder absteigend (DESC)."
+          ],
+          "questions": [
+            {
+              "id": "al-sql-001",
+              "type": "single",
+              "question": "Worin unterscheiden sich WHERE und HAVING?",
+              "options": [
+                "WHERE filtert einzelne Zeilen vor der Gruppierung, HAVING filtert Gruppen danach.",
+                "HAVING filtert einzelne Zeilen vor der Gruppierung, WHERE filtert Gruppen danach.",
+                "Es gibt keinen Unterschied.",
+                "HAVING gibt es nur in Unterabfragen."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Die Datenbank filtert erst mit WHERE die Zeilen, bildet dann mit GROUP BY die Gruppen und filtert diese zuletzt mit HAVING. Deshalb darf nur HAVING Aggregatfunktionen enthalten, zum Beispiel HAVING COUNT(*) > 5."
+            },
+            {
+              "id": "al-sql-002",
+              "type": "single",
+              "question": "Welche Zeilen liefert ein INNER JOIN zweier Tabellen?",
+              "options": [
+                "Alle Zeilen der linken Tabelle",
+                "Alle Zeilen beider Tabellen",
+                "Nur Zeilen, die in beiden Tabellen einen passenden Partner haben",
+                "Jede Zeile kombiniert mit jeder anderen"
+              ],
+              "correct": [
+                2
+              ],
+              "explanation": "Der INNER JOIN gibt nur die Kombinationen zurück, bei denen die Join-Bedingung erfüllt ist. Ein Kunde ohne Bestellung taucht in „Kunde INNER JOIN Bestellung“ also nicht auf.",
+              "hints": {
+                "0": "Das leistet der LEFT JOIN. Fehlt rechts ein Partner, werden die Spalten mit NULL aufgefüllt.",
+                "3": "Das ist das Kreuzprodukt (CROSS JOIN), also ein Join ohne Bedingung."
+              }
+            },
+            {
+              "id": "al-sql-003",
+              "type": "multiple",
+              "question": "Welche Befehle gehören zur DML (Data Manipulation Language)?",
+              "options": [
+                "INSERT",
+                "UPDATE",
+                "DELETE",
+                "CREATE TABLE",
+                "DROP TABLE"
+              ],
+              "correct": [
+                0,
+                1,
+                2
+              ],
+              "explanation": "Die DML verändert den Inhalt von Tabellen: Zeilen einfügen, ändern und löschen. Befehle, die die Struktur verändern, gehören zur DDL (Data Definition Language).",
+              "hints": {
+                "3": "CREATE TABLE legt eine Struktur an und gehört zur DDL.",
+                "4": "DROP TABLE entfernt die ganze Tabelle samt Struktur und gehört zur DDL. Zeilen löscht man mit DELETE."
+              }
+            },
+            {
+              "id": "al-sql-004",
+              "type": "single",
+              "question": "Was liefert diese Abfrage?\n\nSELECT abteilung, COUNT(*)\nFROM mitarbeiter\nGROUP BY abteilung;",
+              "options": [
+                "Die Gesamtzahl aller Mitarbeiter",
+                "Die Anzahl der Mitarbeiter je Abteilung",
+                "Die Anzahl der Abteilungen",
+                "Alle Mitarbeiter, sortiert nach Abteilung"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "GROUP BY fasst alle Zeilen mit derselben Abteilung zu einer Gruppe zusammen. COUNT(*) zählt dann die Zeilen jeder Gruppe. Das Ergebnis hat eine Zeile pro Abteilung.",
+              "hints": {
+                "0": "Die Gesamtzahl bekäme man ohne GROUP BY: SELECT COUNT(*) FROM mitarbeiter.",
+                "3": "Sortiert wird mit ORDER BY. GROUP BY fasst Zeilen zusammen."
+              }
+            },
+            {
+              "id": "al-sql-005",
+              "type": "single",
+              "question": "Was liefert ein LEFT JOIN von kunde (links) mit bestellung (rechts)?",
+              "options": [
+                "Nur Kunden mit mindestens einer Bestellung",
+                "Alle Kunden, auch solche ohne Bestellung",
+                "Alle Bestellungen, auch solche ohne Kunde",
+                "Jede Kombination aus Kunde und Bestellung"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Der LEFT JOIN behält alle Zeilen der linken Tabelle. Gibt es rechts keinen passenden Datensatz, werden die Spalten der rechten Tabelle mit NULL gefüllt. So findet man zum Beispiel Kunden, die noch nie bestellt haben.",
+              "hints": {
+                "0": "Das wäre der INNER JOIN.",
+                "3": "Das wäre ein CROSS JOIN (kartesisches Produkt)."
+              }
+            },
+            {
+              "id": "al-sql-006",
+              "type": "single",
+              "question": "Was bewirkt dieser Befehl?\n\nUPDATE artikel\nSET preis = preis * 1.1;",
+              "options": [
+                "Er erhöht den Preis des ersten Artikels um 10 %.",
+                "Er erhöht den Preis aller Artikel um 10 %.",
+                "Er liefert einen Fehler, weil WHERE fehlt.",
+                "Er zeigt die erhöhten Preise an, ohne sie zu speichern."
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Ohne WHERE-Klausel wirkt UPDATE auf jede Zeile der Tabelle. Das ist erlaubt, aber oft ein Versehen. Dasselbe gilt für DELETE: Ohne WHERE werden alle Zeilen gelöscht.",
+              "hints": {
+                "2": "WHERE ist optional. Die Datenbank führt den Befehl ohne Rückfrage aus."
+              }
+            },
+            {
+              "id": "al-sql-007",
+              "type": "single",
+              "question": "Welche Namen findet die Bedingung WHERE name LIKE 'M%'?",
+              "options": [
+                "Alle Namen, die mit M beginnen",
+                "Alle Namen, die ein M enthalten",
+                "Nur den Namen M",
+                "Alle Namen mit genau zwei Zeichen"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Das Prozentzeichen steht für beliebig viele Zeichen, auch für keines. 'M%' passt also auf Meier, Müller und auch auf M allein. Für genau ein beliebiges Zeichen steht der Unterstrich.",
+              "hints": {
+                "1": "Dafür müsste das Muster '%M%' lauten.",
+                "3": "Das wäre 'M_', mit Unterstrich für genau ein Zeichen."
+              }
+            },
+            {
+              "id": "al-sql-008",
+              "type": "single",
+              "question": "Wie werden die Artikel mit dem höchsten Preis zuerst ausgegeben?",
+              "options": [
+                "ORDER BY preis ASC",
+                "ORDER BY preis DESC",
+                "GROUP BY preis",
+                "SORT preis DOWN"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "ORDER BY sortiert das Ergebnis. DESC (descending) sortiert absteigend, also vom größten zum kleinsten Wert. Ohne Angabe gilt ASC (ascending), aufsteigend.",
+              "hints": {
+                "2": "GROUP BY fasst Zeilen zu Gruppen zusammen und sortiert nicht."
+              }
+            },
+            {
+              "id": "al-sql-009",
+              "type": "single",
+              "question": "Was liefert diese Abfrage?\n\nSELECT ort, COUNT(*)\nFROM kunde\nGROUP BY ort;",
+              "options": [
+                "Die Gesamtzahl aller Kunden",
+                "Je Ort eine Zeile mit der Anzahl der Kunden dort",
+                "Alle Kunden, sortiert nach Ort",
+                "Die Anzahl der verschiedenen Orte"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "GROUP BY bildet für jeden unterschiedlichen Wert von ort eine Gruppe. Die Aggregatfunktion COUNT(*) zählt die Zeilen jeder Gruppe. Das Ergebnis hat also so viele Zeilen, wie es verschiedene Orte gibt.",
+              "hints": {
+                "0": "Dafür würde SELECT COUNT(*) FROM kunde ohne GROUP BY genügen.",
+                "3": "Dafür bräuchte man COUNT(DISTINCT ort)."
+              }
+            },
+            {
+              "id": "al-sql-010",
+              "type": "order",
+              "question": "In welcher Reihenfolge werden die Klauseln einer SELECT-Abfrage geschrieben?",
+              "items": [
+                "SELECT",
+                "FROM",
+                "WHERE",
+                "GROUP BY",
+                "HAVING",
+                "ORDER BY"
+              ],
+              "explanation": "Die Schreibreihenfolge ist fest vorgegeben. WHERE filtert einzelne Zeilen vor der Gruppierung, HAVING filtert danach die Gruppen, und ORDER BY sortiert ganz am Ende das Ergebnis."
+            },
+            {
+              "id": "al-sql-011",
+              "type": "match",
+              "question": "Zu welcher Gruppe von SQL-Befehlen gehört welcher Befehl?",
+              "pairs": [
+                [
+                  "CREATE TABLE",
+                  "DDL: Struktur der Datenbank festlegen"
+                ],
+                [
+                  "UPDATE",
+                  "DML: Daten ändern"
+                ],
+                [
+                  "GRANT",
+                  "DCL: Zugriffsrechte vergeben"
+                ]
+              ],
+              "explanation": "DDL (Data Definition Language) legt Tabellen und andere Strukturen an, ändert oder löscht sie. DML (Data Manipulation Language) arbeitet mit den Datensätzen. DCL (Data Control Language) regelt, wer was darf."
+            }
+          ]
+        },
+        {
+          "id": "transaktionen",
+          "title": "Transaktionen",
+          "notes": [
+            "Eine Transaktion ist eine Folge von Operationen, die ganz oder gar nicht ausgeführt wird.",
+            "ACID: Atomarität, Konsistenz, Isolation, Dauerhaftigkeit.",
+            "COMMIT schreibt die Änderungen fest, ROLLBACK macht sie rückgängig.",
+            "Isolation heißt: Gleichzeitig laufende Transaktionen beeinflussen sich nicht."
+          ],
+          "questions": [
+            {
+              "id": "al-tx-001",
+              "type": "single",
+              "question": "Wofür steht das A in den ACID-Eigenschaften einer Transaktion?",
+              "options": [
+                "Atomarität: ganz oder gar nicht",
+                "Authentizität: Der Absender ist echt",
+                "Aktualität: Die Daten sind auf dem neuesten Stand",
+                "Archivierung: Alte Daten werden ausgelagert"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Atomarität bedeutet, dass eine Transaktion entweder vollständig oder gar nicht ausgeführt wird. Bei einer Überweisung dürfen Abbuchung und Gutschrift nur gemeinsam gelingen. Die übrigen Buchstaben stehen für Konsistenz, Isolation und Dauerhaftigkeit."
+            },
+            {
+              "id": "al-tx-002",
+              "type": "single",
+              "question": "Was bewirkt ROLLBACK?",
+              "options": [
+                "Es speichert alle Änderungen der Transaktion dauerhaft.",
+                "Es macht alle Änderungen der laufenden Transaktion rückgängig.",
+                "Es löscht die Tabelle.",
+                "Es stellt die letzte Datensicherung wieder her."
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Mit ROLLBACK wird die laufende Transaktion abgebrochen, und die Datenbank kehrt in den Zustand vor ihrem Beginn zurück. Das Gegenstück ist COMMIT, das die Änderungen dauerhaft festschreibt.",
+              "hints": {
+                "0": "Das macht COMMIT.",
+                "3": "ROLLBACK betrifft nur die noch nicht abgeschlossene Transaktion, nicht bereits festgeschriebene Daten."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

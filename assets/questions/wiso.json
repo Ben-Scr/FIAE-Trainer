@@ -1,0 +1,903 @@
+{
+  "id": "wiso",
+  "title": "Wirtschafts- und Sozialkunde",
+  "short": "WiSo",
+  "weight": 10,
+  "examMinutes": 60,
+  "categories": [
+    {
+      "id": "ausbildung",
+      "title": "Ausbildung",
+      "icon": "school",
+      "topics": [
+        {
+          "id": "bbig",
+          "title": "Ausbildungsvertrag",
+          "notes": [
+            "Grundlage ist das Berufsbildungsgesetz (BBiG). Der Vertrag muss vor Beginn der Ausbildung schriftlich niedergelegt werden.",
+            "Probezeit: mindestens 1 Monat, höchstens 4 Monate. In dieser Zeit können beide Seiten ohne Frist und ohne Grund kündigen.",
+            "Nach der Probezeit: Der Betrieb kann nur aus wichtigem Grund fristlos kündigen. Auszubildende können mit 4 Wochen Frist kündigen, wenn sie die Ausbildung aufgeben oder den Beruf wechseln wollen.",
+            "Pflichten des Ausbildenden: ausbilden, Ausbildungsmittel kostenlos stellen, für die Berufsschule freistellen, Vergütung zahlen, Zeugnis ausstellen.",
+            "Pflichten der Auszubildenden: lernen, Weisungen folgen, Berufsschule besuchen, Ausbildungsnachweis führen, Betriebsgeheimnisse wahren.",
+            "Die Ausbildung endet mit Bestehen der Abschlussprüfung, spätestens mit Ablauf der Vertragszeit.",
+            "Duales System: Lernorte sind Betrieb und Berufsschule."
+          ],
+          "questions": [
+            {
+              "id": "ws-bbig-001",
+              "type": "single",
+              "question": "Wie lang darf die Probezeit in einem Berufsausbildungsverhältnis sein?",
+              "options": [
+                "Höchstens 2 Wochen",
+                "Mindestens 1 und höchstens 4 Monate",
+                "Genau 6 Monate",
+                "Mindestens 3 und höchstens 6 Monate"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Die Probezeit muss mindestens einen Monat dauern, damit beide Seiten genug Zeit zum Kennenlernen haben, und darf höchstens vier Monate betragen, damit Auszubildende nicht zu lange ohne Kündigungsschutz bleiben.",
+              "hints": {
+                "2": "Sechs Monate sind die übliche Höchstdauer der Probezeit in einem normalen Arbeitsverhältnis, nicht in der Ausbildung."
+              },
+              "source": "§ 20 BBiG"
+            },
+            {
+              "id": "ws-bbig-002",
+              "type": "single",
+              "question": "Welche Kündigungsfrist gilt während der Probezeit einer Ausbildung?",
+              "options": [
+                "Keine, es kann jederzeit gekündigt werden",
+                "2 Wochen",
+                "4 Wochen",
+                "6 Wochen zum Quartalsende"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "In der Probezeit sollen beide Seiten prüfen können, ob die Ausbildung passt. Deshalb darf jede Seite jederzeit ohne Frist und ohne Angabe von Gründen kündigen. Die Kündigung muss aber schriftlich erfolgen.",
+              "hints": {
+                "1": "Zwei Wochen gelten in der Probezeit eines normalen Arbeitsverhältnisses.",
+                "2": "Vier Wochen gelten erst nach der Probezeit, wenn Auszubildende die Ausbildung aufgeben oder den Beruf wechseln wollen."
+              },
+              "source": "§ 22 Abs. 1 BBiG"
+            },
+            {
+              "id": "ws-bbig-003",
+              "type": "single",
+              "question": "Eine Auszubildende möchte nach der Probezeit kündigen, weil sie einen anderen Beruf erlernen will. Welche Frist gilt?",
+              "options": [
+                "Fristlos",
+                "2 Wochen",
+                "4 Wochen",
+                "3 Monate"
+              ],
+              "correct": [
+                2
+              ],
+              "explanation": "Nach der Probezeit können Auszubildende mit einer Frist von vier Wochen kündigen, wenn sie die Berufsausbildung aufgeben oder sich für einen anderen Beruf ausbilden lassen wollen. Die Kündigung muss schriftlich und mit Angabe des Grundes erfolgen.",
+              "hints": {
+                "0": "Fristlos geht nach der Probezeit nur aus wichtigem Grund, etwa bei schweren Pflichtverletzungen. Ein Berufswechsel zählt nicht dazu."
+              },
+              "source": "§ 22 Abs. 2 BBiG"
+            },
+            {
+              "id": "ws-bbig-004",
+              "type": "multiple",
+              "question": "Welche Pflichten haben Auszubildende nach dem Berufsbildungsgesetz?",
+              "options": [
+                "Sich bemühen, die berufliche Handlungsfähigkeit zu erwerben",
+                "Am Berufsschulunterricht teilnehmen",
+                "Den Ausbildungsnachweis führen",
+                "Die Ausbildungsmittel selbst bezahlen",
+                "Weisungen befolgen, die im Rahmen der Ausbildung erteilt werden"
+              ],
+              "correct": [
+                0,
+                1,
+                2,
+                4
+              ],
+              "explanation": "§ 13 BBiG nennt unter anderem die Lernpflicht, die Teilnahme an der Berufsschule, das Befolgen von Weisungen und das Führen des Ausbildungsnachweises. Hinzu kommen der pflegliche Umgang mit Werkzeug und die Verschwiegenheit über Betriebsgeheimnisse.",
+              "hints": {
+                "3": "Ausbildungsmittel wie Werkzeuge und Fachliteratur muss der Ausbildende kostenlos stellen (§ 14 BBiG)."
+              },
+              "source": "§ 13 BBiG"
+            },
+            {
+              "id": "ws-bbig-005",
+              "type": "single",
+              "question": "Wann endet das Ausbildungsverhältnis, wenn die Abschlussprüfung vor Ablauf der Vertragsdauer bestanden wird?",
+              "options": [
+                "Am vertraglich vereinbarten Enddatum",
+                "Mit Bekanntgabe des Ergebnisses durch den Prüfungsausschuss",
+                "Am Ende des laufenden Monats",
+                "Erst mit Aushändigung des Zeugnisses"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Besteht jemand die Abschlussprüfung früher, endet das Ausbildungsverhältnis sofort mit der Bekanntgabe des Ergebnisses. Wer danach weiterarbeitet, ohne dass etwas vereinbart wurde, steht in einem unbefristeten Arbeitsverhältnis (§ 24 BBiG).",
+              "source": "§ 21 Abs. 2 BBiG"
+            },
+            {
+              "id": "ws-bbig-006",
+              "type": "single",
+              "question": "Was enthält ein qualifiziertes Ausbildungszeugnis zusätzlich zum einfachen?",
+              "options": [
+                "Angaben zu Verhalten und Leistung",
+                "Die Höhe der Ausbildungsvergütung",
+                "Die Noten der Berufsschule",
+                "Die Zahl der Krankheitstage"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Das einfache Zeugnis nennt Art, Dauer und Ziel der Ausbildung sowie die erworbenen Fertigkeiten und Kenntnisse. Auf Verlangen der Auszubildenden kommen Angaben zu Verhalten und Leistung hinzu, dann spricht man vom qualifizierten Zeugnis.",
+              "source": "§ 16 BBiG"
+            },
+            {
+              "id": "ws-bbig-007",
+              "type": "single",
+              "question": "Was bedeutet duale Berufsausbildung?",
+              "options": [
+                "Ausbildung an den zwei Lernorten Betrieb und Berufsschule",
+                "Ausbildung in zwei Berufen gleichzeitig",
+                "Ausbildung mit zwei Abschlussprüfungen",
+                "Ausbildung in zwei verschiedenen Betrieben"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Im dualen System vermittelt der Betrieb die praktischen Fertigkeiten nach der Ausbildungsordnung, die Berufsschule die Theorie und Allgemeinbildung nach dem Rahmenlehrplan. Beide Lernorte ergänzen sich."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arbeitsrecht",
+      "title": "Arbeitsrecht",
+      "icon": "gavel",
+      "topics": [
+        {
+          "id": "schutz",
+          "title": "Arbeitnehmerschutz",
+          "notes": [
+            "Arbeitszeitgesetz: 8 Stunden werktäglich, bis zu 10 Stunden, wenn im Schnitt 8 eingehalten werden.",
+            "Pausen: 30 Minuten bei mehr als 6 Stunden, 45 Minuten bei mehr als 9 Stunden. Ruhezeit zwischen zwei Arbeitstagen: mindestens 11 Stunden.",
+            "Bundesurlaubsgesetz: mindestens 24 Werktage Urlaub im Jahr bei einer Sechstagewoche, das sind 20 Arbeitstage bei einer Fünftagewoche.",
+            "Gesetzliche Grundkündigungsfrist: 4 Wochen zum 15. oder zum Monatsende. Für Kündigungen durch den Arbeitgeber verlängert sie sich mit der Betriebszugehörigkeit.",
+            "Das Kündigungsschutzgesetz gilt nach 6 Monaten in Betrieben mit mehr als 10 Beschäftigten. Zulässige Gründe: personen-, verhaltens- oder betriebsbedingt.",
+            "Besonderer Kündigungsschutz: Schwangere, Eltern in Elternzeit, Schwerbehinderte, Betriebsratsmitglieder, Auszubildende nach der Probezeit.",
+            "Mutterschutz: 6 Wochen vor und 8 Wochen nach der Geburt.",
+            "Entgeltfortzahlung im Krankheitsfall: bis zu 6 Wochen durch den Arbeitgeber, danach Krankengeld von der Krankenkasse.",
+            "Eine Kündigung muss schriftlich erfolgen."
+          ],
+          "questions": [
+            {
+              "id": "ws-ar-001",
+              "type": "single",
+              "question": "Wie hoch ist der gesetzliche Mindesturlaub für Erwachsene nach dem Bundesurlaubsgesetz?",
+              "options": [
+                "20 Werktage",
+                "24 Werktage",
+                "28 Werktage",
+                "30 Werktage"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Das Gesetz nennt 24 Werktage und geht dabei von einer Sechs-Tage-Woche aus (Montag bis Samstag). Das entspricht vier Wochen Urlaub. Bei einer Fünf-Tage-Woche sind es umgerechnet 20 Arbeitstage.",
+              "hints": {
+                "0": "20 Tage sind der Mindesturlaub in Arbeitstagen bei einer Fünf-Tage-Woche. Gefragt war nach den Werktagen im Gesetz.",
+                "3": "30 Tage sind in vielen Tarifverträgen üblich, aber kein gesetzliches Minimum."
+              },
+              "source": "§ 3 BUrlG"
+            },
+            {
+              "id": "ws-ar-002",
+              "type": "single",
+              "question": "Unter welchen Voraussetzungen gilt der allgemeine Kündigungsschutz nach dem Kündigungsschutzgesetz?",
+              "options": [
+                "Ab dem ersten Arbeitstag in jedem Betrieb",
+                "Nach mehr als 6 Monaten im Betrieb und bei mehr als 10 Beschäftigten",
+                "Nach 2 Jahren im Betrieb, unabhängig von der Betriebsgröße",
+                "Nur für Mitglieder einer Gewerkschaft"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Beide Bedingungen müssen erfüllt sein: Das Arbeitsverhältnis besteht länger als sechs Monate, und der Betrieb beschäftigt regelmäßig mehr als zehn Arbeitnehmer. Dann braucht eine Kündigung einen sozial gerechtfertigten Grund (personen-, verhaltens- oder betriebsbedingt).",
+              "hints": {
+                "0": "In den ersten sechs Monaten und in Kleinbetrieben gilt das Gesetz nicht. Dort schützen nur die Kündigungsfristen und Sonderregeln, etwa für Schwangere."
+              },
+              "source": "§ 1 und § 23 KSchG"
+            },
+            {
+              "id": "ws-ar-003",
+              "type": "single",
+              "question": "Was bedeutet die Friedenspflicht im Tarifrecht?",
+              "options": [
+                "Während der Laufzeit eines Tarifvertrags sind Streik und Aussperrung unzulässig.",
+                "Arbeitnehmer dürfen keiner Gewerkschaft beitreten.",
+                "Der Betriebsrat darf nicht mit der Geschäftsleitung verhandeln.",
+                "Tarifverhandlungen müssen innerhalb von vier Wochen abgeschlossen sein."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Solange ein Tarifvertrag läuft, sollen sich beide Seiten auf seine Regelungen verlassen können. Arbeitskämpfe um die dort geregelten Inhalte sind deshalb erst erlaubt, wenn der Vertrag ausgelaufen oder gekündigt ist.",
+              "hints": {
+                "1": "Das Recht, einer Gewerkschaft beizutreten (Koalitionsfreiheit), ist im Grundgesetz garantiert."
+              }
+            },
+            {
+              "id": "ws-ar-004",
+              "type": "single",
+              "question": "Wie lang darf die werktägliche Arbeitszeit eines erwachsenen Arbeitnehmers nach dem Arbeitszeitgesetz höchstens sein?",
+              "options": [
+                "8 Stunden ohne Ausnahme",
+                "8 Stunden, verlängerbar auf 10 Stunden bei späterem Ausgleich",
+                "10 Stunden, verlängerbar auf 12 Stunden",
+                "Das regelt allein der Arbeitsvertrag."
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Die Regelgrenze sind 8 Stunden je Werktag. Bis zu 10 Stunden sind erlaubt, wenn innerhalb von sechs Kalendermonaten oder 24 Wochen im Durchschnitt 8 Stunden nicht überschritten werden. Pausen zählen nicht zur Arbeitszeit.",
+              "source": "§ 3 ArbZG"
+            },
+            {
+              "id": "ws-ar-005",
+              "type": "single",
+              "question": "Wie lange zahlt der Arbeitgeber bei unverschuldeter Krankheit das Entgelt weiter?",
+              "options": [
+                "Bis zu 3 Tage",
+                "Bis zu 2 Wochen",
+                "Bis zu 6 Wochen",
+                "Bis zu 78 Wochen"
+              ],
+              "correct": [
+                2
+              ],
+              "explanation": "Der Anspruch auf Entgeltfortzahlung besteht für bis zu sechs Wochen je Erkrankung und setzt voraus, dass das Arbeitsverhältnis seit vier Wochen ununterbrochen besteht. Danach zahlt die Krankenkasse Krankengeld.",
+              "hints": {
+                "3": "78 Wochen ist die Höchstdauer des Krankengelds der Krankenkasse für dieselbe Krankheit."
+              },
+              "source": "§ 3 EFZG"
+            },
+            {
+              "id": "ws-ar-006",
+              "type": "single",
+              "question": "Welche gesetzliche Grundkündigungsfrist gilt für Arbeitnehmer nach der Probezeit?",
+              "options": [
+                "2 Wochen",
+                "4 Wochen zum 15. oder zum Ende eines Kalendermonats",
+                "6 Wochen zum Quartalsende",
+                "3 Monate zum Monatsende"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Nach § 622 BGB beträgt die Grundfrist vier Wochen zum Fünfzehnten oder zum Monatsende. Für Kündigungen durch den Arbeitgeber verlängert sie sich mit der Dauer der Betriebszugehörigkeit. Arbeits- und Tarifverträge können andere Fristen vorsehen.",
+              "hints": {
+                "0": "Zwei Wochen gelten während einer vereinbarten Probezeit von höchstens sechs Monaten."
+              },
+              "source": "§ 622 BGB"
+            },
+            {
+              "id": "ws-ar-007",
+              "type": "single",
+              "question": "Welche Schutzfristen sieht das Mutterschutzgesetz im Regelfall vor?",
+              "options": [
+                "2 Wochen vor und 4 Wochen nach der Entbindung",
+                "6 Wochen vor und 8 Wochen nach der Entbindung",
+                "8 Wochen vor und 6 Wochen nach der Entbindung",
+                "12 Wochen nach der Entbindung"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "In den sechs Wochen vor dem errechneten Termin darf die Frau nur arbeiten, wenn sie das ausdrücklich möchte. In den acht Wochen danach gilt ein absolutes Beschäftigungsverbot. Bei Früh- und Mehrlingsgeburten verlängert sich die Frist nach der Geburt auf zwölf Wochen.",
+              "source": "§ 3 MuSchG"
+            },
+            {
+              "id": "ws-ar-008",
+              "type": "number",
+              "question": "Das Bundesurlaubsgesetz nennt 24 Werktage Mindesturlaub und geht dabei von einer Sechs-Tage-Woche aus. Wie viele Urlaubstage sind das bei einer Fünf-Tage-Woche?",
+              "answer": 20,
+              "unit": "Tage",
+              "explanation": "24 Werktage bei sechs Arbeitstagen pro Woche entsprechen vier Wochen Urlaub. Bei einer Fünf-Tage-Woche sind vier Wochen 4 × 5 = 20 Arbeitstage. Umgerechnet wird so: 24 ÷ 6 × 5 = 20.",
+              "source": "§ 3 BUrlG"
+            },
+            {
+              "id": "ws-ar-009",
+              "type": "order",
+              "question": "Bringe die Schritte eines Arbeitskampfes in die richtige Reihenfolge.",
+              "items": [
+                "Tarifverhandlungen",
+                "Erklärung des Scheiterns",
+                "Urabstimmung",
+                "Streik",
+                "Neuer Tarifvertrag"
+              ],
+              "explanation": "Solange der alte Tarifvertrag läuft, gilt die Friedenspflicht. Danach wird verhandelt. Scheitern die Verhandlungen, stimmen die Gewerkschaftsmitglieder in der Urabstimmung über einen Streik ab. Der Arbeitskampf endet mit einem neuen Tarifvertrag."
+            }
+          ]
+        },
+        {
+          "id": "jugend",
+          "title": "Jugendarbeitsschutz",
+          "notes": [
+            "Das Jugendarbeitsschutzgesetz gilt für Beschäftigte unter 18 Jahren.",
+            "Arbeitszeit: höchstens 8 Stunden täglich und 40 Stunden wöchentlich, Fünftagewoche.",
+            "Pausen: 30 Minuten bei mehr als 4,5 Stunden, 60 Minuten bei mehr als 6 Stunden.",
+            "Urlaub nach Alter zu Jahresbeginn: unter 16 Jahren 30, unter 17 Jahren 27, unter 18 Jahren 25 Werktage.",
+            "Grundsätzlich keine Arbeit zwischen 20 und 6 Uhr; tägliche Freizeit mindestens 12 Stunden.",
+            "Vor Beginn ist eine ärztliche Erstuntersuchung nötig, nach einem Jahr eine Nachuntersuchung."
+          ],
+          "questions": [
+            {
+              "id": "ws-ju-001",
+              "type": "single",
+              "question": "Wer ist Jugendlicher im Sinne des Jugendarbeitsschutzgesetzes?",
+              "options": [
+                "Wer noch nicht 14 Jahre alt ist",
+                "Wer 15, aber noch nicht 18 Jahre alt ist",
+                "Wer noch nicht 21 Jahre alt ist",
+                "Jeder Auszubildende, unabhängig vom Alter"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Das Gesetz unterscheidet Kinder (unter 15 Jahre) und Jugendliche (15 bis unter 18 Jahre). Volljährige Auszubildende fallen nicht mehr darunter, für sie gilt das Arbeitszeitgesetz.",
+              "source": "§ 2 JArbSchG"
+            },
+            {
+              "id": "ws-ju-002",
+              "type": "single",
+              "question": "Wie lange dürfen Jugendliche grundsätzlich höchstens arbeiten?",
+              "options": [
+                "6 Stunden täglich und 30 Stunden wöchentlich",
+                "8 Stunden täglich und 40 Stunden wöchentlich",
+                "9 Stunden täglich und 45 Stunden wöchentlich",
+                "10 Stunden täglich und 48 Stunden wöchentlich"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Jugendliche dürfen höchstens 8 Stunden am Tag und 40 Stunden in der Woche beschäftigt werden, in der Regel an fünf Tagen. Wird an einzelnen Werktagen kürzer gearbeitet, sind an den übrigen Tagen derselben Woche bis zu 8,5 Stunden zulässig.",
+              "source": "§ 8 JArbSchG"
+            },
+            {
+              "id": "ws-ju-003",
+              "type": "single",
+              "question": "Welche Ruhepause steht Jugendlichen bei mehr als sechs Stunden Arbeitszeit mindestens zu?",
+              "options": [
+                "15 Minuten",
+                "30 Minuten",
+                "45 Minuten",
+                "60 Minuten"
+              ],
+              "correct": [
+                3
+              ],
+              "explanation": "Bei mehr als viereinhalb bis zu sechs Stunden sind es 30 Minuten, bei mehr als sechs Stunden 60 Minuten. Als Pause zählt nur eine Unterbrechung von mindestens 15 Minuten.",
+              "hints": {
+                "1": "30 Minuten gelten bei mehr als viereinhalb bis sechs Stunden.",
+                "2": "45 Minuten gelten für Erwachsene bei mehr als neun Stunden nach dem Arbeitszeitgesetz."
+              },
+              "source": "§ 11 JArbSchG"
+            },
+            {
+              "id": "ws-ju-004",
+              "type": "number",
+              "question": "Wie viele Werktage Urlaub stehen einem Jugendlichen mindestens zu, der zu Beginn des Kalenderjahres 16 Jahre alt ist?",
+              "answer": 27,
+              "unit": "Werktage",
+              "explanation": "Der Mindesturlaub ist nach Alter gestaffelt: 30 Werktage, wer zu Beginn des Kalenderjahres noch nicht 16 ist, 27 Werktage, wer noch nicht 17 ist, und 25 Werktage, wer noch nicht 18 ist. Ein 16-Jähriger ist noch nicht 17 und erhält 27 Werktage.",
+              "source": "§ 19 JArbSchG"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mitbestimmung",
+      "title": "Mitbestimmung",
+      "icon": "groups",
+      "topics": [
+        {
+          "id": "betriebsrat",
+          "title": "Betriebsrat",
+          "notes": [
+            "Ein Betriebsrat kann ab 5 ständigen wahlberechtigten Arbeitnehmern gewählt werden, von denen 3 wählbar sind. Grundlage ist das Betriebsverfassungsgesetz.",
+            "Die Amtszeit beträgt 4 Jahre.",
+            "Wahlberechtigt sind Arbeitnehmer ab 16 Jahren, wählbar ab 18 Jahren nach 6 Monaten Betriebszugehörigkeit.",
+            "Echte Mitbestimmung besteht in sozialen Angelegenheiten, etwa Arbeitszeit, Urlaubsplan und Betriebsordnung.",
+            "Vor jeder Kündigung muss der Betriebsrat angehört werden, sonst ist sie unwirksam.",
+            "Die Jugend- und Auszubildendenvertretung (JAV) wird ab 5 Jugendlichen oder Auszubildenden für 2 Jahre gewählt."
+          ],
+          "questions": [
+            {
+              "id": "ws-br-001",
+              "type": "single",
+              "question": "Ab welcher Betriebsgröße kann ein Betriebsrat gewählt werden?",
+              "options": [
+                "Ab 3 Arbeitnehmern",
+                "Ab 5 ständigen wahlberechtigten Arbeitnehmern, von denen 3 wählbar sind",
+                "Ab 10 Arbeitnehmern",
+                "Ab 20 Arbeitnehmern"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Es braucht mindestens fünf ständige wahlberechtigte Arbeitnehmer, damit eine Wahl sinnvoll möglich ist, und drei davon müssen wählbar sein, also dem Betrieb mindestens sechs Monate angehören. Ein Betriebsrat ist kein Zwang: Er wird nur gewählt, wenn die Belegschaft das möchte.",
+              "source": "§ 1 BetrVG"
+            },
+            {
+              "id": "ws-br-002",
+              "type": "single",
+              "question": "Wie lange dauert die regelmäßige Amtszeit eines Betriebsrats?",
+              "options": [
+                "1 Jahr",
+                "2 Jahre",
+                "4 Jahre",
+                "5 Jahre"
+              ],
+              "correct": [
+                2
+              ],
+              "explanation": "Der Betriebsrat wird für vier Jahre gewählt. Die regelmäßigen Wahlen finden bundesweit im selben Zeitraum statt, jeweils vom 1. März bis 31. Mai.",
+              "hints": {
+                "1": "Zwei Jahre beträgt die Amtszeit der Jugend- und Auszubildendenvertretung (JAV)."
+              },
+              "source": "§ 21 BetrVG"
+            },
+            {
+              "id": "ws-br-003",
+              "type": "single",
+              "question": "Wessen Interessen vertritt die Jugend- und Auszubildendenvertretung (JAV)?",
+              "options": [
+                "Die aller Arbeitnehmer unter 30 Jahren",
+                "Die der Arbeitnehmer unter 18 Jahren und der Auszubildenden",
+                "Nur die der minderjährigen Auszubildenden",
+                "Die der leitenden Angestellten"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Eine JAV wird in Betrieben mit Betriebsrat gewählt, wenn dort mindestens fünf Arbeitnehmer unter 18 Jahren oder Auszubildende beschäftigt sind. Sie wendet sich mit ihren Anliegen an den Betriebsrat und verhandelt nicht selbst mit dem Arbeitgeber.",
+              "source": "§ 60 BetrVG"
+            },
+            {
+              "id": "ws-br-004",
+              "type": "single",
+              "question": "Was gilt für eine Kündigung, vor der der Betriebsrat nicht angehört wurde?",
+              "options": [
+                "Sie ist unwirksam.",
+                "Sie ist wirksam, der Arbeitgeber zahlt aber ein Bußgeld.",
+                "Sie ist wirksam, wenn der Arbeitnehmer nicht widerspricht.",
+                "Sie wird nach vier Wochen wirksam."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Der Betriebsrat ist vor jeder Kündigung zu hören, der Arbeitgeber muss ihm die Gründe mitteilen. Eine ohne Anhörung ausgesprochene Kündigung ist unwirksam. Zustimmen muss der Betriebsrat allerdings nicht: Er kann nur Bedenken äußern oder widersprechen.",
+              "source": "§ 102 BetrVG"
+            },
+            {
+              "id": "ws-br-005",
+              "type": "single",
+              "question": "Wer schließt eine Betriebsvereinbarung ab?",
+              "options": [
+                "Gewerkschaft und Arbeitgeberverband",
+                "Arbeitgeber und Betriebsrat",
+                "Arbeitgeber und einzelner Arbeitnehmer",
+                "Betriebsrat und Gewerkschaft"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Die Betriebsvereinbarung gilt für einen Betrieb und regelt zum Beispiel Gleitzeit oder Homeoffice. Sie darf nicht regeln, was üblicherweise ein Tarifvertrag regelt, etwa die Höhe des Entgelts, sofern der Tarifvertrag das nicht ausdrücklich zulässt.",
+              "hints": {
+                "0": "Diese beiden schließen einen Tarifvertrag.",
+                "2": "Das ist der Arbeitsvertrag."
+              },
+              "source": "§ 77 BetrVG"
+            },
+            {
+              "id": "ws-br-006",
+              "type": "match",
+              "question": "Wer schließt welchen Vertrag ab?",
+              "pairs": [
+                [
+                  "Tarifvertrag",
+                  "Gewerkschaft und Arbeitgeberverband"
+                ],
+                [
+                  "Betriebsvereinbarung",
+                  "Betriebsrat und Arbeitgeber"
+                ],
+                [
+                  "Arbeitsvertrag",
+                  "Einzelner Arbeitnehmer und Arbeitgeber"
+                ]
+              ],
+              "explanation": "Die drei Ebenen bauen aufeinander auf: Der Tarifvertrag gilt für eine Branche oder ein Unternehmen, die Betriebsvereinbarung für einen Betrieb, der Arbeitsvertrag für eine Person. Grundsätzlich gilt die für den Arbeitnehmer günstigere Regelung."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "soziales",
+      "title": "Soziale Sicherung",
+      "icon": "health",
+      "topics": [
+        {
+          "id": "sv",
+          "title": "Sozialversicherung",
+          "notes": [
+            "Fünf Zweige: Kranken-, Pflege-, Renten-, Arbeitslosen- und Unfallversicherung.",
+            "Die Beiträge teilen sich Arbeitgeber und Arbeitnehmer grundsätzlich je zur Hälfte. Die Unfallversicherung zahlt der Arbeitgeber allein.",
+            "Träger: Krankenkassen, Pflegekassen, Deutsche Rentenversicherung, Bundesagentur für Arbeit, Berufsgenossenschaften.",
+            "Solidaritätsprinzip: Beiträge richten sich nach dem Einkommen, Leistungen nach dem Bedarf.",
+            "Generationenvertrag: Die heutigen Beitragszahler finanzieren die heutigen Renten.",
+            "Brutto − Lohnsteuer (gegebenenfalls Kirchensteuer, Solidaritätszuschlag) − Arbeitnehmeranteile zur Sozialversicherung = Netto.",
+            "Die Unfallversicherung deckt Arbeitsunfälle, Wegeunfälle und Berufskrankheiten ab."
+          ],
+          "questions": [
+            {
+              "id": "ws-sv-001",
+              "type": "multiple",
+              "question": "Welche Versicherungen gehören zu den fünf Zweigen der gesetzlichen Sozialversicherung?",
+              "options": [
+                "Krankenversicherung",
+                "Rentenversicherung",
+                "Unfallversicherung",
+                "Haftpflichtversicherung",
+                "Arbeitslosenversicherung",
+                "Berufsunfähigkeitsversicherung"
+              ],
+              "correct": [
+                0,
+                1,
+                2,
+                4
+              ],
+              "explanation": "Die fünf Zweige sind Kranken-, Pflege-, Renten-, Arbeitslosen- und Unfallversicherung. Sie sind für Arbeitnehmer Pflicht und sichern die großen Lebensrisiken ab.",
+              "hints": {
+                "3": "Die Haftpflichtversicherung ist eine freiwillige private Versicherung.",
+                "5": "Die Berufsunfähigkeitsversicherung ist eine private Zusatzversicherung."
+              }
+            },
+            {
+              "id": "ws-sv-002",
+              "type": "single",
+              "question": "Wer zahlt die Beiträge zur gesetzlichen Unfallversicherung?",
+              "options": [
+                "Arbeitnehmer und Arbeitgeber je zur Hälfte",
+                "Der Arbeitnehmer allein",
+                "Der Arbeitgeber allein",
+                "Der Staat aus Steuermitteln"
+              ],
+              "correct": [
+                2
+              ],
+              "explanation": "Die Unfallversicherung sichert Risiken ab, die aus der Arbeit im Betrieb entstehen (Arbeitsunfälle, Wegeunfälle, Berufskrankheiten). Dafür ist der Arbeitgeber verantwortlich, also trägt er den Beitrag allein. Träger sind die Berufsgenossenschaften.",
+              "hints": {
+                "0": "Die hälftige Teilung gilt grundsätzlich für die anderen vier Zweige, bei der Unfallversicherung nicht."
+              }
+            },
+            {
+              "id": "ws-sv-003",
+              "type": "single",
+              "question": "Wer ist Träger der gesetzlichen Unfallversicherung für gewerbliche Betriebe?",
+              "options": [
+                "Die Krankenkassen",
+                "Die Berufsgenossenschaften",
+                "Die Bundesagentur für Arbeit",
+                "Die Deutsche Rentenversicherung"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Die Berufsgenossenschaften versichern Arbeitsunfälle, Wegeunfälle und Berufskrankheiten. Außerdem erlassen sie Unfallverhütungsvorschriften und überwachen deren Einhaltung in den Betrieben.",
+              "hints": {
+                "0": "Die Krankenkassen tragen die Kranken- und die Pflegeversicherung.",
+                "2": "Die Bundesagentur für Arbeit trägt die Arbeitslosenversicherung."
+              }
+            },
+            {
+              "id": "ws-sv-004",
+              "type": "single",
+              "question": "Was bedeutet der Generationenvertrag in der gesetzlichen Rentenversicherung?",
+              "options": [
+                "Jeder spart seine eigene Rente auf einem persönlichen Konto an.",
+                "Die heutigen Beitragszahler finanzieren die heutigen Renten.",
+                "Kinder haften für die Rentenbeiträge ihrer Eltern.",
+                "Der Staat zahlt alle Renten aus Steuern."
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Die Rentenversicherung arbeitet im Umlageverfahren: Die eingezahlten Beiträge werden nicht angespart, sondern sofort an die aktuellen Rentner ausgezahlt. Wer einzahlt, erwirbt einen Anspruch darauf, später von der nächsten Generation versorgt zu werden. Sinkt die Zahl der Beitragszahler je Rentner, gerät das System unter Druck.",
+              "hints": {
+                "0": "Das wäre das Kapitaldeckungsverfahren, wie es private Rentenversicherungen nutzen."
+              }
+            },
+            {
+              "id": "ws-sv-005",
+              "type": "single",
+              "question": "Wie werden die Beiträge zur Renten- und Arbeitslosenversicherung grundsätzlich aufgebracht?",
+              "options": [
+                "Allein vom Arbeitnehmer",
+                "Allein vom Arbeitgeber",
+                "Je zur Hälfte von Arbeitnehmer und Arbeitgeber",
+                "Zu zwei Dritteln vom Arbeitnehmer"
+              ],
+              "correct": [
+                2
+              ],
+              "explanation": "Die Beiträge werden paritätisch getragen: Arbeitnehmer und Arbeitgeber zahlen jeweils die Hälfte. Der Arbeitgeber behält den Arbeitnehmeranteil vom Bruttolohn ein und führt den Gesamtbetrag an die Krankenkasse als Einzugsstelle ab.",
+              "hints": {
+                "1": "Allein vom Arbeitgeber wird nur die gesetzliche Unfallversicherung bezahlt."
+              }
+            },
+            {
+              "id": "ws-sv-006",
+              "type": "number",
+              "question": "Der Beitragssatz zur Rentenversicherung beträgt 18,6 % und wird je zur Hälfte von Arbeitnehmer und Arbeitgeber getragen. Wie hoch ist der Arbeitnehmeranteil bei 3.000 € Bruttogehalt?",
+              "answer": 279,
+              "unit": "€",
+              "explanation": "Der Arbeitnehmer trägt die Hälfte von 18,6 %, also 9,3 %. 3.000 € × 9,3 % = 279 €. Der Arbeitgeber zahlt denselben Betrag noch einmal dazu."
+            },
+            {
+              "id": "ws-sv-007",
+              "type": "match",
+              "question": "Wer ist Träger welcher Sozialversicherung?",
+              "pairs": [
+                [
+                  "Krankenversicherung",
+                  "Krankenkassen"
+                ],
+                [
+                  "Rentenversicherung",
+                  "Deutsche Rentenversicherung"
+                ],
+                [
+                  "Arbeitslosenversicherung",
+                  "Bundesagentur für Arbeit"
+                ],
+                [
+                  "Unfallversicherung",
+                  "Berufsgenossenschaften"
+                ]
+              ],
+              "explanation": "Jeder Zweig der Sozialversicherung hat eigene Träger, die sich selbst verwalten. Die Pflegeversicherung als fünfter Zweig ist bei den Krankenkassen angesiedelt, die dafür Pflegekassen eingerichtet haben."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "betrieb",
+      "title": "Betrieb & Wirtschaft",
+      "icon": "business",
+      "topics": [
+        {
+          "id": "rechtsformen",
+          "title": "Rechtsformen",
+          "notes": [
+            "Einzelunternehmen: ein Inhaber, haftet unbeschränkt auch mit dem Privatvermögen.",
+            "GbR und OHG: Alle Gesellschafter haften unbeschränkt und gesamtschuldnerisch.",
+            "KG: Komplementäre haften voll, Kommanditisten nur mit ihrer Einlage.",
+            "GmbH: Mindeststammkapital 25.000 €, Haftung auf das Gesellschaftsvermögen beschränkt. Organe: Geschäftsführer und Gesellschafterversammlung.",
+            "UG (haftungsbeschränkt): Gründung ab 1 € Stammkapital möglich, ein Viertel des Jahresüberschusses muss in die Rücklage.",
+            "AG: Mindestgrundkapital 50.000 €. Organe: Vorstand, Aufsichtsrat, Hauptversammlung.",
+            "Personengesellschaften: GbR, OHG, KG. Kapitalgesellschaften: GmbH, UG, AG."
+          ],
+          "questions": [
+            {
+              "id": "ws-rf-001",
+              "type": "single",
+              "question": "Wie hoch ist das Mindeststammkapital einer GmbH?",
+              "options": [
+                "1 €",
+                "12.500 €",
+                "25.000 €",
+                "50.000 €"
+              ],
+              "correct": [
+                2
+              ],
+              "explanation": "Das Stammkapital von mindestens 25.000 € ist der Ausgleich dafür, dass die Gesellschafter nicht mit ihrem Privatvermögen haften: Gläubiger sollen sich auf eine Mindesthaftungsmasse verlassen können.",
+              "hints": {
+                "0": "Mit 1 € lässt sich eine UG (haftungsbeschränkt) gründen, die kleine Schwester der GmbH.",
+                "1": "12.500 € müssen bei der Gründung mindestens eingezahlt sein, das Stammkapital selbst beträgt trotzdem 25.000 €.",
+                "3": "50.000 € ist das Mindestgrundkapital einer Aktiengesellschaft."
+              },
+              "source": "§ 5 GmbHG"
+            },
+            {
+              "id": "ws-rf-002",
+              "type": "single",
+              "question": "Wie haften die Gesellschafter einer offenen Handelsgesellschaft (OHG)?",
+              "options": [
+                "Nur mit ihrer Einlage",
+                "Gar nicht, es haftet nur die Gesellschaft",
+                "Unbeschränkt, auch mit ihrem Privatvermögen",
+                "Nur bis 25.000 €"
+              ],
+              "correct": [
+                2
+              ],
+              "explanation": "Die OHG ist eine Personengesellschaft. Jeder Gesellschafter haftet für die Schulden der Gesellschaft unbeschränkt, unmittelbar und solidarisch, also auch mit dem Privatvermögen und notfalls für den gesamten Betrag. Dafür braucht die OHG kein Mindestkapital.",
+              "hints": {
+                "0": "Nur mit der Einlage haften die Kommanditisten einer KG."
+              }
+            },
+            {
+              "id": "ws-rf-003",
+              "type": "single",
+              "question": "Welches Mindeststammkapital braucht eine Unternehmergesellschaft (haftungsbeschränkt)?",
+              "options": [
+                "1 €",
+                "12.500 €",
+                "25.000 €",
+                "50.000 €"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Die UG ist eine Variante der GmbH für Gründer mit wenig Kapital und kann schon mit 1 € Stammkapital gegründet werden. Dafür muss sie jährlich ein Viertel des Jahresüberschusses als Rücklage einbehalten, bis 25.000 € erreicht sind.",
+              "hints": {
+                "2": "25.000 € gelten für die reguläre GmbH.",
+                "3": "50.000 € ist das Mindestgrundkapital einer AG."
+              },
+              "source": "§ 5a GmbHG"
+            },
+            {
+              "id": "ws-rf-004",
+              "type": "multiple",
+              "question": "Welche Organe hat eine Aktiengesellschaft?",
+              "options": [
+                "Vorstand",
+                "Aufsichtsrat",
+                "Hauptversammlung",
+                "Gesellschafterversammlung",
+                "Betriebsrat"
+              ],
+              "correct": [
+                0,
+                1,
+                2
+              ],
+              "explanation": "Der Vorstand leitet die Gesellschaft, der Aufsichtsrat bestellt und überwacht den Vorstand, und in der Hauptversammlung üben die Aktionäre ihre Rechte aus, zum Beispiel bei der Wahl des Aufsichtsrats und beim Beschluss über die Dividende.",
+              "hints": {
+                "3": "Die Gesellschafterversammlung ist ein Organ der GmbH.",
+                "4": "Der Betriebsrat vertritt die Arbeitnehmer und ist kein Organ der Gesellschaft."
+              }
+            },
+            {
+              "id": "ws-rf-005",
+              "type": "single",
+              "question": "Wie haftet ein Kommanditist einer Kommanditgesellschaft (KG)?",
+              "options": [
+                "Unbeschränkt mit dem gesamten Privatvermögen",
+                "Nur bis zur Höhe seiner Einlage",
+                "Gar nicht",
+                "Nur gegenüber den anderen Gesellschaftern"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Die KG hat zwei Arten von Gesellschaftern. Der Komplementär führt die Geschäfte und haftet unbeschränkt, auch mit seinem Privatvermögen. Der Kommanditist ist im Wesentlichen Kapitalgeber: Seine Haftung ist auf die im Handelsregister eingetragene Einlage begrenzt.",
+              "hints": {
+                "0": "So haftet der Komplementär."
+              }
+            },
+            {
+              "id": "ws-rf-006",
+              "type": "order",
+              "question": "Ordne die Rechtsformen nach dem gesetzlichen Mindestkapital, vom kleinsten (oben) zum größten (unten).",
+              "items": [
+                "UG (haftungsbeschränkt)",
+                "GmbH",
+                "AG"
+              ],
+              "explanation": "Die UG kann mit 1 € gegründet werden, die GmbH braucht 25.000 € Stammkapital und die AG 50.000 € Grundkapital."
+            },
+            {
+              "id": "ws-rf-007",
+              "type": "match",
+              "question": "Wie wird in welcher Rechtsform gehaftet?",
+              "pairs": [
+                [
+                  "OHG",
+                  "Alle Gesellschafter unbeschränkt, auch mit Privatvermögen"
+                ],
+                [
+                  "KG",
+                  "Mindestens einer unbeschränkt, die übrigen nur mit ihrer Einlage"
+                ],
+                [
+                  "GmbH",
+                  "Nur die Gesellschaft mit ihrem Vermögen"
+                ]
+              ],
+              "explanation": "OHG und KG sind Personengesellschaften, bei denen mindestens ein Gesellschafter persönlich haftet. Die GmbH ist eine Kapitalgesellschaft: Sie haftet als juristische Person selbst, das Privatvermögen der Gesellschafter bleibt geschützt."
+            }
+          ]
+        },
+        {
+          "id": "markt",
+          "title": "Markt und Preis",
+          "notes": [
+            "Steigt der Preis, sinkt in der Regel die Nachfrage und steigt das Angebot.",
+            "Der Gleichgewichtspreis liegt dort, wo angebotene und nachgefragte Menge gleich sind.",
+            "Marktformen: Monopol (ein Anbieter), Oligopol (wenige Anbieter), Polypol (viele Anbieter).",
+            "Käufermarkt: Angebot größer als Nachfrage. Verkäufermarkt: Nachfrage größer als Angebot.",
+            "Das ökonomische Prinzip: mit gegebenen Mitteln möglichst viel erreichen (Maximalprinzip) oder ein gegebenes Ziel mit möglichst wenig Mitteln (Minimalprinzip)."
+          ],
+          "questions": [
+            {
+              "id": "ws-mk-001",
+              "type": "single",
+              "question": "Ein Betrieb soll 20 Notebooks einer festgelegten Ausstattung so günstig wie möglich beschaffen. Welches Prinzip wird angewendet?",
+              "options": [
+                "Minimalprinzip",
+                "Maximalprinzip",
+                "Gemeinwohlprinzip",
+                "Verursacherprinzip"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Beim Minimalprinzip steht das Ziel fest und soll mit möglichst geringem Mitteleinsatz erreicht werden. Beim Maximalprinzip ist es umgekehrt: Die Mittel stehen fest, und damit soll möglichst viel erreicht werden. Beides zugleich, also mit minimalen Mitteln das Maximum, ist logisch nicht möglich.",
+              "hints": {
+                "1": "Das Maximalprinzip läge vor, wenn ein festes Budget vorgegeben wäre und möglichst viele Geräte gekauft werden sollten."
+              }
+            },
+            {
+              "id": "ws-mk-002",
+              "type": "single",
+              "question": "Die Nachfrage nach einem Gut steigt, das Angebot bleibt gleich. Was geschieht auf einem freien Markt in der Regel mit dem Preis?",
+              "options": [
+                "Er sinkt.",
+                "Er steigt.",
+                "Er bleibt unverändert.",
+                "Er wird vom Staat festgelegt."
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Wollen mehr Käufer ein Gut haben, als angeboten wird, entsteht ein Nachfrageüberhang. Die Anbieter können höhere Preise durchsetzen. Der steigende Preis lässt einen Teil der Nachfrage wegfallen und lockt zusätzliches Angebot an, bis sich ein neues Gleichgewicht einstellt."
+            },
+            {
+              "id": "ws-mk-003",
+              "type": "single",
+              "question": "Wenige große Anbieter stehen vielen Nachfragern gegenüber. Welche Marktform ist das?",
+              "options": [
+                "Polypol",
+                "Angebotsoligopol",
+                "Angebotsmonopol",
+                "Nachfragemonopol"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Oligopol bedeutet wenige Marktteilnehmer auf einer Seite. Beispiele sind Mobilfunknetze oder Tankstellenketten. Weil jeder Anbieter die Preise der anderen genau beobachtet, besteht die Gefahr von Preisabsprachen, die als Kartell verboten sind.",
+              "hints": {
+                "0": "Im Polypol gibt es viele Anbieter und viele Nachfrager.",
+                "2": "Im Monopol gibt es nur einen einzigen Anbieter."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,734 @@
+{
+  "id": "planung",
+  "title": "Planen eines Softwareproduktes",
+  "short": "Planung",
+  "weight": 10,
+  "examMinutes": 90,
+  "categories": [
+    {
+      "id": "vorgehen",
+      "title": "Vorgehensmodelle",
+      "icon": "loop",
+      "topics": [
+        {
+          "id": "scrum",
+          "title": "Scrum",
+          "notes": [
+            "Drei Rollen: Product Owner (verantwortet das Product Backlog), Scrum Master (sorgt für den Prozess), Entwickler.",
+            "Ereignisse: Sprint, Sprint Planning, Daily Scrum (höchstens 15 Minuten), Sprint Review, Sprint Retrospektive.",
+            "Artefakte: Product Backlog, Sprint Backlog, Inkrement.",
+            "Ein Sprint dauert höchstens einen Monat und hat eine feste Länge.",
+            "Im Review geht es um das Produkt, in der Retrospektive um die Zusammenarbeit.",
+            "Die Definition of Done legt fest, wann ein Eintrag als fertig gilt."
+          ],
+          "questions": [
+            {
+              "id": "pl-scrum-001",
+              "type": "single",
+              "question": "Wer ist in Scrum für die Reihenfolge der Einträge im Product Backlog verantwortlich?",
+              "options": [
+                "Scrum Master",
+                "Product Owner",
+                "Die Entwickler",
+                "Der Projektleiter"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Der Product Owner verantwortet den Wert des Produkts. Deshalb entscheidet er, was als Nächstes umgesetzt wird, und ordnet das Product Backlog entsprechend. Das Team berät ihn dabei, die Entscheidung liegt aber bei ihm.",
+              "hints": {
+                "0": "Der Scrum Master sorgt dafür, dass Scrum verstanden und richtig gelebt wird, und räumt Hindernisse aus dem Weg. Über Inhalte entscheidet er nicht.",
+                "3": "Einen Projektleiter gibt es in Scrum nicht. Seine Aufgaben verteilen sich auf die drei Scrum-Rollen."
+              }
+            },
+            {
+              "id": "pl-scrum-002",
+              "type": "single",
+              "question": "Wie lang darf ein Sprint laut Scrum Guide höchstens sein?",
+              "options": [
+                "Eine Woche",
+                "Zwei Wochen",
+                "Einen Monat",
+                "Drei Monate"
+              ],
+              "correct": [
+                2
+              ],
+              "explanation": "Ein Sprint dauert höchstens einen Monat. Kurze Sprints sorgen dafür, dass das Team früh Rückmeldung bekommt und das Risiko begrenzt bleibt, lange am Bedarf vorbei zu entwickeln.",
+              "hints": {
+                "1": "Zwei Wochen sind in der Praxis sehr verbreitet, aber nicht die Obergrenze."
+              },
+              "source": "Scrum Guide 2020"
+            },
+            {
+              "id": "pl-scrum-003",
+              "type": "single",
+              "question": "In welchem Scrum-Event überlegt das Team, wie es seine Zusammenarbeit verbessern kann?",
+              "options": [
+                "Sprint Planning",
+                "Daily Scrum",
+                "Sprint Review",
+                "Sprint Retrospektive"
+              ],
+              "correct": [
+                3
+              ],
+              "explanation": "Die Retrospektive schließt den Sprint ab und betrachtet die Arbeitsweise: Was lief gut, was nicht, was ändern wir im nächsten Sprint? Es geht um den Prozess und das Team, nicht um das Produkt.",
+              "hints": {
+                "2": "Im Sprint Review wird das Produktinkrement den Stakeholdern gezeigt. Dort geht es um das Ergebnis, nicht um die Zusammenarbeit."
+              }
+            },
+            {
+              "id": "pl-scrum-004",
+              "type": "single",
+              "question": "Wie lange dauert ein Daily Scrum höchstens?",
+              "options": [
+                "5 Minuten",
+                "15 Minuten",
+                "30 Minuten",
+                "60 Minuten"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Das Daily Scrum ist auf 15 Minuten begrenzt. Die Entwickler stimmen sich über den Fortschritt zum Sprint-Ziel ab und planen den nächsten Tag. Die feste Zeitgrenze verhindert, dass daraus eine lange Problembesprechung wird; Details klärt man danach im kleinen Kreis.",
+              "source": "Scrum Guide 2020"
+            },
+            {
+              "id": "pl-scrum-005",
+              "type": "order",
+              "question": "In welcher Reihenfolge finden die Ereignisse innerhalb eines Sprints statt?",
+              "items": [
+                "Sprint Planning",
+                "Tägliche Arbeit mit Daily Scrum",
+                "Sprint Review",
+                "Sprint Retrospective"
+              ],
+              "explanation": "Der Sprint beginnt mit dem Planning, in dem das Team festlegt, was es umsetzen will. Während der Arbeit stimmt es sich täglich im Daily ab. Am Ende zeigt es im Review das Ergebnis den Stakeholdern und bespricht danach in der Retrospektive die eigene Zusammenarbeit.",
+              "source": "Scrum Guide 2020"
+            },
+            {
+              "id": "pl-scrum-006",
+              "type": "match",
+              "question": "Welche Verantwortung gehört zu welcher Rolle in Scrum?",
+              "pairs": [
+                [
+                  "Product Owner",
+                  "Ordnet das Product Backlog und maximiert den Wert des Produkts"
+                ],
+                [
+                  "Scrum Master",
+                  "Sorgt dafür, dass Scrum verstanden und gelebt wird, und räumt Hindernisse aus"
+                ],
+                [
+                  "Developers",
+                  "Erstellen in jedem Sprint ein nutzbares Inkrement"
+                ]
+              ],
+              "explanation": "Scrum kennt genau diese drei Verantwortlichkeiten. Der Product Owner entscheidet über das Was und die Reihenfolge, die Developers über das Wie, und der Scrum Master unterstützt beide dabei, wirksam nach Scrum zu arbeiten.",
+              "source": "Scrum Guide 2020"
+            }
+          ]
+        },
+        {
+          "id": "modelle",
+          "title": "Klassische Modelle",
+          "notes": [
+            "Wasserfallmodell: Phasen laufen nacheinander ab – Anforderungsanalyse, Entwurf, Implementierung, Test, Betrieb und Wartung.",
+            "Das V-Modell stellt jeder Entwurfsphase eine Teststufe gegenüber.",
+            "Klassische Modelle passen bei stabilen Anforderungen, agile bei sich ändernden.",
+            "Späte Änderungen sind im Wasserfallmodell teuer, weil frühere Phasen schon abgeschlossen sind."
+          ],
+          "questions": [
+            {
+              "id": "pl-vm-001",
+              "type": "single",
+              "question": "Was kennzeichnet das Wasserfallmodell?",
+              "options": [
+                "Die Phasen laufen nacheinander ab, jede wird abgeschlossen, bevor die nächste beginnt.",
+                "Es wird in kurzen Iterationen mit laufendem Kundenfeedback entwickelt.",
+                "Es gibt keine Dokumentation.",
+                "Getestet wird vor der Programmierung."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Analyse, Entwurf, Implementierung, Test und Betrieb folgen streng aufeinander. Das ist gut planbar, wenn die Anforderungen von Anfang an feststehen. Änderungen in späten Phasen sind dagegen teuer, weil frühere Phasen neu durchlaufen werden müssen.",
+              "hints": {
+                "1": "Das beschreibt agile Vorgehensweisen wie Scrum."
+              }
+            },
+            {
+              "id": "pl-vm-002",
+              "type": "single",
+              "question": "Was ist die Grundidee des V-Modells?",
+              "options": [
+                "Jeder Entwicklungsphase steht eine passende Testphase gegenüber.",
+                "Es wird ohne feste Phasen entwickelt.",
+                "Der Kunde ist täglich im Team dabei.",
+                "Alle Tests finden erst nach der Auslieferung statt."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Der linke Ast des V beschreibt die Spezifikation vom Groben ins Feine, der rechte die Tests vom Feinen ins Grobe. Den Anforderungen steht der Abnahmetest gegenüber, dem Systementwurf der Systemtest, dem Komponentenentwurf der Unit-Test. Die Testfälle werden schon beim Spezifizieren mitgeplant."
+            },
+            {
+              "id": "pl-vm-003",
+              "type": "order",
+              "question": "Bringe die Phasen des Wasserfallmodells in die richtige Reihenfolge.",
+              "items": [
+                "Anforderungsanalyse",
+                "Entwurf",
+                "Implementierung",
+                "Test",
+                "Betrieb und Wartung"
+              ],
+              "explanation": "Im Wasserfallmodell wird jede Phase abgeschlossen, bevor die nächste beginnt: Erst wird geklärt, was gebraucht wird, dann wie es gebaut wird, dann wird programmiert, getestet und schließlich betrieben."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "anforderungen",
+      "title": "Anforderungen",
+      "icon": "checklist",
+      "topics": [
+        {
+          "id": "hefte",
+          "title": "Lastenheft und Pflichtenheft",
+          "notes": [
+            "Das Lastenheft schreibt der Auftraggeber: Was soll das System leisten und wofür?",
+            "Das Pflichtenheft schreibt der Auftragnehmer: Wie und womit werden die Anforderungen umgesetzt?",
+            "Funktionale Anforderungen beschreiben, was das System tut. Nichtfunktionale beschreiben, wie gut (z. B. Antwortzeit, Sicherheit, Bedienbarkeit).",
+            "Das Pflichtenheft wird vom Auftraggeber abgenommen und ist Grundlage des Vertrags."
+          ],
+          "questions": [
+            {
+              "id": "pl-anf-001",
+              "type": "single",
+              "question": "Wer erstellt das Lastenheft?",
+              "options": [
+                "Der Auftraggeber",
+                "Der Auftragnehmer",
+                "Der Betriebsrat",
+                "Die Qualitätssicherung"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Im Lastenheft beschreibt der Auftraggeber, was er haben möchte und wofür. Der Auftragnehmer antwortet darauf mit dem Pflichtenheft, in dem steht, wie er die Anforderungen umsetzen wird. Merkhilfe: Der Auftraggeber trägt die Last, der Auftragnehmer hat die Pflicht.",
+              "hints": {
+                "1": "Der Auftragnehmer schreibt das Pflichtenheft als Antwort auf das Lastenheft."
+              }
+            },
+            {
+              "id": "pl-anf-002",
+              "type": "single",
+              "question": "Welche Aussage ist eine nichtfunktionale Anforderung?",
+              "options": [
+                "Der Nutzer kann sein Passwort zurücksetzen.",
+                "Das System exportiert Rechnungen als PDF.",
+                "Die Suche liefert das Ergebnis in höchstens 2 Sekunden.",
+                "Ein Administrator kann Benutzer sperren."
+              ],
+              "correct": [
+                2
+              ],
+              "explanation": "Funktionale Anforderungen beschreiben, was das System tut. Nichtfunktionale Anforderungen beschreiben, wie gut es das tut: Leistung, Sicherheit, Bedienbarkeit, Zuverlässigkeit. Eine Antwortzeit ist eine solche Qualitätsvorgabe.",
+              "hints": {
+                "0": "Das ist eine Funktion des Systems, also eine funktionale Anforderung.",
+                "1": "Der PDF-Export ist eine Funktion. Nichtfunktional wäre zum Beispiel, wie schnell er sein muss."
+              }
+            },
+            {
+              "id": "pl-anf-003",
+              "type": "single",
+              "question": "Welche Formulierung entspricht dem üblichen Aufbau einer User Story?",
+              "options": [
+                "Als Kunde möchte ich meine Bestellungen einsehen, um den Lieferstatus zu kennen.",
+                "Das System muss eine REST-Schnittstelle bereitstellen.",
+                "Die Tabelle bestellung erhält die Spalte status.",
+                "Die Bestellübersicht wird in Sprint 4 umgesetzt."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Eine User Story folgt dem Muster „Als <Rolle> möchte ich <Funktion>, um <Nutzen>“. Sie beschreibt eine Anforderung aus Sicht des Nutzers und nennt den Grund dafür. Wie etwas technisch gelöst wird, steht bewusst nicht darin.",
+              "hints": {
+                "1": "Das ist eine technische Vorgabe ohne Rolle und Nutzen.",
+                "2": "Das ist ein Detail der Umsetzung."
+              }
+            },
+            {
+              "id": "pl-anf-004",
+              "type": "single",
+              "question": "Wozu dienen Akzeptanzkriterien?",
+              "options": [
+                "Sie legen fest, wann eine Anforderung als erfüllt gilt.",
+                "Sie beschreiben die Vergütung des Auftragnehmers.",
+                "Sie regeln die Reihenfolge im Backlog.",
+                "Sie ersetzen die Tests."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Akzeptanzkriterien sind überprüfbare Bedingungen, zum Beispiel „Nach dreimaliger Falscheingabe wird das Konto gesperrt“. Sie schaffen ein gemeinsames Verständnis zwischen Auftraggeber und Team und sind die Grundlage für Abnahmetests."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "modellierung",
+      "title": "Modellierung",
+      "icon": "schema",
+      "topics": [
+        {
+          "id": "uml",
+          "title": "UML",
+          "notes": [
+            "Strukturdiagramme: Klassen-, Objekt-, Komponentendiagramm. Verhaltensdiagramme: Anwendungsfall-, Aktivitäts-, Sequenz-, Zustandsdiagramm.",
+            "Sichtbarkeiten im Klassendiagramm: + public, − private, # protected, ~ package.",
+            "Vererbung: durchgezogene Linie mit leerer Dreiecksspitze zur Oberklasse.",
+            "Aggregation: leere Raute, Teile können allein bestehen. Komposition: gefüllte Raute, Teile hängen vom Ganzen ab.",
+            "Multiplizitäten: 1, 0..1, * bzw. 0..*, 1..*.",
+            "Anwendungsfalldiagramm: «include» wird immer ausgeführt, «extend» nur unter einer Bedingung.",
+            "Das Sequenzdiagramm zeigt den Nachrichtenaustausch zwischen Objekten in zeitlicher Reihenfolge."
+          ],
+          "questions": [
+            {
+              "id": "pl-uml-001",
+              "type": "single",
+              "question": "Wie wird eine Komposition im UML-Klassendiagramm dargestellt?",
+              "options": [
+                "Linie mit leerer Raute",
+                "Linie mit ausgefüllter Raute",
+                "Linie mit leerem Dreieck",
+                "Gestrichelter Pfeil"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Die ausgefüllte Raute steht am Ganzen und bedeutet: Die Teile können ohne das Ganze nicht existieren. Wird ein Haus gelöscht, gibt es auch seine Räume nicht mehr.",
+              "hints": {
+                "0": "Die leere Raute ist die Aggregation: Die Teile können auch ohne das Ganze weiterbestehen, zum Beispiel Studierende ohne ihren Kurs.",
+                "2": "Das leere Dreieck zeigt Vererbung (Generalisierung).",
+                "3": "Der gestrichelte Pfeil zeigt eine Abhängigkeit, mit leerem Dreieck die Implementierung eines Interfaces."
+              }
+            },
+            {
+              "id": "pl-uml-002",
+              "type": "single",
+              "question": "Welches UML-Diagramm zeigt den zeitlichen Ablauf von Nachrichten zwischen Objekten?",
+              "options": [
+                "Klassendiagramm",
+                "Anwendungsfalldiagramm",
+                "Sequenzdiagramm",
+                "Zustandsdiagramm"
+              ],
+              "correct": [
+                2
+              ],
+              "explanation": "Im Sequenzdiagramm hat jedes Objekt eine senkrechte Lebenslinie, die Zeit läuft von oben nach unten. Die Pfeile dazwischen sind Nachrichten, also Methodenaufrufe und ihre Antworten in der Reihenfolge, in der sie auftreten.",
+              "hints": {
+                "0": "Das Klassendiagramm zeigt die statische Struktur: Klassen, Attribute, Methoden und Beziehungen, aber keinen Ablauf.",
+                "3": "Das Zustandsdiagramm zeigt, welche Zustände ein einzelnes Objekt annimmt und wodurch es wechselt."
+              }
+            },
+            {
+              "id": "pl-uml-003",
+              "type": "single",
+              "question": "Was bedeutet das Zeichen # vor einem Attribut im Klassendiagramm?",
+              "options": [
+                "public",
+                "private",
+                "protected",
+                "static"
+              ],
+              "correct": [
+                2
+              ],
+              "explanation": "# steht für protected: Das Attribut ist in der Klasse selbst und in allen abgeleiteten Klassen sichtbar. + bedeutet public, − bedeutet private.",
+              "hints": {
+                "3": "Statische Elemente werden in UML unterstrichen dargestellt, nicht mit einem Vorzeichen."
+              }
+            },
+            {
+              "id": "pl-uml-004",
+              "type": "single",
+              "question": "Was zeigt ein Anwendungsfalldiagramm (Use-Case-Diagramm)?",
+              "options": [
+                "Welche Akteure welche Funktionen des Systems nutzen",
+                "Die Attribute und Methoden der Klassen",
+                "Den zeitlichen Ablauf von Methodenaufrufen",
+                "Die Tabellen einer Datenbank"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Das Diagramm betrachtet das System von außen: Akteure (Strichmännchen) sind mit den Anwendungsfällen (Ellipsen) verbunden, die sie ausführen. Es zeigt, was das System leistet, nicht wie. Deshalb eignet es sich gut für die Abstimmung mit dem Auftraggeber."
+            },
+            {
+              "id": "pl-uml-005",
+              "type": "single",
+              "question": "Was bedeutet die Multiplizität 1..* an einer Assoziation?",
+              "options": [
+                "Genau eins",
+                "Null oder eins",
+                "Mindestens eins, beliebig viele",
+                "Null bis beliebig viele"
+              ],
+              "correct": [
+                2
+              ],
+              "explanation": "Die linke Zahl ist die Untergrenze, die rechte die Obergrenze, der Stern steht für beliebig viele. 1..* heißt also: Es muss mindestens ein Objekt beteiligt sein. Beispiel: Eine Bestellung hat mindestens eine Position.",
+              "hints": {
+                "3": "Null bis beliebig viele schreibt man 0..* oder kurz *."
+              }
+            },
+            {
+              "id": "pl-uml-006",
+              "type": "single",
+              "question": "Wofür steht die Raute im Aktivitätsdiagramm?",
+              "options": [
+                "Für den Startpunkt",
+                "Für eine Verzweigung oder Zusammenführung",
+                "Für eine parallele Ausführung",
+                "Für das Ende des Ablaufs"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "An der Raute teilt sich der Ablauf abhängig von einer Bedingung, die in eckigen Klammern an den ausgehenden Kanten steht, zum Beispiel [Lager ausreichend]. Dieselbe Form führt alternative Wege auch wieder zusammen.",
+              "hints": {
+                "2": "Parallele Abläufe beginnen und enden an einem dicken Balken (Gabelung und Vereinigung)."
+              }
+            },
+            {
+              "id": "pl-uml-007",
+              "type": "match",
+              "question": "Welches UML-Diagramm zeigt was?",
+              "pairs": [
+                [
+                  "Klassendiagramm",
+                  "Klassen mit Attributen, Methoden und Beziehungen"
+                ],
+                [
+                  "Sequenzdiagramm",
+                  "Zeitliche Abfolge von Nachrichten zwischen Objekten"
+                ],
+                [
+                  "Aktivitätsdiagramm",
+                  "Ablauf mit Verzweigungen und parallelen Schritten"
+                ],
+                [
+                  "Anwendungsfalldiagramm",
+                  "Akteure und die Funktionen, die sie nutzen"
+                ]
+              ],
+              "explanation": "Das Klassendiagramm ist ein Strukturdiagramm und zeigt den statischen Aufbau. Die anderen drei sind Verhaltensdiagramme: Das Sequenzdiagramm betont die Reihenfolge der Kommunikation, das Aktivitätsdiagramm den Ablauf eines Vorgangs und das Anwendungsfalldiagramm die Sicht von außen auf das System."
+            }
+          ]
+        },
+        {
+          "id": "daten",
+          "title": "Datenmodellierung",
+          "notes": [
+            "ER-Modell: Entitätstypen, Attribute und Beziehungen mit Kardinalitäten 1:1, 1:n, n:m.",
+            "Eine n:m-Beziehung wird im relationalen Modell über eine Zwischentabelle mit beiden Fremdschlüsseln aufgelöst.",
+            "Der Primärschlüssel identifiziert einen Datensatz eindeutig, ein Fremdschlüssel verweist auf den Primärschlüssel einer anderen Tabelle.",
+            "1. Normalform: alle Attributwerte sind atomar.",
+            "2. Normalform: 1. NF, und jedes Nichtschlüsselattribut hängt vom ganzen Primärschlüssel ab.",
+            "3. Normalform: 2. NF, und kein Nichtschlüsselattribut hängt von einem anderen Nichtschlüsselattribut ab (keine transitive Abhängigkeit).",
+            "Normalisierung vermeidet Redundanz und damit Einfüge-, Änderungs- und Löschanomalien."
+          ],
+          "questions": [
+            {
+              "id": "pl-db-001",
+              "type": "single",
+              "question": "Wann ist eine Tabelle in der ersten Normalform (1NF)?",
+              "options": [
+                "Wenn sie einen Fremdschlüssel besitzt",
+                "Wenn alle Attributwerte atomar sind",
+                "Wenn kein Attribut vom Primärschlüssel abhängt",
+                "Wenn sie höchstens zehn Spalten hat"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Atomar heißt: In jedem Feld steht genau ein Wert, der sich nicht sinnvoll weiter zerlegen lässt. Ein Feld „Telefonnummern“ mit drei Nummern oder ein Feld „Adresse“ mit Straße, PLZ und Ort verletzt die 1NF.",
+              "hints": {
+                "2": "Umgekehrt: In den höheren Normalformen sollen alle Nichtschlüsselattribute vollständig und direkt vom Primärschlüssel abhängen."
+              }
+            },
+            {
+              "id": "pl-db-002",
+              "type": "single",
+              "question": "Wie wird eine m:n-Beziehung in einer relationalen Datenbank umgesetzt?",
+              "options": [
+                "Durch einen Fremdschlüssel in einer der beiden Tabellen",
+                "Durch eine Zwischentabelle mit den Fremdschlüsseln beider Tabellen",
+                "Durch Zusammenlegen beider Tabellen",
+                "Durch eine Spalte mit kommagetrennten IDs"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Ein einzelner Fremdschlüssel kann nur auf genau einen Datensatz zeigen. Bei m:n braucht man deshalb eine Zwischentabelle, in der jede Zeile ein Paar verbindet, zum Beispiel (schueler_id, kurs_id). So entstehen zwei 1:n-Beziehungen.",
+              "hints": {
+                "0": "Ein Fremdschlüssel in einer Tabelle bildet nur eine 1:n-Beziehung ab.",
+                "3": "Kommagetrennte Werte verletzen die erste Normalform und lassen sich nicht sauber abfragen oder per Fremdschlüssel absichern."
+              }
+            },
+            {
+              "id": "pl-db-003",
+              "type": "single",
+              "question": "Welche Aufgabe hat ein Fremdschlüssel?",
+              "options": [
+                "Er identifiziert jeden Datensatz der eigenen Tabelle eindeutig.",
+                "Er verweist auf den Primärschlüssel einer anderen Tabelle.",
+                "Er verschlüsselt die Daten der Tabelle.",
+                "Er beschleunigt jede Abfrage."
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Über den Fremdschlüssel werden Tabellen verknüpft: In der Tabelle bestellung zeigt kunde_id auf einen Datensatz in kunde. Die Datenbank kann so die referenzielle Integrität prüfen und verhindert etwa eine Bestellung für einen Kunden, den es nicht gibt.",
+              "hints": {
+                "0": "Das ist die Aufgabe des Primärschlüssels."
+              }
+            },
+            {
+              "id": "pl-db-004",
+              "type": "single",
+              "question": "Wann verletzt eine Tabelle in 1NF die zweite Normalform?",
+              "options": [
+                "Wenn ein Nichtschlüsselattribut nur von einem Teil des zusammengesetzten Primärschlüssels abhängt",
+                "Wenn sie mehr als einen Fremdschlüssel hat",
+                "Wenn ein Feld mehrere Werte enthält",
+                "Wenn sie keinen Index hat"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Die 2NF verlangt, dass jedes Nichtschlüsselattribut vom gesamten Primärschlüssel abhängt. Beispiel: In einer Tabelle mit dem Schlüssel (bestell_nr, artikel_nr) hängt die Artikelbezeichnung nur von artikel_nr ab. Sie gehört deshalb in eine eigene Artikeltabelle.",
+              "hints": {
+                "2": "Mehrere Werte in einem Feld verletzen schon die erste Normalform."
+              }
+            },
+            {
+              "id": "pl-db-005",
+              "type": "single",
+              "question": "Ein Kunde kann viele Bestellungen aufgeben, jede Bestellung gehört zu genau einem Kunden. Welche Beziehung ist das?",
+              "options": [
+                "1:1",
+                "1:n",
+                "n:m",
+                "Keine Beziehung"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Auf der Seite des Kunden steht die 1, auf der Seite der Bestellung das n. Umgesetzt wird das mit einem Fremdschlüssel auf der n-Seite: Die Tabelle bestellung erhält die Spalte kunde_id."
+            },
+            {
+              "id": "pl-db-006",
+              "type": "number",
+              "question": "Zwischen Student und Kurs besteht eine m:n-Beziehung. Wie viele Tabellen entstehen bei der Umsetzung in einer relationalen Datenbank insgesamt?",
+              "answer": 3,
+              "explanation": "Eine m:n-Beziehung lässt sich nicht direkt abbilden. Sie wird über eine Zwischentabelle aufgelöst, die die Primärschlüssel beider Seiten als Fremdschlüssel enthält. So entstehen die Tabellen student, kurs und die Zwischentabelle, zum Beispiel belegung."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "architektur",
+      "title": "Architektur",
+      "icon": "layers",
+      "topics": [
+        {
+          "id": "muster",
+          "title": "Architektur und Entwurfsmuster",
+          "notes": [
+            "Schichtenarchitektur: Präsentation, Geschäftslogik, Datenhaltung. Jede Schicht nutzt nur die darunterliegende.",
+            "MVC trennt Model (Daten und Logik), View (Darstellung) und Controller (Steuerung).",
+            "Client-Server: Der Client stellt Anfragen, der Server beantwortet sie.",
+            "Singleton: genau eine Instanz einer Klasse. Observer: Beobachter werden über Änderungen benachrichtigt. Factory: kapselt die Objekterzeugung.",
+            "Ziel guter Architektur: lose Kopplung zwischen Bausteinen, hoher Zusammenhalt innerhalb."
+          ],
+          "questions": [
+            {
+              "id": "pl-arch-001",
+              "type": "single",
+              "question": "Welche Aufgabe hat der Controller im MVC-Muster?",
+              "options": [
+                "Er speichert die Daten und enthält die Geschäftslogik.",
+                "Er stellt die Daten für den Benutzer dar.",
+                "Er nimmt Eingaben entgegen und steuert Model und View.",
+                "Er verwaltet die Datenbankverbindung."
+              ],
+              "correct": [
+                2
+              ],
+              "explanation": "MVC trennt drei Zuständigkeiten: Das Model hält Daten und Logik, die View zeigt sie an, der Controller vermittelt. Er verarbeitet Benutzereingaben, ruft das Model auf und bestimmt, welche View aktualisiert wird. Durch die Trennung lässt sich etwa die Oberfläche austauschen, ohne die Logik anzufassen.",
+              "hints": {
+                "0": "Das ist das Model.",
+                "1": "Das ist die View."
+              }
+            },
+            {
+              "id": "pl-arch-002",
+              "type": "single",
+              "question": "Was stellt das Entwurfsmuster Singleton sicher?",
+              "options": [
+                "Dass von einer Klasse genau ein Objekt existiert",
+                "Dass eine Klasse nicht vererbt werden kann",
+                "Dass alle Methoden statisch sind",
+                "Dass Objekte automatisch gelöscht werden"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Beim Singleton ist der Konstruktor privat, und eine statische Methode liefert immer dieselbe Instanz. Das passt für Dinge, die es im Programm nur einmal geben soll, etwa eine Konfiguration oder einen Logger. Nachteil: Der globale Zustand erschwert das Testen."
+            },
+            {
+              "id": "pl-arch-003",
+              "type": "single",
+              "question": "In welcher Schicht einer Drei-Schichten-Architektur liegen die Geschäftsregeln?",
+              "options": [
+                "Präsentationsschicht",
+                "Logikschicht",
+                "Datenhaltungsschicht",
+                "In allen Schichten gleichermaßen"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Die Präsentationsschicht zeigt an und nimmt Eingaben entgegen, die Logikschicht (auch Anwendungs- oder Geschäftsschicht) enthält die fachlichen Regeln, die Datenhaltungsschicht speichert. Jede Schicht spricht nur mit der direkt benachbarten, dadurch lassen sich einzelne Schichten austauschen."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qualitaet",
+      "title": "Qualität",
+      "icon": "verified",
+      "topics": [
+        {
+          "id": "testen",
+          "title": "Testverfahren",
+          "notes": [
+            "Teststufen: Komponententest (Unit), Integrationstest, Systemtest, Abnahmetest.",
+            "Blackbox-Test: ohne Kenntnis des Codes gegen die Spezifikation. Whitebox-Test: mit Kenntnis des Codes.",
+            "Äquivalenzklassen fassen Eingaben zusammen, die gleich behandelt werden; je Klasse genügt ein Vertreter.",
+            "Grenzwertanalyse: an den Rändern der Klassen testen, dort treten Fehler am häufigsten auf.",
+            "Ein Regressionstest prüft nach einer Änderung, ob vorher Funktionierendes weiter funktioniert.",
+            "Statische Tests (Review, Codeanalyse) führen den Code nicht aus, dynamische schon."
+          ],
+          "questions": [
+            {
+              "id": "pl-test-001",
+              "type": "single",
+              "question": "Was kennzeichnet einen Black-Box-Test?",
+              "options": [
+                "Die Testfälle werden aus dem Quellcode abgeleitet.",
+                "Die Testfälle werden aus der Spezifikation abgeleitet, ohne den Code zu kennen.",
+                "Der Test läuft ausschließlich automatisiert.",
+                "Der Test prüft nur die Benutzeroberfläche."
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Beim Black-Box-Test ist das Innere der Software unbekannt. Geprüft wird nur, ob zu bestimmten Eingaben die erwarteten Ausgaben kommen. Typische Verfahren sind Äquivalenzklassen und Grenzwertanalyse.",
+              "hints": {
+                "0": "Das ist der White-Box-Test: Dort kennt man den Code und will zum Beispiel alle Zweige durchlaufen."
+              }
+            },
+            {
+              "id": "pl-test-002",
+              "type": "single",
+              "question": "Was prüft ein Unit-Test?",
+              "options": [
+                "Das Zusammenspiel mehrerer Systeme",
+                "Eine einzelne Komponente isoliert von ihrer Umgebung",
+                "Die Abnahme durch den Kunden",
+                "Das Verhalten unter hoher Last"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Ein Unit-Test prüft die kleinste testbare Einheit, meist eine Methode oder Klasse. Abhängigkeiten wie Datenbank oder Netzwerk werden durch Platzhalter (Mocks) ersetzt. So läuft der Test schnell und ein Fehler lässt sich direkt der Einheit zuordnen.",
+              "hints": {
+                "0": "Das Zusammenspiel prüft der Integrationstest.",
+                "2": "Das ist der Abnahmetest.",
+                "3": "Das ist der Lasttest."
+              }
+            },
+            {
+              "id": "pl-test-003",
+              "type": "single",
+              "question": "Ein Feld akzeptiert ganze Zahlen von 1 bis 100. Welche Werte prüft eine Grenzwertanalyse?",
+              "options": [
+                "0, 1, 100 und 101",
+                "25, 50 und 75",
+                "Nur 1 und 100",
+                "Nur negative Zahlen"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Fehler häufen sich an den Rändern von Wertebereichen, zum Beispiel durch ein vertauschtes < und <=. Deshalb testet man die Grenzen selbst (1 und 100) und die direkt benachbarten ungültigen Werte (0 und 101).",
+              "hints": {
+                "1": "Das sind Werte aus der Mitte. Sie gehören alle zur selben Äquivalenzklasse, einer davon genügt.",
+                "2": "Es fehlen die ungültigen Nachbarwerte 0 und 101."
+              }
+            },
+            {
+              "id": "pl-test-004",
+              "type": "single",
+              "question": "Was ist ein Regressionstest?",
+              "options": [
+                "Ein Test, der nach Änderungen prüft, ob bestehende Funktionen weiterhin funktionieren",
+                "Ein Test unter maximaler Last",
+                "Der erste Test einer neuen Funktion",
+                "Ein Test durch den Endkunden"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Jede Änderung kann an anderer Stelle unbeabsichtigt etwas kaputt machen. Beim Regressionstest werden vorhandene Testfälle deshalb erneut ausgeführt. Weil das häufig geschieht, sind diese Tests meist automatisiert und laufen bei jedem Build."
+            },
+            {
+              "id": "pl-test-005",
+              "type": "match",
+              "question": "Was wird auf welcher Teststufe geprüft?",
+              "pairs": [
+                [
+                  "Unit-Test",
+                  "Eine einzelne Funktion oder Klasse für sich allein"
+                ],
+                [
+                  "Integrationstest",
+                  "Das Zusammenspiel mehrerer Komponenten"
+                ],
+                [
+                  "Systemtest",
+                  "Das gesamte System gegen die Anforderungen"
+                ],
+                [
+                  "Abnahmetest",
+                  "Ob der Auftraggeber das System akzeptiert"
+                ]
+              ],
+              "explanation": "Die Teststufen bauen aufeinander auf, vom Kleinen zum Großen. Je früher ein Fehler gefunden wird, desto günstiger ist die Korrektur. Deshalb gibt es viele schnelle Unit-Tests und wenige aufwendige Tests des Gesamtsystems."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

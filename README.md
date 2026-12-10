@@ -1,0 +1,82 @@
+# FIAE Trainer
+
+Lern-App zur Vorbereitung auf die Abschlussprüfung Fachinformatiker Anwendungsentwicklung. Gebaut mit Flutter, läuft auf Android, iOS und im Browser. Alle Daten bleiben lokal auf dem Gerät.
+
+<p>
+  <img src="docs/screenshots/home.png" alt="Startseite mit Tagesziel und Fächern" width="240">
+  <img src="docs/screenshots/topics.png" alt="Themenübersicht mit Suche" width="240">
+  <img src="docs/screenshots/exam.png" alt="Einrichtung einer Testprüfung" width="240">
+</p>
+
+## Funktionen
+
+- **Lernen mit Spaced Repetition:** Jede Frage wird nach FSRS 4.5 wieder vorgelegt, kurz bevor man sie vergisst.
+- **Vier Fächer:** AP1, Planung, Algorithmen und WiSo, gegliedert in Kategorien und Themen, mit Suche.
+- **Erklärungen:** Jede Frage erklärt die richtige Antwort, teils mit Hinweisen zu den falschen Antworten und einer Quelle.
+- **Testprüfung:** 5, 10 oder 20 Fragen auf Zeit, ohne Auflösung während der Prüfung, Note nach dem IHK-Schlüssel.
+- **Fehlerliste:** Falsch beantwortete Fragen gezielt wiederholen.
+- **Statistik und Streak:** Lernzeit, Trefferquote und Lerntage. Ein Tag zählt ab 5 Minuten Lernzeit.
+- **Töne:** Kurze Rückmeldung beim Auswählen, bei richtigen und falschen Antworten und am Ende einer Runde, abschaltbar.
+- **Einstellungen:** Prüfungstermin mit Countdown, neue Fragen pro Tag, tägliche Lern-Erinnerung, Töne, helles und dunkles Design.
+
+<img src="docs/diagramm-letzte-7-tage.png" alt="Diagramm der Lernzeit in den letzten 7 Tagen" width="320">
+
+## Starten
+
+Voraussetzung ist ein installiertes [Flutter SDK](https://docs.flutter.dev/get-started/install).
+
+```bash
+flutter pub get
+```
+
+```bash
+flutter run
+```
+
+Im Browser:
+
+```bash
+flutter run -d chrome
+```
+
+Tests:
+
+```bash
+flutter test
+```
+
+## Aufbau
+
+| Ordner | Inhalt |
+|---|---|
+| `lib/screens/` | Bildschirme: Start, Themen, Lernen, Testprüfung, Fehlerliste, Statistik, Einstellungen |
+| `lib/logic/` | FSRS, Zusammenstellung von Lernsitzungen und Prüfungen, Statistik |
+| `lib/models/` | Lerninhalte und Nutzerdaten |
+| `lib/state/`, `lib/data/` | Zustand (Riverpod), Speicherung (`shared_preferences`), Laden der Fragen |
+| `lib/services/` | Lern-Erinnerungen |
+| `assets/questions/` | Fragen als JSON, eine Datei je Fach |
+
+## Fragen ergänzen
+
+Die Fragen stehen in `assets/questions/<fach>.json`, gegliedert nach Fach → Kategorie → Thema → Frage:
+
+```json
+{
+  "id": "ws-bbig-001",
+  "type": "single",
+  "question": "Wie lang darf die Probezeit in einem Berufsausbildungsverhältnis sein?",
+  "options": ["Höchstens 2 Wochen", "Mindestens 1 und höchstens 4 Monate", "Genau 6 Monate"],
+  "correct": [1],
+  "explanation": "Die Probezeit dauert mindestens einen und höchstens vier Monate.",
+  "hints": { "2": "Sechs Monate gelten im normalen Arbeitsverhältnis." },
+  "source": "§ 20 BBiG"
+}
+```
+
+- `type` ist `single` (genau eine Lösung) oder `multiple`.
+- `correct` enthält die Positionen der richtigen Antworten, gezählt ab 0.
+- `explanation` ist Pflicht, `hints` und `source` sind optional.
+
+## Lizenzen
+
+Quellen und Lizenzen der Schriften und Bilder stehen in [ASSETS.md](ASSETS.md).
