@@ -1,7 +1,7 @@
 name: CI
 
 # dev  = laufende Entwicklung: prüfen + Artefakte bauen
-# main = stabiler Release-Branch: zusätzlich iOS-Build und GitHub-Release
+# main = stabiler Release-Branch: zusätzlich GitHub-Release
 on:
   push:
     branches: [main, dev]
@@ -117,38 +117,10 @@ jobs:
           path: dist/
           if-no-files-found: error
 
-  # macOS-Runner kosten in privaten Repos das Zehnfache an Minuten,
-  # deshalb nur auf main und bei manuellem Start.
-  ios:
-    name: iOS (unsigniert)
-    needs: check
-    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
-    runs-on: macos-latest
-    timeout-minutes: 45
-    steps:
-      - uses: actions/checkout@v7
-      - uses: subosito/flutter-action@v2
-        with:
-          flutter-version: ${{ env.FLUTTER_VERSION }}
-          channel: stable
-          cache: true
-      - run: flutter pub get
-      - run: flutter build ios --release --no-codesign --build-number "$BUILD_NUMBER"
-      - name: Runner.app packen
-        run: |
-          mkdir dist
-          cd build/ios/iphoneos
-          zip -qry "../../../dist/fiae-trainer-ios-unsigned-${{ needs.check.outputs.version }}-${BUILD_NUMBER}.zip" Runner.app
-      - uses: actions/upload-artifact@v7
-        with:
-          name: ios
-          path: dist/
-          if-no-files-found: error
-
   # Jeder Push auf main mit neuer Version in pubspec.yaml wird ein Release.
   release:
     name: GitHub-Release
-    needs: [check, android, web, ios]
+    needs: [check, android, web]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10

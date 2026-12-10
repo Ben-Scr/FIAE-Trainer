@@ -84,7 +84,7 @@ Quellen und Lizenzen der Schriften und Bilder stehen in [ASSETS.md](ASSETS.md).
 ## Branches & CI
 
 - `dev` – laufende Entwicklung. Jeder Push wird geprüft (Format, Analyse, Tests) und baut Android- und Web-Artefakte.
-- `main` – stabiler Release-Branch. Zusätzlich iOS-Build (unsigniert) und ein GitHub-Release `v<Version>` mit APK, AAB, Web- und iOS-Paket.
+- `main` – stabiler Release-Branch. Zusätzlich ein GitHub-Release `v<Version>` mit APK, AAB und Web-Paket.
 
 Neues Release: `version` in `pubspec.yaml` auf `dev` erhöhen, dann `dev` nach `main` mergen.
 
