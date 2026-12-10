@@ -18,7 +18,8 @@ const _foregroundFill = 0.84;
 void main() {
   final icon = img.decodePng(File('tool/icon/app_icon.png').readAsBytesSync())!;
   final logo = _trim(
-    img.decodePng(File('tool/icon/logo.png').readAsBytesSync())!
+    img
+        .decodePng(File('tool/icon/logo.png').readAsBytesSync())!
         .convert(numChannels: 4),
   );
   final w = icon.width;
@@ -95,8 +96,13 @@ img.Image _trim(img.Image source) {
       }
     }
   }
-  return img.copyCrop(source,
-      x: x0, y: y0, width: x1 - x0 + 1, height: y1 - y0 + 1);
+  return img.copyCrop(
+    source,
+    x: x0,
+    y: y0,
+    width: x1 - x0 + 1,
+    height: y1 - y0 + 1,
+  );
 }
 
 /// Setzt [logo] mittig auf eine transparente quadratische Fläche der Kantenlänge

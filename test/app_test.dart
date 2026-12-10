@@ -34,11 +34,13 @@ void main() {
   setUp(() {
     now = DateTime(2026, 12, 10, 15);
     storage = MemoryStorage();
-    container = ProviderContainer(overrides: [
-      contentProvider.overrideWithValue(content),
-      storageProvider.overrideWithValue(storage),
-      clockProvider.overrideWithValue(() => now),
-    ]);
+    container = ProviderContainer(
+      overrides: [
+        contentProvider.overrideWithValue(content),
+        storageProvider.overrideWithValue(storage),
+        clockProvider.overrideWithValue(() => now),
+      ],
+    );
   });
 
   tearDown(() => container.dispose());
@@ -47,10 +49,12 @@ void main() {
     tester.view.physicalSize = const Size(1170, 2532);
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
-    await tester.pumpWidget(UncontrolledProviderScope(
-      container: container,
-      child: const FiaeTrainerApp(),
-    ));
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: const FiaeTrainerApp(),
+      ),
+    );
     await tester.pumpAndSettle();
   }
 
@@ -131,7 +135,8 @@ void main() {
     final data = container.read(appStoreProvider);
 
     final restored = AppData.fromJson(
-        jsonDecode(jsonEncode(data.toJson())) as Map<String, dynamic>);
+      jsonDecode(jsonEncode(data.toJson())) as Map<String, dynamic>,
+    );
     expect(restored.mistakes, data.mistakes);
 
     final session = buildSession(
@@ -143,22 +148,26 @@ void main() {
     expect(session.map((q) => q.id).toSet(), {a.id, b.id});
   });
 
-  testWidgets('steigt die Streak, zündet die Flamme und die Zahl rollt hoch',
-      (tester) async {
-    await tester.pumpWidget(MaterialApp(
-      theme: buildTheme(Brightness.light),
-      home: const Scaffold(
-        body: StreakCelebration(
-          streak: 7,
-          highlight: 'Eine ganze Woche am Stück!',
-          footer: 'Heute gelernt: 5:00 von 5:00 Minuten',
+  testWidgets('steigt die Streak, zündet die Flamme und die Zahl rollt hoch', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: buildTheme(Brightness.light),
+        home: const Scaffold(
+          body: StreakCelebration(
+            streak: 7,
+            highlight: 'Eine ganze Woche am Stück!',
+            footer: 'Heute gelernt: 5:00 von 5:00 Minuten',
+          ),
         ),
       ),
-    ));
+    );
     StreakFlame flame() => tester.widget(find.byType(StreakFlame));
     double opacityOf(String text) => tester
         .widget<Opacity>(
-            find.ancestor(of: find.text(text), matching: find.byType(Opacity)))
+          find.ancestor(of: find.text(text), matching: find.byType(Opacity)),
+        )
         .opacity;
 
     expect(flame().active, isFalse);
@@ -177,14 +186,13 @@ void main() {
 
   group('Startanimation', () {
     Widget app({bool reduceMotion = false}) => MaterialApp(
-          theme: buildTheme(Brightness.light),
-          builder: (context, child) => MediaQuery(
-            data: MediaQuery.of(context)
-                .copyWith(disableAnimations: reduceMotion),
-            child: StartupAnimation(child: child!),
-          ),
-          home: const Scaffold(body: Text('Inhalt')),
-        );
+      theme: buildTheme(Brightness.light),
+      builder: (context, child) => MediaQuery(
+        data: MediaQuery.of(context).copyWith(disableAnimations: reduceMotion),
+        child: StartupAnimation(child: child!),
+      ),
+      home: const Scaffold(body: Text('Inhalt')),
+    );
 
     testWidgets('läuft einmal und gibt dann die App frei', (tester) async {
       await tester.pumpWidget(app());
@@ -223,16 +231,22 @@ void main() {
   testWidgets('Fehlerliste ist vom Start aus erreichbar', (tester) async {
     container
         .read(appStoreProvider.notifier)
-        .recordAnswer(content.question('ws-bbig-001')!,
-            correct: false, seconds: 5);
+        .recordAnswer(
+          content.question('ws-bbig-001')!,
+          correct: false,
+          seconds: 5,
+        );
     await pumpApp(tester);
-    await tester.scrollUntilVisible(find.text('Fehlerliste'), 300,
-        scrollable: find
-            .descendant(
-              of: find.byType(HomeScreen),
-              matching: find.byType(Scrollable),
-            )
-            .first);
+    await tester.scrollUntilVisible(
+      find.text('Fehlerliste'),
+      300,
+      scrollable: find
+          .descendant(
+            of: find.byType(HomeScreen),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
     expect(find.text('1 Frage zuletzt falsch beantwortet'), findsOneWidget);
     await tester.tap(find.text('Fehlerliste'));
     await tester.pumpAndSettle();
@@ -240,8 +254,9 @@ void main() {
     expect(find.text('1 Fehler wiederholen'), findsOneWidget);
   });
 
-  testWidgets('Lernsitzung: Antwort prüfen zeigt Auflösung und Erklärung',
-      (tester) async {
+  testWidgets('Lernsitzung: Antwort prüfen zeigt Auflösung und Erklärung', (
+    tester,
+  ) async {
     await pumpApp(tester);
     expect(find.text('Heute'), findsOneWidget);
     expect(find.text('10 Fragen lernen'), findsOneWidget);
@@ -263,8 +278,9 @@ void main() {
     expect(data.days[dayKey(now)]!.seconds, 12);
   });
 
-  testWidgets('Tabs lassen sich wischen und bleiben mit der Leiste synchron',
-      (tester) async {
+  testWidgets('Tabs lassen sich wischen und bleiben mit der Leiste synchron', (
+    tester,
+  ) async {
     await pumpApp(tester);
     int selected() =>
         tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex;
@@ -311,8 +327,9 @@ void main() {
     expect(find.text('Nichts gefunden'), findsOneWidget);
   });
 
-  testWidgets('Testprüfung zeigt erst nach der Abgabe die Note',
-      (tester) async {
+  testWidgets('Testprüfung zeigt erst nach der Abgabe die Note', (
+    tester,
+  ) async {
     await pumpApp(tester);
     GoRouter.of(tester.element(find.text('Heute'))).push('/exam');
     await tester.pumpAndSettle();
@@ -374,7 +391,10 @@ void main() {
 
     test('eine Reihenfolge-Frage startet nie schon gelöst', () {
       for (var seed = 0; seed < 200; seed++) {
-        expect(order.isCorrect(shuffledOrder(order, math.Random(seed))), isFalse);
+        expect(
+          order.isCorrect(shuffledOrder(order, math.Random(seed))),
+          isFalse,
+        );
       }
     });
 
@@ -385,22 +405,24 @@ void main() {
       Future<void> Function() act,
     ) async {
       var answer = q.initialAnswer(shown);
-      await tester.pumpWidget(MaterialApp(
-        theme: buildTheme(Brightness.light),
-        home: Scaffold(
-          body: SingleChildScrollView(
-            child: StatefulBuilder(
-              builder: (context, setState) => AnswerInput(
-                question: q,
-                order: shown,
-                answer: answer,
-                resolved: false,
-                onChanged: (value) => setState(() => answer = value),
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: buildTheme(Brightness.light),
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: StatefulBuilder(
+                builder: (context, setState) => AnswerInput(
+                  question: q,
+                  order: shown,
+                  answer: answer,
+                  resolved: false,
+                  onChanged: (value) => setState(() => answer = value),
+                ),
               ),
             ),
           ),
         ),
-      ));
+      );
       await act();
       return answer;
     }
@@ -414,30 +436,48 @@ void main() {
     });
 
     testWidgets('Reihenfolge durch Ziehen ändern', (tester) async {
-      final answer =
-          await pumpInput(tester, order, const [1, 0, 2, 3, 4], () async {
-        // Den ersten Eintrag am Griff unter den zweiten ziehen.
-        final handles = find.byIcon(Icons.drag_indicator_rounded);
-        final distance =
-            tester.getCenter(handles.at(1)).dy - tester.getCenter(handles.at(0)).dy;
-        await tester.timedDrag(handles.first, Offset(0, distance + 10),
-            const Duration(milliseconds: 600));
-        await tester.pumpAndSettle();
-      });
+      final answer = await pumpInput(
+        tester,
+        order,
+        const [1, 0, 2, 3, 4],
+        () async {
+          // Den ersten Eintrag am Griff unter den zweiten ziehen.
+          final handles = find.byIcon(Icons.drag_indicator_rounded);
+          final distance =
+              tester.getCenter(handles.at(1)).dy -
+              tester.getCenter(handles.at(0)).dy;
+          await tester.timedDrag(
+            handles.first,
+            Offset(0, distance + 10),
+            const Duration(milliseconds: 600),
+          );
+          await tester.pumpAndSettle();
+        },
+      );
       expect(answer, [0, 1, 2, 3, 4]);
     });
 
     testWidgets('Zuordnung über die Auswahl treffen', (tester) async {
-      final answer =
-          await pumpInput(tester, match, const [0, 1, 2, 3, 4], () async {
-        for (final port in ['Port 80', 'Port 443', 'Port 22', 'Port 25', 'Port 53']) {
-          await tester.ensureVisible(find.text('Auswählen').first);
-          await tester.tap(find.text('Auswählen').first);
-          await tester.pumpAndSettle();
-          await tester.tap(find.text(port).last);
-          await tester.pumpAndSettle();
-        }
-      });
+      final answer = await pumpInput(
+        tester,
+        match,
+        const [0, 1, 2, 3, 4],
+        () async {
+          for (final port in [
+            'Port 80',
+            'Port 443',
+            'Port 22',
+            'Port 25',
+            'Port 53',
+          ]) {
+            await tester.ensureVisible(find.text('Auswählen').first);
+            await tester.tap(find.text('Auswählen').first);
+            await tester.pumpAndSettle();
+            await tester.tap(find.text(port).last);
+            await tester.pumpAndSettle();
+          }
+        },
+      );
       expect(match.isCorrect(answer), isTrue);
     });
   });
