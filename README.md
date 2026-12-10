@@ -80,3 +80,14 @@ Die Fragen stehen in `assets/questions/<fach>.json`, gegliedert nach Fach → Ka
 ## Lizenzen
 
 Quellen und Lizenzen der Schriften und Bilder stehen in [ASSETS.md](ASSETS.md).
+
+## Branches & CI
+
+- `dev` – laufende Entwicklung. Jeder Push wird geprüft (Format, Analyse, Tests) und baut Android- und Web-Artefakte.
+- `main` – stabiler Release-Branch. Zusätzlich iOS-Build (unsigniert) und ein GitHub-Release `v<Version>` mit APK, AAB, Web- und iOS-Paket.
+
+Neues Release: `version` in `pubspec.yaml` auf `dev` erhöhen, dann `dev` nach `main` mergen.
+
+Die Artefakte eines Laufs liegen unter *Actions → Lauf → Artifacts*. Workflow: [.github/workflows/ci.yml](.github/workflows/ci.yml).
+
+Für eine feste Android-Signatur die Repository-Secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` und `ANDROID_KEY_PASSWORD` setzen; ohne sie wird mit dem Debug-Schlüssel signiert.
