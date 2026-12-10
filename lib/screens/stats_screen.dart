@@ -8,6 +8,7 @@ import '../models/app_data.dart';
 import '../state/app_store.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common.dart';
+import '../l10n/l10n.dart';
 
 class StatsScreen extends ConsumerWidget {
   const StatsScreen({super.key});
@@ -43,7 +44,10 @@ class StatsScreen extends ConsumerWidget {
             32,
           ),
           children: [
-            Text('Statistik', style: theme.textTheme.headlineMedium),
+            Text(
+              context.l10n.statsTitle,
+              style: theme.textTheme.headlineMedium,
+            ),
             const SizedBox(height: 16),
             _TileGrid(
               tiles: [
@@ -51,45 +55,47 @@ class StatsScreen extends ConsumerWidget {
                   icon: Icons.schedule_rounded,
                   color: theme.colorScheme.primary,
                   value: formatDuration(total.seconds),
-                  label: 'Lernzeit gesamt',
+                  label: context.l10n.totalStudyTime,
                 ),
                 _Tile(
                   icon: Icons.local_fire_department_rounded,
                   color: AppColors.flame,
-                  value: '$streak ${streak == 1 ? 'Tag' : 'Tage'}',
-                  label: 'Aktuelle Streak',
+                  value: context.l10n.daysCount(n: streak),
+                  label: context.l10n.currentStreakLabel,
                 ),
                 _Tile(
                   icon: Icons.emoji_events_rounded,
                   color: AppColors.learning,
-                  value: '$longest ${longest == 1 ? 'Tag' : 'Tage'}',
-                  label: 'Längste Streak',
+                  value: context.l10n.daysCount(n: longest),
+                  label: context.l10n.longestStreakLabel,
                 ),
                 _Tile(
                   icon: Icons.quiz_rounded,
                   color: AppColors.subject(context, 'algorithmen'),
                   value: '${total.answered}',
-                  label: 'Antworten',
+                  label: context.l10n.answers,
                 ),
                 _Tile(
                   icon: Icons.track_changes_rounded,
                   color: AppColors.successOf(context),
-                  value: accuracy == null ? '–' : '$accuracy %',
-                  label: 'Trefferquote',
+                  value: accuracy == null
+                      ? '–'
+                      : context.l10n.percent(value: accuracy),
+                  label: context.l10n.accuracy,
                 ),
                 _Tile(
                   icon: Icons.calendar_month_rounded,
                   color: AppColors.subject(context, 'wiso'),
                   value: '$activeDays',
-                  label: activeDays == 1 ? 'Lerntag' : 'Lerntage',
+                  label: context.l10n.studyDays(n: activeDays),
                 ),
               ],
             ),
-            const SectionTitle('Letzte 7 Tage'),
+            SectionTitle(context.l10n.last7Days),
             AppCard(
               child: _WeekChart(days: data.days, now: now),
             ),
-            const SectionTitle('Lernzeit nach Kategorie'),
+            SectionTitle(context.l10n.timeByCategory),
             for (final subject in content.subjects)
               Padding(
                 padding: const EdgeInsets.only(bottom: 12),
@@ -213,7 +219,6 @@ class _WeekChart extends StatelessWidget {
   final Map<String, DayActivity> days;
   final DateTime now;
 
-  static const _weekdays = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
   static const _chartHeight = 132.0;
   static const _labelHeight = 20.0;
 
@@ -259,14 +264,14 @@ class _WeekChart extends StatelessWidget {
                   ),
                   const SizedBox(height: 2),
                   Text(
-                    'in den letzten 7 Tagen',
+                    context.l10n.inLast7Days,
                     style: theme.textTheme.bodySmall,
                   ),
                 ],
               ),
             ),
             Pill(
-              label: '$reached von 7 Tagen',
+              label: context.l10n.reachedOf7(n: reached),
               color: reached > 0 ? AppColors.flame : muted,
               icon: Icons.local_fire_department_rounded,
             ),
@@ -305,7 +310,7 @@ class _WeekChart extends StatelessWidget {
                       Expanded(
                         child: Semantics(
                           label:
-                              '${_weekdays[week[i].weekday - 1]}: ${formatDuration(seconds[i])}',
+                              '${weekdayShort(context, week[i])}: ${formatDuration(seconds[i])}',
                           child: _Bar(
                             share: seconds[i] / top,
                             label: _minutes(seconds[i]),
@@ -341,7 +346,7 @@ class _WeekChart extends StatelessWidget {
                         borderRadius: BorderRadius.circular(20),
                       ),
                       child: Text(
-                        _weekdays[week[i].weekday - 1],
+                        weekdayShort(context, week[i]),
                         style: theme.textTheme.labelSmall!.copyWith(
                           color: i == 6 ? theme.colorScheme.primary : muted,
                           fontWeight: i == 6
@@ -360,12 +365,18 @@ class _WeekChart extends StatelessWidget {
           spacing: 16,
           runSpacing: 6,
           children: [
-            _LegendDot(color: AppColors.flame, label: 'Tagesziel erreicht'),
+            _LegendDot(
+              color: AppColors.flame,
+              label: context.l10n.dailyGoalReached,
+            ),
             _LegendDot(
               color: AppColors.flame.withValues(alpha: 0.35),
-              label: 'Unter 5 Minuten',
+              label: context.l10n.under5Minutes,
             ),
-            Text('Zahlen: Minuten pro Tag', style: theme.textTheme.labelSmall),
+            Text(
+              context.l10n.numbersMinutesPerDay,
+              style: theme.textTheme.labelSmall,
+            ),
           ],
         ),
       ],
@@ -495,8 +506,10 @@ class _CategoryRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final accuracy = activity.answered == 0
-        ? 'noch nicht gelernt'
-        : '${(activity.correct * 100 / activity.answered).round()} % richtig';
+        ? context.l10n.notStudiedYet
+        : context.l10n.percentCorrect(
+            value: (activity.correct * 100 / activity.answered).round(),
+          );
     return Padding(
       padding: const EdgeInsets.only(top: 12),
       child: Column(

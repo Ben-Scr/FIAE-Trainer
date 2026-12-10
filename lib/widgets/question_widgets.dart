@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../models/content.dart';
 import '../theme/app_theme.dart';
 import 'common.dart';
+import '../l10n/l10n.dart';
 
 enum OptionState {
   /// Noch nicht gewählt.
@@ -162,7 +163,7 @@ class AnswerOption extends StatelessWidget {
         child: Pressable(
           onTap: onTap,
           scale: 0.98,
-          semanticLabel: 'Antwort $letter',
+          semanticLabel: context.l10n.answerSemantic(letter: letter),
           child: shaken,
         ),
       ),
@@ -209,7 +210,10 @@ class QuestionText extends StatelessWidget {
             ),
           ),
         ],
-        if (_instruction(question.type) case (final icon, final label)) ...[
+        if (_instruction(question.type, context.l10n) case (
+          final icon,
+          final label,
+        )) ...[
           const SizedBox(height: 12),
           Row(
             children: [
@@ -233,22 +237,14 @@ class QuestionText extends StatelessWidget {
 
 /// Kurze Arbeitsanweisung unter dem Fragetext, wo sie nicht selbsterklärend
 /// ist.
-(IconData, String)? _instruction(QuestionType type) => switch (type) {
-  QuestionType.single => null,
-  QuestionType.multiple => (
-    Icons.checklist_rounded,
-    'Mehrere Antworten sind richtig',
-  ),
-  QuestionType.number => (Icons.pin_outlined, 'Gib das Ergebnis als Zahl ein'),
-  QuestionType.order => (
-    Icons.swap_vert_rounded,
-    'Ziehe die Einträge in die richtige Reihenfolge',
-  ),
-  QuestionType.match => (
-    Icons.compare_arrows_rounded,
-    'Ordne jedem Eintrag das Passende zu',
-  ),
-};
+(IconData, String)? _instruction(QuestionType type, AppLocalizations l) =>
+    switch (type) {
+      QuestionType.single => null,
+      QuestionType.multiple => (Icons.checklist_rounded, l.instructionMultiple),
+      QuestionType.number => (Icons.pin_outlined, l.instructionNumber),
+      QuestionType.order => (Icons.swap_vert_rounded, l.instructionOrder),
+      QuestionType.match => (Icons.compare_arrows_rounded, l.instructionMatch),
+    };
 
 /// Auflösung nach einer Antwort: Ergebnis, gezielter Hinweis zur gewählten
 /// falschen Antwort, Erklärung und Quelle.
@@ -277,7 +273,10 @@ class ExplanationPanel extends StatelessWidget {
         !correct &&
             (question.type == QuestionType.number ||
                 question.type == QuestionType.order)
-        ? question.describe(question.solutionAnswer)
+        ? question.describe(
+            question.solutionAnswer,
+            unassigned: context.l10n.nothingAssigned,
+          )
         : const <String>[];
     final color = correct
         ? AppColors.successOf(context)
@@ -311,10 +310,10 @@ class ExplanationPanel extends StatelessWidget {
                 const SizedBox(width: 8),
                 Text(
                   correct
-                      ? 'Richtig'
+                      ? context.l10n.feedbackCorrect
                       : !question.isComplete(answer)
-                      ? 'Nicht beantwortet'
-                      : 'Leider falsch',
+                      ? context.l10n.feedbackUnanswered
+                      : context.l10n.feedbackWrong,
                   style: theme.textTheme.titleLarge!.copyWith(color: color),
                 ),
               ],
@@ -325,7 +324,7 @@ class ExplanationPanel extends StatelessWidget {
             // Die Antworten werden gemischt angezeigt, deshalb wird die
             // gewählte Antwort zitiert und nicht über ihren Buchstaben benannt.
             Text(
-              'Deine Antwort „${question.options[i]}“',
+              context.l10n.yourAnswerQuoted(answer: question.options[i]),
               style: theme.textTheme.labelMedium!.copyWith(color: color),
             ),
             const SizedBox(height: 4),
@@ -334,7 +333,7 @@ class ExplanationPanel extends StatelessWidget {
           ],
           if (solution.isNotEmpty) ...[
             Text(
-              'Richtig ist',
+              context.l10n.correctIs,
               style: theme.textTheme.labelMedium!.copyWith(
                 color: AppColors.successOf(context),
               ),
@@ -350,7 +349,7 @@ class ExplanationPanel extends StatelessWidget {
             const SizedBox(height: 14),
           ],
           Text(
-            'WARUM IST DAS SO?',
+            context.l10n.whyIsThat,
             style: theme.textTheme.labelSmall!.copyWith(letterSpacing: 0.8),
           ),
           const SizedBox(height: 4),
@@ -537,7 +536,7 @@ class _NumberInputState extends State<_NumberInput> {
                 cursorColor: theme.colorScheme.primary,
                 decoration: InputDecoration(
                   border: InputBorder.none,
-                  hintText: 'Zahl',
+                  hintText: context.l10n.numberHint,
                   hintStyle: theme.textTheme.headlineSmall!.copyWith(
                     color: theme.colorScheme.onSurfaceVariant.withValues(
                       alpha: 0.5,
@@ -747,7 +746,9 @@ class _MatchInput extends StatelessWidget {
                 Pressable(
                   onTap: resolved ? null : () => _pick(context, left),
                   scale: 0.98,
-                  semanticLabel: 'Zuordnung für ${question.lefts[left]}',
+                  semanticLabel: context.l10n.matchSemantic(
+                    item: question.lefts[left],
+                  ),
                   child: Container(
                     width: double.infinity,
                     padding: const EdgeInsets.fromLTRB(14, 13, 10, 13),
@@ -762,7 +763,7 @@ class _MatchInput extends StatelessWidget {
                           child: Text(
                             answer[left] >= 0
                                 ? question.options[answer[left]]
-                                : 'Auswählen',
+                                : context.l10n.select,
                             style: theme.textTheme.bodyLarge!.copyWith(
                               fontWeight: FontWeight.w500,
                               height: 1.35,
@@ -790,7 +791,7 @@ class _MatchInput extends StatelessWidget {
                   Padding(
                     padding: const EdgeInsets.only(top: 6, left: 2),
                     child: Text(
-                      'Richtig: ${question.options[left]}',
+                      context.l10n.correctValue(value: question.options[left]),
                       style: theme.textTheme.labelMedium!.copyWith(
                         color: AppColors.successOf(context),
                       ),
@@ -830,7 +831,7 @@ class _MatchSheet extends StatelessWidget {
           shrinkWrap: true,
           padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
           children: [
-            Text('Was passt zu', style: theme.textTheme.bodySmall),
+            Text(context.l10n.whatMatches, style: theme.textTheme.bodySmall),
             const SizedBox(height: 2),
             Text(title, style: theme.textTheme.titleLarge),
             const SizedBox(height: 14),
@@ -861,7 +862,7 @@ class _MatchSheet extends StatelessWidget {
                           Padding(
                             padding: const EdgeInsets.only(top: 3),
                             child: Text(
-                              'bereits zugeordnet',
+                              context.l10n.alreadyAssigned,
                               style: theme.textTheme.labelSmall,
                             ),
                           ),

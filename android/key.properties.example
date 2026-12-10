@@ -1,0 +1,5 @@
+# Nach android/key.properties kopieren und ausfüllen. Die Kopie gehört nicht ins Git.
+storeFile=/absoluter/pfad/zu/fiae-trainer-release.jks
+storePassword=
+keyAlias=fiae-trainer
+keyPassword=

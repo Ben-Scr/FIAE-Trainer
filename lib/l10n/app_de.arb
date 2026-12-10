@@ -1,0 +1,775 @@
+{
+  "@@locale": "de",
+  "back": "Zurück",
+  "cancel": "Abbrechen",
+  "close": "Schließen",
+  "done": "Fertig",
+  "next": "Weiter",
+  "undo": "Rückgängig",
+  "delete": "Löschen",
+  "percent": "{value} %",
+  "@percent": {
+    "placeholders": {
+      "value": {
+        "type": "Object"
+      }
+    }
+  },
+  "clockTime": "{time} Uhr",
+  "@clockTime": {
+    "placeholders": {
+      "time": {
+        "type": "Object"
+      }
+    }
+  },
+  "daysCount": "{n, plural, =1{1 Tag} other{{n} Tage}}",
+  "@daysCount": {
+    "placeholders": {
+      "n": {
+        "type": "num"
+      }
+    }
+  },
+  "progressSecure": "{n} sicher",
+  "@progressSecure": {
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "progressLearning": "{n} in Arbeit",
+  "@progressLearning": {
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "progressFresh": "{n} neu",
+  "@progressFresh": {
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "progressSummary": "{secure} sicher · {learning} in Arbeit · {fresh} neu",
+  "@progressSummary": {
+    "placeholders": {
+      "secure": {
+        "type": "Object"
+      },
+      "learning": {
+        "type": "Object"
+      },
+      "fresh": {
+        "type": "Object"
+      }
+    }
+  },
+  "progressSummarySemantic": "{secure} sicher, {learning} in Arbeit, {fresh} neu",
+  "@progressSummarySemantic": {
+    "placeholders": {
+      "secure": {
+        "type": "Object"
+      },
+      "learning": {
+        "type": "Object"
+      },
+      "fresh": {
+        "type": "Object"
+      }
+    }
+  },
+  "masteryFresh": "neu",
+  "masteryLearning": "in Arbeit",
+  "masterySecure": "sicher",
+  "tabHome": "Start",
+  "tabTopics": "Themen",
+  "tabStats": "Statistik",
+  "tabSettings": "Einstellungen",
+  "searchHint": "Thema oder Frage suchen",
+  "searchClear": "Suche leeren",
+  "today": "Heute",
+  "subjects": "Fächer",
+  "percentOverall": "{value} % gesamt",
+  "@percentOverall": {
+    "placeholders": {
+      "value": {
+        "type": "Object"
+      }
+    }
+  },
+  "practice": "Üben",
+  "mistakesTitle": "Fehlerliste",
+  "homeMistakesDetail": "{n, plural, =0{Keine offenen Fehler} =1{1 Frage zuletzt falsch beantwortet} other{{n} Fragen zuletzt falsch beantwortet}}",
+  "@homeMistakesDetail": {
+    "placeholders": {
+      "n": {
+        "type": "num"
+      }
+    }
+  },
+  "mockExam": "Testprüfung",
+  "homeExamDetail": "Auflösung und Note erst nach der Abgabe",
+  "examHistory": "Prüfungsverlauf",
+  "homeHistoryDetail": "{n, plural, =0{Noch keine Testprüfung abgegeben} =1{1 Testprüfung, zuletzt {percent} %} other{{n} Testprüfungen, zuletzt {percent} %}}",
+  "@homeHistoryDetail": {
+    "placeholders": {
+      "n": {
+        "type": "num"
+      },
+      "percent": {
+        "type": "Object"
+      }
+    }
+  },
+  "streakChipSemantic": "Streak: {n, plural, =1{1 Tag} other{{n} Tage}}. Details anzeigen",
+  "@streakChipSemantic": {
+    "placeholders": {
+      "n": {
+        "type": "num"
+      }
+    }
+  },
+  "streakStatusReached": "Heute zählt bereits. Morgen geht es weiter.",
+  "streakStatusAtRisk": "Noch {time} Minuten lernen, sonst endet die Streak heute.",
+  "@streakStatusAtRisk": {
+    "placeholders": {
+      "time": {
+        "type": "Object"
+      }
+    }
+  },
+  "streakStatusStart": "Lerne heute 5 Minuten, um eine Streak zu starten.",
+  "streakInARow": "in Folge gelernt",
+  "studiedToday": "Heute gelernt",
+  "longestStreakLabel": "Längste Streak",
+  "streakRule": "Ein Tag zählt, sobald du mindestens 5 Minuten gelernt hast.",
+  "dayGoalReached": "Ziel erreicht",
+  "dayStarted": "angefangen",
+  "dayNotStudied": "nicht gelernt",
+  "dailyGoalReached": "Tagesziel erreicht",
+  "streakStartsToday": "Deine Streak startet heute. Morgen geht es weiter.",
+  "streakStandsAt": "Deine Streak steht bei {n} Tagen.",
+  "@streakStandsAt": {
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "minutesLeft": "Noch {time} Minuten",
+  "@minutesLeft": {
+    "placeholders": {
+      "time": {
+        "type": "Object"
+      }
+    }
+  },
+  "thenDayCounts": "Dann zählt der Tag für deine Streak.",
+  "studyQuestions": "{n, plural, =1{1 Frage lernen} other{{n} Fragen lernen}}",
+  "@studyQuestions": {
+    "placeholders": {
+      "n": {
+        "type": "num"
+      }
+    }
+  },
+  "allReviewedPracticeTopic": "Alles wiederholt. Thema üben",
+  "subjectPercentSemantic": "{name}, {percent} Prozent",
+  "@subjectPercentSemantic": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      },
+      "percent": {
+        "type": "Object"
+      }
+    }
+  },
+  "examPast": "Dein Prüfungstermin liegt in der Vergangenheit.",
+  "examToday": "Heute ist Prüfung. Viel Erfolg!",
+  "examTomorrow": "Morgen ist Prüfung.",
+  "examInDays": "Noch {days} Tage bis zur Prüfung",
+  "@examInDays": {
+    "placeholders": {
+      "days": {
+        "type": "Object"
+      }
+    }
+  },
+  "dailyGoalDone": "Tagesziel geschafft!",
+  "streakLabel": "Streak: {n, plural, =1{1 Tag} other{{n} Tage}}",
+  "@streakLabel": {
+    "placeholders": {
+      "n": {
+        "type": "num"
+      }
+    }
+  },
+  "daysInARow": "{n, plural, =1{Tag in Folge} other{Tage in Folge}}",
+  "@daysInARow": {
+    "placeholders": {
+      "n": {
+        "type": "num"
+      }
+    }
+  },
+  "streakMilestone3": "Drei Tage am Stück. Die Flamme wächst.",
+  "streakMilestone7": "Eine ganze Woche am Stück!",
+  "streakMilestone14": "Zwei Wochen am Stück!",
+  "streakMilestone30": "Ein ganzer Monat am Stück!",
+  "streakMilestoneDays": "{n} Tage am Stück!",
+  "@streakMilestoneDays": {
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "streakMilestone365": "Ein ganzes Jahr am Stück!",
+  "streakRecord": "Neuer Rekord: deine längste Streak bisher!",
+  "backupCopied": "Sicherung kopiert. Füge sie in eine Notiz oder Mail ein.",
+  "clipboardEmpty": "Die Zwischenablage enthält keinen Text.",
+  "backupRestoreTitle": "Sicherung einspielen?",
+  "backupRestoreBody": "Die Sicherung enthält {cards} gelernte Fragen, {exams} Testprüfungen und {days} Lerntage.\n\nDeine jetzigen Daten auf diesem Gerät werden damit ersetzt. Das lässt sich nicht rückgängig machen.",
+  "@backupRestoreBody": {
+    "placeholders": {
+      "cards": {
+        "type": "Object"
+      },
+      "exams": {
+        "type": "Object"
+      },
+      "days": {
+        "type": "Object"
+      }
+    }
+  },
+  "backupRestoreBodyDated": "Die Sicherung vom {date} enthält {cards} gelernte Fragen, {exams} Testprüfungen und {days} Lerntage.\n\nDeine jetzigen Daten auf diesem Gerät werden damit ersetzt. Das lässt sich nicht rückgängig machen.",
+  "@backupRestoreBodyDated": {
+    "placeholders": {
+      "date": {
+        "type": "Object"
+      },
+      "cards": {
+        "type": "Object"
+      },
+      "exams": {
+        "type": "Object"
+      },
+      "days": {
+        "type": "Object"
+      }
+    }
+  },
+  "replace": "Ersetzen",
+  "backupRestored": "Sicherung eingespielt",
+  "backupTitle": "Datensicherung",
+  "backupIntro": "Dein Fortschritt liegt nur auf diesem Gerät. Mit einer Sicherung nimmst du ihn auf ein anderes Gerät oder in den Browser mit.",
+  "exportTitle": "Exportieren",
+  "importTitle": "Importieren",
+  "backupSummary": "{cards} gelernte Fragen · {exams} Testprüfungen · {days} Lerntage",
+  "@backupSummary": {
+    "placeholders": {
+      "cards": {
+        "type": "Object"
+      },
+      "exams": {
+        "type": "Object"
+      },
+      "days": {
+        "type": "Object"
+      }
+    }
+  },
+  "backupExportHint": "Die Sicherung ist ein Text. Er wird in die Zwischenablage kopiert; füge ihn in eine Notiz, Datei oder Mail an dich selbst ein.",
+  "backupCopy": "Sicherung kopieren",
+  "backupPasteHint": "Text der Sicherung hier einfügen",
+  "paste": "Einfügen",
+  "backupRestore": "Sicherung einspielen",
+  "backupErrorEmpty": "Das Feld ist leer.",
+  "backupErrorIncomplete": "Der Text ist keine vollständige Sicherung. Wurde er ganz kopiert?",
+  "backupErrorForeign": "Der Text stammt nicht aus einer Sicherung von FIAE Trainer.",
+  "backupErrorNewer": "Die Sicherung stammt aus einer neueren Version der App.",
+  "backupErrorNoData": "Die Sicherung enthält keine Daten.",
+  "backupErrorCorrupt": "Die Daten der Sicherung sind beschädigt.",
+  "noOpenMistakes": "Keine offenen Fehler",
+  "mistakesEmptyBody": "Falsch beantwortete Fragen landen hier, bis du sie zweimal richtig beantwortet hast. Du kannst Fragen auch in der Themenübersicht über das Lesezeichen aufnehmen.",
+  "openQuestions": "{n, plural, =1{1 offene Frage} other{{n} offene Fragen}}",
+  "@openQuestions": {
+    "placeholders": {
+      "n": {
+        "type": "num"
+      }
+    }
+  },
+  "mistakesHint": "Eine Frage verschwindet, sobald du sie zweimal richtig beantwortet hast. Tippe eine Frage an, um sie von Hand zu entfernen.",
+  "mistakeRemoved": "Aus der Fehlerliste entfernt",
+  "mistakeAdded": "Zur Fehlerliste hinzugefügt",
+  "removeFromMistakes": "Aus der Fehlerliste entfernen",
+  "addToMistakes": "Zur Fehlerliste hinzufügen",
+  "reviewMistakes": "{n, plural, =1{1 Fehler wiederholen} other{{n} Fehler wiederholen}}",
+  "@reviewMistakes": {
+    "placeholders": {
+      "n": {
+        "type": "num"
+      }
+    }
+  },
+  "answerSemantic": "Antwort {letter}",
+  "@answerSemantic": {
+    "placeholders": {
+      "letter": {
+        "type": "Object"
+      }
+    }
+  },
+  "instructionMultiple": "Mehrere Antworten sind richtig",
+  "instructionNumber": "Gib das Ergebnis als Zahl ein",
+  "instructionOrder": "Ziehe die Einträge in die richtige Reihenfolge",
+  "instructionMatch": "Ordne jedem Eintrag das Passende zu",
+  "feedbackCorrect": "Richtig",
+  "feedbackUnanswered": "Nicht beantwortet",
+  "feedbackWrong": "Leider falsch",
+  "yourAnswerQuoted": "Deine Antwort „{answer}“",
+  "@yourAnswerQuoted": {
+    "placeholders": {
+      "answer": {
+        "type": "Object"
+      }
+    }
+  },
+  "correctIs": "Richtig ist",
+  "whyIsThat": "WARUM IST DAS SO?",
+  "numberHint": "Zahl",
+  "matchSemantic": "Zuordnung für {item}",
+  "@matchSemantic": {
+    "placeholders": {
+      "item": {
+        "type": "Object"
+      }
+    }
+  },
+  "select": "Auswählen",
+  "correctValue": "Richtig: {value}",
+  "@correctValue": {
+    "placeholders": {
+      "value": {
+        "type": "Object"
+      }
+    }
+  },
+  "whatMatches": "Was passt zu",
+  "alreadyAssigned": "bereits zugeordnet",
+  "nothingAssigned": "nichts zugeordnet",
+  "examDate": "Prüfungstermin",
+  "notificationsBlockedLater": "Benachrichtigungen sind gesperrt. Du kannst sie später in den Systemeinstellungen erlauben.",
+  "reminderTime": "Uhrzeit der Erinnerung",
+  "welcome": "Willkommen",
+  "welcomeIntro": "FIAE Trainer fragt dich jeden Tag ein paar Minuten ab und wiederholt, was noch nicht sitzt. Zwei Angaben helfen dabei. Beide sind freiwillig.",
+  "setDate": "Termin festlegen",
+  "welcomeExamSubtitle": "Wiederholungen werden bis dahin eingeplant",
+  "reminder": "Erinnerung",
+  "remindDaily": "Täglich erinnern",
+  "welcomeReminderSubtitle": "Nur solange das Tagesziel offen ist",
+  "notAvailableOnDevice": "Auf diesem Gerät nicht verfügbar",
+  "time": "Uhrzeit",
+  "getStarted": "Loslegen",
+  "skip": "Überspringen",
+  "notificationsBlockedSettings": "Benachrichtigungen sind für FIAE Trainer gesperrt. Erlaube sie in den Systemeinstellungen.",
+  "resetTitle": "Fortschritt zurücksetzen?",
+  "resetBody": "Lernstände, Streak, Statistik und Testergebnisse werden gelöscht. Das lässt sich nicht rückgängig machen.",
+  "reset": "Zurücksetzen",
+  "resetDone": "Fortschritt zurückgesetzt",
+  "groupLearning": "Lernen",
+  "notSet": "Nicht festgelegt",
+  "removeExamDate": "Prüfungstermin entfernen",
+  "newPerDay": "Neue Fragen pro Tag",
+  "newPerDaySubtitle": "Im Modus „Heute fällig“",
+  "studyReminder": "Lern-Erinnerung",
+  "reminderSubtitle": "Täglich, solange das Tagesziel offen ist",
+  "sounds": "Töne",
+  "soundsSubtitle": "Beim Antworten und am Ende einer Runde",
+  "appearance": "Darstellung",
+  "data": "Daten",
+  "backupSubtitle": "Fortschritt exportieren oder importieren",
+  "resetProgress": "Fortschritt zurücksetzen",
+  "resetSubtitle": "Löscht Lernstände, Statistik und Testergebnisse",
+  "less": "Weniger",
+  "more": "Mehr",
+  "themeSystem": "System",
+  "themeLight": "Hell",
+  "themeDark": "Dunkel",
+  "themeSemantic": "Design {label}",
+  "@themeSemantic": {
+    "placeholders": {
+      "label": {
+        "type": "Object"
+      }
+    }
+  },
+  "language": "Sprache",
+  "languageSystem": "System",
+  "categoryIn": "Kategorie in {subject}",
+  "@categoryIn": {
+    "placeholders": {
+      "subject": {
+        "type": "Object"
+      }
+    }
+  },
+  "nothingFound": "Nichts gefunden",
+  "nothingFoundHint": "Versuch es mit einem anderen Begriff, zum Beispiel „SQL“ oder „Kündigung“.",
+  "questions": "Fragen",
+  "shareOfFinalGrade": "{weight} % der Abschlussnote",
+  "@shareOfFinalGrade": {
+    "placeholders": {
+      "weight": {
+        "type": "Object"
+      }
+    }
+  },
+  "examMinutes": "{minutes} Minuten Prüfung",
+  "@examMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "Object"
+      }
+    }
+  },
+  "learningProgress": "Lernfortschritt",
+  "practiceSubject": "Fach üben",
+  "categories": "Kategorien",
+  "questionsAndPercent": "{n} Fragen · {percent} %",
+  "@questionsAndPercent": {
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      },
+      "percent": {
+        "type": "Object"
+      }
+    }
+  },
+  "practiceItemSemantic": "{name} üben",
+  "@practiceItemSemantic": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "questionsAndSecure": "{n} Fragen · {secure} sicher",
+  "@questionsAndSecure": {
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      },
+      "secure": {
+        "type": "Object"
+      }
+    }
+  },
+  "startQuiz": "Quiz starten",
+  "typeSingle": "Auswahl",
+  "typeMultiple": "Mehrfachauswahl",
+  "typeNumber": "Zahl",
+  "typeOrder": "Reihenfolge",
+  "typeMatch": "Zuordnung",
+  "notesCollapse": "Lernzettel zuklappen",
+  "notesExpand": "Lernzettel öffnen",
+  "studyNotes": "Lernzettel",
+  "notesCount": "{n} Merksätze zum Nachlesen",
+  "@notesCount": {
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "dueToday": "Heute fällig",
+  "endSession": "Sitzung beenden",
+  "endSessionTitle": "Sitzung beenden?",
+  "endSessionBody": "Bereits beantwortete Fragen bleiben gespeichert. Offene Fragen dieser Runde entfallen.",
+  "endSessionConfirm": "Beenden",
+  "keepStudying": "Weiterlernen",
+  "previousQuestion": "Vorherige Frage",
+  "repetition": "Wiederholung",
+  "summary": "Auswertung",
+  "check": "Prüfen",
+  "comesBackSooner": "Kommt früher wieder",
+  "wasUnsure": "War unsicher",
+  "mistakesCleared": "Fehlerliste abgearbeitet",
+  "allReviewedToday": "Für heute ist alles wiederholt",
+  "noMistakesLeft": "Es sind keine Fehler mehr offen.",
+  "newQuestionsTomorrow": "Neue Fragen gibt es morgen wieder. Du kannst jederzeit ein Thema gezielt üben.",
+  "toTopics": "Zu den Themen",
+  "studiedTodayOf": "Heute gelernt: {time} von 5:00 Minuten",
+  "@studiedTodayOf": {
+    "placeholders": {
+      "time": {
+        "type": "Object"
+      }
+    }
+  },
+  "correctLower": "richtig",
+  "allCorrect": "Alles richtig",
+  "wellDone": "Gut gemacht",
+  "keepGoing": "Dranbleiben lohnt sich",
+  "sessionSummary": "{title} · {duration} gelernt",
+  "@sessionSummary": {
+    "placeholders": {
+      "title": {
+        "type": "Object"
+      },
+      "duration": {
+        "type": "Object"
+      }
+    }
+  },
+  "timeToGoal": "Noch {time} bis zum Tagesziel",
+  "@timeToGoal": {
+    "placeholders": {
+      "time": {
+        "type": "Object"
+      }
+    }
+  },
+  "forReview": "Zum Nachlesen",
+  "anotherRound": "Noch eine Runde",
+  "yourAnswer": "Deine Antwort",
+  "correctSolution": "Richtige Lösung",
+  "correctlyChosen": "Richtig gewählt",
+  "correctAnswer": "Richtige Antwort",
+  "statsTitle": "Statistik",
+  "totalStudyTime": "Lernzeit gesamt",
+  "currentStreakLabel": "Aktuelle Streak",
+  "answers": "Antworten",
+  "accuracy": "Trefferquote",
+  "studyDays": "{n, plural, =1{Lerntag} other{Lerntage}}",
+  "@studyDays": {
+    "placeholders": {
+      "n": {
+        "type": "num"
+      }
+    }
+  },
+  "last7Days": "Letzte 7 Tage",
+  "timeByCategory": "Lernzeit nach Kategorie",
+  "inLast7Days": "in den letzten 7 Tagen",
+  "reachedOf7": "{n} von 7 Tagen",
+  "@reachedOf7": {
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "under5Minutes": "Unter 5 Minuten",
+  "numbersMinutesPerDay": "Zahlen: Minuten pro Tag",
+  "notStudiedYet": "noch nicht gelernt",
+  "percentCorrect": "{value} % richtig",
+  "@percentCorrect": {
+    "placeholders": {
+      "value": {
+        "type": "Object"
+      }
+    }
+  },
+  "allSubjects": "Alle Fächer",
+  "subject": "Fach",
+  "examLength": "Umfang",
+  "nQuestions": "{n} Fragen",
+  "@nQuestions": {
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "examRuleQuestions": "{count} Fragen aus allen Kategorien",
+  "@examRuleQuestions": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "examRuleQuestionsLimited": "{count} Fragen aus allen Kategorien (mehr gibt es in diesem Fach noch nicht)",
+  "@examRuleQuestionsLimited": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "examRuleTime": "{count} Minuten Zeit",
+  "@examRuleTime": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "examRuleNoFeedback": "Keine Auflösung während der Prüfung",
+  "examRuleGrade": "Note nach dem IHK-Schlüssel, bestanden ab 50 %",
+  "startExam": "Prüfung starten",
+  "latestResults": "Letzte Ergebnisse",
+  "viewHistory": "Verlauf ansehen",
+  "correctOf": "{correct} von {total} richtig",
+  "@correctOf": {
+    "placeholders": {
+      "correct": {
+        "type": "Object"
+      },
+      "total": {
+        "type": "Object"
+      }
+    }
+  },
+  "submitExamTitle": "Prüfung abgeben?",
+  "submitAllAnswered": "Du hast alle Fragen beantwortet. Nach der Abgabe kannst du nichts mehr ändern.",
+  "submitOpen": "{n, plural, =1{Eine Frage ist noch offen und zählt als falsch.} other{{n} Fragen sind noch offen und zählen als falsch.}}",
+  "@submitOpen": {
+    "placeholders": {
+      "n": {
+        "type": "num"
+      }
+    }
+  },
+  "continueEditing": "Weiter bearbeiten",
+  "submit": "Abgeben",
+  "cancelExamTitle": "Prüfung abbrechen?",
+  "cancelExamBody": "Deine Antworten werden verworfen und es gibt kein Ergebnis.",
+  "cancelExam": "Abbrechen",
+  "cancelExamTooltip": "Prüfung abbrechen",
+  "overview": "Übersicht",
+  "examOverviewStatus": "{answered} von {total} beantwortet · {flagged} markiert",
+  "@examOverviewStatus": {
+    "placeholders": {
+      "answered": {
+        "type": "Object"
+      },
+      "total": {
+        "type": "Object"
+      },
+      "flagged": {
+        "type": "Object"
+      }
+    }
+  },
+  "noQuestionsForSelection": "Für diese Auswahl gibt es noch keine Fragen.",
+  "questionOf": "Frage {n} von {total}",
+  "@questionOf": {
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      },
+      "total": {
+        "type": "Object"
+      }
+    }
+  },
+  "overviewTooltip": "Übersicht aller Fragen",
+  "unflag": "Markierung entfernen",
+  "flagQuestion": "Frage markieren",
+  "flagged": "Markiert",
+  "flag": "Markieren",
+  "questionNumber": "Frage {n}",
+  "@questionNumber": {
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "answeredLower": "beantwortet",
+  "openLower": "offen",
+  "flaggedLower": "markiert",
+  "result": "Ergebnis",
+  "resultGone": "Dieses Ergebnis gibt es nicht mehr.",
+  "grade": "Note",
+  "passed": "Bestanden",
+  "notPassed": "Nicht bestanden",
+  "examResultDetail": "{correct} von {total} richtig · {time} von {limit} Minuten",
+  "@examResultDetail": {
+    "placeholders": {
+      "correct": {
+        "type": "Object"
+      },
+      "total": {
+        "type": "Object"
+      },
+      "time": {
+        "type": "Object"
+      },
+      "limit": {
+        "type": "Object"
+      }
+    }
+  },
+  "byCategory": "Nach Kategorie",
+  "allQuestions": "Alle Fragen",
+  "onlyWrong": "Nur falsche",
+  "noWrongAnswers": "Keine falschen Antworten. Stark!",
+  "gradeVeryGood": "sehr gut",
+  "gradeGood": "gut",
+  "gradeSatisfactory": "befriedigend",
+  "gradeSufficient": "ausreichend",
+  "gradePoor": "mangelhaft",
+  "gradeInsufficient": "ungenügend",
+  "noExamYet": "Noch keine Testprüfung",
+  "noExamYetBody": "Nach deiner ersten Testprüfung siehst du hier, wie sich deine Ergebnisse entwickeln.",
+  "startMockExam": "Testprüfung starten",
+  "exams": "Prüfungen",
+  "average": "Durchschnitt",
+  "best": "Bestwert",
+  "passedLower": "bestanden",
+  "history": "Verlauf",
+  "historyAllExams": "Alle {n} Prüfungen, älteste links. Ab 50 % ist bestanden.",
+  "@historyAllExams": {
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "historyRecentExams": "Die letzten {n} Prüfungen, älteste links. Ab 50 % ist bestanden.",
+  "@historyRecentExams": {
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "allResults": "Alle Ergebnisse",
+  "swipeToDelete": "Zum Löschen ein Ergebnis nach links wischen.",
+  "deleteResultTitle": "Ergebnis löschen?",
+  "deleteResultBody": "{title}, {percent} %. Dein Lernstand bleibt erhalten.",
+  "@deleteResultBody": {
+    "placeholders": {
+      "title": {
+        "type": "Object"
+      },
+      "percent": {
+        "type": "Object"
+      }
+    }
+  },
+  "reminderStreakTitle": "Deine {streak}-Tage-Streak wartet",
+  "@reminderStreakTitle": {
+    "placeholders": {
+      "streak": {
+        "type": "Object"
+      }
+    }
+  },
+  "reminderDefaultTitle": "Zeit für 5 Minuten FIAE",
+  "reminderStreakBody": "Fünf Minuten lernen und die Serie läuft weiter.",
+  "reminderDefaultBody": "Eine kurze Runde reicht, um dranzubleiben.",
+  "reminderChannelDescription": "Tägliche Erinnerung an die Lernrunde"
+}

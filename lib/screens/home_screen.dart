@@ -10,6 +10,7 @@ import '../models/content.dart';
 import '../state/app_store.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common.dart';
+import '../l10n/l10n.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -47,13 +48,16 @@ class HomeScreen extends ConsumerWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        _dateLabel(now),
+                        formatLongDate(context, now),
                         style: theme.textTheme.labelMedium!.copyWith(
                           color: theme.colorScheme.onSurfaceVariant,
                         ),
                       ),
                       const SizedBox(height: 2),
-                      Text('Heute', style: theme.textTheme.headlineMedium),
+                      Text(
+                        context.l10n.today,
+                        style: theme.textTheme.headlineMedium,
+                      ),
                     ],
                   ),
                 ),
@@ -75,9 +79,9 @@ class HomeScreen extends ConsumerWidget {
               _ExamCountdown(days: daysBetween(now, examDate)),
             ],
             SectionTitle(
-              'Fächer',
+              context.l10n.subjects,
               trailing: Text(
-                '${(overall * 100).round()} % gesamt',
+                context.l10n.percentOverall(value: (overall * 100).round()),
                 style: theme.textTheme.labelMedium!.copyWith(
                   color: theme.colorScheme.onSurfaceVariant,
                 ),
@@ -94,7 +98,7 @@ class HomeScreen extends ConsumerWidget {
                 ],
               ),
             ),
-            const SectionTitle('Üben'),
+            SectionTitle(context.l10n.practice),
             AppCard(
               padding: EdgeInsets.zero,
               child: Column(
@@ -102,34 +106,31 @@ class HomeScreen extends ConsumerWidget {
                   _ActionRow(
                     icon: Icons.replay_rounded,
                     color: AppColors.errorOf(context),
-                    title: 'Fehlerliste',
-                    detail: switch (data.mistakes.length) {
-                      0 => 'Keine offenen Fehler',
-                      1 => '1 Frage zuletzt falsch beantwortet',
-                      final n => '$n Fragen zuletzt falsch beantwortet',
-                    },
+                    title: context.l10n.mistakesTitle,
+                    detail: context.l10n.homeMistakesDetail(
+                      n: data.mistakes.length,
+                    ),
                     onTap: () => context.push('/mistakes'),
                   ),
                   const Divider(indent: 18, endIndent: 18),
                   _ActionRow(
                     icon: Icons.timer_rounded,
                     color: theme.colorScheme.primary,
-                    title: 'Testprüfung',
-                    detail: 'Auflösung und Note erst nach der Abgabe',
+                    title: context.l10n.mockExam,
+                    detail: context.l10n.homeExamDetail,
                     onTap: () => context.push('/exam'),
                   ),
                   const Divider(indent: 18, endIndent: 18),
                   _ActionRow(
                     icon: Icons.show_chart_rounded,
                     color: AppColors.successOf(context),
-                    title: 'Prüfungsverlauf',
-                    detail: switch (data.exams.length) {
-                      0 => 'Noch keine Testprüfung abgegeben',
-                      1 =>
-                        '1 Testprüfung, zuletzt ${data.exams.first.percent} %',
-                      final n =>
-                        '$n Testprüfungen, zuletzt ${data.exams.first.percent} %',
-                    },
+                    title: context.l10n.examHistory,
+                    detail: context.l10n.homeHistoryDetail(
+                      n: data.exams.length,
+                      percent: data.exams.isEmpty
+                          ? 0
+                          : data.exams.first.percent,
+                    ),
                     onTap: () => context.push('/exam/history'),
                   ),
                 ],
@@ -141,36 +142,6 @@ class HomeScreen extends ConsumerWidget {
     );
   }
 }
-
-const _weekdaysLong = [
-  'Montag',
-  'Dienstag',
-  'Mittwoch',
-  'Donnerstag',
-  'Freitag',
-  'Samstag',
-  'Sonntag',
-];
-const _weekdaysShort = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
-const _months = [
-  'Januar',
-  'Februar',
-  'März',
-  'April',
-  'Mai',
-  'Juni',
-  'Juli',
-  'August',
-  'September',
-  'Oktober',
-  'November',
-  'Dezember',
-];
-
-String _dateLabel(DateTime d) =>
-    '${_weekdaysLong[d.weekday - 1]}, ${d.day}. ${_months[d.month - 1]}';
-
-String _days(int n) => n == 1 ? '1 Tag' : '$n Tage';
 
 /// Flamme mit Streak-Zahl oben rechts. Ein Tipp öffnet die Details.
 class _StreakChip extends StatelessWidget {
@@ -184,7 +155,7 @@ class _StreakChip extends StatelessWidget {
     return Pressable(
       onTap: onTap,
       scale: 0.92,
-      semanticLabel: 'Streak: ${_days(streak)}. Details anzeigen',
+      semanticLabel: context.l10n.streakChipSemantic(n: streak),
       child: Container(
         padding: const EdgeInsets.fromLTRB(10, 8, 14, 8),
         decoration: BoxDecoration(
@@ -238,12 +209,13 @@ class _StreakSheet extends StatelessWidget {
 
     final String status;
     if (reachedToday) {
-      status = 'Heute zählt bereits. Morgen geht es weiter.';
+      status = context.l10n.streakStatusReached;
     } else if (streak > 0) {
-      status =
-          'Noch ${formatClock(streakGoalSeconds - today)} Minuten lernen, sonst endet die Streak heute.';
+      status = context.l10n.streakStatusAtRisk(
+        time: formatClock(streakGoalSeconds - today),
+      );
     } else {
-      status = 'Lerne heute 5 Minuten, um eine Streak zu starten.';
+      status = context.l10n.streakStatusStart;
     }
 
     return SafeArea(
@@ -266,10 +238,13 @@ class _StreakSheet extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(_days(streak), style: theme.textTheme.displaySmall),
+                      Text(
+                        context.l10n.daysCount(n: streak),
+                        style: theme.textTheme.displaySmall,
+                      ),
                       const SizedBox(height: 2),
                       Text(
-                        'in Folge gelernt',
+                        context.l10n.streakInARow,
                         style: theme.textTheme.bodySmall,
                       ),
                     ],
@@ -285,7 +260,7 @@ class _StreakSheet extends StatelessWidget {
                 for (final (i, day) in week.indexed)
                   Expanded(
                     child: _DayMark(
-                      label: _weekdaysShort[day.weekday - 1],
+                      label: weekdayShort(context, day),
                       seconds: days[dayKey(day)]?.seconds ?? 0,
                       today: i == 6,
                     ),
@@ -295,15 +270,18 @@ class _StreakSheet extends StatelessWidget {
             const SizedBox(height: 22),
             const Divider(),
             _SheetRow(
-              label: 'Heute gelernt',
+              label: context.l10n.studiedToday,
               value: '${formatClock(today.clamp(0, 5999))} min',
             ),
             const Divider(),
-            _SheetRow(label: 'Längste Streak', value: _days(longest)),
+            _SheetRow(
+              label: context.l10n.longestStreakLabel,
+              value: context.l10n.daysCount(n: longest),
+            ),
             const Divider(),
             const SizedBox(height: 14),
             Text(
-              'Ein Tag zählt, sobald du mindestens 5 Minuten gelernt hast.',
+              context.l10n.streakRule,
               style: theme.textTheme.bodySmall!.copyWith(color: muted),
             ),
           ],
@@ -331,10 +309,10 @@ class _DayMark extends StatelessWidget {
     return Semantics(
       label:
           '$label: ${reached
-              ? 'Ziel erreicht'
+              ? context.l10n.dayGoalReached
               : started
-              ? 'angefangen'
-              : 'nicht gelernt'}',
+              ? context.l10n.dayStarted
+              : context.l10n.dayNotStudied}',
       child: Column(
         children: [
           Container(
@@ -409,14 +387,15 @@ class _TodayCard extends StatelessWidget {
     final String headline;
     final String detail;
     if (goalReached) {
-      headline = 'Tagesziel erreicht';
+      headline = context.l10n.dailyGoalReached;
       detail = streak == 1
-          ? 'Deine Streak startet heute. Morgen geht es weiter.'
-          : 'Deine Streak steht bei $streak Tagen.';
+          ? context.l10n.streakStartsToday
+          : context.l10n.streakStandsAt(n: streak);
     } else {
-      headline =
-          'Noch ${formatClock(streakGoalSeconds - todaySeconds)} Minuten';
-      detail = 'Dann zählt der Tag für deine Streak.';
+      headline = context.l10n.minutesLeft(
+        time: formatClock(streakGoalSeconds - todaySeconds),
+      );
+      detail = context.l10n.thenDayCounts;
     }
 
     return AppCard(
@@ -455,13 +434,13 @@ class _TodayCard extends StatelessWidget {
           const SizedBox(height: 18),
           if (due > 0)
             AppButton(
-              label: due == 1 ? '1 Frage lernen' : '$due Fragen lernen',
+              label: context.l10n.studyQuestions(n: due),
               icon: Icons.play_arrow_rounded,
               onPressed: () => context.push('/study', extra: const Scope.all()),
             )
           else
             AppButton(
-              label: 'Alles wiederholt. Thema üben',
+              label: context.l10n.allReviewedPracticeTopic,
               icon: Icons.menu_book_rounded,
               kind: ButtonKind.tonal,
               onPressed: () => context.go('/topics'),
@@ -486,7 +465,10 @@ class _SubjectRow extends StatelessWidget {
     return Pressable(
       onTap: () => context.push('/subject/${subject.id}'),
       scale: 0.98,
-      semanticLabel: '${subject.short}, ${progress.percent} Prozent',
+      semanticLabel: context.l10n.subjectPercentSemantic(
+        name: subject.short,
+        percent: progress.percent,
+      ),
       child: Padding(
         padding: const EdgeInsets.fromLTRB(18, 16, 12, 16),
         child: Row(
@@ -508,7 +490,7 @@ class _SubjectRow extends StatelessWidget {
                         ),
                       ),
                       Text(
-                        '${progress.percent} %',
+                        context.l10n.percent(value: progress.percent),
                         style: theme.textTheme.labelMedium!.copyWith(
                           color: theme.colorScheme.onSurfaceVariant,
                         ),
@@ -519,7 +501,11 @@ class _SubjectRow extends StatelessWidget {
                   MasteryBar(progress: progress, color: color, height: 5),
                   const SizedBox(height: 8),
                   Text(
-                    '${progress.secure} sicher · ${progress.learning} in Arbeit · ${progress.fresh} neu',
+                    context.l10n.progressSummary(
+                      secure: progress.secure,
+                      learning: progress.learning,
+                      fresh: progress.fresh,
+                    ),
                     style: theme.textTheme.labelSmall,
                   ),
                 ],
@@ -545,10 +531,10 @@ class _ExamCountdown extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final text = switch (days) {
-      < 0 => 'Dein Prüfungstermin liegt in der Vergangenheit.',
-      0 => 'Heute ist Prüfung. Viel Erfolg!',
-      1 => 'Morgen ist Prüfung.',
-      _ => 'Noch $days Tage bis zur Prüfung',
+      < 0 => context.l10n.examPast,
+      0 => context.l10n.examToday,
+      1 => context.l10n.examTomorrow,
+      _ => context.l10n.examInDays(days: days),
     };
     return AppCard(
       padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
@@ -601,7 +587,7 @@ class SubjectCard extends StatelessWidget {
               ),
               const SizedBox(width: 8),
               Text(
-                '${progress.percent} %',
+                context.l10n.percent(value: progress.percent),
                 style: theme.textTheme.titleMedium!.copyWith(color: color),
               ),
             ],
@@ -610,7 +596,11 @@ class SubjectCard extends StatelessWidget {
           MasteryBar(progress: progress, color: color),
           const SizedBox(height: 8),
           Text(
-            '${progress.secure} sicher · ${progress.learning} in Arbeit · ${progress.fresh} neu',
+            context.l10n.progressSummary(
+              secure: progress.secure,
+              learning: progress.learning,
+              fresh: progress.fresh,
+            ),
             style: theme.textTheme.labelSmall,
           ),
         ],

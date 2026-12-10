@@ -9,6 +9,7 @@ import '../state/app_store.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common.dart';
 import 'exam_screens.dart' show ExamHistoryTile;
+import '../l10n/l10n.dart';
 
 /// Prüfungsverlauf: Kennzahlen, Verlauf der Ergebnisse und alle
 /// abgegebenen Testprüfungen.
@@ -32,20 +33,19 @@ class ExamHistoryScreen extends ConsumerWidget {
               Icon(Icons.show_chart_rounded, size: 64, color: muted),
               const SizedBox(height: 16),
               Text(
-                'Noch keine Testprüfung',
+                context.l10n.noExamYet,
                 textAlign: TextAlign.center,
                 style: theme.textTheme.titleLarge,
               ),
               const SizedBox(height: 6),
               Text(
-                'Nach deiner ersten Testprüfung siehst du hier, wie sich '
-                'deine Ergebnisse entwickeln.',
+                context.l10n.noExamYetBody,
                 textAlign: TextAlign.center,
                 style: theme.textTheme.bodyMedium!.copyWith(color: muted),
               ),
               const SizedBox(height: 20),
               AppButton(
-                label: 'Testprüfung starten',
+                label: context.l10n.startMockExam,
                 icon: Icons.play_arrow_rounded,
                 expand: false,
                 onPressed: () => context.push('/exam'),
@@ -69,15 +69,18 @@ class ExamHistoryScreen extends ConsumerWidget {
           AppCard(
             child: Row(
               children: [
-                _Figure('${exams.length}', 'Prüfungen'),
-                _Figure('$average %', 'Durchschnitt'),
-                _Figure('$best %', 'Bestwert'),
-                _Figure('$passed', 'bestanden'),
+                _Figure('${exams.length}', context.l10n.exams),
+                _Figure(
+                  context.l10n.percent(value: average),
+                  context.l10n.average,
+                ),
+                _Figure(context.l10n.percent(value: best), context.l10n.best),
+                _Figure('$passed', context.l10n.passedLower),
               ],
             ),
           ),
           if (recent.length >= 2) ...[
-            const SectionTitle('Verlauf'),
+            SectionTitle(context.l10n.history),
             AppCard(
               padding: const EdgeInsets.fromLTRB(14, 18, 18, 12),
               child: Column(
@@ -103,10 +106,8 @@ class ExamHistoryScreen extends ConsumerWidget {
                     padding: const EdgeInsets.only(left: 30),
                     child: Text(
                       recent.length == exams.length
-                          ? 'Alle ${recent.length} Prüfungen, älteste links. '
-                                'Ab 50 % ist bestanden.'
-                          : 'Die letzten ${recent.length} Prüfungen, älteste '
-                                'links. Ab 50 % ist bestanden.',
+                          ? context.l10n.historyAllExams(n: recent.length)
+                          : context.l10n.historyRecentExams(n: recent.length),
                       style: theme.textTheme.bodySmall,
                     ),
                   ),
@@ -114,7 +115,7 @@ class ExamHistoryScreen extends ConsumerWidget {
               ),
             ),
           ],
-          const SectionTitle('Alle Ergebnisse'),
+          SectionTitle(context.l10n.allResults),
           for (final exam in exams)
             Padding(
               padding: const EdgeInsets.only(bottom: 10),
@@ -142,7 +143,7 @@ class ExamHistoryScreen extends ConsumerWidget {
           Padding(
             padding: const EdgeInsets.only(top: 4),
             child: Text(
-              'Zum Löschen ein Ergebnis nach links wischen.',
+              context.l10n.swipeToDelete,
               style: theme.textTheme.bodySmall,
             ),
           ),
@@ -153,11 +154,11 @@ class ExamHistoryScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          tooltip: 'Zurück',
+          tooltip: context.l10n.back,
           icon: const Icon(Icons.arrow_back_rounded),
           onPressed: () => context.pop(),
         ),
-        title: const Text('Prüfungsverlauf'),
+        title: Text(context.l10n.examHistory),
       ),
       body: body,
     );
@@ -167,19 +168,22 @@ class ExamHistoryScreen extends ConsumerWidget {
       showDialog<bool>(
         context: context,
         builder: (context) => AlertDialog(
-          title: const Text('Ergebnis löschen?'),
+          title: Text(context.l10n.deleteResultTitle),
           content: Text(
-            '${exam.title}, ${exam.percent} %. Dein Lernstand bleibt erhalten.',
+            context.l10n.deleteResultBody(
+              title: exam.title,
+              percent: exam.percent,
+            ),
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(context).pop(false),
-              child: const Text('Abbrechen'),
+              child: Text(context.l10n.cancel),
             ),
             TextButton(
               onPressed: () => Navigator.of(context).pop(true),
               child: Text(
-                'Löschen',
+                context.l10n.delete,
                 style: TextStyle(color: AppColors.errorOf(context)),
               ),
             ),

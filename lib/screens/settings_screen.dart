@@ -7,6 +7,7 @@ import '../services/sound_service.dart';
 import '../state/app_store.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common.dart';
+import '../l10n/l10n.dart';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -25,10 +26,8 @@ class SettingsScreen extends ConsumerWidget {
         if (!granted) {
           if (context.mounted) {
             ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text(
-                  'Benachrichtigungen sind für FIAE Trainer gesperrt. Erlaube sie in den Systemeinstellungen.',
-                ),
+              SnackBar(
+                content: Text(context.l10n.notificationsBlockedSettings),
               ),
             );
           }
@@ -41,7 +40,7 @@ class SettingsScreen extends ConsumerWidget {
     Future<void> pickTime() async {
       final picked = await showTimePicker(
         context: context,
-        helpText: 'Uhrzeit der Erinnerung',
+        helpText: context.l10n.reminderTime,
         initialTime: TimeOfDay(
           hour: settings.reminderHour,
           minute: settings.reminderMinute,
@@ -62,7 +61,7 @@ class SettingsScreen extends ConsumerWidget {
       final today = DateTime(now.year, now.month, now.day);
       final picked = await showDatePicker(
         context: context,
-        helpText: 'Prüfungstermin',
+        helpText: context.l10n.examDate,
         initialDate: examDate != null && !examDate.isBefore(today)
             ? examDate
             : today,
@@ -78,19 +77,17 @@ class SettingsScreen extends ConsumerWidget {
       final confirmed = await showDialog<bool>(
         context: context,
         builder: (context) => AlertDialog(
-          title: const Text('Fortschritt zurücksetzen?'),
-          content: const Text(
-            'Lernstände, Streak, Statistik und Testergebnisse werden gelöscht. Das lässt sich nicht rückgängig machen.',
-          ),
+          title: Text(context.l10n.resetTitle),
+          content: Text(context.l10n.resetBody),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(context).pop(false),
-              child: const Text('Abbrechen'),
+              child: Text(context.l10n.cancel),
             ),
             TextButton(
               onPressed: () => Navigator.of(context).pop(true),
               child: Text(
-                'Zurücksetzen',
+                context.l10n.reset,
                 style: TextStyle(color: AppColors.errorOf(context)),
               ),
             ),
@@ -100,15 +97,17 @@ class SettingsScreen extends ConsumerWidget {
       if (confirmed == true) {
         store.resetProgress();
         if (context.mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Fortschritt zurückgesetzt')),
-          );
+          ScaffoldMessenger.of(context)
+              .showSnackBar(SnackBar(content: Text(context.l10n.resetDone)));
         }
       }
     }
 
-    final time =
-        '${settings.reminderHour.toString().padLeft(2, '0')}:${settings.reminderMinute.toString().padLeft(2, '0')} Uhr';
+    final time = formatTime(
+      context,
+      settings.reminderHour,
+      settings.reminderMinute,
+    );
 
     return Scaffold(
       body: SafeArea(
@@ -121,23 +120,26 @@ class SettingsScreen extends ConsumerWidget {
             32,
           ),
           children: [
-            Text('Einstellungen', style: theme.textTheme.headlineMedium),
-            const _GroupTitle('Lernen'),
+            Text(
+              context.l10n.tabSettings,
+              style: theme.textTheme.headlineMedium,
+            ),
+            _GroupTitle(context.l10n.groupLearning),
             AppCard(
               padding: EdgeInsets.zero,
               child: Column(
                 children: [
                   _Row(
                     icon: Icons.event_rounded,
-                    title: 'Prüfungstermin',
+                    title: context.l10n.examDate,
                     subtitle: examDate == null
-                        ? 'Nicht festgelegt'
-                        : '${examDate.day.toString().padLeft(2, '0')}.${examDate.month.toString().padLeft(2, '0')}.${examDate.year}',
+                        ? context.l10n.notSet
+                        : formatDate(context, examDate),
                     onTap: pickExamDate,
                     trailing: examDate == null
                         ? null
                         : IconButton(
-                            tooltip: 'Prüfungstermin entfernen',
+                            tooltip: context.l10n.removeExamDate,
                             icon: const Icon(Icons.close_rounded, size: 20),
                             onPressed: () => store.updateSettings(
                               settings.copyWith(examDate: () => null),
@@ -147,8 +149,8 @@ class SettingsScreen extends ConsumerWidget {
                   const Divider(indent: 62),
                   _Row(
                     icon: Icons.fiber_new_rounded,
-                    title: 'Neue Fragen pro Tag',
-                    subtitle: 'Im Modus „Heute fällig“',
+                    title: context.l10n.newPerDay,
+                    subtitle: context.l10n.newPerDaySubtitle,
                     trailing: _Stepper(
                       value: settings.newPerDay,
                       onChanged: (v) =>
@@ -158,17 +160,17 @@ class SettingsScreen extends ConsumerWidget {
                 ],
               ),
             ),
-            const _GroupTitle('Erinnerung'),
+            _GroupTitle(context.l10n.reminder),
             AppCard(
               padding: EdgeInsets.zero,
               child: Column(
                 children: [
                   _Row(
                     icon: Icons.notifications_rounded,
-                    title: 'Lern-Erinnerung',
+                    title: context.l10n.studyReminder,
                     subtitle: reminders.supported
-                        ? 'Täglich, solange das Tagesziel offen ist'
-                        : 'Auf diesem Gerät nicht verfügbar',
+                        ? context.l10n.reminderSubtitle
+                        : context.l10n.notAvailableOnDevice,
                     trailing: Switch(
                       value: settings.reminderEnabled && reminders.supported,
                       onChanged: reminders.supported ? toggleReminder : null,
@@ -184,7 +186,7 @@ class SettingsScreen extends ConsumerWidget {
                               const Divider(indent: 62),
                               _Row(
                                 icon: Icons.schedule_rounded,
-                                title: 'Uhrzeit',
+                                title: context.l10n.time,
                                 subtitle: time,
                                 onTap: pickTime,
                               ),
@@ -195,13 +197,13 @@ class SettingsScreen extends ConsumerWidget {
                 ],
               ),
             ),
-            const _GroupTitle('Töne'),
+            _GroupTitle(context.l10n.sounds),
             AppCard(
               padding: EdgeInsets.zero,
               child: _Row(
                 icon: Icons.volume_up_rounded,
-                title: 'Töne',
-                subtitle: 'Beim Antworten und am Ende einer Runde',
+                title: context.l10n.sounds,
+                subtitle: context.l10n.soundsSubtitle,
                 trailing: Switch(
                   value: settings.soundEnabled,
                   onChanged: (on) {
@@ -211,7 +213,7 @@ class SettingsScreen extends ConsumerWidget {
                 ),
               ),
             ),
-            const _GroupTitle('Darstellung'),
+            _GroupTitle(context.l10n.appearance),
             AppCard(
               padding: const EdgeInsets.all(6),
               child: _ThemeSwitch(
@@ -220,34 +222,33 @@ class SettingsScreen extends ConsumerWidget {
                     store.updateSettings(settings.copyWith(themeMode: mode)),
               ),
             ),
-            const _GroupTitle('Daten'),
+            _GroupTitle(context.l10n.language),
+            _LanguageDropdown(
+              value: settings.language,
+              onChanged: (language) =>
+                  store.updateSettings(settings.copyWith(language: language)),
+            ),
+            _GroupTitle(context.l10n.data),
             AppCard(
               padding: EdgeInsets.zero,
               child: Column(
                 children: [
                   _Row(
                     icon: Icons.save_alt_rounded,
-                    title: 'Datensicherung',
-                    subtitle: 'Fortschritt exportieren oder importieren',
+                    title: context.l10n.backupTitle,
+                    subtitle: context.l10n.backupSubtitle,
                     onTap: () => context.push('/backup'),
                   ),
                   const Divider(indent: 62),
                   _Row(
                     icon: Icons.restart_alt_rounded,
-                    title: 'Fortschritt zurücksetzen',
-                    subtitle: 'Löscht Lernstände, Statistik und Testergebnisse',
+                    title: context.l10n.resetProgress,
+                    subtitle: context.l10n.resetSubtitle,
                     color: AppColors.errorOf(context),
                     onTap: confirmReset,
                   ),
                 ],
               ),
-            ),
-            const SizedBox(height: 24),
-            Text(
-              'FIAE Trainer ist ein privates Lernprojekt und steht in keiner Verbindung zur IHK. '
-              'Alle Daten bleiben auf diesem Gerät. Die Fragen sind selbst geschrieben und fachlich noch nicht gegengelesen.',
-              textAlign: TextAlign.center,
-              style: theme.textTheme.bodySmall,
             ),
           ],
         ),
@@ -353,7 +354,7 @@ class _Stepper extends StatelessWidget {
       children: [
         button(
           Icons.remove_circle_outline_rounded,
-          'Weniger',
+          context.l10n.less,
           value > _min ? value - _step : null,
         ),
         SizedBox(
@@ -366,7 +367,7 @@ class _Stepper extends StatelessWidget {
         ),
         button(
           Icons.add_circle_outline_rounded,
-          'Mehr',
+          context.l10n.more,
           value < _max ? value + _step : null,
         ),
       ],
@@ -382,9 +383,9 @@ class _ThemeSwitch extends StatelessWidget {
   final ValueChanged<AppThemeMode> onChanged;
 
   static const _options = [
-    (AppThemeMode.system, 'System', Icons.brightness_auto_rounded),
-    (AppThemeMode.light, 'Hell', Icons.light_mode_rounded),
-    (AppThemeMode.dark, 'Dunkel', Icons.dark_mode_rounded),
+    (AppThemeMode.system, Icons.brightness_auto_rounded),
+    (AppThemeMode.light, Icons.light_mode_rounded),
+    (AppThemeMode.dark, Icons.dark_mode_rounded),
   ];
 
   @override
@@ -413,10 +414,14 @@ class _ThemeSwitch extends StatelessWidget {
           ),
           Row(
             children: [
-              for (final (value, label, icon) in _options)
+              for (final (value, icon) in _options)
                 Expanded(
                   child: _Segment(
-                    label: label,
+                    label: switch (value) {
+                      AppThemeMode.system => context.l10n.themeSystem,
+                      AppThemeMode.light => context.l10n.themeLight,
+                      AppThemeMode.dark => context.l10n.themeDark,
+                    },
                     icon: icon,
                     selected: value == mode,
                     onTap: () => onChanged(value),
@@ -451,7 +456,7 @@ class _Segment extends StatelessWidget {
         : theme.colorScheme.onSurfaceVariant;
     return Pressable(
       onTap: onTap,
-      semanticLabel: 'Design $label',
+      semanticLabel: context.l10n.themeSemantic(label: label),
       child: Center(
         child: TweenAnimationBuilder<Color?>(
           tween: ColorTween(end: color),
@@ -474,4 +479,150 @@ class _Segment extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Auswahl der Sprache als Dropdown: Flagge, Name und ein Pfeil. Ein Tipp
+/// klappt die Liste der Sprachen direkt unter dem Feld auf.
+class _LanguageDropdown extends StatelessWidget {
+  const _LanguageDropdown({required this.value, required this.onChanged});
+  final AppLanguage value;
+  final ValueChanged<AppLanguage> onChanged;
+
+  static String _name(BuildContext context, AppLanguage language) =>
+      switch (language) {
+        AppLanguage.system => context.l10n.languageSystem,
+        AppLanguage.de => 'Deutsch',
+        AppLanguage.en => 'English',
+      };
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+
+    Widget entry(AppLanguage language) => Row(
+      children: [
+        _Flag(language),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Text(
+            _name(context, language),
+            style: theme.textTheme.titleSmall!.copyWith(fontSize: 15),
+          ),
+        ),
+      ],
+    );
+
+    return LayoutBuilder(
+      builder: (context, constraints) => PopupMenuButton<AppLanguage>(
+        tooltip: context.l10n.language,
+        initialValue: value,
+        onSelected: onChanged,
+        position: PopupMenuPosition.under,
+        // Im Navigator des Tabs geöffnet, würde das Menü die Tab-Seiten
+        // verschieben.
+        useRootNavigator: true,
+        offset: const Offset(0, 6),
+        // Die Liste ist so breit wie das Feld.
+        constraints: BoxConstraints.tightFor(width: constraints.maxWidth),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+        itemBuilder: (context) => [
+          for (final language in AppLanguage.values)
+            PopupMenuItem(
+              value: language,
+              child: Row(
+                children: [
+                  Expanded(child: entry(language)),
+                  if (language == value)
+                    Icon(Icons.check_rounded, size: 20, color: scheme.primary),
+                ],
+              ),
+            ),
+        ],
+        child: AppCard(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+          borderColor: scheme.outlineVariant,
+          child: Row(
+            children: [
+              Expanded(child: entry(value)),
+              Icon(
+                Icons.keyboard_arrow_down_rounded,
+                color: scheme.onSurfaceVariant,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Runde Flagge einer Sprache. Für die Systemsprache steht eine Weltkugel.
+class _Flag extends StatelessWidget {
+  const _Flag(this.language);
+  final AppLanguage language;
+
+  static const double _size = 26;
+
+  @override
+  Widget build(BuildContext context) {
+    if (language == AppLanguage.system) {
+      return Icon(
+        Icons.language_rounded,
+        size: _size,
+        color: Theme.of(context).colorScheme.onSurfaceVariant,
+      );
+    }
+    return ClipOval(
+      child: CustomPaint(
+        size: const Size.square(_size),
+        painter: _FlagPainter(language),
+      ),
+    );
+  }
+}
+
+class _FlagPainter extends CustomPainter {
+  const _FlagPainter(this.language);
+  final AppLanguage language;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rect = Offset.zero & size;
+    if (language == AppLanguage.de) {
+      const colors = [Color(0xFF000000), Color(0xFFDD0000), Color(0xFFFFCE00)];
+      final stripe = size.height / 3;
+      for (final (i, color) in colors.indexed) {
+        canvas.drawRect(
+          Rect.fromLTWH(0, i * stripe, size.width, stripe + 0.5),
+          Paint()..color = color,
+        );
+      }
+      return;
+    }
+
+    // Union Jack, vereinfacht: blauer Grund, Diagonalen und Kreuz jeweils
+    // weiß unterlegt und rot belegt.
+    const blue = Color(0xFF012169);
+    const red = Color(0xFFC8102E);
+    const white = Color(0xFFFFFFFF);
+    Paint line(Color color, double width) => Paint()
+      ..color = color
+      ..strokeWidth = size.width * width;
+
+    canvas.drawRect(rect, Paint()..color = blue);
+    for (final (color, width) in [(white, 0.2), (red, 0.08)]) {
+      canvas
+        ..drawLine(rect.topLeft, rect.bottomRight, line(color, width))
+        ..drawLine(rect.topRight, rect.bottomLeft, line(color, width));
+    }
+    for (final (color, width) in [(white, 0.32), (red, 0.18)]) {
+      canvas
+        ..drawLine(rect.centerLeft, rect.centerRight, line(color, width))
+        ..drawLine(rect.topCenter, rect.bottomCenter, line(color, width));
+    }
+  }
+
+  @override
+  bool shouldRepaint(_FlagPainter old) => old.language != language;
 }

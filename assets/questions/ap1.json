@@ -94,6 +94,71 @@
                 "Anwendung"
               ],
               "explanation": "Die unteren vier Schichten kümmern sich um den Transport der Daten: Bitübertragung (Kabel, Signale), Sicherung (MAC-Adressen, Switch), Vermittlung (IP-Adressen, Router) und Transport (TCP, UDP). Die oberen drei gehören zur Anwendung: Sitzung, Darstellung und Anwendung (z. B. HTTP)."
+            },
+            {
+              "id": "ap1-osi-005",
+              "type": "match",
+              "question": "Welche Dateneinheit gehört zu welcher OSI-Schicht?",
+              "pairs": [
+                [
+                  "Bit",
+                  "Schicht 1 – Bitübertragung"
+                ],
+                [
+                  "Frame",
+                  "Schicht 2 – Sicherung"
+                ],
+                [
+                  "Paket",
+                  "Schicht 3 – Vermittlung"
+                ],
+                [
+                  "Segment",
+                  "Schicht 4 – Transport"
+                ]
+              ],
+              "explanation": "Jede Schicht verpackt die Daten der darüberliegenden Schicht und setzt ihren eigenen Header davor. Aus dem TCP-Segment wird so ein IP-Paket, daraus ein Ethernet-Frame, und dieser wird schließlich als Folge von Bits über das Medium gesendet."
+            },
+            {
+              "id": "ap1-osi-006",
+              "type": "multiple",
+              "question": "Welche zwei der folgenden Geräte arbeiten auf Schicht 2 (Sicherung) des OSI-Modells?",
+              "options": [
+                "Switch",
+                "Bridge",
+                "Hub",
+                "Router",
+                "Repeater"
+              ],
+              "correct": [
+                0,
+                1
+              ],
+              "explanation": "Switch und Bridge werten die MAC-Adressen im Frame aus und leiten ihn gezielt weiter. Das ist die Aufgabe der Sicherungsschicht. Eine Bridge verbindet dabei zwei Netzsegmente, ein Switch ist im Grunde eine Bridge mit vielen Ports.",
+              "hints": {
+                "2": "Ein Hub verteilt die Signale ungeprüft an alle Ports und arbeitet deshalb nur auf Schicht 1.",
+                "3": "Ein Router entscheidet anhand der IP-Adresse und arbeitet auf Schicht 3.",
+                "4": "Ein Repeater frischt nur das elektrische Signal auf. Er kennt keine Adressen und gehört zu Schicht 1."
+              }
+            },
+            {
+              "id": "ap1-osi-007",
+              "type": "single",
+              "question": "Welche OSI-Schichten fasst die Anwendungsschicht des TCP/IP-Modells zusammen?",
+              "options": [
+                "Schichten 1 und 2",
+                "Schichten 3 und 4",
+                "Schichten 5 bis 7",
+                "Schichten 4 bis 7"
+              ],
+              "correct": [
+                2
+              ],
+              "explanation": "Das TCP/IP-Modell kennt nur vier Schichten. Sitzung, Darstellung und Anwendung (OSI 5 bis 7) bilden dort gemeinsam die Anwendungsschicht, weil Protokolle wie HTTP oder SMTP diese Aufgaben selbst mit erledigen. Die Transportschicht bleibt in beiden Modellen eigenständig.",
+              "hints": {
+                "0": "Die OSI-Schichten 1 und 2 bilden im TCP/IP-Modell die Netzzugangsschicht.",
+                "3": "Schicht 4 (Transport mit TCP und UDP) ist auch im TCP/IP-Modell eine eigene Schicht."
+              }
             }
           ]
         },
@@ -215,6 +280,55 @@
               "question": "Wie viele nutzbare Hostadressen hat ein IPv4-Subnetz mit der Präfixlänge /28?",
               "answer": 14,
               "explanation": "Bei /28 bleiben 32 − 28 = 4 Bit für den Hostanteil, also 2⁴ = 16 Adressen. Die erste ist die Netzadresse, die letzte die Broadcast-Adresse. Nutzbar sind deshalb 16 − 2 = 14 Adressen."
+            },
+            {
+              "id": "ap1-ip-007",
+              "type": "number",
+              "question": "Ein Host hat die Adresse 192.168.10.77/26. Wie lautet das letzte Oktett der Broadcastadresse seines Subnetzes (als Dezimalzahl)?",
+              "answer": 127,
+              "explanation": "Bei /26 hat jedes Subnetz 64 Adressen, die Netze beginnen also bei 0, 64, 128 und 192. Die 77 liegt im Netz 192.168.10.64. Die Broadcastadresse ist die letzte Adresse vor dem nächsten Netz: 128 − 1 = 127."
+            },
+            {
+              "id": "ap1-ip-008",
+              "type": "multiple",
+              "question": "Ein PC hat die Adresse 192.168.1.100/26. Welche zwei der folgenden Adressen kannst du einem weiteren Host im selben Subnetz geben?",
+              "options": [
+                "192.168.1.62",
+                "192.168.1.65",
+                "192.168.1.126",
+                "192.168.1.127",
+                "192.168.1.130"
+              ],
+              "correct": [
+                1,
+                2
+              ],
+              "explanation": "Ein /26-Netz umfasst 64 Adressen. Die 100 liegt im Subnetz 192.168.1.64 mit der Broadcastadresse 192.168.1.127. Vergebbar sind deshalb genau die Adressen 192.168.1.65 bis 192.168.1.126.",
+              "hints": {
+                "0": "Die .62 gehört zum vorherigen Subnetz 192.168.1.0/26 (Hosts .1 bis .62).",
+                "3": "Die .127 ist die Broadcastadresse des Subnetzes und darf keinem Host gegeben werden.",
+                "4": "Die .130 liegt bereits im nächsten Subnetz 192.168.1.128/26."
+              }
+            },
+            {
+              "id": "ap1-ip-009",
+              "type": "single",
+              "question": "Wie lautet die korrekt gekürzte Schreibweise der IPv6-Adresse 2001:0db8:0000:0000:0000:ff00:0042:8329?",
+              "options": [
+                "2001:db8::ff00:42:8329",
+                "2001:db8::ff:42:8329",
+                "2001:db8:0:ff00:42:8329",
+                "21:db8::ff00:42:8329"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Zwei Regeln gelten: Führende Nullen eines Blocks dürfen entfallen (0db8 wird db8, 0042 wird 42), und eine zusammenhängende Folge von Nullblöcken wird einmal durch :: ersetzt. Der Empfänger füllt :: wieder so auf, dass acht Blöcke entstehen.",
+              "hints": {
+                "1": "Nur führende Nullen dürfen entfallen. Aus ff00 darf nicht ff werden, das wäre der Wert 00ff.",
+                "2": "Hier stehen nur sechs Blöcke. Drei Nullblöcke lassen sich nicht durch eine einzelne 0 ersetzen, dafür gibt es ::.",
+                "3": "Die Nullen in 2001 stehen mitten im Block und sind keine führenden Nullen."
+              }
             }
           ]
         },
@@ -315,6 +429,156 @@
                 ]
               ],
               "explanation": "Die Ports bis 1023 sind fest bekannten Diensten zugeordnet. Anhand der Portnummer erkennt ein Server, für welchen Dienst eine eingehende Verbindung gedacht ist, und Firewalls geben gezielt einzelne Ports frei."
+            },
+            {
+              "id": "ap1-net-005",
+              "type": "order",
+              "question": "Ein Client bezieht seine IP-Konfiguration per DHCP. Ordne die vier Nachrichten von der ersten (oben) bis zur letzten (unten).",
+              "items": [
+                "DHCP Discover",
+                "DHCP Offer",
+                "DHCP Request",
+                "DHCP Acknowledge"
+              ],
+              "explanation": "Der Client sucht per Broadcast nach einem Server (Discover), der Server bietet eine Adresse an (Offer), der Client fordert genau diese an (Request), und der Server bestätigt die Vergabe (Acknowledge). Der Request ist nötig, weil mehrere Server ein Angebot schicken können."
+            },
+            {
+              "id": "ap1-net-006",
+              "type": "multiple",
+              "question": "Welche zwei Aussagen treffen auf TCP zu?",
+              "options": [
+                "Vor der Datenübertragung wird eine Verbindung aufgebaut (Drei-Wege-Handshake).",
+                "Der Empfang wird bestätigt, verlorene Segmente werden erneut gesendet.",
+                "Die Nutzdaten werden automatisch verschlüsselt.",
+                "TCP arbeitet auf Schicht 3 des OSI-Modells.",
+                "TCP hat einen kleineren Header als UDP."
+              ],
+              "correct": [
+                0,
+                1
+              ],
+              "explanation": "TCP ist verbindungsorientiert und zuverlässig: Nach dem Handshake aus SYN, SYN-ACK und ACK werden die Segmente nummeriert, bestätigt und bei Verlust wiederholt. Deshalb nutzen Dienste wie HTTP, SMTP oder SSH TCP, bei denen kein Byte fehlen darf.",
+              "hints": {
+                "2": "TCP verschlüsselt nicht. Dafür wird zusätzlich TLS eingesetzt, etwa bei HTTPS.",
+                "3": "TCP gehört zur Transportschicht, also Schicht 4. Auf Schicht 3 arbeitet IP.",
+                "4": "Es ist umgekehrt: Der TCP-Header ist mit mindestens 20 Byte größer als der UDP-Header mit 8 Byte."
+              }
+            },
+            {
+              "id": "ap1-net-007",
+              "type": "match",
+              "question": "Welches Protokoll erfüllt welche Aufgabe?",
+              "pairs": [
+                [
+                  "SMTP",
+                  "E-Mails versenden"
+                ],
+                [
+                  "IMAP",
+                  "E-Mails auf dem Server verwalten und abrufen"
+                ],
+                [
+                  "NTP",
+                  "Uhrzeit synchronisieren"
+                ],
+                [
+                  "SSH",
+                  "Verschlüsselter Fernzugriff auf die Kommandozeile"
+                ],
+                [
+                  "FTP",
+                  "Dateien zwischen Client und Server übertragen"
+                ]
+              ],
+              "explanation": "Jedes Anwendungsprotokoll ist auf eine Aufgabe zugeschnitten. Wichtig für die Prüfung ist vor allem die Trennung bei E-Mail: SMTP transportiert Nachrichten zum Mailserver, während IMAP (oder POP3) dem Client den Zugriff auf das Postfach gibt."
+            }
+          ]
+        },
+        {
+          "id": "wlan",
+          "title": "WLAN",
+          "notes": [
+            "Ein Access Point verbindet WLAN-Geräte mit dem kabelgebundenen Netz. Die SSID ist der Name des Funknetzes.",
+            "2,4 GHz: größere Reichweite und bessere Durchdringung von Wänden, aber wenige Kanäle und viele Störquellen. 5 GHz: mehr Kanäle und höhere Datenraten, aber geringere Reichweite.",
+            "Im 2,4-GHz-Band sind bei 20 MHz Kanalbreite nur die Kanäle 1, 6 und 11 überlappungsfrei.",
+            "Verschlüsselung: WEP und WPA gelten als unsicher, aktuell sind WPA2 (mit AES) und WPA3.",
+            "WPA-Personal nutzt ein gemeinsames Passwort (Pre-Shared Key). WPA-Enterprise meldet jeden Nutzer einzeln über einen RADIUS-Server an (IEEE 802.1X).",
+            "Ein Gäste-WLAN trennt Besucher vom internen Netz. Eine versteckte SSID oder ein MAC-Filter sind kein wirksamer Schutz."
+          ],
+          "questions": [
+            {
+              "id": "ap1-wlan-001",
+              "type": "order",
+              "question": "Ordne die WLAN-Sicherheitsstandards vom ältesten und unsichersten (oben) bis zum neuesten und sichersten (unten).",
+              "items": [
+                "WEP",
+                "WPA",
+                "WPA2",
+                "WPA3"
+              ],
+              "explanation": "WEP lässt sich wegen Schwächen im Verfahren in kurzer Zeit knacken, WPA war nur eine Übergangslösung. WPA2 mit AES ist der verbreitete Mindeststandard. WPA3 verbessert vor allem den Schlüsselaustausch und erschwert damit das Erraten des Passworts aus mitgeschnittenem Datenverkehr."
+            },
+            {
+              "id": "ap1-wlan-002",
+              "type": "single",
+              "question": "In einem Besprechungsraum, der durch zwei Wände vom Access Point getrennt ist, bricht die 5-GHz-Verbindung häufig ab. Im 2,4-GHz-Band ist der Empfang stabil. Woran liegt das?",
+              "options": [
+                "Niedrigere Frequenzen werden von Wänden weniger gedämpft und reichen weiter.",
+                "Das 2,4-GHz-Band bietet mehr überlappungsfreie Kanäle.",
+                "Im 2,4-GHz-Band sind die Datenraten grundsätzlich höher.",
+                "Das 5-GHz-Band darf in Gebäuden nicht verwendet werden."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Je höher die Frequenz, desto stärker dämpfen Wände und Decken das Signal. 2,4 GHz kommt deshalb weiter, ist aber langsamer und störanfälliger. 5 GHz liefert höhere Datenraten bei kurzer Distanz. Für den Besprechungsraum wäre ein zusätzlicher Access Point die bessere Lösung.",
+              "hints": {
+                "1": "Es ist umgekehrt: Im 2,4-GHz-Band gibt es nur drei überlappungsfreie Kanäle, im 5-GHz-Band deutlich mehr.",
+                "2": "Die höheren Datenraten erreicht man im 5-GHz-Band, weil dort breitere Kanäle möglich sind.",
+                "3": "5 GHz ist gerade für den Einsatz in Gebäuden üblich."
+              }
+            },
+            {
+              "id": "ap1-wlan-003",
+              "type": "multiple",
+              "question": "Drei Access Points sollen im 2,4-GHz-Band (20 MHz Kanalbreite) nebeneinander betrieben werden, ohne sich gegenseitig zu stören. Welche drei Kanäle wählst du?",
+              "options": [
+                "Kanal 1",
+                "Kanal 3",
+                "Kanal 6",
+                "Kanal 9",
+                "Kanal 11"
+              ],
+              "correct": [
+                0,
+                2,
+                4
+              ],
+              "explanation": "Die Kanäle im 2,4-GHz-Band liegen nur 5 MHz auseinander, ein WLAN belegt aber rund 20 MHz. Benachbarte Kanäle überlappen sich deshalb und stören einander. Erst mit einem Abstand von fünf Kanalnummern, also 1, 6 und 11, funken die Access Points überlappungsfrei.",
+              "hints": {
+                "1": "Kanal 3 überlappt sich sowohl mit Kanal 1 als auch mit Kanal 6.",
+                "3": "Kanal 9 überlappt sich mit Kanal 6 und mit Kanal 11."
+              }
+            },
+            {
+              "id": "ap1-wlan-004",
+              "type": "single",
+              "question": "In einem Unternehmen soll sich jeder Mitarbeiter mit eigenen Zugangsdaten am WLAN anmelden, damit einzelne Zugänge gesperrt werden können. Welche Lösung ist dafür geeignet?",
+              "options": [
+                "WPA2-Personal mit einem besonders langen Passwort",
+                "WPA2- oder WPA3-Enterprise mit RADIUS-Server",
+                "Ein MAC-Adressfilter am Access Point",
+                "Eine versteckte SSID"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Im Enterprise-Modus prüft der Access Point die Anmeldung über IEEE 802.1X gegen einen RADIUS-Server, der zum Beispiel auf das Benutzerverzeichnis zugreift. Verlässt jemand das Unternehmen, wird nur sein Konto gesperrt. Bei einem gemeinsamen Passwort müsste es geändert und an alle neu verteilt werden.",
+              "hints": {
+                "0": "Auch ein langes Passwort teilen sich alle Nutzer. Einzelne Zugänge lassen sich damit nicht sperren.",
+                "2": "MAC-Adressen werden unverschlüsselt übertragen und lassen sich leicht fälschen. Eine Anmeldung je Benutzer ist das nicht.",
+                "3": "Eine versteckte SSID lässt sich mit einfachen Werkzeugen sichtbar machen und ersetzt keine Authentifizierung."
+              }
             }
           ]
         }
@@ -470,6 +734,54 @@
                 ]
               ],
               "explanation": "Verschlüsselung verhindert, dass Unbefugte mitlesen (Vertraulichkeit). Eine Prüfsumme zeigt, ob Daten verändert wurden (Integrität). Redundanz sorgt dafür, dass ein Dienst auch beim Ausfall einer Komponente erreichbar bleibt (Verfügbarkeit)."
+            },
+            {
+              "id": "ap1-sec-008",
+              "type": "number",
+              "question": "Ein Server wird sonntagabends voll und von Montag bis Samstag jeweils abends inkrementell gesichert. Am Donnerstagvormittag fällt er aus. Wie viele Sicherungssätze brauchst du für die Wiederherstellung?",
+              "answer": 4,
+              "explanation": "Eine inkrementelle Sicherung enthält nur die Änderungen seit der jeweils letzten Sicherung. Deshalb brauchst du die Vollsicherung vom Sonntag und alle Inkremente danach: Montag, Dienstag und Mittwoch. Das sind 1 + 3 = 4 Sätze, die in dieser Reihenfolge eingespielt werden."
+            },
+            {
+              "id": "ap1-sec-009",
+              "type": "single",
+              "question": "Anna signiert eine E-Mail an Ben digital. Mit welchem Schlüssel prüft Ben die Signatur?",
+              "options": [
+                "Mit Annas öffentlichem Schlüssel",
+                "Mit Annas privatem Schlüssel",
+                "Mit seinem eigenen öffentlichen Schlüssel",
+                "Mit seinem eigenen privaten Schlüssel"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Anna bildet einen Hashwert der Nachricht und verschlüsselt ihn mit ihrem privaten Schlüssel. Ben entschlüsselt die Signatur mit Annas öffentlichem Schlüssel und vergleicht das Ergebnis mit dem selbst berechneten Hash. Stimmen beide überein, stammt die Nachricht von Anna und wurde nicht verändert.",
+              "hints": {
+                "1": "Annas privaten Schlüssel kennt nur Anna. Damit erzeugt sie die Signatur, prüfen kann damit niemand sonst.",
+                "3": "Bens privater Schlüssel dient zum Entschlüsseln von Nachrichten, die für ihn verschlüsselt wurden, nicht zum Prüfen fremder Signaturen."
+              }
+            },
+            {
+              "id": "ap1-sec-010",
+              "type": "multiple",
+              "question": "Welche zwei Aussagen zur symmetrischen Verschlüsselung treffen zu?",
+              "options": [
+                "Zum Ver- und Entschlüsseln wird derselbe Schlüssel verwendet.",
+                "Sie ist deutlich schneller als asymmetrische Verfahren und eignet sich für große Datenmengen.",
+                "RSA ist ein typisches symmetrisches Verfahren.",
+                "Jeder Teilnehmer besitzt ein Schlüsselpaar aus öffentlichem und privatem Schlüssel.",
+                "Der Schlüssel kann gefahrlos über einen unsicheren Kanal verschickt werden."
+              ],
+              "correct": [
+                0,
+                1
+              ],
+              "explanation": "Symmetrische Verfahren wie AES arbeiten mit einem gemeinsamen geheimen Schlüssel und sind sehr schnell. Ihr Problem ist der sichere Schlüsselaustausch. In der Praxis kombiniert man deshalb beides (hybride Verschlüsselung): Der symmetrische Schlüssel wird asymmetrisch geschützt übertragen, etwa bei TLS.",
+              "hints": {
+                "2": "RSA ist ein asymmetrisches Verfahren. Ein typisches symmetrisches Verfahren ist AES.",
+                "3": "Das Schlüsselpaar ist das Kennzeichen der asymmetrischen Verschlüsselung.",
+                "4": "Wer den Schlüssel mitliest, kann alles entschlüsseln. Der Schlüsselaustausch ist gerade die Schwachstelle symmetrischer Verfahren."
+              }
             }
           ]
         },
@@ -520,6 +832,107 @@
                 0
               ],
               "explanation": "Datenschutz ist ein rechtliches Thema: Er regelt, wer welche personenbezogenen Daten wofür verarbeiten darf. Datensicherheit ist ein technisches und organisatorisches Thema: Sie schützt alle Daten, auch nicht personenbezogene, etwa durch Backups, Verschlüsselung und Zugriffsrechte."
+            },
+            {
+              "id": "ap1-ds-003",
+              "type": "match",
+              "question": "Welches Beispiel passt zu welchem Grundsatz der DSGVO?",
+              "pairs": [
+                [
+                  "Zweckbindung",
+                  "Für die Bestellung erhobene Adressen werden nicht für Werbung Dritter genutzt"
+                ],
+                [
+                  "Datenminimierung",
+                  "Das Formular fragt nur die wirklich nötigen Angaben ab"
+                ],
+                [
+                  "Speicherbegrenzung",
+                  "Bewerberdaten werden nach Abschluss des Verfahrens gelöscht"
+                ],
+                [
+                  "Richtigkeit",
+                  "Eine geänderte Anschrift wird umgehend korrigiert"
+                ],
+                [
+                  "Integrität und Vertraulichkeit",
+                  "Kundendaten sind verschlüsselt und nur Befugten zugänglich"
+                ]
+              ],
+              "explanation": "Die Grundsätze stehen in Art. 5 DSGVO und gelten für jede Verarbeitung personenbezogener Daten. Sie beantworten die Fragen wofür (Zweckbindung), wie viel (Datenminimierung), wie lange (Speicherbegrenzung), wie korrekt (Richtigkeit) und wie geschützt (Integrität und Vertraulichkeit).",
+              "source": "Art. 5 DSGVO"
+            },
+            {
+              "id": "ap1-ds-004",
+              "type": "number",
+              "question": "Ein Notebook mit unverschlüsselten Kundendaten wird gestohlen. Innerhalb von wie vielen Stunden nach Bekanntwerden muss das Unternehmen die Datenpanne grundsätzlich der Aufsichtsbehörde melden?",
+              "answer": 72,
+              "unit": "Stunden",
+              "explanation": "Eine Verletzung des Schutzes personenbezogener Daten ist unverzüglich und möglichst binnen 72 Stunden nach Bekanntwerden der zuständigen Aufsichtsbehörde zu melden. Die Meldung entfällt nur, wenn voraussichtlich kein Risiko für die Betroffenen besteht, etwa bei einem sicher verschlüsselten Datenträger.",
+              "source": "Art. 33 DSGVO"
+            },
+            {
+              "id": "ap1-ds-005",
+              "type": "single",
+              "question": "Eine Kundin verlangt Auskunft darüber, welche Daten ein Unternehmen über sie gespeichert hat. Innerhalb welcher Frist muss das Unternehmen grundsätzlich antworten?",
+              "options": [
+                "Innerhalb von 72 Stunden",
+                "Innerhalb eines Monats",
+                "Innerhalb von sechs Monaten",
+                "Innerhalb eines Jahres"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Anträge von Betroffenen, zum Beispiel auf Auskunft, Berichtigung oder Löschung, müssen unverzüglich, spätestens aber innerhalb eines Monats nach Eingang beantwortet werden. Nur bei besonders komplexen oder sehr vielen Anträgen darf die Frist verlängert werden, worüber die Person informiert werden muss.",
+              "hints": {
+                "0": "72 Stunden gelten für die Meldung einer Datenpanne an die Aufsichtsbehörde, nicht für Auskunftsersuchen."
+              },
+              "source": "Art. 12 Abs. 3, Art. 15 DSGVO"
+            },
+            {
+              "id": "ap1-ds-006",
+              "type": "multiple",
+              "question": "Welche zwei der folgenden Angaben gehören zu den besonderen Kategorien personenbezogener Daten, die die DSGVO besonders streng schützt?",
+              "options": [
+                "Gesundheitsdaten",
+                "Religionszugehörigkeit",
+                "Bankverbindung",
+                "Geburtsdatum",
+                "Kfz-Kennzeichen"
+              ],
+              "correct": [
+                0,
+                1
+              ],
+              "explanation": "Besondere Kategorien sind unter anderem Daten zu Gesundheit, religiöser oder weltanschaulicher Überzeugung, ethnischer Herkunft, politischer Meinung, Gewerkschaftszugehörigkeit sowie biometrische und genetische Daten. Ihr Missbrauch kann zu Diskriminierung führen, deshalb ist die Verarbeitung grundsätzlich verboten und nur in Ausnahmefällen erlaubt, etwa mit ausdrücklicher Einwilligung.",
+              "hints": {
+                "2": "Die Bankverbindung ist ein personenbezogenes Datum und schützenswert, zählt aber nicht zu den besonderen Kategorien nach Art. 9.",
+                "3": "Das Geburtsdatum ist ein gewöhnliches personenbezogenes Datum.",
+                "4": "Ein Kfz-Kennzeichen lässt sich einer Person zuordnen, ist aber keine besondere Kategorie."
+              },
+              "source": "Art. 9 DSGVO"
+            },
+            {
+              "id": "ap1-ds-007",
+              "type": "single",
+              "question": "Ein Unternehmen lässt seine Lohnabrechnung künftig von einem externen IT-Dienstleister durchführen. Was ist aus Sicht des Datenschutzes dafür erforderlich?",
+              "options": [
+                "Ein Vertrag zur Auftragsverarbeitung mit dem Dienstleister",
+                "Die schriftliche Einwilligung jedes einzelnen Mitarbeiters",
+                "Nichts, die Verantwortung geht vollständig auf den Dienstleister über",
+                "Eine Genehmigung der Aufsichtsbehörde"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Verarbeitet ein Dienstleister personenbezogene Daten im Auftrag und nach Weisung, liegt eine Auftragsverarbeitung vor. Sie muss vertraglich geregelt sein, unter anderem mit Gegenstand, Dauer, Zweck und den technischen und organisatorischen Maßnahmen. Das auftraggebende Unternehmen bleibt dabei der Verantwortliche.",
+              "hints": {
+                "1": "Eine Einwilligung der Beschäftigten ist nicht nötig, weil der Dienstleister nur im Auftrag und nach Weisung des Arbeitgebers handelt.",
+                "2": "Der Auftraggeber bleibt Verantwortlicher und muss den Dienstleister sorgfältig auswählen und kontrollieren.",
+                "3": "Die Aufsichtsbehörde muss eine Auftragsverarbeitung nicht genehmigen."
+              },
+              "source": "Art. 28 DSGVO"
             }
           ]
         }
@@ -647,6 +1060,47 @@
               "answer": 160,
               "unit": "s",
               "explanation": "Zuerst in Bit umrechnen: 2 GB = 2.000 MB, und 2.000 MB × 8 = 16.000 Mbit. Dann durch die Datenrate teilen: 16.000 Mbit ÷ 100 Mbit/s = 160 Sekunden."
+            },
+            {
+              "id": "ap1-zahl-008",
+              "type": "number",
+              "question": "Ein unkomprimiertes Bild hat 1024 × 768 Pixel und eine Farbtiefe von 24 Bit. Wie groß ist es in MiB (auf zwei Nachkommastellen)?",
+              "answer": 2.25,
+              "unit": "MiB",
+              "tolerance": 0.01,
+              "explanation": "1024 × 768 = 786.432 Pixel. Jeder Pixel braucht 24 Bit, also 3 Byte: 786.432 × 3 = 2.359.296 Byte. Geteilt durch 1024 ergibt das 2.304 KiB, noch einmal durch 1024 geteilt 2,25 MiB."
+            },
+            {
+              "id": "ap1-zahl-009",
+              "type": "number",
+              "question": "Wie viele Bit werden mindestens benötigt, um 1.000 verschiedene Zustände zu codieren?",
+              "answer": 10,
+              "unit": "Bit",
+              "explanation": "Mit n Bit lassen sich 2ⁿ Zustände darstellen. 9 Bit reichen nicht, denn 2⁹ = 512 ist kleiner als 1.000. Erst 10 Bit ergeben 2¹⁰ = 1.024 Zustände und decken damit die 1.000 ab."
+            },
+            {
+              "id": "ap1-zahl-010",
+              "type": "match",
+              "question": "Welche Hexadezimalzahl entspricht welcher Binärzahl?",
+              "pairs": [
+                [
+                  "1010 1100",
+                  "AC"
+                ],
+                [
+                  "1111 0001",
+                  "F1"
+                ],
+                [
+                  "0011 1110",
+                  "3E"
+                ],
+                [
+                  "0101 1011",
+                  "5B"
+                ]
+              ],
+              "explanation": "Jede Hexziffer steht für genau vier Bit, deshalb wird jeder Viererblock einzeln umgerechnet. Beispiel: 1010 = 8 + 2 = 10 = A und 1100 = 8 + 4 = 12 = C, zusammen AC. Den Umweg über die Dezimalzahl brauchst du dafür nicht."
             }
           ]
         },
@@ -708,6 +1162,158 @@
                 1
               ],
               "explanation": "Eine unterbrechungsfreie Stromversorgung puffert mit Akkus kurze Ausfälle und Spannungsschwankungen. Sie überbrückt typischerweise einige Minuten. Das reicht, um Daten zu sichern und Server kontrolliert herunterzufahren, und dient damit der Verfügbarkeit und Integrität."
+            },
+            {
+              "id": "ap1-hw-004",
+              "type": "number",
+              "question": "Ein NAS wird mit vier Festplatten zu je 2 TB als RAID 5 betrieben. Wie viele TB sind nutzbar?",
+              "answer": 6,
+              "unit": "TB",
+              "explanation": "RAID 5 verteilt Paritätsdaten über alle Platten. Sie belegen insgesamt die Kapazität einer Platte, nutzbar ist also (n − 1) × Plattengröße = (4 − 1) × 2 TB = 6 TB. Dafür darf eine beliebige Platte ausfallen, ohne dass Daten verloren gehen."
+            },
+            {
+              "id": "ap1-hw-005",
+              "type": "number",
+              "question": "Ein Arbeitsplatz-PC nimmt im Betrieb durchschnittlich 150 W auf. Er läuft an 220 Arbeitstagen jeweils 8 Stunden, der Strompreis beträgt 0,30 € je kWh. Wie hoch sind die jährlichen Energiekosten in Euro (auf zwei Nachkommastellen)?",
+              "answer": 79.2,
+              "unit": "€",
+              "tolerance": 0.01,
+              "explanation": "Energie ist Leistung mal Zeit: 150 W × 8 h = 1.200 Wh = 1,2 kWh pro Tag. Im Jahr sind das 1,2 kWh × 220 = 264 kWh. Multipliziert mit dem Preis: 264 kWh × 0,30 € = 79,20 €."
+            },
+            {
+              "id": "ap1-hw-006",
+              "type": "order",
+              "question": "Ordne die Schritte beim Start eines PCs vom Einschalten (oben) bis zur Anmeldung (unten).",
+              "items": [
+                "Firmware (BIOS/UEFI) wird gestartet",
+                "Selbsttest der Hardware (POST)",
+                "Firmware sucht das Bootmedium und startet den Bootloader",
+                "Bootloader lädt den Betriebssystemkern",
+                "Betriebssystem startet Dienste und zeigt die Anmeldung"
+              ],
+              "explanation": "Nach dem Einschalten läuft zuerst die Firmware des Mainboards und prüft im Power-On Self-Test die wichtigste Hardware. Danach sucht sie gemäß Bootreihenfolge ein startfähiges Medium und übergibt an den Bootloader. Erst dieser lädt den Kern des Betriebssystems, das dann Treiber und Dienste startet."
+            },
+            {
+              "id": "ap1-hw-007",
+              "type": "multiple",
+              "question": "Welche zwei Vorteile hat eine SSD gegenüber einer herkömmlichen Festplatte (HDD)?",
+              "options": [
+                "Deutlich kürzere Zugriffszeiten",
+                "Unempfindlicher gegen Stöße und Erschütterungen",
+                "Niedrigerer Preis pro Gigabyte",
+                "Unbegrenzt viele Schreibzyklen",
+                "Nur die SSD behält ihre Daten ohne Strom"
+              ],
+              "correct": [
+                0,
+                1
+              ],
+              "explanation": "Eine SSD speichert in Flash-Zellen und hat keine beweglichen Teile. Es muss kein Schreib-Lese-Kopf positioniert werden, deshalb sind Zugriffe viel schneller, und Erschütterungen können keine Mechanik beschädigen. Das macht sie besonders für Notebooks und als Systemlaufwerk geeignet.",
+              "hints": {
+                "2": "Pro Gigabyte ist die HDD günstiger. Deshalb wird sie weiterhin für große Datenmengen und Backups eingesetzt.",
+                "3": "Flash-Zellen vertragen nur eine begrenzte Zahl von Schreibvorgängen. Die Lebensdauer wird als TBW angegeben.",
+                "4": "Beide sind nichtflüchtige Speicher und behalten ihre Daten auch ohne Strom."
+              }
+            }
+          ]
+        },
+        {
+          "id": "software",
+          "title": "Betriebssysteme und Software",
+          "notes": [
+            "Das Betriebssystem verwaltet Hardware, Prozesse, Arbeitsspeicher und Dateien und stellt die Benutzerschnittstelle bereit.",
+            "Dateisysteme: NTFS (Windows, mit Zugriffsrechten), ext4 (Linux), FAT32 (fast überall lesbar, aber höchstens 4 GiB je Datei), exFAT (Wechselmedien ohne diese Grenze).",
+            "Virtualisierung: Ein Hypervisor teilt die Hardware auf mehrere virtuelle Maschinen auf. Typ 1 läuft direkt auf der Hardware, Typ 2 als Programm auf einem Betriebssystem.",
+            "Open Source: Quelltext einsehbar und veränderbar. Proprietäre Software: Nutzung nur nach den Lizenzbedingungen des Herstellers. Freeware ist kostenlos, aber nicht quelloffen.",
+            "Lizenzmodelle: Einzelplatzlizenz, Volumenlizenz, Concurrent-User-Lizenz (gleichzeitige Nutzer), Abonnement.",
+            "Cloud-Modelle: IaaS liefert Infrastruktur, PaaS eine Plattform für eigene Anwendungen, SaaS die fertige Anwendung.",
+            "Updates und Patches schließen Sicherheitslücken und sollten zeitnah eingespielt werden."
+          ],
+          "questions": [
+            {
+              "id": "ap1-sw-001",
+              "type": "match",
+              "question": "Welche Beschreibung passt zu welchem Betriebsmodell?",
+              "pairs": [
+                [
+                  "IaaS",
+                  "Virtuelle Server, Speicher und Netze mieten und selbst einrichten"
+                ],
+                [
+                  "PaaS",
+                  "Eigene Anwendungen auf einer bereitgestellten Laufzeitumgebung entwickeln und betreiben"
+                ],
+                [
+                  "SaaS",
+                  "Eine fertige Anwendung über den Browser nutzen"
+                ],
+                [
+                  "On-Premises",
+                  "Software auf eigener Hardware im eigenen Haus betreiben"
+                ]
+              ],
+              "explanation": "Die Modelle unterscheiden sich darin, wie viel der Anbieter übernimmt. Bei IaaS verwaltest du Betriebssystem und Anwendungen selbst, bei PaaS nur noch die eigene Anwendung, bei SaaS nur noch deine Daten und Einstellungen. On-Premises liegt alles in der eigenen Verantwortung."
+            },
+            {
+              "id": "ap1-sw-002",
+              "type": "single",
+              "question": "Auf einen mit FAT32 formatierten USB-Stick mit 32 GB freiem Speicher lässt sich eine 6 GB große Videodatei nicht kopieren. Was ist die Ursache?",
+              "options": [
+                "FAT32 kann nur Dateien bis knapp 4 GiB speichern.",
+                "FAT32 unterstützt nur Datenträger bis 4 GiB.",
+                "FAT32 kann nur unter Windows beschrieben werden.",
+                "Videodateien benötigen ein Dateisystem mit Zugriffsrechten."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "FAT32 speichert die Dateigröße in einem 32-Bit-Feld, deshalb kann eine einzelne Datei höchstens 2³² − 1 Byte, also knapp 4 GiB, groß sein. Der freie Platz auf dem Stick spielt dabei keine Rolle. Abhilfe schafft das Formatieren mit exFAT oder NTFS.",
+              "hints": {
+                "1": "Die Grenze von 4 GiB gilt für die einzelne Datei, nicht für den Datenträger. Der 32-GB-Stick selbst ist kein Problem.",
+                "2": "FAT32 wird von praktisch allen Betriebssystemen gelesen und beschrieben. Genau deshalb ist es auf Wechselmedien verbreitet.",
+                "3": "Zugriffsrechte haben nichts mit dem Dateityp zu tun. Entscheidend ist hier allein die Dateigröße."
+              }
+            },
+            {
+              "id": "ap1-sw-003",
+              "type": "single",
+              "question": "Was kennzeichnet einen Typ-1-Hypervisor?",
+              "options": [
+                "Er läuft direkt auf der Hardware, ohne ein Betriebssystem darunter.",
+                "Er wird als Anwendung auf einem vorhandenen Betriebssystem installiert.",
+                "Er kann nur eine einzige virtuelle Maschine ausführen.",
+                "Er teilt sich den Betriebssystemkern mit seinen Gästen."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Ein Typ-1-Hypervisor (Bare Metal) sitzt unmittelbar auf der Hardware und verteilt CPU, Arbeitsspeicher und Geräte an die virtuellen Maschinen. Weil kein Wirtsbetriebssystem dazwischenliegt, geht wenig Leistung verloren. Deshalb ist er der Standard im Rechenzentrum.",
+              "hints": {
+                "1": "Das beschreibt den Typ-2-Hypervisor (hosted), der sich gut für Testumgebungen am Arbeitsplatz eignet.",
+                "3": "Den Kern des Hosts teilen sich Container. Eine virtuelle Maschine bringt ihr eigenes Betriebssystem samt Kern mit."
+              }
+            },
+            {
+              "id": "ap1-sw-004",
+              "type": "multiple",
+              "question": "Welche zwei Aussagen über Open-Source-Software treffen zu?",
+              "options": [
+                "Der Quelltext ist einsehbar und darf verändert werden.",
+                "Auch für sie gelten Lizenzbedingungen, zum Beispiel die GPL.",
+                "Sie darf in Unternehmen grundsätzlich nicht eingesetzt werden.",
+                "Sie ist dasselbe wie Freeware.",
+                "Der Hersteller haftet stets für Schäden und garantiert Support."
+              ],
+              "correct": [
+                0,
+                1
+              ],
+              "explanation": "Open Source bedeutet, dass der Quelltext offenliegt und nach den Regeln der jeweiligen Lizenz genutzt, verändert und weitergegeben werden darf. Diese Lizenzen können Pflichten enthalten: Die GPL verlangt zum Beispiel, dass weitergegebene Änderungen wieder unter der GPL veröffentlicht werden.",
+              "hints": {
+                "2": "Der kommerzielle Einsatz ist erlaubt. Viele Unternehmen betreiben ihre Server mit Linux.",
+                "3": "Freeware ist nur kostenlos. Der Quelltext bleibt dort verschlossen und darf nicht verändert werden.",
+                "4": "Open-Source-Lizenzen schließen Gewährleistung meist aus. Support gibt es über die Community oder gegen Bezahlung."
+              }
             }
           ]
         }
@@ -795,6 +1401,64 @@
                 "Abnahme und Abschlussbericht"
               ],
               "explanation": "Ein Projekt beginnt mit der Definition: Was soll erreicht werden und wer ist Auftraggeber? Darauf folgt die Planung, dann die Durchführung mit laufender Kontrolle. Am Ende stehen die Abnahme durch den Auftraggeber und der Abschluss mit Rückblick."
+            },
+            {
+              "id": "ap1-pm-005",
+              "type": "number",
+              "question": "Ein Projekt besteht aus vier Vorgängen: A dauert 3 Tage. Danach laufen B (4 Tage) und C (6 Tage) parallel. D (2 Tage) beginnt, sobald B und C fertig sind. Wie viele Tage Gesamtpuffer hat Vorgang B?",
+              "answer": 2,
+              "unit": "Tage",
+              "explanation": "Der kritische Pfad ist A–C–D mit 3 + 6 + 2 = 11 Tagen. B kann frühestens nach Tag 3 beginnen und wäre nach Tag 7 fertig. D startet aber erst nach Tag 9, wenn auch C fertig ist. B darf sich also um 9 − 7 = 2 Tage verschieben, ohne das Projektende zu gefährden."
+            },
+            {
+              "id": "ap1-pm-006",
+              "type": "multiple",
+              "question": "Welche zwei Merkmale kennzeichnen ein Projekt?",
+              "options": [
+                "Das Vorhaben ist in dieser Form einmalig.",
+                "Es gibt einen festgelegten Anfangs- und Endtermin.",
+                "Es handelt sich um eine regelmäßig wiederkehrende Routineaufgabe.",
+                "Zeit, Budget und Personal stehen unbegrenzt zur Verfügung.",
+                "Das Ziel wird erst im Laufe der Arbeit festgelegt."
+              ],
+              "correct": [
+                0,
+                1
+              ],
+              "explanation": "Ein Projekt ist ein einmaliges Vorhaben mit klarem Ziel, definiertem Anfang und Ende sowie begrenzten Ressourcen. Dadurch unterscheidet es sich vom Tagesgeschäft: Die Einführung eines neuen Ticketsystems ist ein Projekt, das tägliche Bearbeiten von Tickets nicht.",
+              "hints": {
+                "2": "Wiederkehrende Routineaufgaben gehören zum Tagesgeschäft (Linienarbeit) und sind gerade kein Projekt.",
+                "3": "Typisch für ein Projekt sind begrenzte Mittel, siehe magisches Dreieck.",
+                "4": "Ein Projekt braucht von Beginn an ein klares Ziel, sonst lässt sich der Erfolg am Ende nicht prüfen."
+              }
+            },
+            {
+              "id": "ap1-pm-007",
+              "type": "match",
+              "question": "Welche Beschreibung passt zu welchem Begriff des Projektmanagements?",
+              "pairs": [
+                [
+                  "Lastenheft",
+                  "Anforderungen aus Sicht des Auftraggebers"
+                ],
+                [
+                  "Pflichtenheft",
+                  "Geplante Umsetzung aus Sicht des Auftragnehmers"
+                ],
+                [
+                  "Meilenstein",
+                  "Überprüfbares Zwischenergebnis zu einem festen Termin"
+                ],
+                [
+                  "Projektstrukturplan",
+                  "Gliederung des Projekts in Teilaufgaben und Arbeitspakete"
+                ],
+                [
+                  "Gantt-Diagramm",
+                  "Vorgänge als Balken über einer Zeitachse"
+                ]
+              ],
+              "explanation": "Das Lastenheft beschreibt, was der Auftraggeber wofür haben möchte. Das Pflichtenheft antwortet darauf mit dem Wie und Womit des Auftragnehmers. Der Projektstrukturplan zerlegt die Arbeit, das Gantt-Diagramm bringt sie in eine zeitliche Abfolge, und Meilensteine markieren darin die Prüfpunkte."
             }
           ]
         },
@@ -850,6 +1514,67 @@
               "answer": 275,
               "unit": "€",
               "explanation": "Die Zuschläge bauen aufeinander auf. Bezugspreis 200 € + 25 % Handlungskosten (50 €) = 250 € Selbstkosten. Darauf 10 % Gewinn (25 €) = 275 € Barverkaufspreis."
+            },
+            {
+              "id": "ap1-wi-004",
+              "type": "number",
+              "question": "Eine neue Softwarelösung kostet einmalig 18.000 €. Sie spart jährlich 7.500 € Personalkosten ein, verursacht aber 1.500 € Wartungskosten pro Jahr. Nach wie vielen Jahren hat sich die Investition amortisiert?",
+              "answer": 3,
+              "unit": "Jahre",
+              "explanation": "Entscheidend ist der jährliche Rückfluss, also die Einsparung abzüglich der laufenden Kosten: 7.500 € − 1.500 € = 6.000 €. Die Amortisationszeit ist Investition ÷ jährlicher Rückfluss = 18.000 € ÷ 6.000 € = 3 Jahre."
+            },
+            {
+              "id": "ap1-wi-005",
+              "type": "number",
+              "question": "In einer Nutzwertanalyse sind die Kriterien Preis mit 40 %, Leistung mit 35 % und Service mit 25 % gewichtet. Angebot A erhält 8, 6 und 10 Punkte. Wie hoch ist der Nutzwert von Angebot A (auf eine Nachkommastelle)?",
+              "answer": 7.8,
+              "tolerance": 0.01,
+              "explanation": "Jede Bewertung wird mit ihrem Gewicht multipliziert, dann werden die Teilwerte addiert: 8 × 0,40 = 3,2; 6 × 0,35 = 2,1; 10 × 0,25 = 2,5. Die Summe 3,2 + 2,1 + 2,5 = 7,8 ist der Nutzwert. Das Angebot mit dem höchsten Nutzwert ist die beste Alternative."
+            },
+            {
+              "id": "ap1-wi-006",
+              "type": "number",
+              "question": "Ein Switch kostet laut Liste 800 €. Der Lieferant gewährt 15 % Rabatt und 2 % Skonto, die Bezugskosten betragen 23,60 €. Wie hoch ist der Bezugspreis in Euro?",
+              "answer": 690,
+              "unit": "€",
+              "tolerance": 0.01,
+              "explanation": "Listenpreis 800 € − 15 % Rabatt (120 €) = 680 € Zieleinkaufspreis. Davon 2 % Skonto (13,60 €) abziehen: 666,40 € Bareinkaufspreis. Zum Schluss kommen die Bezugskosten dazu: 666,40 € + 23,60 € = 690 €. Sie werden nach den Nachlässen addiert, weil der Lieferant darauf keinen Rabatt gibt."
+            },
+            {
+              "id": "ap1-wi-007",
+              "type": "order",
+              "question": "Ordne die Stufen der Handelskalkulation vom Einkauf (oben) bis zum Verkauf (unten).",
+              "items": [
+                "Listeneinkaufspreis",
+                "Zieleinkaufspreis",
+                "Bareinkaufspreis",
+                "Bezugspreis",
+                "Selbstkostenpreis",
+                "Barverkaufspreis"
+              ],
+              "explanation": "Vom Listeneinkaufspreis wird der Rabatt abgezogen (Zieleinkaufspreis), dann das Skonto (Bareinkaufspreis), danach kommen die Bezugskosten dazu (Bezugspreis). Mit den Handlungskosten ergibt sich der Selbstkostenpreis, und der Gewinnzuschlag führt zum Barverkaufspreis."
+            },
+            {
+              "id": "ap1-wi-008",
+              "type": "multiple",
+              "question": "Welche zwei der folgenden Kosten eines IT-Händlers sind Fixkosten?",
+              "options": [
+                "Monatliche Miete für die Büroräume",
+                "Monatliche Leasingrate für den Firmenserver",
+                "Verpackungsmaterial je versendetem Paket",
+                "Provision je verkauftem Gerät",
+                "Einkaufskosten der verkauften Geräte"
+              ],
+              "correct": [
+                0,
+                1
+              ],
+              "explanation": "Fixkosten fallen in gleicher Höhe an, egal wie viel verkauft wird. Miete und Leasingrate müssen auch in einem Monat ohne Umsatz bezahlt werden. Variable Kosten dagegen steigen und fallen mit der abgesetzten Menge.",
+              "hints": {
+                "2": "Je mehr Pakete verschickt werden, desto mehr Verpackung wird gebraucht. Das sind variable Kosten.",
+                "3": "Die Provision entsteht nur, wenn ein Gerät verkauft wird, sie hängt also von der Menge ab.",
+                "4": "Der Wareneinsatz steigt mit jedem verkauften Gerät und ist deshalb variabel."
+              }
             }
           ]
         }

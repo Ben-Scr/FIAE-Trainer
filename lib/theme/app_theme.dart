@@ -41,6 +41,9 @@ class AppColors {
 
 /// Einheitliche Abstände und Radien.
 class AppSpace {
+  /// Abstand einer Meldung, die über einem Button am unteren Rand schwebt.
+  static const snackAboveButton = EdgeInsets.fromLTRB(16, 0, 16, 84);
+
   static const double page = 20;
   static const double radius = 14;
   static const double radiusSmall = 10;
@@ -176,6 +179,30 @@ ThemeData buildTheme(Brightness brightness) {
       centerTitle: false,
       titleTextStyle: text.titleLarge,
       iconTheme: IconThemeData(color: onSurface),
+    ),
+    // Schwebende, rundliche Meldung. Hell: dunkle Fläche auf hellem Grund.
+    // Dunkel: leicht angehobene Fläche mit feinem Rand.
+    snackBarTheme: SnackBarThemeData(
+      behavior: SnackBarBehavior.floating,
+      backgroundColor: dark ? const Color(0xFF26262B) : const Color(0xFF1D1D21),
+      elevation: dark ? 0 : 3,
+      insetPadding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(18),
+        side: dark
+            ? const BorderSide(color: Color(0xFF3A3A41))
+            : BorderSide.none,
+      ),
+      contentTextStyle: text.bodyMedium!.copyWith(
+        fontFamily: _font,
+        color: const Color(0xFFF4F4F2),
+        fontWeight: FontWeight.w600,
+        height: 1.3,
+      ),
+      // Die Aktion bleibt neben dem Text statt in eine zweite Zeile zu rutschen.
+      actionOverflowThreshold: 1,
+      actionTextColor: AppColors.primaryDark,
+      closeIconColor: const Color(0xFFB9B9BF),
     ),
     navigationBarTheme: NavigationBarThemeData(
       backgroundColor: surface,

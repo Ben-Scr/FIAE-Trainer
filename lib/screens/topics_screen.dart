@@ -10,6 +10,7 @@ import '../state/app_store.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common.dart';
 import 'home_screen.dart';
+import '../l10n/l10n.dart';
 
 /// Themenübersicht mit Suche über Fächer, Kategorien, Themen und Fragen.
 class TopicsScreen extends ConsumerStatefulWidget {
@@ -52,7 +53,10 @@ class _TopicsScreenState extends ConsumerState<TopicsScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Themen', style: theme.textTheme.headlineMedium),
+                  Text(
+                    context.l10n.tabTopics,
+                    style: theme.textTheme.headlineMedium,
+                  ),
                   const SizedBox(height: 14),
                   AppSearchBar(
                     controller: _controller,
@@ -136,7 +140,7 @@ class _SearchResults extends StatelessWidget {
           topicHits.add(
             _Hit(
               title: category.title,
-              subtitle: 'Kategorie in ${subject.short}',
+              subtitle: context.l10n.categoryIn(subject: subject.short),
               icon: categoryIcon(category.icon),
               subjectId: subject.id,
               scope: Scope(subjectId: subject.id, categoryId: category.id),
@@ -187,10 +191,13 @@ class _SearchResults extends StatelessWidget {
             children: [
               SvgPicture.asset('assets/images/empty_search.svg', width: 150),
               const SizedBox(height: 18),
-              Text('Nichts gefunden', style: theme.textTheme.titleLarge),
+              Text(
+                context.l10n.nothingFound,
+                style: theme.textTheme.titleLarge,
+              ),
               const SizedBox(height: 6),
               Text(
-                'Versuch es mit einem anderen Begriff, zum Beispiel „SQL“ oder „Kündigung“.',
+                context.l10n.nothingFoundHint,
                 textAlign: TextAlign.center,
                 style: theme.textTheme.bodyMedium!.copyWith(
                   color: theme.colorScheme.onSurfaceVariant,
@@ -247,11 +254,11 @@ class _SearchResults extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(AppSpace.page, 0, AppSpace.page, 32),
       children: [
         if (topicHits.isNotEmpty) ...[
-          _ResultHeader('Themen', topicHits.length),
+          _ResultHeader(context.l10n.tabTopics, topicHits.length),
           ...topicHits.map(tile),
         ],
         if (questionHits.isNotEmpty) ...[
-          _ResultHeader('Fragen', questionHits.length),
+          _ResultHeader(context.l10n.questions, questionHits.length),
           ...questionHits.map(tile),
         ],
       ],
@@ -292,7 +299,7 @@ class SubjectScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          tooltip: 'Zurück',
+          tooltip: context.l10n.back,
           icon: const Icon(Icons.arrow_back_rounded),
           onPressed: () => context.pop(),
         ),
@@ -308,12 +315,12 @@ class SubjectScreen extends ConsumerWidget {
             runSpacing: 8,
             children: [
               Pill(
-                label: '${subject.weight} % der Abschlussnote',
+                label: context.l10n.shareOfFinalGrade(weight: subject.weight),
                 color: color,
                 icon: Icons.pie_chart_rounded,
               ),
               Pill(
-                label: '${subject.examMinutes} Minuten Prüfung',
+                label: context.l10n.examMinutes(minutes: subject.examMinutes),
                 color: color,
                 icon: Icons.schedule_rounded,
               ),
@@ -328,12 +335,12 @@ class SubjectScreen extends ConsumerWidget {
                   children: [
                     Expanded(
                       child: Text(
-                        'Lernfortschritt',
+                        context.l10n.learningProgress,
                         style: theme.textTheme.titleMedium,
                       ),
                     ),
                     Text(
-                      '${progress.percent} %',
+                      context.l10n.percent(value: progress.percent),
                       style: theme.textTheme.titleLarge!.copyWith(
                         color: color,
                         fontWeight: FontWeight.w800,
@@ -347,7 +354,7 @@ class SubjectScreen extends ConsumerWidget {
                 _Legend(progress: progress, color: color),
                 const SizedBox(height: 16),
                 AppButton(
-                  label: 'Fach üben',
+                  label: context.l10n.practiceSubject,
                   icon: Icons.play_arrow_rounded,
                   color: color,
                   onPressed: () => context.push(
@@ -358,7 +365,7 @@ class SubjectScreen extends ConsumerWidget {
               ],
             ),
           ),
-          const SectionTitle('Kategorien'),
+          SectionTitle(context.l10n.categories),
           for (final category in subject.categories)
             Padding(
               padding: const EdgeInsets.only(bottom: 12),
@@ -394,9 +401,15 @@ class _Legend extends StatelessWidget {
       spacing: 14,
       runSpacing: 6,
       children: [
-        item(color, '${progress.secure} sicher'),
-        item(color.withValues(alpha: 0.38), '${progress.learning} in Arbeit'),
-        item(theme.colorScheme.outlineVariant, '${progress.fresh} neu'),
+        item(color, context.l10n.progressSecure(n: progress.secure)),
+        item(
+          color.withValues(alpha: 0.38),
+          context.l10n.progressLearning(n: progress.learning),
+        ),
+        item(
+          theme.colorScheme.outlineVariant,
+          context.l10n.progressFresh(n: progress.fresh),
+        ),
       ],
     );
   }
@@ -429,14 +442,19 @@ class _CategoryCard extends ConsumerWidget {
                     Text(category.title, style: theme.textTheme.titleMedium),
                     const SizedBox(height: 2),
                     Text(
-                      '${progress.total} Fragen · ${progress.percent} %',
+                      context.l10n.questionsAndPercent(
+                        n: progress.total,
+                        percent: progress.percent,
+                      ),
                       style: theme.textTheme.bodySmall,
                     ),
                   ],
                 ),
               ),
               Pressable(
-                semanticLabel: '${category.title} üben',
+                semanticLabel: context.l10n.practiceItemSemantic(
+                  name: category.title,
+                ),
                 onTap: () => context.push(
                   '/study',
                   extra: Scope(
@@ -454,7 +472,7 @@ class _CategoryCard extends ConsumerWidget {
                     borderRadius: BorderRadius.circular(30),
                   ),
                   child: Text(
-                    'Üben',
+                    context.l10n.practice,
                     style: theme.textTheme.labelMedium!.copyWith(
                       color: color,
                       fontWeight: FontWeight.w700,
@@ -514,7 +532,10 @@ class _TopicRow extends StatelessWidget {
                   Text(topic.title, style: theme.textTheme.titleSmall),
                   const SizedBox(height: 2),
                   Text(
-                    '${progress.total} Fragen · ${progress.secure} sicher',
+                    context.l10n.questionsAndSecure(
+                      n: progress.total,
+                      secure: progress.secure,
+                    ),
                     style: theme.textTheme.bodySmall,
                   ),
                 ],
@@ -569,7 +590,7 @@ class TopicScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          tooltip: 'Zurück',
+          tooltip: context.l10n.back,
           icon: const Icon(Icons.arrow_back_rounded),
           onPressed: () => context.pop(),
         ),
@@ -594,46 +615,11 @@ class TopicScreen extends ConsumerWidget {
                   const SizedBox(height: 10),
                   _Legend(progress: progress, color: color),
                   if (topic.notes.isNotEmpty) ...[
-                    const SectionTitle('Lernzettel'),
-                    AppCard(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          for (final (i, note) in topic.notes.indexed)
-                            Padding(
-                              padding: EdgeInsets.only(top: i == 0 ? 0 : 12),
-                              child: Row(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Padding(
-                                    padding: const EdgeInsets.only(
-                                      top: 9,
-                                      right: 12,
-                                    ),
-                                    child: Container(
-                                      width: 6,
-                                      height: 6,
-                                      decoration: BoxDecoration(
-                                        color: color,
-                                        shape: BoxShape.circle,
-                                      ),
-                                    ),
-                                  ),
-                                  Expanded(
-                                    child: Text(
-                                      note,
-                                      style: theme.textTheme.bodyLarge,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                        ],
-                      ),
-                    ),
+                    const SizedBox(height: 20),
+                    _NotesCard(notes: topic.notes, color: color),
                   ],
                   SectionTitle(
-                    'Fragen',
+                    context.l10n.questions,
                     trailing: Text(
                       '${topic.questions.length}',
                       style: theme.textTheme.labelMedium!.copyWith(
@@ -670,11 +656,12 @@ class TopicScreen extends ConsumerWidget {
                                 ..hideCurrentSnackBar()
                                 ..showSnackBar(
                                   SnackBar(
+                                    margin: AppSpace.snackAboveButton,
                                     duration: const Duration(seconds: 2),
                                     content: Text(
                                       listed
-                                          ? 'Aus der Fehlerliste entfernt'
-                                          : 'Zur Fehlerliste hinzugefügt',
+                                          ? context.l10n.mistakeRemoved
+                                          : context.l10n.mistakeAdded,
                                     ),
                                   ),
                                 );
@@ -695,7 +682,7 @@ class TopicScreen extends ConsumerWidget {
                 16,
               ),
               child: AppButton(
-                label: 'Quiz starten',
+                label: context.l10n.startQuiz,
                 icon: Icons.play_arrow_rounded,
                 onPressed: () => context.push('/study', extra: scope),
               ),
@@ -731,16 +718,22 @@ class _QuestionRow extends StatelessWidget {
     final theme = Theme.of(context);
     final muted = theme.colorScheme.onSurfaceVariant;
     final (String state, Color dot) = switch (mastery) {
-      Mastery.fresh => ('neu', theme.colorScheme.outlineVariant),
-      Mastery.learning => ('in Arbeit', color.withValues(alpha: 0.45)),
-      Mastery.secure => ('sicher', color),
+      Mastery.fresh => (
+        context.l10n.masteryFresh,
+        theme.colorScheme.outlineVariant,
+      ),
+      Mastery.learning => (
+        context.l10n.masteryLearning,
+        color.withValues(alpha: 0.45),
+      ),
+      Mastery.secure => (context.l10n.masterySecure, color),
     };
     final kind = switch (question.type) {
-      QuestionType.single => 'Auswahl',
-      QuestionType.multiple => 'Mehrfachauswahl',
-      QuestionType.number => 'Zahl',
-      QuestionType.order => 'Reihenfolge',
-      QuestionType.match => 'Zuordnung',
+      QuestionType.single => context.l10n.typeSingle,
+      QuestionType.multiple => context.l10n.typeMultiple,
+      QuestionType.number => context.l10n.typeNumber,
+      QuestionType.order => context.l10n.typeOrder,
+      QuestionType.match => context.l10n.typeMatch,
     };
     return Row(
       children: [
@@ -779,8 +772,8 @@ class _QuestionRow extends StatelessWidget {
         ),
         IconButton(
           tooltip: listed
-              ? 'Aus der Fehlerliste entfernen'
-              : 'Zur Fehlerliste hinzufügen',
+              ? context.l10n.removeFromMistakes
+              : context.l10n.addToMistakes,
           icon: Icon(
             listed ? Icons.bookmark_rounded : Icons.bookmark_outline_rounded,
             color: listed ? AppColors.errorOf(context) : muted,
@@ -789,6 +782,117 @@ class _QuestionRow extends StatelessWidget {
         ),
         const SizedBox(width: 4),
       ],
+    );
+  }
+}
+
+/// Lernzettel eines Themas. Zugeklappt, damit die Fragen sofort zu sehen
+/// sind; ein Tipp zeigt die Merksätze.
+class _NotesCard extends StatefulWidget {
+  const _NotesCard({required this.notes, required this.color});
+  final List<String> notes;
+  final Color color;
+
+  @override
+  State<_NotesCard> createState() => _NotesCardState();
+}
+
+class _NotesCardState extends State<_NotesCard> {
+  bool _open = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return AppCard(
+      padding: EdgeInsets.zero,
+      child: Column(
+        children: [
+          Pressable(
+            scale: 0.99,
+            semanticLabel: _open
+                ? context.l10n.notesCollapse
+                : context.l10n.notesExpand,
+            onTap: () => setState(() => _open = !_open),
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Row(
+                children: [
+                  Icon(Icons.sticky_note_2_outlined, color: widget.color),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          context.l10n.studyNotes,
+                          style: theme.textTheme.titleSmall,
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          context.l10n.notesCount(n: widget.notes.length),
+                          style: theme.textTheme.bodySmall,
+                        ),
+                      ],
+                    ),
+                  ),
+                  AnimatedRotation(
+                    turns: _open ? 0.5 : 0,
+                    duration: AppMotion.quick,
+                    child: Icon(
+                      Icons.expand_more_rounded,
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          AnimatedSize(
+            duration: AppMotion.medium,
+            curve: Curves.easeOutCubic,
+            alignment: Alignment.topCenter,
+            child: !_open
+                ? const SizedBox(width: double.infinity)
+                : Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        for (final (i, note) in widget.notes.indexed)
+                          Padding(
+                            padding: EdgeInsets.only(top: i == 0 ? 0 : 12),
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Padding(
+                                  padding: const EdgeInsets.only(
+                                    top: 9,
+                                    right: 12,
+                                  ),
+                                  child: Container(
+                                    width: 6,
+                                    height: 6,
+                                    decoration: BoxDecoration(
+                                      color: widget.color,
+                                      shape: BoxShape.circle,
+                                    ),
+                                  ),
+                                ),
+                                Expanded(
+                                  child: Text(
+                                    note,
+                                    style: theme.textTheme.bodyLarge,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+          ),
+        ],
+      ),
     );
   }
 }

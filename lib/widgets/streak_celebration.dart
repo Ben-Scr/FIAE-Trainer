@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../logic/stats.dart';
 import '../theme/app_theme.dart';
 import 'common.dart';
+import '../l10n/l10n.dart';
 
 /// Feiert den Moment, in dem die Streak um einen Tag steigt: Die graue
 /// Flamme entzündet sich, Funken fliegen, die Zahl rollt vom alten auf den
@@ -125,10 +126,13 @@ class _StreakCelebrationState extends State<StreakCelebration>
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Tagesziel geschafft!', style: theme.textTheme.titleMedium),
+              Text(
+                context.l10n.dailyGoalDone,
+                style: theme.textTheme.titleMedium,
+              ),
               const SizedBox(height: 2),
               Semantics(
-                label: 'Streak: $streak ${streak == 1 ? 'Tag' : 'Tage'}',
+                label: context.l10n.streakLabel(n: streak),
                 excludeSemantics: true,
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.baseline,
@@ -146,7 +150,7 @@ class _StreakCelebrationState extends State<StreakCelebration>
                     const SizedBox(width: 6),
                     Flexible(
                       child: Text(
-                        streak == 1 ? 'Tag in Folge' : 'Tage in Folge',
+                        context.l10n.daysInARow(n: streak),
                         style: theme.textTheme.bodyMedium,
                       ),
                     ),

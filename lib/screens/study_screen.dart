@@ -16,6 +16,7 @@ import '../theme/app_theme.dart';
 import '../widgets/common.dart';
 import '../widgets/question_widgets.dart';
 import '../widgets/streak_celebration.dart';
+import '../l10n/l10n.dart';
 
 class _Item {
   _Item(this.question, {this.repeat = false});
@@ -23,11 +24,21 @@ class _Item {
 
   /// Wiederholung einer in dieser Sitzung falsch beantworteten Frage.
   final bool repeat;
+
+  // Der Stand der Frage bleibt erhalten, damit man zu ihr zurückblättern
+  // kann. Reihenfolge und Antwort entstehen beim ersten Anzeigen.
+  List<int> order = const [];
+  List<int> answer = const [];
+  bool shown = false;
+  bool checked = false;
+  bool unsure = false;
+  CardState? previousCard;
 }
 
 /// Lernsitzung: eine Frage pro Bildschirm, nach der Antwort folgen Auflösung
 /// und Erklärung. Falsch beantwortete Fragen kommen in derselben Sitzung
-/// noch einmal.
+/// noch einmal. Man kann zurück- und wieder vorblättern und Fragen
+/// überspringen; übersprungene Fragen bleiben unbewertet.
 class StudyScreen extends ConsumerStatefulWidget {
   const StudyScreen({super.key, required this.scope});
   final Scope scope;
@@ -48,12 +59,16 @@ class _StudyScreenState extends ConsumerState<StudyScreen>
 
   List<_Item> _queue = [];
   int _index = 0;
-  List<int> _order = [];
-  List<int> _answer = const [];
-  bool _checked = false;
-  bool _unsure = false;
-  CardState? _previousCard;
+
+  /// Die am weitesten hinten liegende Frage, die schon gezeigt wurde.
+  int _furthest = 0;
+
+  /// Ob zuletzt vorwärts geblättert wurde, für die Richtung der Animation.
+  bool _forward = true;
   bool _finished = false;
+
+  /// Das Beenden wurde bestätigt, der Bildschirm darf geschlossen werden.
+  bool _leaving = false;
 
   final Map<String, bool> _firstTry = {};
   final Map<String, int> _repeats = {};
@@ -100,6 +115,8 @@ class _StudyScreenState extends ConsumerState<StudyScreen>
     );
     _queue = [for (final q in questions) _Item(q)];
     _index = 0;
+    _furthest = 0;
+    _forward = true;
     _finished = false;
     _firstTry.clear();
     _repeats.clear();
@@ -111,12 +128,13 @@ class _StudyScreenState extends ConsumerState<StudyScreen>
   }
 
   void _showQuestion() {
-    final q = _item.question;
-    _order = shuffledOrder(q, _random);
-    _answer = q.initialAnswer(_order);
-    _checked = false;
-    _unsure = false;
-    _previousCard = null;
+    final item = _item;
+    if (!item.shown) {
+      item.shown = true;
+      item.order = shuffledOrder(item.question, _random);
+      item.answer = item.question.initialAnswer(item.order);
+    }
+    _furthest = math.max(_furthest, _index);
     _timer.start();
     if (_scroll.hasClients) _scroll.jumpTo(0);
   }
@@ -124,9 +142,9 @@ class _StudyScreenState extends ConsumerState<StudyScreen>
   void _check() {
     final item = _item;
     final q = item.question;
-    final correct = q.isCorrect(_answer);
+    final correct = q.isCorrect(item.answer);
     final seconds = _timer.takeSeconds();
-    _previousCard = ref.read(appStoreProvider).cards[q.id];
+    item.previousCard = ref.read(appStoreProvider).cards[q.id];
 
     ref
         .read(appStoreProvider.notifier)
@@ -146,7 +164,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen>
         .playSound(correct ? UiSound.correct : UiSound.wrong);
 
     setState(() {
-      _checked = true;
+      item.checked = true;
       _sessionSeconds += seconds;
       if (!item.repeat) {
         _firstTry[q.id] = correct;
@@ -155,7 +173,8 @@ class _StudyScreenState extends ConsumerState<StudyScreen>
       final repeats = _repeats[q.id] ?? 0;
       if (!correct && repeats < _maxRepeats) {
         _repeats[q.id] = repeats + 1;
-        final position = math.min(_index + 1 + _repeatGap, _queue.length);
+        // Hinter alles schon Gezeigte, auch wenn gerade zurückgeblättert ist.
+        final position = math.min(_furthest + 1 + _repeatGap, _queue.length);
         _queue.insert(position, _Item(q, repeat: true));
       }
     });
@@ -172,35 +191,79 @@ class _StudyScreenState extends ConsumerState<StudyScreen>
   }
 
   void _toggleUnsure() {
-    setState(() => _unsure = !_unsure);
+    final item = _item;
+    setState(() => item.unsure = !item.unsure);
     ref
         .read(appStoreProvider.notifier)
         .rerate(
-          _item.question,
-          _previousCard,
-          _unsure ? Rating.hard : Rating.good,
+          item.question,
+          item.previousCard,
+          item.unsure ? Rating.hard : Rating.good,
         );
   }
 
+  /// Bucht die auf der aktuellen Frage verbrachte Zeit, bevor sie verlassen
+  /// wird.
+  void _leaveQuestion() {
+    final seconds = _timer.takeSeconds();
+    ref.read(appStoreProvider.notifier).addStudyTime(_item.question, seconds);
+    _sessionSeconds += seconds;
+  }
+
+  /// Geht zur nächsten Frage, auch ohne Antwort (Überspringen). Nach der
+  /// letzten Frage folgt die Auswertung.
   void _next() {
-    final reading = _timer.takeSeconds();
-    ref.read(appStoreProvider.notifier).addStudyTime(_item.question, reading);
     setState(() {
-      _sessionSeconds += reading;
+      _leaveQuestion();
       if (_index + 1 >= _queue.length) {
         _finished = true;
         ref.read(appStoreProvider.notifier).playSound(UiSound.complete);
       } else {
+        _forward = true;
         _index++;
         _showQuestion();
       }
     });
   }
 
+  void _previous() {
+    if (_index == 0) return;
+    setState(() {
+      _leaveQuestion();
+      _forward = false;
+      _index--;
+      _showQuestion();
+    });
+  }
+
+  Future<void> _confirmEnd() async {
+    final leave = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(context.l10n.endSessionTitle),
+        content: Text(context.l10n.endSessionBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(context.l10n.keepStudying),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(context.l10n.endSessionConfirm),
+          ),
+        ],
+      ),
+    );
+    if (leave == true && mounted) {
+      setState(() => _leaving = true);
+      context.pop();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final content = ref.watch(contentProvider);
-    final title = widget.scope.title(content);
+    final title = widget.scope.title(content, context.l10n);
 
     if (_queue.isEmpty) {
       return _EmptySession(title: title, mistakes: widget.scope.mistakesOnly);
@@ -222,166 +285,203 @@ class _StudyScreenState extends ConsumerState<StudyScreen>
     final color = AppColors.subject(context, q.subjectId);
     final subject = content.subject(q.subjectId);
     final topic = content.topicOf(q);
-    final progress = (_index + (_checked ? 1 : 0)) / _queue.length;
-    final correct = _checked && q.isCorrect(_answer);
+    final checked = item.checked;
+    final answered = _queue.where((i) => i.checked).length;
+    final progress = answered / _queue.length;
+    final correct = checked && q.isCorrect(item.answer);
+    final last = _index + 1 >= _queue.length;
 
-    return Scaffold(
-      body: SafeArea(
-        child: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(8, 8, AppSpace.page, 4),
-              child: Row(
-                children: [
-                  IconButton(
-                    tooltip: 'Sitzung beenden',
-                    icon: const Icon(Icons.close_rounded),
-                    onPressed: () => context.pop(),
-                  ),
-                  Expanded(
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(8),
-                      child: TweenAnimationBuilder<double>(
-                        tween: Tween(end: progress),
-                        duration: AppMotion.medium,
-                        curve: Curves.easeOutCubic,
-                        builder: (context, value, _) => LinearProgressIndicator(
-                          value: value,
-                          minHeight: 8,
-                          color: color,
-                          backgroundColor: theme.colorScheme.outlineVariant,
+    return PopScope(
+      canPop: _leaving,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _confirmEnd();
+      },
+      child: Scaffold(
+        body: SafeArea(
+          child: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(8, 8, AppSpace.page, 4),
+                child: Row(
+                  children: [
+                    IconButton(
+                      tooltip: context.l10n.endSession,
+                      icon: const Icon(Icons.close_rounded),
+                      onPressed: _confirmEnd,
+                    ),
+                    Expanded(
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(8),
+                        child: TweenAnimationBuilder<double>(
+                          tween: Tween(end: progress),
+                          duration: AppMotion.medium,
+                          curve: Curves.easeOutCubic,
+                          builder: (context, value, _) =>
+                              LinearProgressIndicator(
+                                value: value,
+                                minHeight: 8,
+                                color: color,
+                                backgroundColor:
+                                    theme.colorScheme.outlineVariant,
+                              ),
                         ),
                       ),
                     ),
-                  ),
-                  const SizedBox(width: 12),
-                  Text(
-                    '${_index + 1}/${_queue.length}',
-                    style: theme.textTheme.labelMedium!.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
+                    const SizedBox(width: 12),
+                    Text(
+                      '${_index + 1}/${_queue.length}',
+                      style: theme.textTheme.labelMedium!.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Expanded(
+                child: AnimatedSwitcher(
+                  duration: AppMotion.medium,
+                  switchInCurve: Curves.easeOutCubic,
+                  transitionBuilder: (child, animation) => FadeTransition(
+                    opacity: animation,
+                    child: SlideTransition(
+                      position: Tween(
+                        begin: Offset(_forward ? 0.06 : -0.06, 0),
+                        end: Offset.zero,
+                      ).animate(animation),
+                      child: child,
                     ),
                   ),
-                ],
-              ),
-            ),
-            Expanded(
-              child: AnimatedSwitcher(
-                duration: AppMotion.medium,
-                switchInCurve: Curves.easeOutCubic,
-                transitionBuilder: (child, animation) => FadeTransition(
-                  opacity: animation,
-                  child: SlideTransition(
-                    position: Tween(
-                      begin: const Offset(0.06, 0),
-                      end: Offset.zero,
-                    ).animate(animation),
-                    child: child,
+                  layoutBuilder: (current, previous) =>
+                      current ?? const SizedBox(),
+                  child: SingleChildScrollView(
+                    key: ObjectKey(item),
+                    controller: _scroll,
+                    padding: const EdgeInsets.fromLTRB(
+                      AppSpace.page,
+                      12,
+                      AppSpace.page,
+                      24,
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 8,
+                          children: [
+                            Pill(
+                              label: '${subject.short} · ${topic.title}',
+                              color: color,
+                              icon: subjectIcon(subject.id),
+                            ),
+                            if (item.repeat)
+                              Pill(
+                                label: context.l10n.repetition,
+                                color: AppColors.learning,
+                                icon: Icons.replay_rounded,
+                              ),
+                          ],
+                        ),
+                        const SizedBox(height: 16),
+                        QuestionText(q),
+                        const SizedBox(height: 20),
+                        AnswerInput(
+                          // Eigener Zustand je Frage, auch bei Wiederholungen.
+                          key: ObjectKey(item),
+                          question: q,
+                          order: item.order,
+                          answer: item.answer,
+                          resolved: checked,
+                          onChanged: (value) {
+                            if (q.isChoice) {
+                              ref
+                                  .read(appStoreProvider.notifier)
+                                  .playSound(UiSound.select);
+                            }
+                            setState(() => item.answer = value);
+                          },
+                        ),
+                        AnimatedSize(
+                          duration: AppMotion.medium,
+                          curve: Curves.easeOutCubic,
+                          alignment: Alignment.topCenter,
+                          child: !checked
+                              ? const SizedBox(width: double.infinity)
+                              : Padding(
+                                  padding: const EdgeInsets.only(top: 6),
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      ExplanationPanel(
+                                        question: q,
+                                        answer: item.answer,
+                                      ),
+                                      if (correct && !item.repeat)
+                                        Padding(
+                                          padding: const EdgeInsets.only(
+                                            top: 10,
+                                          ),
+                                          child: _UnsureToggle(
+                                            active: item.unsure,
+                                            onTap: _toggleUnsure,
+                                          ),
+                                        ),
+                                    ],
+                                  ),
+                                ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-                layoutBuilder: (current, previous) =>
-                    current ?? const SizedBox(),
-                child: SingleChildScrollView(
-                  key: ValueKey(_index),
-                  controller: _scroll,
-                  padding: const EdgeInsets.fromLTRB(
-                    AppSpace.page,
-                    12,
-                    AppSpace.page,
-                    24,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Wrap(
-                        spacing: 8,
-                        runSpacing: 8,
-                        children: [
-                          Pill(
-                            label: '${subject.short} · ${topic.title}',
-                            color: color,
-                            icon: subjectIcon(subject.id),
-                          ),
-                          if (item.repeat)
-                            Pill(
-                              label: 'Wiederholung',
-                              color: AppColors.learning,
-                              icon: Icons.replay_rounded,
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpace.page,
+                  8,
+                  AppSpace.page,
+                  16,
+                ),
+                child: Row(
+                  children: [
+                    IconButton(
+                      tooltip: context.l10n.previousQuestion,
+                      icon: const Icon(Icons.arrow_back_rounded),
+                      onPressed: _index == 0 ? null : _previous,
+                    ),
+                    const SizedBox(width: 4),
+                    Expanded(
+                      child: checked
+                          ? AppButton(
+                              label: last
+                                  ? context.l10n.summary
+                                  : context.l10n.next,
+                              icon: Icons.arrow_forward_rounded,
+                              color: correct
+                                  ? AppColors.successOf(context)
+                                  : null,
+                              onPressed: _next,
+                            )
+                          : AppButton(
+                              label: context.l10n.check,
+                              onPressed: q.isComplete(item.answer)
+                                  ? _check
+                                  : null,
                             ),
-                        ],
-                      ),
-                      const SizedBox(height: 16),
-                      QuestionText(q),
-                      const SizedBox(height: 20),
-                      AnswerInput(
-                        // Eigener Zustand je Frage, auch bei Wiederholungen.
-                        key: ValueKey(_index),
-                        question: q,
-                        order: _order,
-                        answer: _answer,
-                        resolved: _checked,
-                        onChanged: (value) {
-                          if (q.isChoice) {
-                            ref
-                                .read(appStoreProvider.notifier)
-                                .playSound(UiSound.select);
-                          }
-                          setState(() => _answer = value);
-                        },
-                      ),
-                      AnimatedSize(
-                        duration: AppMotion.medium,
-                        curve: Curves.easeOutCubic,
-                        alignment: Alignment.topCenter,
-                        child: !_checked
-                            ? const SizedBox(width: double.infinity)
-                            : Padding(
-                                padding: const EdgeInsets.only(top: 6),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    ExplanationPanel(
-                                      question: q,
-                                      answer: _answer,
-                                    ),
-                                    if (correct && !item.repeat)
-                                      Padding(
-                                        padding: const EdgeInsets.only(top: 10),
-                                        child: _UnsureToggle(
-                                          active: _unsure,
-                                          onTap: _toggleUnsure,
-                                        ),
-                                      ),
-                                  ],
-                                ),
-                              ),
+                    ),
+                    if (!checked) ...[
+                      const SizedBox(width: 4),
+                      TextButton(
+                        onPressed: _next,
+                        child: Text(context.l10n.skip),
                       ),
                     ],
-                  ),
+                  ],
                 ),
               ),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(
-                AppSpace.page,
-                8,
-                AppSpace.page,
-                16,
-              ),
-              child: _checked
-                  ? AppButton(
-                      label: _index + 1 >= _queue.length
-                          ? 'Auswertung'
-                          : 'Weiter',
-                      icon: Icons.arrow_forward_rounded,
-                      color: correct ? AppColors.successOf(context) : null,
-                      onPressed: _next,
-                    )
-                  : AppButton(
-                      label: 'Prüfen',
-                      onPressed: q.isComplete(_answer) ? _check : null,
-                    ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -427,7 +527,7 @@ class _UnsureToggle extends StatelessWidget {
             ),
             const SizedBox(width: 6),
             Text(
-              active ? 'Kommt früher wieder' : 'War unsicher',
+              active ? context.l10n.comesBackSooner : context.l10n.wasUnsure,
               style: theme.textTheme.labelMedium!.copyWith(color: color),
             ),
           ],
@@ -450,7 +550,7 @@ class _EmptySession extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          tooltip: 'Zurück',
+          tooltip: context.l10n.back,
           icon: const Icon(Icons.arrow_back_rounded),
           onPressed: () => context.pop(),
         ),
@@ -470,14 +570,16 @@ class _EmptySession extends StatelessWidget {
               const SizedBox(height: 16),
               Text(
                 mistakes
-                    ? 'Fehlerliste abgearbeitet'
-                    : 'Für heute ist alles wiederholt',
+                    ? context.l10n.mistakesCleared
+                    : context.l10n.allReviewedToday,
                 textAlign: TextAlign.center,
                 style: theme.textTheme.titleLarge,
               ),
               const SizedBox(height: 6),
               Text(
-                mistakes ? 'Es sind keine Fehler mehr offen.' : 'Neue Fragen gibt es morgen wieder. Du kannst jederzeit ein Thema gezielt üben.',
+                mistakes
+                    ? context.l10n.noMistakesLeft
+                    : context.l10n.newQuestionsTomorrow,
                 textAlign: TextAlign.center,
                 style: theme.textTheme.bodyMedium!.copyWith(
                   color: theme.colorScheme.onSurfaceVariant,
@@ -485,7 +587,7 @@ class _EmptySession extends StatelessWidget {
               ),
               const SizedBox(height: 24),
               AppButton(
-                label: mistakes ? 'Fertig' : 'Zu den Themen',
+                label: mistakes ? context.l10n.done : context.l10n.toTopics,
                 expand: false,
                 onPressed: () =>
                     mistakes ? context.go('/home') : context.go('/topics'),
@@ -526,8 +628,9 @@ class _Summary extends ConsumerWidget {
     final todaySeconds = data.days[dayKey(now)]?.seconds ?? 0;
     final goalReached = todaySeconds >= streakGoalSeconds;
     final streak = currentStreak(data.days, now);
-    final todayLine =
-        'Heute gelernt: ${formatClock(todaySeconds)} von 5:00 Minuten';
+    final todayLine = context.l10n.studiedTodayOf(
+      time: formatClock(todaySeconds),
+    );
     final ringColor = share >= 0.5
         ? AppColors.successOf(context)
         : AppColors.learning;
@@ -558,7 +661,10 @@ class _Summary extends ConsumerWidget {
                             '$right/$total',
                             style: theme.textTheme.displaySmall,
                           ),
-                          Text('richtig', style: theme.textTheme.labelSmall),
+                          Text(
+                            context.l10n.correctLower,
+                            style: theme.textTheme.labelSmall,
+                          ),
                         ],
                       ),
                     ),
@@ -566,16 +672,19 @@ class _Summary extends ConsumerWidget {
                   const SizedBox(height: 20),
                   Text(
                     share == 1
-                        ? 'Alles richtig'
+                        ? context.l10n.allCorrect
                         : share >= 0.5
-                        ? 'Gut gemacht'
-                        : 'Dranbleiben lohnt sich',
+                        ? context.l10n.wellDone
+                        : context.l10n.keepGoing,
                     textAlign: TextAlign.center,
                     style: theme.textTheme.headlineMedium,
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    '$title · ${formatDuration(sessionSeconds)} gelernt',
+                    context.l10n.sessionSummary(
+                      title: title,
+                      duration: formatDuration(sessionSeconds),
+                    ),
                     textAlign: TextAlign.center,
                     style: theme.textTheme.bodyMedium!.copyWith(
                       color: theme.colorScheme.onSurfaceVariant,
@@ -592,7 +701,11 @@ class _Summary extends ConsumerWidget {
                     child: goalReached && !goalReachedAtStart
                         ? StreakCelebration(
                             streak: streak,
-                            highlight: streakHighlight(data.days, now),
+                            highlight: streakHighlight(
+                              data.days,
+                              now,
+                              context.l10n,
+                            ),
                             footer: todayLine,
                           )
                         : Row(
@@ -610,8 +723,13 @@ class _Summary extends ConsumerWidget {
                                   children: [
                                     Text(
                                       goalReached
-                                          ? 'Streak: $streak ${streak == 1 ? 'Tag' : 'Tage'}'
-                                          : 'Noch ${formatClock(streakGoalSeconds - todaySeconds)} bis zum Tagesziel',
+                                          ? context.l10n.streakLabel(n: streak)
+                                          : context.l10n.timeToGoal(
+                                              time: formatClock(
+                                                streakGoalSeconds -
+                                                    todaySeconds,
+                                              ),
+                                            ),
                                       style: theme.textTheme.titleMedium,
                                     ),
                                     const SizedBox(height: 2),
@@ -626,7 +744,7 @@ class _Summary extends ConsumerWidget {
                           ),
                   ),
                   if (wrong.isNotEmpty) ...[
-                    const SectionTitle('Zum Nachlesen'),
+                    SectionTitle(context.l10n.forReview),
                     for (final q in wrong)
                       Padding(
                         padding: const EdgeInsets.only(bottom: 12),
@@ -645,10 +763,13 @@ class _Summary extends ConsumerWidget {
               ),
               child: Column(
                 children: [
-                  AppButton(label: 'Fertig', onPressed: () => context.pop()),
+                  AppButton(
+                    label: context.l10n.done,
+                    onPressed: () => context.pop(),
+                  ),
                   const SizedBox(height: 10),
                   AppButton(
-                    label: 'Noch eine Runde',
+                    label: context.l10n.anotherRound,
                     icon: Icons.replay_rounded,
                     kind: ButtonKind.outline,
                     onPressed: onAgain,
@@ -762,9 +883,7 @@ class _ReviewTileState extends State<ReviewTile> {
                                 Icons.playlist_remove_rounded,
                                 size: 20,
                               ),
-                              label: const Text(
-                                'Aus der Fehlerliste entfernen',
-                              ),
+                              label: Text(context.l10n.removeFromMistakes),
                               style: TextButton.styleFrom(
                                 foregroundColor:
                                     theme.colorScheme.onSurfaceVariant,
@@ -785,13 +904,19 @@ class _ReviewTileState extends State<ReviewTile> {
                           if (widget.answer.isNotEmpty &&
                               !q.isCorrect(widget.answer))
                             _ReviewLines(
-                              label: 'Deine Antwort',
-                              lines: q.describe(widget.answer),
+                              label: context.l10n.yourAnswer,
+                              lines: q.describe(
+                                widget.answer,
+                                unassigned: context.l10n.nothingAssigned,
+                              ),
                               correct: false,
                             ),
                           _ReviewLines(
-                            label: 'Richtige Lösung',
-                            lines: q.describe(q.solutionAnswer),
+                            label: context.l10n.correctSolution,
+                            lines: q.describe(
+                              q.solutionAnswer,
+                              unassigned: context.l10n.nothingAssigned,
+                            ),
                             correct: true,
                           ),
                         ],
@@ -873,8 +998,8 @@ class _ReviewOption extends StatelessWidget {
         ? AppColors.successOf(context)
         : AppColors.errorOf(context);
     final label = correct
-        ? (chosen ? 'Richtig gewählt' : 'Richtige Antwort')
-        : 'Deine Antwort';
+        ? (chosen ? context.l10n.correctlyChosen : context.l10n.correctAnswer)
+        : context.l10n.yourAnswer;
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: Row(

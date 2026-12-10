@@ -150,6 +150,82 @@
                 0
               ],
               "explanation": "Im dualen System vermittelt der Betrieb die praktischen Fertigkeiten nach der Ausbildungsordnung, die Berufsschule die Theorie und Allgemeinbildung nach dem Rahmenlehrplan. Beide Lernorte ergänzen sich."
+            },
+            {
+              "id": "ws-bbig-008",
+              "type": "multiple",
+              "question": "Welche drei Pflichten hat der Ausbildende gegenüber seinen Auszubildenden?",
+              "options": [
+                "Ausbildungsmittel wie Werkzeuge und Fachliteratur kostenlos zur Verfügung stellen",
+                "Für den Berufsschulunterricht und für Prüfungen freistellen",
+                "Nur Aufgaben übertragen, die dem Ausbildungszweck dienen",
+                "Die Abschlussprüfung selbst abnehmen und bewerten",
+                "Die Noten im Berufsschulzeugnis festlegen"
+              ],
+              "correct": [
+                0,
+                1,
+                2
+              ],
+              "explanation": "Der Ausbildende muss dafür sorgen, dass das Ausbildungsziel in der vorgesehenen Zeit erreicht werden kann. Deshalb stellt er die Ausbildungsmittel kostenlos, stellt für Berufsschule und Prüfungen frei und darf keine ausbildungsfremden Arbeiten übertragen.",
+              "hints": {
+                "3": "Die Abschlussprüfung nimmt der Prüfungsausschuss der zuständigen Stelle ab, zum Beispiel der IHK.",
+                "4": "Die Noten der Berufsschule vergeben die Lehrkräfte der Berufsschule, nicht der Betrieb."
+              },
+              "source": "§ 14 und § 15 BBiG"
+            },
+            {
+              "id": "ws-bbig-009",
+              "type": "number",
+              "question": "Ein Auszubildender besteht die Abschlussprüfung nicht. Wie oft darf er sie höchstens wiederholen?",
+              "answer": 2,
+              "unit": "Mal",
+              "explanation": "Eine nicht bestandene Abschlussprüfung kann zweimal wiederholt werden, insgesamt sind also drei Versuche möglich. Auf Verlangen des Auszubildenden verlängert sich das Ausbildungsverhältnis bis zur nächstmöglichen Wiederholungsprüfung, höchstens um ein Jahr (§ 21 Abs. 3 BBiG).",
+              "source": "§ 37 Abs. 1 BBiG"
+            },
+            {
+              "id": "ws-bbig-010",
+              "type": "single",
+              "question": "Ein Ausbildungsbetrieb erfährt am 1. März von einem schweren Fehlverhalten eines Auszubildenden, der die Probezeit bereits hinter sich hat. Bis wann muss eine fristlose Kündigung aus wichtigem Grund spätestens ausgesprochen sein?",
+              "options": [
+                "Innerhalb von 3 Tagen",
+                "Innerhalb von 2 Wochen, nachdem der Betrieb von den Tatsachen erfahren hat",
+                "Innerhalb von 4 Wochen, nachdem der Betrieb von den Tatsachen erfahren hat",
+                "Jederzeit bis zum Ende der Ausbildung"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Eine Kündigung aus wichtigem Grund ist unwirksam, wenn die zugrunde liegenden Tatsachen dem Kündigenden länger als zwei Wochen bekannt sind. Wer so lange wartet, zeigt damit, dass die Fortsetzung der Ausbildung für ihn nicht unzumutbar ist. Die Kündigung muss außerdem schriftlich und mit Angabe der Gründe erfolgen.",
+              "hints": {
+                "2": "Vier Wochen ist die Kündigungsfrist für Auszubildende, die die Ausbildung aufgeben oder den Beruf wechseln wollen."
+              },
+              "source": "§ 22 Abs. 4 BBiG"
+            },
+            {
+              "id": "ws-bbig-011",
+              "type": "match",
+              "question": "Welche Unterlage der dualen Ausbildung hat welchen Inhalt?",
+              "pairs": [
+                [
+                  "Ausbildungsordnung",
+                  "Bundesweit einheitliche Vorgaben für die Ausbildung im Betrieb"
+                ],
+                [
+                  "Rahmenlehrplan",
+                  "Lerninhalte für den Unterricht in der Berufsschule"
+                ],
+                [
+                  "Betrieblicher Ausbildungsplan",
+                  "Sachliche und zeitliche Gliederung der Ausbildung im einzelnen Betrieb"
+                ],
+                [
+                  "Ausbildungsnachweis",
+                  "Von den Auszubildenden geführte Dokumentation ihrer Tätigkeiten"
+                ]
+              ],
+              "explanation": "Die Ausbildungsordnung legt für jeden Beruf bundesweit fest, was der Betrieb vermitteln muss. Der Betrieb macht daraus seinen eigenen Ausbildungsplan, die Berufsschule unterrichtet nach dem darauf abgestimmten Rahmenlehrplan. Der Ausbildungsnachweis belegt, was tatsächlich vermittelt wurde, und ist Voraussetzung für die Zulassung zur Abschlussprüfung.",
+              "source": "§ 5 BBiG"
             }
           ]
         }
@@ -323,6 +399,80 @@
                 "Neuer Tarifvertrag"
               ],
               "explanation": "Solange der alte Tarifvertrag läuft, gilt die Friedenspflicht. Danach wird verhandelt. Scheitern die Verhandlungen, stimmen die Gewerkschaftsmitglieder in der Urabstimmung über einen Streik ab. Der Arbeitskampf endet mit einem neuen Tarifvertrag."
+            },
+            {
+              "id": "ws-ar-010",
+              "type": "match",
+              "question": "Ordne jeder Situation die passende Regelung des Arbeitszeitgesetzes für Erwachsene zu.",
+              "pairs": [
+                [
+                  "Arbeitszeit von mehr als 6 bis zu 9 Stunden",
+                  "Mindestens 30 Minuten Pause"
+                ],
+                [
+                  "Arbeitszeit von mehr als 9 Stunden",
+                  "Mindestens 45 Minuten Pause"
+                ],
+                [
+                  "Zeit zwischen Arbeitsende und nächstem Arbeitsbeginn",
+                  "Mindestens 11 Stunden Ruhezeit"
+                ],
+                [
+                  "Werktägliche Höchstarbeitszeit bei späterem Ausgleich",
+                  "10 Stunden"
+                ]
+              ],
+              "explanation": "Pausen und Ruhezeiten dienen der Erholung und dem Gesundheitsschutz. Pausen unterbrechen die Arbeit und zählen nicht zur Arbeitszeit, die Ruhezeit liegt zwischen zwei Arbeitstagen. Die Verlängerung auf 10 Stunden ist nur zulässig, wenn im Durchschnitt 8 Stunden werktäglich eingehalten werden.",
+              "source": "§ 3, § 4 und § 5 ArbZG"
+            },
+            {
+              "id": "ws-ar-011",
+              "type": "single",
+              "question": "Ab wann hat ein neu eingestellter Arbeitnehmer erstmals Anspruch auf den vollen Jahresurlaub?",
+              "options": [
+                "Ab dem ersten Arbeitstag",
+                "Nach Ablauf des ersten Monats",
+                "Nach sechs Monaten im Arbeitsverhältnis",
+                "Nach einem vollen Jahr im Arbeitsverhältnis"
+              ],
+              "correct": [
+                2
+              ],
+              "explanation": "Der volle Urlaubsanspruch entsteht erst nach einer Wartezeit von sechs Monaten. Wer vorher ausscheidet oder die Wartezeit im Kalenderjahr nicht mehr erfüllt, erhält Teilurlaub: ein Zwölftel des Jahresurlaubs für jeden vollen Monat des Arbeitsverhältnisses (§ 5 BUrlG).",
+              "hints": {
+                "0": "Ab dem ersten Tag wächst nur ein anteiliger Anspruch von einem Zwölftel je vollem Monat, der volle Anspruch entsteht erst nach der Wartezeit."
+              },
+              "source": "§ 4 BUrlG"
+            },
+            {
+              "id": "ws-ar-012",
+              "type": "number",
+              "question": "Eine Arbeitnehmerin hält ihre Kündigung für sozial ungerechtfertigt. Innerhalb von wie vielen Wochen nach Zugang der schriftlichen Kündigung muss sie Klage beim Arbeitsgericht erheben?",
+              "answer": 3,
+              "unit": "Wochen",
+              "explanation": "Die Kündigungsschutzklage muss innerhalb von drei Wochen nach Zugang der schriftlichen Kündigung beim Arbeitsgericht eingehen. Wird die Frist versäumt, gilt die Kündigung als von Anfang an wirksam, selbst wenn sie eigentlich ungerechtfertigt war. So soll schnell Klarheit für beide Seiten entstehen.",
+              "source": "§ 4 und § 7 KSchG"
+            },
+            {
+              "id": "ws-ar-013",
+              "type": "multiple",
+              "question": "Welche zwei Aussagen zur Kündigung eines Arbeitsverhältnisses treffen zu?",
+              "options": [
+                "Die Kündigung muss auf Papier mit eigenhändiger Unterschrift erklärt werden.",
+                "Eine Kündigung per E-Mail ist wirksam, wenn der Empfänger den Eingang bestätigt.",
+                "Ein Arbeitnehmer muss seine ordentliche Kündigung nicht begründen.",
+                "Die Kündigung wird erst wirksam, wenn die andere Seite ihr zustimmt."
+              ],
+              "correct": [
+                0,
+                2
+              ],
+              "explanation": "Für die Kündigung schreibt das Gesetz die Schriftform vor, die elektronische Form ist ausdrücklich ausgeschlossen. Das soll vor übereilten Erklärungen schützen und Beweise sichern. Die Kündigung ist eine einseitige Erklärung: Sie wirkt mit Zugang beim Empfänger, eine Zustimmung ist nicht nötig.",
+              "hints": {
+                "1": "E-Mail, Fax oder Messenger genügen der Schriftform nicht, auch nicht mit Empfangsbestätigung.",
+                "3": "Zustimmen müssen beide Seiten nur beim Aufhebungsvertrag, nicht bei der Kündigung."
+              },
+              "source": "§ 623 BGB"
             }
           ]
         },
@@ -398,6 +548,213 @@
               "unit": "Werktage",
               "explanation": "Der Mindesturlaub ist nach Alter gestaffelt: 30 Werktage, wer zu Beginn des Kalenderjahres noch nicht 16 ist, 27 Werktage, wer noch nicht 17 ist, und 25 Werktage, wer noch nicht 18 ist. Ein 16-Jähriger ist noch nicht 17 und erhält 27 Werktage.",
               "source": "§ 19 JArbSchG"
+            },
+            {
+              "id": "ws-ju-005",
+              "type": "single",
+              "question": "In welchem Zeitraum dürfen Jugendliche grundsätzlich beschäftigt werden?",
+              "options": [
+                "Zwischen 5 und 22 Uhr",
+                "Zwischen 6 und 20 Uhr",
+                "Zwischen 7 und 18 Uhr",
+                "Zwischen 8 und 23 Uhr"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Die Nachtruhe soll sicherstellen, dass Jugendliche genug Schlaf bekommen. Deshalb ist eine Beschäftigung grundsätzlich nur zwischen 6 und 20 Uhr erlaubt. Für einzelne Branchen wie Gaststätten, Bäckereien oder Schichtbetriebe gibt es Ausnahmen für Jugendliche über 16 Jahre.",
+              "source": "§ 14 JArbSchG"
+            },
+            {
+              "id": "ws-ju-006",
+              "type": "number",
+              "question": "An wie vielen Tagen in der Woche dürfen Jugendliche höchstens beschäftigt werden?",
+              "answer": 5,
+              "unit": "Tage",
+              "explanation": "Für Jugendliche gilt die Fünf-Tage-Woche. Die beiden freien Tage sollen möglichst aufeinander folgen, damit eine zusammenhängende Erholungszeit entsteht. An Samstagen und Sonntagen dürfen Jugendliche grundsätzlich nicht arbeiten, Ausnahmen gelten nur für bestimmte Branchen.",
+              "source": "§ 15 JArbSchG"
+            },
+            {
+              "id": "ws-ju-007",
+              "type": "single",
+              "question": "Ein 17-jähriger Auszubildender hat am Dienstag sechs Unterrichtsstunden zu je 45 Minuten in der Berufsschule. Darf der Betrieb ihn danach noch beschäftigen?",
+              "options": [
+                "Nein, an einem solchen Berufsschultag darf er einmal in der Woche nicht mehr beschäftigt werden.",
+                "Ja, bis insgesamt acht Stunden erreicht sind.",
+                "Ja, aber höchstens zwei Stunden.",
+                "Nur, wenn die Eltern schriftlich zustimmen."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "An einem Berufsschultag mit mehr als fünf Unterrichtsstunden von mindestens je 45 Minuten dürfen Jugendliche nicht mehr im Betrieb beschäftigt werden. Das gilt einmal in der Woche. Der Tag wird mit der durchschnittlichen täglichen Arbeitszeit angerechnet, sodass kein Nacharbeiten nötig ist.",
+              "hints": {
+                "1": "Ein Auffüllen auf acht Stunden wäre nur an einem zweiten Berufsschultag derselben Woche denkbar, nicht am ersten langen Schultag."
+              },
+              "source": "§ 9 JArbSchG"
+            },
+            {
+              "id": "ws-ju-008",
+              "type": "multiple",
+              "question": "Welche zwei Aussagen zu den ärztlichen Untersuchungen nach dem Jugendarbeitsschutzgesetz treffen zu?",
+              "options": [
+                "Vor Beginn der Beschäftigung muss dem Arbeitgeber eine Bescheinigung über die Erstuntersuchung vorliegen.",
+                "Die Erstuntersuchung darf bei Beginn der Beschäftigung höchstens 14 Monate zurückliegen.",
+                "Die erste Nachuntersuchung ist erst nach drei Jahren fällig.",
+                "Die Kosten der Untersuchungen tragen die Jugendlichen selbst."
+              ],
+              "correct": [
+                0,
+                1
+              ],
+              "explanation": "Die Untersuchungen sollen klären, ob die Arbeit die Gesundheit oder Entwicklung des Jugendlichen gefährdet. Ohne Bescheinigung über eine Erstuntersuchung aus den letzten 14 Monaten darf niemand unter 18 Jahren beschäftigt werden. Ein Jahr nach Beginn folgt die Nachuntersuchung.",
+              "hints": {
+                "2": "Die Nachuntersuchung ist bereits ein Jahr nach Aufnahme der ersten Beschäftigung fällig.",
+                "3": "Die Kosten der Untersuchungen trägt das Land, für die Jugendlichen sind sie kostenlos."
+              },
+              "source": "§ 32 und § 33 JArbSchG"
+            },
+            {
+              "id": "ws-ju-009",
+              "type": "match",
+              "question": "Ordne jeder Regelung des Jugendarbeitsschutzgesetzes den passenden Wert zu.",
+              "pairs": [
+                [
+                  "Höchstarbeitszeit pro Woche",
+                  "40 Stunden"
+                ],
+                [
+                  "Tägliche Freizeit nach Arbeitsende",
+                  "Mindestens 12 Stunden"
+                ],
+                [
+                  "Ruhepause bei mehr als 4,5 bis zu 6 Stunden Arbeit",
+                  "30 Minuten"
+                ],
+                [
+                  "Mindestdauer einer einzelnen Ruhepause",
+                  "15 Minuten"
+                ]
+              ],
+              "explanation": "Jugendliche sind noch in der Entwicklung und werden deshalb stärker geschützt als Erwachsene. Die Wochenarbeitszeit ist auf 40 Stunden begrenzt, die Freizeit zwischen zwei Arbeitstagen beträgt 12 statt 11 Stunden, und Pausen sind früher und länger vorgeschrieben. Kürzere Unterbrechungen als 15 Minuten zählen nicht als Pause.",
+              "source": "§ 8, § 11 und § 13 JArbSchG"
+            },
+            {
+              "id": "ws-ju-010",
+              "type": "order",
+              "question": "Ordne die Personen nach ihrem gesetzlichen Mindesturlaub, vom höchsten Anspruch (oben) zum niedrigsten (unten).",
+              "items": [
+                "Auszubildende, zu Jahresbeginn 15 Jahre alt",
+                "Auszubildender, zu Jahresbeginn 16 Jahre alt",
+                "Auszubildende, zu Jahresbeginn 17 Jahre alt",
+                "Auszubildender, zu Jahresbeginn 19 Jahre alt"
+              ],
+              "explanation": "Je jünger die Beschäftigten, desto mehr Erholung sieht das Gesetz vor: 30 Werktage, wer zu Jahresbeginn noch nicht 16 ist, 27 Werktage unter 17 und 25 Werktage unter 18 Jahren. Volljährige fallen unter das Bundesurlaubsgesetz mit 24 Werktagen. Maßgeblich ist immer das Alter am 1. Januar.",
+              "source": "§ 19 JArbSchG, § 3 BUrlG"
+            }
+          ]
+        },
+        {
+          "id": "tarif",
+          "title": "Tarifvertrag und Arbeitskampf",
+          "notes": [
+            "Tarifautonomie: Gewerkschaften und Arbeitgeber handeln die Arbeitsbedingungen selbst aus, ohne Einmischung des Staates (Art. 9 Abs. 3 Grundgesetz).",
+            "Tarifvertragsparteien: Gewerkschaft und Arbeitgeberverband (Flächentarifvertrag) oder Gewerkschaft und einzelner Arbeitgeber (Haustarifvertrag).",
+            "Manteltarifvertrag: allgemeine Arbeitsbedingungen wie Arbeitszeit, Urlaub und Kündigungsfristen, lange Laufzeit. Entgelttarifvertrag: Höhe von Löhnen, Gehältern und Ausbildungsvergütungen, kurze Laufzeit.",
+            "Tarifgebunden sind die Mitglieder der Gewerkschaft und des Arbeitgeberverbands. Durch die Allgemeinverbindlicherklärung gilt ein Tarifvertrag für alle Arbeitgeber und Arbeitnehmer seines Geltungsbereichs.",
+            "Günstigkeitsprinzip: Der Arbeitsvertrag darf vom Tarifvertrag nur zugunsten des Arbeitnehmers abweichen.",
+            "Arbeitskampf: Streik ist das Kampfmittel der Arbeitnehmer, Aussperrung das der Arbeitgeber. Beides ist erst nach Ablauf der Friedenspflicht zulässig.",
+            "Während eines Streiks gibt es keinen Lohn. Gewerkschaftsmitglieder erhalten Streikgeld von ihrer Gewerkschaft."
+          ],
+          "questions": [
+            {
+              "id": "ws-tv-001",
+              "type": "match",
+              "question": "Ordne jedem Begriff aus dem Tarifrecht die passende Beschreibung zu.",
+              "pairs": [
+                [
+                  "Manteltarifvertrag",
+                  "Regelt Arbeitszeit, Urlaub und Kündigungsfristen"
+                ],
+                [
+                  "Entgelttarifvertrag",
+                  "Regelt die Höhe von Löhnen, Gehältern und Ausbildungsvergütungen"
+                ],
+                [
+                  "Entgeltrahmentarifvertrag",
+                  "Legt Entgeltgruppen und ihre Tätigkeitsmerkmale fest"
+                ],
+                [
+                  "Haustarifvertrag",
+                  "Wird zwischen Gewerkschaft und einem einzelnen Arbeitgeber geschlossen"
+                ],
+                [
+                  "Flächentarifvertrag",
+                  "Wird zwischen Gewerkschaft und Arbeitgeberverband für eine Branche geschlossen"
+                ]
+              ],
+              "explanation": "Tarifverträge lassen sich nach Inhalt und nach Vertragspartnern unterscheiden. Mantel- und Rahmentarifverträge regeln Grundsätzliches und laufen mehrere Jahre, Entgelttarifverträge werden häufiger neu verhandelt. Ob ein Flächen- oder Haustarifvertrag vorliegt, hängt davon ab, ob ein Verband oder ein einzelnes Unternehmen auf Arbeitgeberseite unterschreibt.",
+              "source": "§ 1 und § 2 TVG"
+            },
+            {
+              "id": "ws-tv-002",
+              "type": "single",
+              "question": "Der Tarifvertrag sieht 30 Urlaubstage vor. Im Arbeitsvertrag einer tarifgebundenen Entwicklerin stehen nur 28 Tage. Wie viele Urlaubstage stehen ihr zu?",
+              "options": [
+                "28 Tage, weil der Arbeitsvertrag die speziellere Regelung ist",
+                "30 Tage, weil vom Tarifvertrag nur zugunsten der Arbeitnehmerin abgewichen werden darf",
+                "29 Tage als Mittelwert beider Regelungen",
+                "Nur der gesetzliche Mindesturlaub, weil sich die Regelungen widersprechen"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Die Regelungen eines Tarifvertrags gelten für tarifgebundene Arbeitnehmer unmittelbar und zwingend als Mindestbedingungen. Nach dem Günstigkeitsprinzip sind Abweichungen nur erlaubt, wenn sie für den Arbeitnehmer besser sind. Ein Arbeitsvertrag mit 32 Tagen wäre also wirksam, einer mit 28 Tagen wird durch die tarifliche Regelung ersetzt.",
+              "hints": {
+                "0": "Die speziellere Regelung setzt sich nur durch, wenn sie für die Arbeitnehmerin günstiger ist."
+              },
+              "source": "§ 4 TVG"
+            },
+            {
+              "id": "ws-tv-003",
+              "type": "multiple",
+              "question": "Welche zwei Aussagen zu einem rechtmäßigen Streik treffen zu?",
+              "options": [
+                "Streikende haben für die Dauer des Streiks keinen Anspruch auf Arbeitsentgelt.",
+                "Gewerkschaftsmitglieder erhalten von ihrer Gewerkschaft Streikgeld.",
+                "Der Arbeitgeber darf Streikenden wegen der Teilnahme fristlos kündigen.",
+                "Die Agentur für Arbeit zahlt den Streikenden Arbeitslosengeld."
+              ],
+              "correct": [
+                0,
+                1
+              ],
+              "explanation": "Während eines Streiks ruhen die Hauptpflichten aus dem Arbeitsvertrag: keine Arbeit, kein Lohn. Den Ausfall gleicht die Gewerkschaft für ihre Mitglieder mit Streikgeld aus, das aus den Mitgliedsbeiträgen finanziert wird. Nicht organisierte Streikende gehen leer aus.",
+              "hints": {
+                "2": "Die Teilnahme an einem rechtmäßigen Streik ist keine Pflichtverletzung und deshalb kein Kündigungsgrund.",
+                "3": "Der Staat muss im Arbeitskampf neutral bleiben, deshalb ruht der Anspruch auf Arbeitslosengeld für Streikende (§ 160 SGB III)."
+              },
+              "source": "Art. 9 Abs. 3 GG"
+            },
+            {
+              "id": "ws-tv-004",
+              "type": "single",
+              "question": "Was bewirkt die Allgemeinverbindlicherklärung eines Tarifvertrags?",
+              "options": [
+                "Der Tarifvertrag gilt in seinem Geltungsbereich auch für nicht tarifgebundene Arbeitgeber und Arbeitnehmer.",
+                "Der Tarifvertrag gilt ab sofort für alle Branchen in Deutschland.",
+                "Der Tarifvertrag kann nicht mehr gekündigt werden.",
+                "Alle Arbeitnehmer der Branche werden automatisch Mitglied der Gewerkschaft."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Normalerweise bindet ein Tarifvertrag nur die Mitglieder der Tarifvertragsparteien. Das Bundesministerium für Arbeit und Soziales kann ihn auf Antrag für allgemeinverbindlich erklären, wenn das im öffentlichen Interesse liegt. Dann gelten seine Regeln für alle Betriebe und Beschäftigten der Branche im Tarifgebiet, was Lohndumping durch nicht organisierte Betriebe verhindert.",
+              "hints": {
+                "1": "Die Wirkung bleibt auf den fachlichen und räumlichen Geltungsbereich des Tarifvertrags beschränkt.",
+                "3": "Niemand kann zur Mitgliedschaft gezwungen werden, auch das Fernbleiben ist durch die Koalitionsfreiheit geschützt."
+              },
+              "source": "§ 5 TVG"
             }
           ]
         }
@@ -526,6 +883,82 @@
                 ]
               ],
               "explanation": "Die drei Ebenen bauen aufeinander auf: Der Tarifvertrag gilt für eine Branche oder ein Unternehmen, die Betriebsvereinbarung für einen Betrieb, der Arbeitsvertrag für eine Person. Grundsätzlich gilt die für den Arbeitnehmer günstigere Regelung."
+            },
+            {
+              "id": "ws-br-007",
+              "type": "number",
+              "question": "Ein Softwarehaus beschäftigt 80 wahlberechtigte Arbeitnehmer. Aus wie vielen Mitgliedern besteht der Betriebsrat?",
+              "answer": 5,
+              "unit": "Mitglieder",
+              "explanation": "Die Größe des Betriebsrats richtet sich nach der Zahl der Arbeitnehmer: 5 bis 20 Wahlberechtigte ergeben eine Person, 21 bis 50 drei Mitglieder, 51 bis 100 fünf Mitglieder und 101 bis 200 sieben Mitglieder. Die Zahl ist immer ungerade, damit bei Abstimmungen eine Mehrheit zustande kommt.",
+              "source": "§ 9 BetrVG"
+            },
+            {
+              "id": "ws-br-008",
+              "type": "match",
+              "question": "Wie stark ist der Betriebsrat in welcher Angelegenheit beteiligt?",
+              "pairs": [
+                [
+                  "Beginn und Ende der täglichen Arbeitszeit",
+                  "Mitbestimmung: ohne Einigung entscheidet die Einigungsstelle"
+                ],
+                [
+                  "Einstellung einer neuen Mitarbeiterin",
+                  "Zustimmung nötig, Verweigerung nur aus gesetzlich genannten Gründen"
+                ],
+                [
+                  "Kündigung eines Arbeitnehmers",
+                  "Anhörung vor Ausspruch der Maßnahme"
+                ],
+                [
+                  "Personalplanung",
+                  "Unterrichtung und Beratung"
+                ]
+              ],
+              "explanation": "Die Rechte des Betriebsrats sind abgestuft. Am stärksten sind sie in sozialen Angelegenheiten, wo der Arbeitgeber ohne Einigung nicht handeln darf. Bei Einstellungen kann der Betriebsrat die Zustimmung aus bestimmten Gründen verweigern, bei Kündigungen wird er nur angehört, und über die Personalplanung wird er informiert und kann Vorschläge machen.",
+              "source": "§ 87, § 92, § 99 und § 102 BetrVG"
+            },
+            {
+              "id": "ws-br-009",
+              "type": "single",
+              "question": "Wie oft muss der Betriebsrat eine regelmäßige Betriebsversammlung einberufen?",
+              "options": [
+                "Einmal im Monat",
+                "Einmal in jedem Kalendervierteljahr",
+                "Einmal im Jahr",
+                "Einmal in jeder Amtszeit"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Einmal im Kalendervierteljahr berichtet der Betriebsrat der Belegschaft über seine Tätigkeit. Die Versammlung findet grundsätzlich während der Arbeitszeit statt, die Teilnahme wird wie Arbeitszeit vergütet. Der Arbeitgeber wird eingeladen und darf dort sprechen.",
+              "hints": {
+                "2": "Einmal im Jahr muss der Arbeitgeber in einer Betriebsversammlung über das Personal- und Sozialwesen und die wirtschaftliche Lage berichten. Die Versammlungen selbst finden häufiger statt."
+              },
+              "source": "§ 43 BetrVG"
+            },
+            {
+              "id": "ws-br-010",
+              "type": "multiple",
+              "question": "In welchen drei Angelegenheiten hat der Betriebsrat ein erzwingbares Mitbestimmungsrecht?",
+              "options": [
+                "Aufstellung des Urlaubsplans",
+                "Einführung einer Software, mit der Verhalten oder Leistung der Beschäftigten überwacht werden kann",
+                "Regeln zur Ordnung im Betrieb, zum Beispiel ein Rauchverbot",
+                "Entscheidung, ein neues Produkt zu entwickeln",
+                "Auswahl der Bank, bei der das Unternehmen sein Geschäftskonto führt"
+              ],
+              "correct": [
+                0,
+                1,
+                2
+              ],
+              "explanation": "§ 87 BetrVG zählt die sozialen Angelegenheiten auf, in denen der Arbeitgeber nur gemeinsam mit dem Betriebsrat entscheiden kann. Dazu gehören Urlaubsplan, Betriebsordnung und technische Überwachungseinrichtungen – für IT-Betriebe besonders wichtig, etwa bei Zeiterfassung oder Monitoring-Software. Unternehmerische Entscheidungen bleiben dagegen Sache des Arbeitgebers.",
+              "hints": {
+                "3": "Welche Produkte entwickelt werden, ist eine unternehmerische Entscheidung ohne Mitbestimmung des Betriebsrats.",
+                "4": "Die Wahl der Geschäftsbank betrifft die Beschäftigten nicht als soziale Angelegenheit und ist allein Sache des Arbeitgebers."
+              },
+              "source": "§ 87 BetrVG"
             }
           ]
         }
@@ -677,6 +1110,87 @@
                 ]
               ],
               "explanation": "Jeder Zweig der Sozialversicherung hat eigene Träger, die sich selbst verwalten. Die Pflegeversicherung als fünfter Zweig ist bei den Krankenkassen angesiedelt, die dafür Pflegekassen eingerichtet haben."
+            },
+            {
+              "id": "ws-sv-008",
+              "type": "match",
+              "question": "Welche Leistung gehört zu welchem Zweig der Sozialversicherung?",
+              "pairs": [
+                [
+                  "Krankengeld",
+                  "Krankenversicherung"
+                ],
+                [
+                  "Erwerbsminderungsrente",
+                  "Rentenversicherung"
+                ],
+                [
+                  "Kurzarbeitergeld",
+                  "Arbeitslosenversicherung"
+                ],
+                [
+                  "Verletztengeld nach einem Arbeitsunfall",
+                  "Unfallversicherung"
+                ],
+                [
+                  "Pflegegeld",
+                  "Pflegeversicherung"
+                ]
+              ],
+              "explanation": "Jeder Zweig sichert ein bestimmtes Lebensrisiko ab: Krankheit, Alter und Erwerbsminderung, Arbeitslosigkeit, Arbeitsunfall und Pflegebedürftigkeit. Krankengeld und Verletztengeld ersetzen beide den Lohn, unterscheiden sich aber in der Ursache: Nach einem Arbeitsunfall ist die Unfallversicherung zuständig, sonst die Krankenversicherung."
+            },
+            {
+              "id": "ws-sv-009",
+              "type": "single",
+              "question": "Eine Auszubildende stürzt morgens auf dem direkten Weg von ihrer Wohnung zum Ausbildungsbetrieb mit dem Fahrrad und verletzt sich. Wer trägt die Kosten der Heilbehandlung?",
+              "options": [
+                "Die gesetzliche Krankenkasse der Auszubildenden",
+                "Die gesetzliche Unfallversicherung, also die Berufsgenossenschaft",
+                "Die private Haftpflichtversicherung der Auszubildenden",
+                "Der Ausbildungsbetrieb aus eigenen Mitteln"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Der unmittelbare Weg zwischen Wohnung und Arbeitsstätte ist als Wegeunfall versichert und zählt zu den Arbeitsunfällen. Zuständig ist deshalb die Berufsgenossenschaft und nicht die Krankenkasse. Private Umwege, etwa zum Einkaufen, unterbrechen den Versicherungsschutz.",
+              "hints": {
+                "0": "Die Krankenkasse wäre bei einem Unfall in der Freizeit zuständig.",
+                "3": "Der Betrieb zahlt nicht selbst, sondern finanziert die Unfallversicherung allein über seine Beiträge."
+              },
+              "source": "§ 8 SGB VII"
+            },
+            {
+              "id": "ws-sv-010",
+              "type": "multiple",
+              "question": "Welche zwei Aussagen beschreiben das Solidaritätsprinzip der gesetzlichen Krankenversicherung?",
+              "options": [
+                "Die Beiträge richten sich nach dem Einkommen der Versicherten.",
+                "Die Leistungen richten sich nach dem Bedarf, nicht nach der Höhe der gezahlten Beiträge.",
+                "Die Beiträge richten sich nach dem persönlichen Krankheitsrisiko.",
+                "Wer höhere Beiträge zahlt, hat Anspruch auf bessere medizinische Behandlung."
+              ],
+              "correct": [
+                0,
+                1
+              ],
+              "explanation": "Solidarität heißt: Die Starken tragen die Schwachen mit. Wer mehr verdient, zahlt mehr, alle erhalten aber die medizinisch notwendigen Leistungen in gleichem Umfang. Gesunde finanzieren so Kranke, Besserverdienende die Geringverdiener und Kinderlose die beitragsfrei mitversicherten Familienangehörigen.",
+              "hints": {
+                "2": "Beiträge nach dem individuellen Risiko sind das Äquivalenzprinzip der privaten Krankenversicherung.",
+                "3": "Die Sachleistungen sind für alle gesetzlich Versicherten gleich, unabhängig von der Beitragshöhe."
+              }
+            },
+            {
+              "id": "ws-sv-011",
+              "type": "order",
+              "question": "Bringe die Positionen einer Entgeltabrechnung in die richtige Reihenfolge, vom Ausgangswert (oben) bis zum überwiesenen Betrag (unten).",
+              "items": [
+                "Bruttoentgelt",
+                "Abzug von Steuern und Arbeitnehmeranteilen zur Sozialversicherung",
+                "Nettoentgelt",
+                "Abzug sonstiger Beträge, zum Beispiel eines Vorschusses",
+                "Auszahlungsbetrag"
+              ],
+              "explanation": "Vom Bruttoentgelt behält der Arbeitgeber die Lohnsteuer (gegebenenfalls mit Kirchensteuer und Solidaritätszuschlag) und die Arbeitnehmeranteile zur Sozialversicherung ein und führt sie ab. Übrig bleibt das Nettoentgelt. Erst davon gehen persönliche Abzüge wie ein Vorschuss ab, sodass der Auszahlungsbetrag niedriger sein kann als das Netto."
             }
           ]
         }
@@ -829,6 +1343,85 @@
                 ]
               ],
               "explanation": "OHG und KG sind Personengesellschaften, bei denen mindestens ein Gesellschafter persönlich haftet. Die GmbH ist eine Kapitalgesellschaft: Sie haftet als juristische Person selbst, das Privatvermögen der Gesellschafter bleibt geschützt."
+            },
+            {
+              "id": "ws-rf-008",
+              "type": "match",
+              "question": "Wer führt in welcher Rechtsform die Geschäfte?",
+              "pairs": [
+                [
+                  "Einzelunternehmen",
+                  "Inhaber"
+                ],
+                [
+                  "OHG",
+                  "Grundsätzlich alle Gesellschafter"
+                ],
+                [
+                  "KG",
+                  "Komplementäre"
+                ],
+                [
+                  "GmbH",
+                  "Geschäftsführer"
+                ],
+                [
+                  "AG",
+                  "Vorstand"
+                ]
+              ],
+              "explanation": "Bei Personengesellschaften führen die persönlich haftenden Gesellschafter selbst die Geschäfte: Wer voll haftet, soll auch entscheiden. Kommanditisten sind deshalb von der Geschäftsführung ausgeschlossen. Kapitalgesellschaften haben eigene Leitungsorgane, die nicht selbst Gesellschafter sein müssen."
+            },
+            {
+              "id": "ws-rf-009",
+              "type": "multiple",
+              "question": "Welche zwei der folgenden Rechtsformen sind Kapitalgesellschaften?",
+              "options": [
+                "Aktiengesellschaft (AG)",
+                "Unternehmergesellschaft (haftungsbeschränkt)",
+                "Offene Handelsgesellschaft (OHG)",
+                "Kommanditgesellschaft (KG)",
+                "Gesellschaft bürgerlichen Rechts (GbR)"
+              ],
+              "correct": [
+                0,
+                1
+              ],
+              "explanation": "Kapitalgesellschaften sind juristische Personen: Sie haben eigene Rechte und Pflichten, und für ihre Schulden haftet nur das Gesellschaftsvermögen. Die UG ist rechtlich eine GmbH mit geringerem Stammkapital. Bei Personengesellschaften steht dagegen die persönliche Mitarbeit und Haftung der Gesellschafter im Vordergrund.",
+              "hints": {
+                "2": "Die OHG ist eine Personengesellschaft, alle Gesellschafter haften persönlich.",
+                "3": "Die KG ist eine Personengesellschaft mit mindestens einem voll haftenden Komplementär.",
+                "4": "Die GbR ist die Grundform der Personengesellschaft."
+              }
+            },
+            {
+              "id": "ws-rf-010",
+              "type": "number",
+              "question": "Eine UG (haftungsbeschränkt) erzielt einen Jahresüberschuss von 12.000 €, einen Verlustvortrag gibt es nicht. Wie viel Euro muss sie mindestens in die gesetzliche Rücklage einstellen?",
+              "answer": 3000,
+              "unit": "€",
+              "explanation": "Die UG muss ein Viertel ihres Jahresüberschusses in eine gesetzliche Rücklage einstellen: 12.000 € ÷ 4 = 3.000 €. So soll nach und nach das Kapital angespart werden, das bei der Gründung gefehlt hat. Die Pflicht endet erst, wenn das Stammkapital auf 25.000 € erhöht und die UG damit zur regulären GmbH wird.",
+              "source": "§ 5a Abs. 3 GmbHG"
+            },
+            {
+              "id": "ws-rf-011",
+              "type": "single",
+              "question": "Ab welchem Zeitpunkt besteht eine GmbH als juristische Person?",
+              "options": [
+                "Mit der notariellen Beurkundung des Gesellschaftsvertrags",
+                "Mit der Eintragung in das Handelsregister",
+                "Mit der Einzahlung des Stammkapitals",
+                "Mit der Anmeldung beim Gewerbeamt"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Die Eintragung im Handelsregister wirkt bei der GmbH rechtsbegründend (konstitutiv): Erst mit ihr entsteht die Gesellschaft als juristische Person mit beschränkter Haftung. Wer vorher im Namen der Gesellschaft handelt, haftet persönlich. Das soll Gläubiger schützen, solange Kapital und Angaben noch nicht geprüft und veröffentlicht sind.",
+              "hints": {
+                "0": "Mit dem notariellen Vertrag entsteht nur eine Vorgesellschaft („GmbH in Gründung“), noch nicht die GmbH selbst.",
+                "2": "Die Einzahlung ist Voraussetzung für die Anmeldung zum Handelsregister, lässt die GmbH aber noch nicht entstehen."
+              },
+              "source": "§ 11 GmbHG"
             }
           ]
         },
@@ -894,6 +1487,185 @@
                 "0": "Im Polypol gibt es viele Anbieter und viele Nachfrager.",
                 "2": "Im Monopol gibt es nur einen einzigen Anbieter."
               }
+            },
+            {
+              "id": "ws-mk-004",
+              "type": "number",
+              "question": "Für ein Gut gelten folgende Werte: bei 10 € Nachfrage 500 Stück und Angebot 200 Stück, bei 12 € Nachfrage 400 und Angebot 300, bei 14 € Nachfrage 350 und Angebot 350, bei 16 € Nachfrage 250 und Angebot 450. Bei welchem Preis in Euro liegt der Gleichgewichtspreis?",
+              "answer": 14,
+              "unit": "€",
+              "explanation": "Der Gleichgewichtspreis ist der Preis, bei dem angebotene und nachgefragte Menge übereinstimmen. Das ist hier bei 14 € mit jeweils 350 Stück der Fall. Bei diesem Preis wird die größtmögliche Menge umgesetzt, der Markt wird geräumt. Darunter herrscht ein Nachfrageüberhang, darüber ein Angebotsüberhang."
+            },
+            {
+              "id": "ws-mk-005",
+              "type": "match",
+              "question": "Welche Marktform liegt jeweils vor?",
+              "pairs": [
+                [
+                  "Ein Anbieter, viele Nachfrager",
+                  "Angebotsmonopol"
+                ],
+                [
+                  "Viele Anbieter, ein Nachfrager",
+                  "Nachfragemonopol"
+                ],
+                [
+                  "Viele Anbieter, viele Nachfrager",
+                  "Polypol"
+                ],
+                [
+                  "Viele Anbieter, wenige Nachfrager",
+                  "Nachfrageoligopol"
+                ]
+              ],
+              "explanation": "Marktformen werden nach der Zahl der Teilnehmer auf beiden Marktseiten benannt: „mono“ steht für einen, „oligo“ für wenige, „poly“ für viele. Die Seite mit den wenigen Teilnehmern gibt der Marktform den Namen und hat die größere Marktmacht. Ein Nachfragemonopol hat zum Beispiel der Staat beim Kauf von Rüstungsgütern."
+            },
+            {
+              "id": "ws-mk-006",
+              "type": "single",
+              "question": "Drei Hersteller von Netzwerkkomponenten vereinbaren heimlich, ihre Preise künftig gemeinsam anzuheben. Wie ist das zu beurteilen?",
+              "options": [
+                "Das ist als unternehmerische Freiheit zulässig.",
+                "Das ist ein verbotenes Preiskartell.",
+                "Das ist zulässig, wenn die Preise um höchstens 10 % steigen.",
+                "Das ist eine zulässige Fusion."
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Preisabsprachen schalten den Wettbewerb aus: Die Kunden können nicht mehr auf günstigere Anbieter ausweichen und zahlen überhöhte Preise. Solche Vereinbarungen zwischen Wettbewerbern sind deshalb verboten. Das Bundeskartellamt verfolgt Verstöße und kann hohe Bußgelder verhängen.",
+              "hints": {
+                "3": "Bei einer Fusion schließen sich Unternehmen zu einem zusammen. Hier bleiben sie selbstständig und sprechen nur ihr Verhalten ab."
+              },
+              "source": "§ 1 GWB"
+            },
+            {
+              "id": "ws-mk-007",
+              "type": "multiple",
+              "question": "Auf einem Markt liegt der Preis über dem Gleichgewichtspreis. Welche zwei Aussagen treffen zu?",
+              "options": [
+                "Es besteht ein Angebotsüberhang.",
+                "Der Preis gerät unter Druck und sinkt tendenziell.",
+                "Es besteht ein Nachfrageüberhang.",
+                "Es handelt sich um einen Verkäufermarkt."
+              ],
+              "correct": [
+                0,
+                1
+              ],
+              "explanation": "Bei einem zu hohen Preis wollen die Anbieter mehr verkaufen, als die Nachfrager abnehmen. Die Anbieter bleiben auf Ware sitzen und müssen die Preise senken, um Käufer zu finden. Weil die Käufer in dieser Lage die stärkere Position haben, spricht man von einem Käufermarkt.",
+              "hints": {
+                "2": "Ein Nachfrageüberhang entsteht, wenn der Preis unter dem Gleichgewichtspreis liegt.",
+                "3": "Auf einem Verkäufermarkt ist die Nachfrage größer als das Angebot. Hier ist es umgekehrt, also ein Käufermarkt."
+              }
+            },
+            {
+              "id": "ws-mk-008",
+              "type": "order",
+              "question": "Bringe die Begriffe in die richtige Reihenfolge, vom ersten Mangelempfinden (oben) bis zum Auftreten am Markt (unten).",
+              "items": [
+                "Bedürfnis",
+                "Bedarf",
+                "Nachfrage"
+              ],
+              "explanation": "Ein Bedürfnis ist das Gefühl eines Mangels mit dem Wunsch, ihn zu beseitigen. Zum Bedarf wird es, wenn es sich auf ein bestimmtes Gut richtet und Kaufkraft dafür vorhanden ist. Erst wenn der Bedarf tatsächlich am Markt geäußert wird, etwa durch eine Bestellung, spricht man von Nachfrage."
+            },
+            {
+              "id": "ws-mk-009",
+              "type": "single",
+              "question": "Der Preis für Butter steigt stark. Daraufhin wird mehr Margarine gekauft. In welcher Beziehung stehen die beiden Güter?",
+              "options": [
+                "Es sind Komplementärgüter.",
+                "Es sind Substitutionsgüter.",
+                "Es sind freie Güter.",
+                "Es sind Investitionsgüter."
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Substitutionsgüter können sich gegenseitig ersetzen, weil sie dasselbe Bedürfnis befriedigen. Wird eines teurer, weichen die Käufer auf das andere aus, dessen Nachfrage dann steigt. Für Anbieter begrenzt das den Spielraum bei Preiserhöhungen.",
+              "hints": {
+                "0": "Komplementärgüter ergänzen sich und werden zusammen gebraucht, etwa Drucker und Tinte. Dort sinkt die Nachfrage nach beiden, wenn eines teurer wird.",
+                "2": "Freie Güter sind unbegrenzt vorhanden und haben keinen Preis, etwa Luft."
+              }
+            }
+          ]
+        },
+        {
+          "id": "kaufvertrag",
+          "title": "Kaufvertrag und Störungen",
+          "notes": [
+            "Ein Kaufvertrag kommt durch zwei übereinstimmende Willenserklärungen zustande: Antrag und Annahme. Prospekte, Schaufenster und Webshops sind in der Regel nur eine Aufforderung, ein Angebot abzugeben.",
+            "Pflichten des Verkäufers: Sache mangelfrei übergeben und Eigentum verschaffen. Pflichten des Käufers: Kaufpreis zahlen und Sache abnehmen (§ 433 BGB).",
+            "Mangelhafte Lieferung: Zuerst Nacherfüllung, der Käufer wählt zwischen Nachbesserung und Ersatzlieferung. Erst wenn sie scheitert: Rücktritt, Minderung oder Schadensersatz.",
+            "Gewährleistung: gesetzliche Haftung des Verkäufers für Mängel, bei beweglichen Sachen 2 Jahre ab Übergabe. Garantie: freiwillige zusätzliche Zusage von Hersteller oder Händler.",
+            "Zahlungsverzug: durch Mahnung nach Fälligkeit, ohne Mahnung bei kalendermäßig bestimmtem Zahlungstermin, spätestens 30 Tage nach Fälligkeit und Zugang der Rechnung.",
+            "Lieferungsverzug: Die Lieferung ist fällig, der Verkäufer liefert schuldhaft nicht und wurde gemahnt. Bei fest vereinbartem Liefertermin ist keine Mahnung nötig."
+          ],
+          "questions": [
+            {
+              "id": "ws-kv-001",
+              "type": "order",
+              "question": "Bringe die Schritte eines typischen Beschaffungsvorgangs in die richtige Reihenfolge, vom ersten Kontakt (oben) bis zur Erfüllung (unten).",
+              "items": [
+                "Anfrage des Kunden",
+                "Angebot des Lieferanten",
+                "Bestellung des Kunden",
+                "Lieferung der Ware",
+                "Zahlung des Kaufpreises"
+              ],
+              "explanation": "Die Anfrage ist rechtlich unverbindlich. Das Angebot ist der Antrag, die rechtzeitige und unveränderte Bestellung die Annahme – damit ist der Kaufvertrag geschlossen (Verpflichtungsgeschäft). Lieferung und Zahlung sind die Erfüllung der Pflichten, die beide Seiten mit dem Vertrag übernommen haben.",
+              "source": "§ 145 und § 433 BGB"
+            },
+            {
+              "id": "ws-kv-002",
+              "type": "single",
+              "question": "Ein Kunde kauft im Fachhandel einen neuen Monitor, der nach zwei Wochen wegen eines Fabrikationsfehlers ausfällt. Was kann er vom Verkäufer zunächst verlangen?",
+              "options": [
+                "Sofort den Kaufpreis zurück",
+                "Nacherfüllung: nach seiner Wahl Reparatur oder Lieferung eines mangelfreien Geräts",
+                "Ausschließlich eine Reparatur, weil der Verkäufer die Art der Nacherfüllung bestimmt",
+                "Nur einen Gutschein in Höhe des Kaufpreises"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Bei einem Mangel hat die Nacherfüllung Vorrang: Der Verkäufer bekommt eine zweite Chance, den Vertrag ordnungsgemäß zu erfüllen. Der Käufer darf wählen, ob repariert oder neu geliefert wird. Erst wenn die Nacherfüllung fehlschlägt, verweigert wird oder eine angemessene Frist abläuft, kann er zurücktreten oder den Preis mindern.",
+              "hints": {
+                "0": "Der Rücktritt mit Rückzahlung ist erst möglich, wenn die Nacherfüllung gescheitert oder eine Frist dafür erfolglos abgelaufen ist.",
+                "2": "Die Wahl zwischen Nachbesserung und Ersatzlieferung liegt beim Käufer. Der Verkäufer kann die gewählte Art nur ablehnen, wenn sie unverhältnismäßig teuer ist."
+              },
+              "source": "§ 437 und § 439 BGB"
+            },
+            {
+              "id": "ws-kv-003",
+              "type": "number",
+              "question": "Ein Systemhaus liefert Hardware an ein anderes Unternehmen und stellt eine Rechnung ohne festes Zahlungsdatum. Der Kunde zahlt nicht, eine Mahnung wird nicht verschickt. Nach wie vielen Tagen ab Fälligkeit und Zugang der Rechnung gerät der Kunde spätestens automatisch in Zahlungsverzug?",
+              "answer": 30,
+              "unit": "Tage",
+              "explanation": "Der Schuldner einer Geldforderung kommt spätestens in Verzug, wenn er nicht innerhalb von 30 Tagen nach Fälligkeit und Zugang der Rechnung zahlt. Eine Mahnung ist dann nicht nötig. Ab Verzugseintritt kann der Gläubiger Verzugszinsen und Ersatz des Verzugsschadens verlangen. Gegenüber Verbrauchern gilt die Regel nur, wenn die Rechnung darauf hinweist.",
+              "source": "§ 286 Abs. 3 BGB"
+            },
+            {
+              "id": "ws-kv-004",
+              "type": "multiple",
+              "question": "Welche zwei Aussagen zu Gewährleistung und Garantie treffen zu?",
+              "options": [
+                "Die Gewährleistung ist gesetzlich vorgeschrieben und richtet sich gegen den Verkäufer.",
+                "Die Garantie ist eine freiwillige zusätzliche Zusage, zum Beispiel des Herstellers.",
+                "Die gesetzliche Gewährleistungsfrist für neue bewegliche Sachen beträgt sechs Monate.",
+                "Wer eine Herstellergarantie hat, verliert seine Gewährleistungsrechte gegenüber dem Verkäufer."
+              ],
+              "correct": [
+                0,
+                1
+              ],
+              "explanation": "Gewährleistung bedeutet: Der Verkäufer haftet kraft Gesetzes dafür, dass die Sache bei Übergabe mangelfrei war. Die Garantie ist ein eigener Vertrag, dessen Umfang und Dauer der Garantiegeber frei festlegt. Beide Ansprüche bestehen nebeneinander, der Käufer kann sich aussuchen, worauf er sich beruft.",
+              "hints": {
+                "2": "Die Gewährleistungsfrist beträgt beim Kauf beweglicher Sachen zwei Jahre ab Übergabe.",
+                "3": "Eine Garantie tritt zusätzlich neben die gesetzlichen Rechte und schränkt sie nicht ein."
+              },
+              "source": "§ 437, § 438 und § 443 BGB"
             }
           ]
         }

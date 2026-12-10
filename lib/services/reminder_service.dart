@@ -4,6 +4,7 @@ import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
+import '../l10n/app_localizations.dart';
 import '../models/app_data.dart';
 
 /// Ein geplanter Erinnerungstermin.
@@ -25,6 +26,7 @@ List<PlannedReminder> planReminders({
   required bool goalReachedToday,
   required int streak,
   required DateTime now,
+  required AppLocalizations l10n,
   int days = 14,
 }) {
   if (!settings.reminderEnabled) return const [];
@@ -46,11 +48,9 @@ List<PlannedReminder> planReminders({
       PlannedReminder(
         when,
         streakAtRisk
-            ? 'Deine $streak-Tage-Streak wartet'
-            : 'Zeit für 5 Minuten FIAE',
-        streakAtRisk
-            ? 'Fünf Minuten lernen und die Serie läuft weiter.'
-            : 'Eine kurze Runde reicht, um dranzubleiben.',
+            ? l10n.reminderStreakTitle(streak: streak)
+            : l10n.reminderDefaultTitle,
+        streakAtRisk ? l10n.reminderStreakBody : l10n.reminderDefaultBody,
       ),
     );
   }
@@ -65,8 +65,9 @@ abstract class ReminderService {
   /// Fragt die Berechtigung an. Liefert `false`, wenn sie verweigert wurde.
   Future<bool> requestPermission();
 
-  /// Ersetzt alle geplanten Erinnerungen durch [reminders].
-  Future<void> schedule(List<PlannedReminder> reminders);
+  /// Ersetzt alle geplanten Erinnerungen durch [reminders]. [l10n] liefert
+  /// die Bezeichnung des Benachrichtigungskanals.
+  Future<void> schedule(List<PlannedReminder> reminders, AppLocalizations l10n);
 }
 
 class NoopReminderService implements ReminderService {
@@ -77,7 +78,10 @@ class NoopReminderService implements ReminderService {
   @override
   Future<bool> requestPermission() async => false;
   @override
-  Future<void> schedule(List<PlannedReminder> reminders) async {}
+  Future<void> schedule(
+    List<PlannedReminder> reminders,
+    AppLocalizations l10n,
+  ) async {}
 }
 
 class LocalReminderService implements ReminderService {
@@ -142,21 +146,24 @@ class LocalReminderService implements ReminderService {
   }
 
   @override
-  Future<void> schedule(List<PlannedReminder> reminders) async {
+  Future<void> schedule(
+    List<PlannedReminder> reminders,
+    AppLocalizations l10n,
+  ) async {
     if (!supported) return;
     await init();
     for (var i = 0; i < _slots; i++) {
       await _plugin.cancel(id: _baseId + i);
     }
-    const details = NotificationDetails(
+    final details = NotificationDetails(
       android: AndroidNotificationDetails(
         'lern_erinnerung',
-        'Lern-Erinnerung',
-        channelDescription: 'Tägliche Erinnerung an die Lernrunde',
+        l10n.studyReminder,
+        channelDescription: l10n.reminderChannelDescription,
         importance: Importance.defaultImportance,
         priority: Priority.defaultPriority,
       ),
-      iOS: DarwinNotificationDetails(),
+      iOS: const DarwinNotificationDetails(),
     );
     for (var i = 0; i < reminders.length && i < _slots; i++) {
       final r = reminders[i];

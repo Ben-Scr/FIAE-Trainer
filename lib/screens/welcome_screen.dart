@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../state/app_store.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common.dart';
+import '../l10n/l10n.dart';
 
 /// Ersteinrichtung beim allerersten Start: Prüfungstermin und Erinnerung.
 /// Beides ist freiwillig und lässt sich später in den Einstellungen ändern.
@@ -25,7 +26,7 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
     final today = DateTime(now.year, now.month, now.day);
     final picked = await showDatePicker(
       context: context,
-      helpText: 'Prüfungstermin',
+      helpText: context.l10n.examDate,
       initialDate: _examDate ?? today,
       firstDate: today,
       lastDate: DateTime(today.year + 4, 12, 31),
@@ -41,12 +42,7 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
       if (!mounted) return;
       if (!granted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text(
-              'Benachrichtigungen sind gesperrt. Du kannst sie später in den '
-              'Systemeinstellungen erlauben.',
-            ),
-          ),
+          SnackBar(content: Text(context.l10n.notificationsBlockedLater)),
         );
         return;
       }
@@ -57,7 +53,7 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
   Future<void> _pickTime() async {
     final picked = await showTimePicker(
       context: context,
-      helpText: 'Uhrzeit der Erinnerung',
+      helpText: context.l10n.reminderTime,
       initialTime: _time,
     );
     if (picked != null) setState(() => _time = picked);
@@ -86,8 +82,7 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
     final muted = theme.colorScheme.onSurfaceVariant;
     final reminders = ref.watch(reminderServiceProvider);
     final date = _examDate;
-    final time =
-        '${_time.hour.toString().padLeft(2, '0')}:${_time.minute.toString().padLeft(2, '0')} Uhr';
+    final time = formatTime(context, _time.hour, _time.minute);
 
     Widget row({
       required IconData icon,
@@ -133,37 +128,38 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                   16,
                 ),
                 children: [
-                  Text('Willkommen', style: theme.textTheme.headlineLarge),
+                  Text(
+                    context.l10n.welcome,
+                    style: theme.textTheme.headlineLarge,
+                  ),
                   const SizedBox(height: 8),
                   Text(
-                    'FIAE Trainer fragt dich jeden Tag ein paar Minuten ab und '
-                    'wiederholt, was noch nicht sitzt. Zwei Angaben helfen '
-                    'dabei. Beide sind freiwillig.',
+                    context.l10n.welcomeIntro,
                     style: theme.textTheme.bodyLarge!.copyWith(color: muted),
                   ),
-                  const SectionTitle('Prüfungstermin'),
+                  SectionTitle(context.l10n.examDate),
                   AppCard(
                     padding: EdgeInsets.zero,
                     child: row(
                       icon: Icons.event_rounded,
                       title: date == null
-                          ? 'Termin festlegen'
-                          : '${date.day.toString().padLeft(2, '0')}.${date.month.toString().padLeft(2, '0')}.${date.year}',
-                      subtitle: 'Wiederholungen werden bis dahin eingeplant',
+                          ? context.l10n.setDate
+                          : formatDate(context, date),
+                      subtitle: context.l10n.welcomeExamSubtitle,
                       onTap: _pickDate,
                     ),
                   ),
-                  const SectionTitle('Erinnerung'),
+                  SectionTitle(context.l10n.reminder),
                   AppCard(
                     padding: EdgeInsets.zero,
                     child: Column(
                       children: [
                         row(
                           icon: Icons.notifications_rounded,
-                          title: 'Täglich erinnern',
+                          title: context.l10n.remindDaily,
                           subtitle: reminders.supported
-                              ? 'Nur solange das Tagesziel offen ist'
-                              : 'Auf diesem Gerät nicht verfügbar',
+                              ? context.l10n.welcomeReminderSubtitle
+                              : context.l10n.notAvailableOnDevice,
                           trailing: Switch(
                             value: _reminder && reminders.supported,
                             onChanged: reminders.supported
@@ -175,7 +171,7 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                           const Divider(indent: 54),
                           row(
                             icon: Icons.schedule_rounded,
-                            title: 'Uhrzeit',
+                            title: context.l10n.time,
                             subtitle: time,
                             onTap: _pickTime,
                           ),
@@ -194,13 +190,13 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                 8,
               ),
               child: AppButton(
-                label: 'Loslegen',
+                label: context.l10n.getStarted,
                 onPressed: () => _finish(keep: true),
               ),
             ),
             TextButton(
               onPressed: () => _finish(keep: false),
-              child: const Text('Überspringen'),
+              child: Text(context.l10n.skip),
             ),
             const SizedBox(height: 8),
           ],

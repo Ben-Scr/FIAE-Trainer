@@ -148,6 +148,59 @@
               "question": "Was ergibt die ganzzahlige Division 17 div 5?",
               "answer": 3,
               "explanation": "Bei der ganzzahligen Division wird der Nachkommateil abgeschnitten: 5 passt dreimal in 17 (3 × 5 = 15). Der Rest von 2 ist das Ergebnis von 17 mod 5."
+            },
+            {
+              "id": "al-ktrl-009",
+              "type": "number",
+              "question": "Welchen Wert hat z am Ende?\n\nz := 0\nfür i von 1 bis 3\n  für j von i bis 3\n    z := z + 1\n  ende für\nende für",
+              "answer": 6,
+              "explanation": "Die innere Schleife startet bei i und läuft bis 3. Für i = 1 sind das drei Durchläufe (j = 1, 2, 3), für i = 2 zwei und für i = 3 einer. Zusammen wird z also 3 + 2 + 1 = 6-mal erhöht."
+            },
+            {
+              "id": "al-ktrl-010",
+              "type": "number",
+              "question": "Welchen Wert hat x nach dieser fußgesteuerten Schleife?\n\nx := 1\nwiederhole\n  x := x * 2\nsolange x < 20",
+              "answer": 32,
+              "explanation": "Der Rumpf läuft zuerst, danach wird geprüft. x nimmt nacheinander die Werte 2, 4, 8 und 16 an, jedes Mal gilt x < 20, also geht es weiter. Nach dem fünften Durchlauf ist x = 32, die Bedingung ist falsch und die Schleife endet."
+            },
+            {
+              "id": "al-ktrl-011",
+              "type": "multiple",
+              "question": "Der Einlass wird mit dieser Bedingung geprüft:\n\nalter >= 18 UND (hatTicket ODER istMitglied)\n\nFür welche zwei Belegungen ist die Bedingung wahr?",
+              "options": [
+                "alter = 18, hatTicket = falsch, istMitglied = wahr",
+                "alter = 17, hatTicket = wahr, istMitglied = wahr",
+                "alter = 30, hatTicket = falsch, istMitglied = falsch",
+                "alter = 25, hatTicket = wahr, istMitglied = falsch"
+              ],
+              "correct": [
+                0,
+                3
+              ],
+              "explanation": "Das UND verlangt beides: mindestens 18 Jahre und eine wahre Klammer. Die Klammer ist wahr, sobald Ticket oder Mitgliedschaft vorliegt. Mit 18 Jahren ist alter >= 18 gerade noch erfüllt, weil der Grenzwert bei >= mit dazugehört.",
+              "hints": {
+                "1": "Die Klammer ist zwar wahr, aber alter >= 18 ist mit 17 falsch. Beim UND reicht eine falsche Seite.",
+                "2": "Das Alter passt, aber weder Ticket noch Mitgliedschaft liegen vor. Die Klammer ist falsch."
+              }
+            },
+            {
+              "id": "al-ktrl-012",
+              "type": "single",
+              "question": "Welche Werte haben a und b nach diesem Pseudocode?\n\na := 5\nb := 3\nwenn a > b UND b > 3 dann\n  a := a - b\nsonst\n  b := a - b\nende wenn",
+              "options": [
+                "a = 2, b = 3",
+                "a = 5, b = 2",
+                "a = 2, b = 2",
+                "a = 5, b = 3"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "a > b ist wahr (5 > 3), aber b > 3 ist falsch, denn 3 ist nicht größer als 3. Damit ist die UND-Bedingung falsch und der sonst-Zweig läuft: b := 5 − 3 = 2. a bleibt unverändert 5.",
+              "hints": {
+                "0": "Das wäre der dann-Zweig. Er läuft nicht, weil b > 3 bei b = 3 falsch ist.",
+                "3": "Einer der beiden Zweige wird immer ausgeführt, hier der sonst-Zweig."
+              }
             }
           ]
         },
@@ -269,6 +322,60 @@
                 "O(n²)"
               ],
               "explanation": "O(1) ist unabhängig von der Datenmenge, etwa der Zugriff auf ein Array-Element. O(log n) hat die binäre Suche, O(n) die lineare Suche, O(n log n) gute Sortierverfahren wie Mergesort und O(n²) einfache wie Bubblesort."
+            },
+            {
+              "id": "al-such-007",
+              "type": "number",
+              "question": "Die sortierte Liste [3, 8, 12, 17, 21, 26, 30] (Index 0 bis 6) wird binär nach der 30 durchsucht. Die Mitte wird mit (links + rechts) div 2 berechnet. Mit wie vielen Elementen wird die 30 verglichen, bis sie gefunden ist (der Treffer zählt mit)?",
+              "answer": 3,
+              "explanation": "Erste Mitte ist Index (0 + 6) div 2 = 3, also die 17. Die 30 ist größer, gesucht wird rechts weiter in Index 4 bis 6. Die neue Mitte ist Index 5 mit der 26, wieder zu klein. Übrig bleibt Index 6 mit der 30 – das ist der dritte Vergleich."
+            },
+            {
+              "id": "al-such-008",
+              "type": "order",
+              "question": "Die Liste [7, 2, 9, 4] wird mit Selectionsort aufsteigend sortiert: Das kleinste Element des unsortierten Teils wird jeweils mit dessen erstem Element getauscht. Ordne die Zustände der Liste vom Ausgangszustand (oben) bis zum sortierten Ergebnis (unten).",
+              "items": [
+                "[7, 2, 9, 4]",
+                "[2, 7, 9, 4]",
+                "[2, 4, 9, 7]",
+                "[2, 4, 7, 9]"
+              ],
+              "explanation": "Im ersten Durchlauf ist die 2 das kleinste Element und tauscht mit der 7 an Position 1. Im zweiten ist die 4 das Kleinste im Rest [7, 9, 4] und tauscht mit der 7. Im dritten tauscht die 7 mit der 9. Der sortierte Teil wächst so von links um je ein Element."
+            },
+            {
+              "id": "al-such-009",
+              "type": "number",
+              "question": "Die Liste [4, 1, 3, 2] wird mit Bubblesort aufsteigend sortiert. Wie viele Vertauschungen werden insgesamt ausgeführt?",
+              "answer": 4,
+              "explanation": "Erster Durchlauf: 4 tauscht mit 1, dann mit 3, dann mit 2 – das ergibt [1, 3, 2, 4] nach drei Vertauschungen. Zweiter Durchlauf: 1 und 3 bleiben, 3 und 2 tauschen zu [1, 2, 3, 4]. Danach wird nichts mehr getauscht, insgesamt also 4 Vertauschungen."
+            },
+            {
+              "id": "al-such-010",
+              "type": "match",
+              "question": "Welche Arbeitsweise gehört zu welchem Verfahren?",
+              "pairs": [
+                [
+                  "Lineare Suche",
+                  "Prüft ein Element nach dem anderen, bis der Wert gefunden ist"
+                ],
+                [
+                  "Binäre Suche",
+                  "Vergleicht mit der Mitte und verwirft die Hälfte ohne den Wert"
+                ],
+                [
+                  "Bubblesort",
+                  "Vertauscht benachbarte Elemente, die in falscher Reihenfolge stehen"
+                ],
+                [
+                  "Insertionsort",
+                  "Fügt jedes Element an der passenden Stelle in den sortierten Teil ein"
+                ],
+                [
+                  "Mergesort",
+                  "Teilt die Liste, sortiert die Hälften und mischt sie zusammen"
+                ]
+              ],
+              "explanation": "Die beiden Suchverfahren unterscheiden sich darin, ob sie die Sortierung ausnutzen: Nur die binäre Suche kann ganze Hälften verwerfen. Bubblesort und Insertionsort sind einfache Verfahren mit O(n²), Mergesort arbeitet nach „Teile und herrsche“ und erreicht O(n log n)."
             }
           ]
         },
@@ -364,6 +471,93 @@
                 ]
               ],
               "explanation": "Stack und Queue erlauben den Zugriff nur an festgelegten Enden und unterscheiden sich in der Reihenfolge der Entnahme. Ein Array erlaubt dagegen den direkten Zugriff auf jedes Element über seine Position."
+            },
+            {
+              "id": "al-ds-006",
+              "type": "order",
+              "question": "Auf einem leeren Stack werden diese Operationen ausgeführt. Ordne die Elemente in der Reihenfolge, in der pop() sie entnimmt – vom ersten (oben) bis zum letzten (unten).\n\npush(A)\npush(B)\npop()\npush(C)\npush(D)\npop()\npop()\npop()",
+              "items": [
+                "B",
+                "D",
+                "C",
+                "A"
+              ],
+              "explanation": "pop() entnimmt immer das zuletzt abgelegte Element (LIFO). Nach push(A) und push(B) liegt B oben und wird zuerst entnommen. Danach kommen C und D auf das A. Die drei letzten pop() liefern von oben nach unten D, C und zuletzt A."
+            },
+            {
+              "id": "al-ds-007",
+              "type": "single",
+              "question": "In einen leeren binären Suchbaum werden nacheinander die Werte 50, 30, 70, 20 und 40 eingefügt. Wo steht die 40?",
+              "options": [
+                "Linkes Kind von 70",
+                "Rechtes Kind von 30",
+                "Rechtes Kind von 20",
+                "Linkes Kind von 50"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Beim Einfügen wird von der Wurzel aus verglichen: kleiner geht nach links, größer nach rechts. 40 ist kleiner als die Wurzel 50, also nach links zur 30. 40 ist größer als 30, also wird sie dort rechtes Kind. Die 20 ist das linke Kind der 30.",
+              "hints": {
+                "0": "In den rechten Teilbaum unter der 70 kommen nur Werte, die größer als 50 sind.",
+                "2": "Die 20 wird gar nicht erreicht: An der 30 geht es mit 40 > 30 nach rechts, nicht nach links.",
+                "3": "Das linke Kind von 50 ist bereits die 30. Von dort geht der Vergleich weiter."
+              }
+            },
+            {
+              "id": "al-ds-008",
+              "type": "multiple",
+              "question": "Welche zwei Aussagen zum Vergleich von Array und einfach verketteter Liste treffen zu?",
+              "options": [
+                "Im Array lässt sich das Element an Index i direkt ansprechen, ohne andere Elemente zu durchlaufen.",
+                "In der verketteten Liste muss man sich für das i-te Element vom Anfang aus durchhangeln.",
+                "Beim Einfügen am Anfang eines Arrays müssen keine Elemente verschoben werden.",
+                "Eine verkettete Liste braucht je Element weniger Speicher als ein Array."
+              ],
+              "correct": [
+                0,
+                1
+              ],
+              "explanation": "Ein Array liegt zusammenhängend im Speicher, die Position eines Elements lässt sich aus dem Index berechnen – der Zugriff kostet O(1). In der verketteten Liste kennt jedes Element nur seinen Nachfolger, der Zugriff auf das i-te Element kostet daher O(n). Dafür ist das Einfügen dort billig, weil nur Verweise umgehängt werden.",
+              "hints": {
+                "2": "Im Array müssen alle folgenden Elemente um eine Stelle nach hinten rücken, damit vorn Platz wird.",
+                "3": "Jedes Listenelement speichert zusätzlich einen Verweis auf den Nachfolger und braucht deshalb mehr Speicher."
+              }
+            },
+            {
+              "id": "al-ds-009",
+              "type": "number",
+              "question": "Welchen Wert hat m[\"c\"] am Ende?\n\nm := leere Map\nm[\"a\"] := 1\nm[\"b\"] := 2\nm[\"a\"] := 5\nm[\"c\"] := m[\"a\"] + m[\"b\"]",
+              "answer": 7,
+              "explanation": "Schlüssel sind in einer Map eindeutig. Die zweite Zuweisung an m[\"a\"] legt deshalb keinen neuen Eintrag an, sondern überschreibt den Wert 1 mit 5. Damit ist m[\"c\"] = 5 + 2 = 7, und die Map enthält am Ende drei Einträge."
+            },
+            {
+              "id": "al-ds-010",
+              "type": "match",
+              "question": "Welche Datenstruktur passt am besten zu welcher Aufgabe?",
+              "pairs": [
+                [
+                  "Rückgängig-Funktion eines Texteditors",
+                  "Stack"
+                ],
+                [
+                  "Druckaufträge in der Reihenfolge ihres Eingangs abarbeiten",
+                  "Queue"
+                ],
+                [
+                  "Zu einer Artikelnummer den Preis nachschlagen",
+                  "Map (Dictionary)"
+                ],
+                [
+                  "Ordner mit beliebig tief verschachtelten Unterordnern abbilden",
+                  "Baum"
+                ],
+                [
+                  "Zwölf Monatswerte mit festem Platz je Monat speichern",
+                  "Array"
+                ]
+              ],
+              "explanation": "Rückgängig braucht die letzte Aktion zuerst (LIFO), die Druckerwarteschlange den ältesten Auftrag zuerst (FIFO). Die Map findet einen Wert über seinen eindeutigen Schlüssel, der Baum bildet Hierarchien ab. Bei fester Anzahl und Zugriff über die Position genügt ein Array."
             }
           ]
         },
@@ -413,6 +607,157 @@
               "hints": {
                 "2": "Die Fehler treten weiterhin auf. Sie werden nur behandelt."
               }
+            },
+            {
+              "id": "al-err-003",
+              "type": "single",
+              "question": "Was gibt dieser Pseudocode aus?\n\nversuche\n  ausgabe(\"Start\")\n  x := 10 div 0\n  ausgabe(\"Berechnet\")\nfange Fehler\n  ausgabe(\"Fehler\")\nschließlich\n  ausgabe(\"Aufräumen\")\nende versuche\nausgabe(\"Ende\")",
+              "options": [
+                "Start, Berechnet, Fehler, Aufräumen, Ende",
+                "Start, Fehler, Aufräumen, Ende",
+                "Start, Fehler, Ende",
+                "Start, Aufräumen"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Nach „Start“ löst die Division durch 0 eine Ausnahme aus. Der Rest des versuche-Blocks wird übersprungen, deshalb erscheint „Berechnet“ nicht. Der fange-Block gibt „Fehler“ aus, der schließlich-Block läuft in jedem Fall, und weil die Ausnahme behandelt wurde, geht das Programm normal mit „Ende“ weiter.",
+              "hints": {
+                "0": "Nach der Ausnahme springt die Ausführung sofort in den fange-Block. Die Zeile dahinter läuft nicht mehr.",
+                "2": "Der schließlich-Block (finally) wird immer ausgeführt, mit und ohne Ausnahme.",
+                "3": "Die Ausnahme wird abgefangen. Der fange-Block läuft, und danach geht es hinter dem Block normal weiter."
+              }
+            },
+            {
+              "id": "al-err-004",
+              "type": "match",
+              "question": "Welche Aufgabe hat welches Schlüsselwort der Ausnahmebehandlung?",
+              "pairs": [
+                [
+                  "try",
+                  "Umschließt den Code, der fehlschlagen kann"
+                ],
+                [
+                  "catch",
+                  "Behandelt eine aufgetretene Ausnahme"
+                ],
+                [
+                  "finally",
+                  "Läuft immer, etwa um eine Datei zu schließen"
+                ],
+                [
+                  "throw",
+                  "Löst selbst eine Ausnahme aus"
+                ]
+              ],
+              "explanation": "Der try-Block enthält den riskanten Code, catch reagiert auf den Fehlerfall. finally eignet sich zum Aufräumen, weil es mit und ohne Ausnahme ausgeführt wird. Mit throw meldet eigener Code einen Fehler, zum Beispiel bei einer ungültigen Eingabe."
+            },
+            {
+              "id": "al-err-005",
+              "type": "multiple",
+              "question": "Welche zwei Situationen sind Laufzeitfehler?",
+              "options": [
+                "Division durch eine Variable, die bei der Ausführung den Wert 0 hat",
+                "Eine schließende Klammer fehlt im Quelltext",
+                "Zugriff auf zahlen[5] bei einem Array mit 5 Elementen (Index ab 0)",
+                "Eine Schleife summiert nur bis n − 1 statt bis n"
+              ],
+              "correct": [
+                0,
+                2
+              ],
+              "explanation": "Laufzeitfehler treten erst bei der Ausführung auf und brechen das Programm ab, wenn sie nicht abgefangen werden. Die Division durch 0 und der Zugriff außerhalb der Arraygrenzen (gültig sind hier nur die Indizes 0 bis 4) sind die klassischen Beispiele.",
+              "hints": {
+                "1": "Das ist ein Syntaxfehler. Der Compiler oder Interpreter meldet ihn, bevor das Programm überhaupt läuft.",
+                "3": "Das Programm läuft ohne Abbruch durch und liefert nur ein falsches Ergebnis. Das ist ein logischer Fehler."
+              }
+            },
+            {
+              "id": "al-err-006",
+              "type": "number",
+              "question": "Welchen Wert hat zähler am Ende?\n\nzähler := 0\nfür i von 0 bis 3\n  versuche\n    wert := 12 div (i - 2)\n    zähler := zähler + 1\n  fange Fehler\n    zähler := zähler + 10\n  ende versuche\nende für",
+              "answer": 13,
+              "explanation": "Für i = 0, 1 und 3 ist der Teiler −2, −1 und 1, die Division gelingt und zähler steigt jeweils um 1. Bei i = 2 ist der Teiler 0: Die Ausnahme überspringt die Zeile zähler + 1, und der fange-Block addiert 10. Die Schleife läuft danach weiter, insgesamt 1 + 1 + 10 + 1 = 13."
+            },
+            {
+              "id": "al-err-007",
+              "type": "single",
+              "question": "In einer Funktion tritt eine Ausnahme auf, die dort nicht abgefangen wird. Was passiert?",
+              "options": [
+                "Die Ausnahme wird ignoriert, und die Funktion läuft in der nächsten Zeile weiter.",
+                "Die Ausnahme wird an die aufrufende Funktion weitergereicht, bis ein passender catch-Block gefunden wird.",
+                "Die Funktion gibt automatisch den Wert 0 zurück.",
+                "Die Funktion wird so lange erneut aufgerufen, bis sie ohne Fehler durchläuft."
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Eine nicht behandelte Ausnahme beendet die Funktion sofort und wandert den Aufrufstapel hinauf zum jeweiligen Aufrufer. Findet sich auf dem ganzen Weg kein passender catch-Block, bricht das Programm mit einer Fehlermeldung ab. So kann der Fehler an der Stelle behandelt werden, die sinnvoll reagieren kann.",
+              "hints": {
+                "0": "Eine Ausnahme unterbricht den normalen Ablauf. Der Rest der Funktion wird nicht mehr ausgeführt.",
+                "2": "Es gibt keinen Rückgabewert. Die Funktion wird ohne Ergebnis verlassen."
+              }
+            }
+          ]
+        },
+        {
+          "id": "rekursion",
+          "title": "Rekursion und Komplexität",
+          "notes": [
+            "Rekursion: Eine Funktion ruft sich selbst mit einem kleineren Teilproblem auf, bis der Basisfall (Abbruchbedingung) erreicht ist.",
+            "Ohne erreichbaren Basisfall endet die Rekursion nie; der Aufrufstapel läuft über (Stack Overflow).",
+            "Jeder Aufruf legt seine Parameter und lokalen Variablen auf den Aufrufstapel; die Ergebnisse werden beim Rücksprung von innen nach außen zusammengesetzt.",
+            "Jede Rekursion lässt sich auch iterativ mit einer Schleife lösen, oft mit weniger Speicherbedarf.",
+            "Die O-Notation beschreibt, wie der Aufwand mit der Datenmenge n wächst; konstante Faktoren fallen weg.",
+            "Einfache Schleife über n Elemente: O(n). Zwei geschachtelte Schleifen über n: O(n²). Fortgesetztes Halbieren: O(log n).",
+            "Bei O(n²) vervierfacht sich der Aufwand, wenn sich die Datenmenge verdoppelt."
+          ],
+          "questions": [
+            {
+              "id": "al-rek-001",
+              "type": "number",
+              "question": "Was liefert der Aufruf f(6)?\n\nfunktion f(n)\n  wenn n <= 1 dann\n    gib n zurück\n  sonst\n    gib f(n - 1) + f(n - 2) zurück\nende funktion",
+              "answer": 8,
+              "explanation": "Die Funktion berechnet die Fibonacci-Zahlen: Die Basisfälle sind f(0) = 0 und f(1) = 1, jeder weitere Wert ist die Summe der beiden Vorgänger. Von unten aufgebaut ergibt das f(2) = 1, f(3) = 2, f(4) = 3, f(5) = 5 und f(6) = 5 + 3 = 8."
+            },
+            {
+              "id": "al-rek-002",
+              "type": "order",
+              "question": "Die Funktion berechnet den größten gemeinsamen Teiler. Ordne die Aufrufe, die ggt(48, 18) auslöst, vom ersten (oben) bis zum letzten (unten).\n\nfunktion ggt(a, b)\n  wenn b = 0 dann\n    gib a zurück\n  sonst\n    gib ggt(b, a mod b) zurück\nende funktion",
+              "items": [
+                "ggt(48, 18)",
+                "ggt(18, 12)",
+                "ggt(12, 6)",
+                "ggt(6, 0)"
+              ],
+              "explanation": "Jeder Aufruf gibt b als neues a weiter und den Rest a mod b als neues b: 48 mod 18 = 12, dann 18 mod 12 = 6, dann 12 mod 6 = 0. Bei b = 0 greift der Basisfall, und das Ergebnis 6 wird durch alle Aufrufe zurückgereicht. Das ist der euklidische Algorithmus."
+            },
+            {
+              "id": "al-rek-003",
+              "type": "single",
+              "question": "Welche Laufzeitklasse hat diese Schleife in Abhängigkeit von n?\n\ni := n\nsolange i > 1\n  i := i div 2\nende solange",
+              "options": [
+                "O(1)",
+                "O(log n)",
+                "O(n)",
+                "O(n²)"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "In jedem Durchlauf wird i halbiert. Die Schleife läuft so oft, wie sich n halbieren lässt, bis 1 erreicht ist – das sind etwa log₂ n Durchläufe. Für n = 1 000 sind es nur 9, für n = 1 000 000 nur 19 Durchläufe.",
+              "hints": {
+                "0": "O(1) hieße, dass die Zahl der Durchläufe nicht von n abhängt. Ein größeres n braucht hier aber mehr Halbierungen.",
+                "2": "O(n) hätte die Schleife, wenn i in jedem Durchlauf nur um 1 verringert würde."
+              }
+            },
+            {
+              "id": "al-rek-004",
+              "type": "number",
+              "question": "Ein Sortierverfahren mit der Laufzeit O(n²) braucht für 1 000 Datensätze 2 Sekunden. Wie viele Sekunden sind für 3 000 Datensätze ungefähr zu erwarten?",
+              "answer": 18,
+              "unit": "s",
+              "explanation": "Bei quadratischem Wachstum steigt der Aufwand mit dem Quadrat des Faktors, um den die Datenmenge wächst. Dreimal so viele Daten bedeuten also 3² = 9-mal so viel Arbeit: 2 s · 9 = 18 s. Bei einem O(n)-Verfahren wären es nur 6 Sekunden."
             }
           ]
         }
@@ -583,6 +928,64 @@
                 ]
               ],
               "explanation": "Diese vier Begriffe gelten als Grundprinzipien der Objektorientierung. Vererbung vermeidet doppelten Code, Kapselung schützt den inneren Zustand, Polymorphie macht Code austauschbar und Abstraktion hält Modelle überschaubar."
+            },
+            {
+              "id": "al-oop-009",
+              "type": "number",
+              "question": "Welchen Wert hat summe am Ende?\n\nklasse Fahrzeug\n  methode raeder(): gib 4 zurück\nklasse Motorrad erbt von Fahrzeug\n  methode raeder(): gib 2 zurück\nklasse Bus erbt von Fahrzeug\n\na := neues Motorrad()\nb := neuer Bus()\nsumme := a.raeder() + b.raeder()",
+              "answer": 6,
+              "explanation": "Motorrad überschreibt raeder() und liefert 2. Bus definiert die Methode nicht selbst und erbt deshalb die Version von Fahrzeug, die 4 liefert. Zusammen ergibt das 2 + 4 = 6."
+            },
+            {
+              "id": "al-oop-010",
+              "type": "number",
+              "question": "Welchen Wert hat Konto.anzahl am Ende?\n\nklasse Konto\n  statisch anzahl := 0\n  konstruktor()\n    anzahl := anzahl + 1\nende klasse\n\nk1 := neues Konto()\nk2 := neues Konto()\nk3 := k2",
+              "answer": 2,
+              "explanation": "Das statische Attribut anzahl gibt es nur einmal für die ganze Klasse, und jeder Konstruktoraufruf erhöht es um 1. Mit „neues Konto()“ werden zwei Objekte erzeugt. Die Zuweisung k3 := k2 erzeugt kein neues Objekt, sondern nur eine zweite Referenz auf dasselbe Konto – der Konstruktor läuft dabei nicht."
+            },
+            {
+              "id": "al-oop-011",
+              "type": "multiple",
+              "question": "Die Klasse Konto hat das Attribut saldo (private), das Attribut inhaber (protected) und die Methode einzahlen() (public). Welche zwei Zugriffe sind erlaubt?",
+              "options": [
+                "Eine Methode der Klasse Konto liest saldo.",
+                "Die Unterklasse Sparkonto greift direkt auf inhaber zu.",
+                "Die Unterklasse Sparkonto greift direkt auf saldo zu.",
+                "Eine fremde Klasse Bank, die nicht von Konto erbt, ändert saldo direkt."
+              ],
+              "correct": [
+                0,
+                1
+              ],
+              "explanation": "Private Elemente sind nur innerhalb der eigenen Klasse sichtbar, protected-Elemente zusätzlich in allen Unterklassen, public-Elemente überall. Im UML-Klassendiagramm stehen dafür die Zeichen − (private), # (protected) und + (public).",
+              "hints": {
+                "2": "Private gilt auch gegenüber Unterklassen. Sparkonto kommt an saldo nur über Methoden wie einzahlen() heran.",
+                "3": "Genau das verhindert die Kapselung. Die Bank muss die öffentliche Methode einzahlen() benutzen."
+              }
+            },
+            {
+              "id": "al-oop-012",
+              "type": "match",
+              "question": "Welches Beispiel passt zu welcher Beziehung zwischen Klassen?",
+              "pairs": [
+                [
+                  "Vererbung",
+                  "Ein Sparkonto ist ein Konto"
+                ],
+                [
+                  "Komposition",
+                  "Ein Gebäude besteht aus Räumen, die ohne das Gebäude nicht existieren"
+                ],
+                [
+                  "Aggregation",
+                  "Ein Verein hat Mitglieder, die auch ohne den Verein weiter existieren"
+                ],
+                [
+                  "Implementierung eines Interface",
+                  "Die Klasse PdfExport setzt die im Vertrag Exportierbar geforderten Methoden um"
+                ]
+              ],
+              "explanation": "Vererbung ist eine „ist ein“-Beziehung. Komposition und Aggregation sind „hat ein“-Beziehungen zwischen Ganzem und Teilen: Bei der Komposition hängt die Lebensdauer der Teile am Ganzen, bei der Aggregation nicht. Ein Interface gibt nur die Methoden vor, die Klasse liefert die Umsetzung."
             }
           ]
         }
@@ -808,6 +1211,73 @@
                 ]
               ],
               "explanation": "DDL (Data Definition Language) legt Tabellen und andere Strukturen an, ändert oder löscht sie. DML (Data Manipulation Language) arbeitet mit den Datensätzen. DCL (Data Control Language) regelt, wer was darf."
+            },
+            {
+              "id": "al-sql-012",
+              "type": "number",
+              "question": "Die Tabelle bestellung enthält diese Zeilen:\n\nid | kunde | betrag\n1 | Meier | 50\n2 | Schulz | 120\n3 | Meier | 80\n4 | Kaya | 30\n5 | Schulz | 40\n\nWie viele Zeilen liefert diese Abfrage?\n\nSELECT kunde, SUM(betrag)\nFROM bestellung\nGROUP BY kunde\nHAVING SUM(betrag) > 100;",
+              "answer": 2,
+              "explanation": "GROUP BY bildet drei Gruppen mit den Summen Meier 130, Schulz 160 und Kaya 30. HAVING filtert danach die Gruppen und behält nur die mit einer Summe über 100. Übrig bleiben Meier und Schulz, also zwei Zeilen."
+            },
+            {
+              "id": "al-sql-013",
+              "type": "number",
+              "question": "Die Tabelle kunde enthält drei Zeilen, die Tabelle bestellung ebenfalls:\n\nkunde: id | name\n1 | Meier\n2 | Schulz\n3 | Kaya\n\nbestellung: id | kunde_id\n10 | 1\n11 | 1\n12 | 3\n\nWie viele Zeilen liefert diese Abfrage?\n\nSELECT k.name, b.id\nFROM kunde k\nLEFT JOIN bestellung b ON b.kunde_id = k.id;",
+              "answer": 4,
+              "explanation": "Meier hat zwei Bestellungen und erscheint deshalb zweimal, Kaya einmal. Schulz hat keine Bestellung, bleibt beim LEFT JOIN aber erhalten – b.id ist in dieser Zeile NULL. Das ergibt 2 + 1 + 1 = 4 Zeilen; ein INNER JOIN würde nur 3 liefern."
+            },
+            {
+              "id": "al-sql-014",
+              "type": "single",
+              "question": "Die Tabelle mitarbeiter hat 5 Zeilen. Bei 2 davon ist die Spalte telefon NULL. Welche beiden Werte liefert diese Abfrage?\n\nSELECT COUNT(*), COUNT(telefon)\nFROM mitarbeiter;",
+              "options": [
+                "5 und 5",
+                "5 und 3",
+                "3 und 3",
+                "5 und 2"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "COUNT(*) zählt alle Zeilen, unabhängig von ihrem Inhalt, hier also 5. COUNT(telefon) zählt nur die Zeilen, in denen telefon einen Wert hat, und überspringt NULL: 5 − 2 = 3. Auch SUM und AVG lassen NULL-Werte aus.",
+              "hints": {
+                "0": "COUNT mit Spaltenname zählt NULL-Werte nicht mit.",
+                "3": "2 ist die Anzahl der NULL-Werte. Gezählt werden die Zeilen mit Wert."
+              }
+            },
+            {
+              "id": "al-sql-015",
+              "type": "multiple",
+              "question": "Welche zwei Bedingungen finden den Namen „Meyer“?",
+              "options": [
+                "name LIKE 'Me_er'",
+                "name LIKE 'M%r'",
+                "name LIKE 'Me_r'",
+                "name LIKE '%ei%'"
+              ],
+              "correct": [
+                0,
+                1
+              ],
+              "explanation": "Der Unterstrich steht für genau ein beliebiges Zeichen, das Prozentzeichen für beliebig viele. 'Me_er' passt auf fünf Zeichen mit beliebigem dritten Buchstaben, also auf Meyer und auch auf Meier. 'M%r' passt auf alles, was mit M beginnt und mit r endet.",
+              "hints": {
+                "2": "Dieses Muster hat nur vier Stellen. Der Unterstrich ersetzt genau ein Zeichen, „Meyer“ hat aber fünf.",
+                "3": "Das Muster verlangt die Buchstabenfolge „ei“ irgendwo im Namen. „Meyer“ enthält „ey“."
+              }
+            },
+            {
+              "id": "al-sql-016",
+              "type": "order",
+              "question": "In welcher Reihenfolge wertet die Datenbank die Klauseln einer SELECT-Abfrage logisch aus – vom ersten Schritt (oben) bis zum letzten (unten)?",
+              "items": [
+                "FROM",
+                "WHERE",
+                "GROUP BY",
+                "HAVING",
+                "SELECT",
+                "ORDER BY"
+              ],
+              "explanation": "Die Auswertung weicht von der Schreibreihenfolge ab: Zuerst werden mit FROM die Tabellen bestimmt, dann filtert WHERE die Zeilen, GROUP BY bildet Gruppen und HAVING filtert sie. Erst danach berechnet SELECT die Ausgabespalten, zuletzt sortiert ORDER BY. Deshalb kann WHERE keine Aggregatfunktionen verwenden."
             }
           ]
         },
@@ -818,7 +1288,9 @@
             "Eine Transaktion ist eine Folge von Operationen, die ganz oder gar nicht ausgeführt wird.",
             "ACID: Atomarität, Konsistenz, Isolation, Dauerhaftigkeit.",
             "COMMIT schreibt die Änderungen fest, ROLLBACK macht sie rückgängig.",
-            "Isolation heißt: Gleichzeitig laufende Transaktionen beeinflussen sich nicht."
+            "Isolation heißt: Gleichzeitig laufende Transaktionen beeinflussen sich nicht.",
+            "Stürzt das System vor dem COMMIT ab, werden alle Änderungen der Transaktion zurückgenommen.",
+            "Deadlock: Zwei Transaktionen warten gegenseitig auf Sperren, die die jeweils andere hält. Die Datenbank bricht eine der beiden ab."
           ],
           "questions": [
             {
@@ -853,6 +1325,184 @@
               "hints": {
                 "0": "Das macht COMMIT.",
                 "3": "ROLLBACK betrifft nur die noch nicht abgeschlossene Transaktion, nicht bereits festgeschriebene Daten."
+              }
+            },
+            {
+              "id": "al-tx-003",
+              "type": "match",
+              "question": "Welche Beschreibung gehört zu welcher ACID-Eigenschaft?",
+              "pairs": [
+                [
+                  "Atomarität",
+                  "Alle Schritte werden ausgeführt oder keiner"
+                ],
+                [
+                  "Konsistenz",
+                  "Vor und nach der Transaktion sind alle Integritätsregeln erfüllt"
+                ],
+                [
+                  "Isolation",
+                  "Gleichzeitig laufende Transaktionen stören sich nicht gegenseitig"
+                ],
+                [
+                  "Dauerhaftigkeit",
+                  "Bestätigte Änderungen überstehen auch einen Systemabsturz"
+                ]
+              ],
+              "explanation": "ACID fasst die vier Garantien einer Transaktion zusammen. Atomarität und Dauerhaftigkeit sichern gegen Abbrüche und Ausfälle ab, Konsistenz gegen regelwidrige Datenzustände und Isolation gegen Störungen durch parallele Zugriffe."
+            },
+            {
+              "id": "al-tx-004",
+              "type": "number",
+              "question": "Das Konto mit id = 1 hat einen Saldo von 500 €. Welchen Saldo hat es nach diesen Befehlen?\n\nBEGIN TRANSACTION;\nUPDATE konto SET saldo = saldo - 100 WHERE id = 1;\nCOMMIT;\nBEGIN TRANSACTION;\nUPDATE konto SET saldo = saldo - 250 WHERE id = 1;\nROLLBACK;",
+              "answer": 400,
+              "unit": "€",
+              "explanation": "Die erste Transaktion zieht 100 € ab und wird mit COMMIT festgeschrieben, der Saldo beträgt danach 400 €. Die zweite Transaktion zieht zwar 250 € ab, wird aber mit ROLLBACK verworfen. ROLLBACK wirkt nur auf die laufende Transaktion, die bereits bestätigte Abbuchung bleibt bestehen."
+            },
+            {
+              "id": "al-tx-005",
+              "type": "single",
+              "question": "Eine Überweisung läuft als Transaktion. Nach der Abbuchung vom Quellkonto, aber vor der Gutschrift und vor dem COMMIT, stürzt der Datenbankserver ab. Welchen Zustand findet man nach dem Neustart vor?",
+              "options": [
+                "Das Quellkonto ist belastet, die Gutschrift fehlt.",
+                "Beide Konten haben den Stand von vor der Überweisung.",
+                "Die Datenbank holt die fehlende Gutschrift automatisch nach.",
+                "Beide Konten sind gesperrt, bis ein Administrator COMMIT ausführt."
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Wegen der Atomarität gilt eine Transaktion ohne COMMIT als nicht ausgeführt. Beim Wiederanlauf macht das Datenbanksystem alle Änderungen unvollständiger Transaktionen anhand seines Protokolls rückgängig. Die Abbuchung verschwindet also wieder, und die Überweisung muss neu gestartet werden.",
+              "hints": {
+                "0": "Genau diesen halbfertigen Zustand verhindert die Atomarität: ganz oder gar nicht.",
+                "2": "Die Datenbank führt eine abgebrochene Transaktion nicht selbstständig zu Ende, sondern rollt sie zurück."
+              }
+            },
+            {
+              "id": "al-tx-006",
+              "type": "multiple",
+              "question": "Welche zwei Aussagen zu COMMIT treffen zu?",
+              "options": [
+                "COMMIT schließt die Transaktion ab und schreibt ihre Änderungen dauerhaft fest.",
+                "Nach dem COMMIT lassen sich die Änderungen nicht mehr mit ROLLBACK zurücknehmen.",
+                "COMMIT macht die Änderungen der laufenden Transaktion rückgängig.",
+                "COMMIT ist nur nach lesenden SELECT-Abfragen nötig."
+              ],
+              "correct": [
+                0,
+                1
+              ],
+              "explanation": "Mit COMMIT endet die Transaktion erfolgreich, ihre Änderungen sind ab dann dauerhaft und für andere sichtbar. Ein späteres ROLLBACK betrifft nur noch eine neue, laufende Transaktion. Wer eine bestätigte Änderung zurücknehmen will, muss sie mit einer weiteren Transaktion ausgleichen.",
+              "hints": {
+                "2": "Das ist die Aufgabe von ROLLBACK, dem Gegenstück zu COMMIT.",
+                "3": "Festgeschrieben werden Änderungen, also die Wirkung von INSERT, UPDATE und DELETE. Reines Lesen ändert nichts."
+              }
+            },
+            {
+              "id": "al-tx-007",
+              "type": "single",
+              "question": "Transaktion 1 hat Zeile A gesperrt und wartet auf Zeile B. Transaktion 2 hat Zeile B gesperrt und wartet auf Zeile A. Wie heißt diese Situation?",
+              "options": [
+                "Deadlock (Verklemmung)",
+                "Rollback",
+                "Dirty Read",
+                "Redundanz"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Beim Deadlock warten zwei Transaktionen gegenseitig auf eine Sperre, die die jeweils andere hält – von allein kommt keine weiter. Datenbanksysteme erkennen das und brechen eine der beiden Transaktionen mit einem Rollback ab, damit die andere fertig werden kann.",
+              "hints": {
+                "1": "Ein Rollback ist die Lösung, nicht der Name des Problems: Die Datenbank rollt eine der Transaktionen zurück.",
+                "2": "Ein Dirty Read liegt vor, wenn eine Transaktion noch nicht bestätigte Daten einer anderen liest."
+              }
+            }
+          ]
+        },
+        {
+          "id": "normalisierung",
+          "title": "Schlüssel und Normalisierung",
+          "notes": [
+            "Der Primärschlüssel identifiziert jede Zeile eindeutig und darf nicht NULL sein.",
+            "Ein Fremdschlüssel verweist auf den Primärschlüssel einer anderen Tabelle; die referenzielle Integrität verhindert Verweise ins Leere.",
+            "1:n-Beziehung: Der Fremdschlüssel steht auf der n-Seite. Eine m:n-Beziehung wird über eine Zwischentabelle mit zwei Fremdschlüsseln aufgelöst.",
+            "1. Normalform: Jedes Feld enthält nur einen atomaren Wert, keine Listen oder Wiederholungsgruppen.",
+            "2. Normalform: 1. NF, und jedes Nichtschlüsselattribut hängt vom gesamten Primärschlüssel ab, nicht nur von einem Teil.",
+            "3. Normalform: 2. NF, und kein Nichtschlüsselattribut hängt von einem anderen Nichtschlüsselattribut ab (keine transitive Abhängigkeit).",
+            "Normalisierung vermeidet Redundanz und damit Einfüge-, Änderungs- und Löschanomalien."
+          ],
+          "questions": [
+            {
+              "id": "al-nf-001",
+              "type": "single",
+              "question": "Die Tabelle bestellposition hat die Spalten bestell_nr, artikel_nr, menge und artikelbezeichnung. Der Primärschlüssel besteht aus bestell_nr und artikel_nr, alle Felder sind atomar. Welche Normalform ist als niedrigste verletzt?",
+              "options": [
+                "1. Normalform",
+                "2. Normalform",
+                "3. Normalform"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Die artikelbezeichnung hängt nur von artikel_nr ab, also nur von einem Teil des zusammengesetzten Primärschlüssels. Genau das verbietet die 2. Normalform. Die Lösung ist eine eigene Tabelle artikel mit artikel_nr als Primärschlüssel; die menge bleibt, weil sie von beiden Schlüsselteilen abhängt.",
+              "hints": {
+                "0": "Die 1. Normalform verlangt nur atomare Werte, und die sind laut Aufgabe gegeben.",
+                "2": "Die 3. Normalform setzt die 2. voraus. Die Abhängigkeit von einem Teil des Schlüssels verletzt schon die 2. Normalform."
+              }
+            },
+            {
+              "id": "al-nf-002",
+              "type": "number",
+              "question": "Ein Schüler kann mehrere Kurse belegen, und ein Kurs hat mehrere Schüler (m:n-Beziehung). Wie viele Tabellen braucht man im relationalen Modell mindestens, um Schüler, Kurse und die Belegungen ohne Redundanz abzubilden?",
+              "answer": 3,
+              "explanation": "Eine m:n-Beziehung lässt sich nicht mit einem einzelnen Fremdschlüssel darstellen. Man braucht neben schueler und kurs eine Zwischentabelle, etwa belegung, mit je einem Fremdschlüssel auf beide Tabellen. So entstehen zwei 1:n-Beziehungen, und jede Belegung ist genau eine Zeile."
+            },
+            {
+              "id": "al-nf-003",
+              "type": "match",
+              "question": "Welche Beschreibung gehört zu welchem Begriff des relationalen Modells?",
+              "pairs": [
+                [
+                  "Primärschlüssel",
+                  "Identifiziert jede Zeile der eigenen Tabelle eindeutig"
+                ],
+                [
+                  "Fremdschlüssel",
+                  "Verweist auf den Primärschlüssel einer anderen Tabelle"
+                ],
+                [
+                  "Zusammengesetzter Schlüssel",
+                  "Besteht aus mehreren Spalten, die erst gemeinsam eindeutig sind"
+                ],
+                [
+                  "Referenzielle Integrität",
+                  "Jeder Verweis muss auf einen vorhandenen Datensatz zeigen"
+                ],
+                [
+                  "Redundanz",
+                  "Dieselbe Information ist mehrfach gespeichert"
+                ]
+              ],
+              "explanation": "Schlüssel verbinden die Tabellen: Der Fremdschlüssel in der einen Tabelle nimmt den Wert des Primärschlüssels der anderen auf. Die referenzielle Integrität stellt sicher, dass dieser Wert dort auch existiert. Redundanz ist das, was die Normalisierung beseitigen soll, weil sie zu Widersprüchen führt."
+            },
+            {
+              "id": "al-nf-004",
+              "type": "multiple",
+              "question": "Die Tabelle mitarbeiter hat die Spalten pers_nr (Primärschlüssel), name, abt_nr und abt_name. Alle Felder sind atomar. Welche zwei Aussagen treffen zu?",
+              "options": [
+                "abt_name hängt von abt_nr ab und damit nur transitiv vom Primärschlüssel – die 3. Normalform ist verletzt.",
+                "Wird eine Abteilung umbenannt, muss der Name in mehreren Zeilen geändert werden.",
+                "Die 2. Normalform ist verletzt, weil der Primärschlüssel nur aus einer Spalte besteht.",
+                "Die 1. Normalform ist verletzt, weil abt_nr in mehreren Zeilen denselben Wert hat."
+              ],
+              "correct": [
+                0,
+                1
+              ],
+              "explanation": "Der Abteilungsname wird durch abt_nr bestimmt, also durch ein Nichtschlüsselattribut. Diese transitive Abhängigkeit verletzt die 3. Normalform und führt zu Redundanz: Der Name steht bei jedem Mitarbeiter der Abteilung erneut. Abhilfe schafft eine eigene Tabelle abteilung, auf die abt_nr als Fremdschlüssel verweist.",
+              "hints": {
+                "2": "Bei einem einspaltigen Primärschlüssel kann kein Attribut nur von einem Teil des Schlüssels abhängen. Die 2. Normalform ist dann automatisch erfüllt.",
+                "3": "Gleiche Werte in mehreren Zeilen sind erlaubt. Die 1. Normalform verbietet nur mehrere Werte in einem einzelnen Feld."
               }
             }
           ]

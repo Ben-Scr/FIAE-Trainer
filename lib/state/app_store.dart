@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/storage.dart';
+import '../l10n/l10n.dart';
 import '../logic/fsrs.dart';
 import '../logic/session.dart';
 import '../logic/stats.dart';
@@ -213,6 +214,7 @@ class AppStore extends Notifier<AppData> {
   /// Plant die Erinnerungen passend zum aktuellen Stand neu.
   Future<void> syncReminders() async {
     final now = _now;
+    final l10n = l10nFor(state.settings.language);
     await ref
         .read(reminderServiceProvider)
         .schedule(
@@ -221,7 +223,9 @@ class AppStore extends Notifier<AppData> {
             goalReachedToday: _goalReached(state, now),
             streak: currentStreak(state.days, now),
             now: now,
+            l10n: l10n,
           ),
+          l10n,
         );
   }
 

@@ -1,0 +1,1133 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get back => 'Back';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get close => 'Close';
+
+  @override
+  String get done => 'Done';
+
+  @override
+  String get next => 'Next';
+
+  @override
+  String get undo => 'Undo';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String percent({required Object value}) {
+    return '$value%';
+  }
+
+  @override
+  String clockTime({required Object time}) {
+    return '$time';
+  }
+
+  @override
+  String daysCount({required num n}) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String progressSecure({required Object n}) {
+    return '$n secure';
+  }
+
+  @override
+  String progressLearning({required Object n}) {
+    return '$n in progress';
+  }
+
+  @override
+  String progressFresh({required Object n}) {
+    return '$n new';
+  }
+
+  @override
+  String progressSummary({
+    required Object secure,
+    required Object learning,
+    required Object fresh,
+  }) {
+    return '$secure secure · $learning in progress · $fresh new';
+  }
+
+  @override
+  String progressSummarySemantic({
+    required Object secure,
+    required Object learning,
+    required Object fresh,
+  }) {
+    return '$secure secure, $learning in progress, $fresh new';
+  }
+
+  @override
+  String get masteryFresh => 'new';
+
+  @override
+  String get masteryLearning => 'in progress';
+
+  @override
+  String get masterySecure => 'secure';
+
+  @override
+  String get tabHome => 'Home';
+
+  @override
+  String get tabTopics => 'Topics';
+
+  @override
+  String get tabStats => 'Stats';
+
+  @override
+  String get tabSettings => 'Settings';
+
+  @override
+  String get searchHint => 'Search topics or questions';
+
+  @override
+  String get searchClear => 'Clear search';
+
+  @override
+  String get today => 'Today';
+
+  @override
+  String get subjects => 'Subjects';
+
+  @override
+  String percentOverall({required Object value}) {
+    return '$value% overall';
+  }
+
+  @override
+  String get practice => 'Practice';
+
+  @override
+  String get mistakesTitle => 'Mistakes list';
+
+  @override
+  String homeMistakesDetail({required num n}) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n questions recently answered incorrectly',
+      one: '1 question recently answered incorrectly',
+      zero: 'No open mistakes',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get mockExam => 'Mock exam';
+
+  @override
+  String get homeExamDetail => 'Answers and grade only after you submit';
+
+  @override
+  String get examHistory => 'Exam history';
+
+  @override
+  String homeHistoryDetail({required num n, required Object percent}) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n mock exams, latest $percent%',
+      one: '1 mock exam, latest $percent%',
+      zero: 'No mock exam submitted yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String streakChipSemantic({required num n}) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days',
+      one: '1 day',
+    );
+    return 'Streak: $_temp0. Show details';
+  }
+
+  @override
+  String get streakStatusReached => 'Today already counts. Continue tomorrow.';
+
+  @override
+  String streakStatusAtRisk({required Object time}) {
+    return 'Study $time more minutes or your streak ends today.';
+  }
+
+  @override
+  String get streakStatusStart =>
+      'Study for 5 minutes today to start a streak.';
+
+  @override
+  String get streakInARow => 'studied in a row';
+
+  @override
+  String get studiedToday => 'Studied today';
+
+  @override
+  String get longestStreakLabel => 'Longest streak';
+
+  @override
+  String get streakRule =>
+      'A day counts once you have studied for at least 5 minutes.';
+
+  @override
+  String get dayGoalReached => 'goal reached';
+
+  @override
+  String get dayStarted => 'started';
+
+  @override
+  String get dayNotStudied => 'not studied';
+
+  @override
+  String get dailyGoalReached => 'Daily goal reached';
+
+  @override
+  String get streakStartsToday =>
+      'Your streak starts today. Continue tomorrow.';
+
+  @override
+  String streakStandsAt({required Object n}) {
+    return 'Your streak is at $n days.';
+  }
+
+  @override
+  String minutesLeft({required Object time}) {
+    return '$time minutes to go';
+  }
+
+  @override
+  String get thenDayCounts => 'Then the day counts toward your streak.';
+
+  @override
+  String studyQuestions({required num n}) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Study $n questions',
+      one: 'Study 1 question',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get allReviewedPracticeTopic => 'All reviewed. Practice a topic';
+
+  @override
+  String subjectPercentSemantic({
+    required Object name,
+    required Object percent,
+  }) {
+    return '$name, $percent percent';
+  }
+
+  @override
+  String get examPast => 'Your exam date is in the past.';
+
+  @override
+  String get examToday => 'Your exam is today. Good luck!';
+
+  @override
+  String get examTomorrow => 'Your exam is tomorrow.';
+
+  @override
+  String examInDays({required Object days}) {
+    return '$days days until the exam';
+  }
+
+  @override
+  String get dailyGoalDone => 'Daily goal reached!';
+
+  @override
+  String streakLabel({required num n}) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days',
+      one: '1 day',
+    );
+    return 'Streak: $_temp0';
+  }
+
+  @override
+  String daysInARow({required num n}) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'days in a row',
+      one: 'day in a row',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get streakMilestone3 => 'Three days in a row. The flame is growing.';
+
+  @override
+  String get streakMilestone7 => 'A whole week in a row!';
+
+  @override
+  String get streakMilestone14 => 'Two weeks in a row!';
+
+  @override
+  String get streakMilestone30 => 'A whole month in a row!';
+
+  @override
+  String streakMilestoneDays({required Object n}) {
+    return '$n days in a row!';
+  }
+
+  @override
+  String get streakMilestone365 => 'A whole year in a row!';
+
+  @override
+  String get streakRecord => 'New record: your longest streak so far!';
+
+  @override
+  String get backupCopied => 'Backup copied. Paste it into a note or an email.';
+
+  @override
+  String get clipboardEmpty => 'The clipboard contains no text.';
+
+  @override
+  String get backupRestoreTitle => 'Restore backup?';
+
+  @override
+  String backupRestoreBody({
+    required Object cards,
+    required Object exams,
+    required Object days,
+  }) {
+    return 'The backup contains $cards studied questions, $exams mock exams and $days study days.\n\nYour current data on this device will be replaced. This cannot be undone.';
+  }
+
+  @override
+  String backupRestoreBodyDated({
+    required Object date,
+    required Object cards,
+    required Object exams,
+    required Object days,
+  }) {
+    return 'The backup from $date contains $cards studied questions, $exams mock exams and $days study days.\n\nYour current data on this device will be replaced. This cannot be undone.';
+  }
+
+  @override
+  String get replace => 'Replace';
+
+  @override
+  String get backupRestored => 'Backup restored';
+
+  @override
+  String get backupTitle => 'Backup';
+
+  @override
+  String get backupIntro =>
+      'Your progress is stored only on this device. A backup lets you take it to another device or to the browser.';
+
+  @override
+  String get exportTitle => 'Export';
+
+  @override
+  String get importTitle => 'Import';
+
+  @override
+  String backupSummary({
+    required Object cards,
+    required Object exams,
+    required Object days,
+  }) {
+    return '$cards studied questions · $exams mock exams · $days study days';
+  }
+
+  @override
+  String get backupExportHint =>
+      'The backup is plain text. It is copied to the clipboard; paste it into a note, a file or an email to yourself.';
+
+  @override
+  String get backupCopy => 'Copy backup';
+
+  @override
+  String get backupPasteHint => 'Paste the backup text here';
+
+  @override
+  String get paste => 'Paste';
+
+  @override
+  String get backupRestore => 'Restore backup';
+
+  @override
+  String get backupErrorEmpty => 'The field is empty.';
+
+  @override
+  String get backupErrorIncomplete =>
+      'The text is not a complete backup. Was it copied in full?';
+
+  @override
+  String get backupErrorForeign => 'The text is not a FIAE Trainer backup.';
+
+  @override
+  String get backupErrorNewer =>
+      'The backup comes from a newer version of the app.';
+
+  @override
+  String get backupErrorNoData => 'The backup contains no data.';
+
+  @override
+  String get backupErrorCorrupt => 'The backup data is corrupted.';
+
+  @override
+  String get noOpenMistakes => 'No open mistakes';
+
+  @override
+  String get mistakesEmptyBody =>
+      'Questions you answer incorrectly end up here until you have answered them correctly twice. You can also add questions with the bookmark in the topic overview.';
+
+  @override
+  String openQuestions({required num n}) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n open questions',
+      one: '1 open question',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get mistakesHint =>
+      'A question disappears once you have answered it correctly twice. Tap a question to remove it manually.';
+
+  @override
+  String get mistakeRemoved => 'Removed from the mistakes list';
+
+  @override
+  String get mistakeAdded => 'Added to the mistakes list';
+
+  @override
+  String get removeFromMistakes => 'Remove from the mistakes list';
+
+  @override
+  String get addToMistakes => 'Add to the mistakes list';
+
+  @override
+  String reviewMistakes({required num n}) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Review $n mistakes',
+      one: 'Review 1 mistake',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String answerSemantic({required Object letter}) {
+    return 'Answer $letter';
+  }
+
+  @override
+  String get instructionMultiple => 'Several answers are correct';
+
+  @override
+  String get instructionNumber => 'Enter the result as a number';
+
+  @override
+  String get instructionOrder => 'Drag the items into the correct order';
+
+  @override
+  String get instructionMatch => 'Assign the matching item to each entry';
+
+  @override
+  String get feedbackCorrect => 'Correct';
+
+  @override
+  String get feedbackUnanswered => 'Not answered';
+
+  @override
+  String get feedbackWrong => 'Incorrect';
+
+  @override
+  String yourAnswerQuoted({required Object answer}) {
+    return 'Your answer “$answer”';
+  }
+
+  @override
+  String get correctIs => 'Correct answer';
+
+  @override
+  String get whyIsThat => 'WHY IS THAT?';
+
+  @override
+  String get numberHint => 'Number';
+
+  @override
+  String matchSemantic({required Object item}) {
+    return 'Match for $item';
+  }
+
+  @override
+  String get select => 'Select';
+
+  @override
+  String correctValue({required Object value}) {
+    return 'Correct: $value';
+  }
+
+  @override
+  String get whatMatches => 'What matches';
+
+  @override
+  String get alreadyAssigned => 'already assigned';
+
+  @override
+  String get nothingAssigned => 'nothing assigned';
+
+  @override
+  String get examDate => 'Exam date';
+
+  @override
+  String get notificationsBlockedLater =>
+      'Notifications are blocked. You can allow them later in the system settings.';
+
+  @override
+  String get reminderTime => 'Reminder time';
+
+  @override
+  String get welcome => 'Welcome';
+
+  @override
+  String get welcomeIntro =>
+      'FIAE Trainer quizzes you for a few minutes every day and repeats what hasn\'t stuck yet. Two details help with that. Both are optional.';
+
+  @override
+  String get setDate => 'Set a date';
+
+  @override
+  String get welcomeExamSubtitle => 'Reviews are scheduled up to that date';
+
+  @override
+  String get reminder => 'Reminder';
+
+  @override
+  String get remindDaily => 'Daily reminder';
+
+  @override
+  String get welcomeReminderSubtitle => 'Only while the daily goal is open';
+
+  @override
+  String get notAvailableOnDevice => 'Not available on this device';
+
+  @override
+  String get time => 'Time';
+
+  @override
+  String get getStarted => 'Get started';
+
+  @override
+  String get skip => 'Skip';
+
+  @override
+  String get notificationsBlockedSettings =>
+      'Notifications are blocked for FIAE Trainer. Allow them in the system settings.';
+
+  @override
+  String get resetTitle => 'Reset progress?';
+
+  @override
+  String get resetBody =>
+      'Learning progress, streak, statistics and exam results will be deleted. This cannot be undone.';
+
+  @override
+  String get reset => 'Reset';
+
+  @override
+  String get resetDone => 'Progress reset';
+
+  @override
+  String get groupLearning => 'Learning';
+
+  @override
+  String get notSet => 'Not set';
+
+  @override
+  String get removeExamDate => 'Remove exam date';
+
+  @override
+  String get newPerDay => 'New questions per day';
+
+  @override
+  String get newPerDaySubtitle => 'In “Due today” mode';
+
+  @override
+  String get studyReminder => 'Study reminder';
+
+  @override
+  String get reminderSubtitle => 'Daily, while the daily goal is open';
+
+  @override
+  String get sounds => 'Sounds';
+
+  @override
+  String get soundsSubtitle => 'When answering and at the end of a round';
+
+  @override
+  String get appearance => 'Appearance';
+
+  @override
+  String get data => 'Data';
+
+  @override
+  String get backupSubtitle => 'Export or import progress';
+
+  @override
+  String get resetProgress => 'Reset progress';
+
+  @override
+  String get resetSubtitle =>
+      'Deletes learning progress, statistics and exam results';
+
+  @override
+  String get less => 'Less';
+
+  @override
+  String get more => 'More';
+
+  @override
+  String get themeSystem => 'System';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String themeSemantic({required Object label}) {
+    return 'Theme $label';
+  }
+
+  @override
+  String get language => 'Language';
+
+  @override
+  String get languageSystem => 'System';
+
+  @override
+  String categoryIn({required Object subject}) {
+    return 'Category in $subject';
+  }
+
+  @override
+  String get nothingFound => 'Nothing found';
+
+  @override
+  String get nothingFoundHint =>
+      'Try a different term, for example “SQL” or “Kündigung”.';
+
+  @override
+  String get questions => 'Questions';
+
+  @override
+  String shareOfFinalGrade({required Object weight}) {
+    return '$weight% of the final grade';
+  }
+
+  @override
+  String examMinutes({required Object minutes}) {
+    return '$minutes-minute exam';
+  }
+
+  @override
+  String get learningProgress => 'Learning progress';
+
+  @override
+  String get practiceSubject => 'Practice subject';
+
+  @override
+  String get categories => 'Categories';
+
+  @override
+  String questionsAndPercent({required Object n, required Object percent}) {
+    return '$n questions · $percent%';
+  }
+
+  @override
+  String practiceItemSemantic({required Object name}) {
+    return 'Practice $name';
+  }
+
+  @override
+  String questionsAndSecure({required Object n, required Object secure}) {
+    return '$n questions · $secure secure';
+  }
+
+  @override
+  String get startQuiz => 'Start quiz';
+
+  @override
+  String get typeSingle => 'Single choice';
+
+  @override
+  String get typeMultiple => 'Multiple choice';
+
+  @override
+  String get typeNumber => 'Number';
+
+  @override
+  String get typeOrder => 'Ordering';
+
+  @override
+  String get typeMatch => 'Matching';
+
+  @override
+  String get notesCollapse => 'Collapse study notes';
+
+  @override
+  String get notesExpand => 'Open study notes';
+
+  @override
+  String get studyNotes => 'Study notes';
+
+  @override
+  String notesCount({required Object n}) {
+    return '$n key points to read up on';
+  }
+
+  @override
+  String get dueToday => 'Due today';
+
+  @override
+  String get endSession => 'End session';
+
+  @override
+  String get endSessionTitle => 'End session?';
+
+  @override
+  String get endSessionBody =>
+      'Questions you already answered stay saved. The remaining questions of this round are dropped.';
+
+  @override
+  String get endSessionConfirm => 'End';
+
+  @override
+  String get keepStudying => 'Keep studying';
+
+  @override
+  String get previousQuestion => 'Previous question';
+
+  @override
+  String get repetition => 'Review';
+
+  @override
+  String get summary => 'Summary';
+
+  @override
+  String get check => 'Check';
+
+  @override
+  String get comesBackSooner => 'Coming back sooner';
+
+  @override
+  String get wasUnsure => 'Was unsure';
+
+  @override
+  String get mistakesCleared => 'Mistakes list cleared';
+
+  @override
+  String get allReviewedToday => 'Everything is reviewed for today';
+
+  @override
+  String get noMistakesLeft => 'No mistakes are left.';
+
+  @override
+  String get newQuestionsTomorrow =>
+      'New questions arrive tomorrow. You can practice a specific topic at any time.';
+
+  @override
+  String get toTopics => 'Go to topics';
+
+  @override
+  String studiedTodayOf({required Object time}) {
+    return 'Studied today: $time of 5:00 minutes';
+  }
+
+  @override
+  String get correctLower => 'correct';
+
+  @override
+  String get allCorrect => 'All correct';
+
+  @override
+  String get wellDone => 'Well done';
+
+  @override
+  String get keepGoing => 'Keep at it, it pays off';
+
+  @override
+  String sessionSummary({required Object title, required Object duration}) {
+    return '$title · studied $duration';
+  }
+
+  @override
+  String timeToGoal({required Object time}) {
+    return '$time to the daily goal';
+  }
+
+  @override
+  String get forReview => 'For review';
+
+  @override
+  String get anotherRound => 'Another round';
+
+  @override
+  String get yourAnswer => 'Your answer';
+
+  @override
+  String get correctSolution => 'Correct solution';
+
+  @override
+  String get correctlyChosen => 'Correctly chosen';
+
+  @override
+  String get correctAnswer => 'Correct answer';
+
+  @override
+  String get statsTitle => 'Statistics';
+
+  @override
+  String get totalStudyTime => 'Total study time';
+
+  @override
+  String get currentStreakLabel => 'Current streak';
+
+  @override
+  String get answers => 'Answers';
+
+  @override
+  String get accuracy => 'Accuracy';
+
+  @override
+  String studyDays({required num n}) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Study days',
+      one: 'Study day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get last7Days => 'Last 7 days';
+
+  @override
+  String get timeByCategory => 'Study time by category';
+
+  @override
+  String get inLast7Days => 'in the last 7 days';
+
+  @override
+  String reachedOf7({required Object n}) {
+    return '$n of 7 days';
+  }
+
+  @override
+  String get under5Minutes => 'Under 5 minutes';
+
+  @override
+  String get numbersMinutesPerDay => 'Numbers: minutes per day';
+
+  @override
+  String get notStudiedYet => 'not studied yet';
+
+  @override
+  String percentCorrect({required Object value}) {
+    return '$value% correct';
+  }
+
+  @override
+  String get allSubjects => 'All subjects';
+
+  @override
+  String get subject => 'Subject';
+
+  @override
+  String get examLength => 'Length';
+
+  @override
+  String nQuestions({required Object n}) {
+    return '$n questions';
+  }
+
+  @override
+  String examRuleQuestions({required Object count}) {
+    return '$count questions from all categories';
+  }
+
+  @override
+  String examRuleQuestionsLimited({required Object count}) {
+    return '$count questions from all categories (this subject has no more yet)';
+  }
+
+  @override
+  String examRuleTime({required Object count}) {
+    return '$count minutes';
+  }
+
+  @override
+  String get examRuleNoFeedback => 'No answers revealed during the exam';
+
+  @override
+  String get examRuleGrade => 'Graded on the IHK scale, pass from 50%';
+
+  @override
+  String get startExam => 'Start exam';
+
+  @override
+  String get latestResults => 'Latest results';
+
+  @override
+  String get viewHistory => 'View history';
+
+  @override
+  String correctOf({required Object correct, required Object total}) {
+    return '$correct of $total correct';
+  }
+
+  @override
+  String get submitExamTitle => 'Submit exam?';
+
+  @override
+  String get submitAllAnswered =>
+      'You have answered all questions. After submitting you can\'t change anything.';
+
+  @override
+  String submitOpen({required num n}) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n questions are still open and count as wrong.',
+      one: 'One question is still open and counts as wrong.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get continueEditing => 'Keep working';
+
+  @override
+  String get submit => 'Submit';
+
+  @override
+  String get cancelExamTitle => 'Cancel exam?';
+
+  @override
+  String get cancelExamBody =>
+      'Your answers will be discarded and there will be no result.';
+
+  @override
+  String get cancelExam => 'Cancel exam';
+
+  @override
+  String get cancelExamTooltip => 'Cancel exam';
+
+  @override
+  String get overview => 'Overview';
+
+  @override
+  String examOverviewStatus({
+    required Object answered,
+    required Object total,
+    required Object flagged,
+  }) {
+    return '$answered of $total answered · $flagged flagged';
+  }
+
+  @override
+  String get noQuestionsForSelection =>
+      'There are no questions for this selection yet.';
+
+  @override
+  String questionOf({required Object n, required Object total}) {
+    return 'Question $n of $total';
+  }
+
+  @override
+  String get overviewTooltip => 'Overview of all questions';
+
+  @override
+  String get unflag => 'Remove flag';
+
+  @override
+  String get flagQuestion => 'Flag question';
+
+  @override
+  String get flagged => 'Flagged';
+
+  @override
+  String get flag => 'Flag';
+
+  @override
+  String questionNumber({required Object n}) {
+    return 'Question $n';
+  }
+
+  @override
+  String get answeredLower => 'answered';
+
+  @override
+  String get openLower => 'open';
+
+  @override
+  String get flaggedLower => 'flagged';
+
+  @override
+  String get result => 'Result';
+
+  @override
+  String get resultGone => 'This result no longer exists.';
+
+  @override
+  String get grade => 'Grade';
+
+  @override
+  String get passed => 'Passed';
+
+  @override
+  String get notPassed => 'Failed';
+
+  @override
+  String examResultDetail({
+    required Object correct,
+    required Object total,
+    required Object time,
+    required Object limit,
+  }) {
+    return '$correct of $total correct · $time of $limit minutes';
+  }
+
+  @override
+  String get byCategory => 'By category';
+
+  @override
+  String get allQuestions => 'All questions';
+
+  @override
+  String get onlyWrong => 'Wrong only';
+
+  @override
+  String get noWrongAnswers => 'No wrong answers. Great job!';
+
+  @override
+  String get gradeVeryGood => 'very good';
+
+  @override
+  String get gradeGood => 'good';
+
+  @override
+  String get gradeSatisfactory => 'satisfactory';
+
+  @override
+  String get gradeSufficient => 'sufficient';
+
+  @override
+  String get gradePoor => 'poor';
+
+  @override
+  String get gradeInsufficient => 'insufficient';
+
+  @override
+  String get noExamYet => 'No mock exam yet';
+
+  @override
+  String get noExamYetBody =>
+      'After your first mock exam you\'ll see here how your results develop.';
+
+  @override
+  String get startMockExam => 'Start mock exam';
+
+  @override
+  String get exams => 'Exams';
+
+  @override
+  String get average => 'Average';
+
+  @override
+  String get best => 'Best';
+
+  @override
+  String get passedLower => 'passed';
+
+  @override
+  String get history => 'History';
+
+  @override
+  String historyAllExams({required Object n}) {
+    return 'All $n exams, oldest on the left. 50% or more is a pass.';
+  }
+
+  @override
+  String historyRecentExams({required Object n}) {
+    return 'The last $n exams, oldest on the left. 50% or more is a pass.';
+  }
+
+  @override
+  String get allResults => 'All results';
+
+  @override
+  String get swipeToDelete => 'Swipe a result to the left to delete it.';
+
+  @override
+  String get deleteResultTitle => 'Delete result?';
+
+  @override
+  String deleteResultBody({required Object title, required Object percent}) {
+    return '$title, $percent%. Your learning progress is kept.';
+  }
+
+  @override
+  String reminderStreakTitle({required Object streak}) {
+    return 'Your $streak-day streak is waiting';
+  }
+
+  @override
+  String get reminderDefaultTitle => 'Time for 5 minutes of FIAE';
+
+  @override
+  String get reminderStreakBody =>
+      'Study for five minutes and the streak continues.';
+
+  @override
+  String get reminderDefaultBody => 'A short round is enough to keep going.';
+
+  @override
+  String get reminderChannelDescription =>
+      'Daily reminder for your study round';
+}

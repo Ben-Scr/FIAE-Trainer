@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../logic/stats.dart';
 import '../theme/app_theme.dart';
+import '../l10n/l10n.dart';
 
 /// Macht ein beliebiges Kind antippbar und gibt Rückmeldung beim Drücken:
 /// Das Element schrumpft kurz auf 97 % und federt beim Loslassen zurück.
@@ -224,9 +225,11 @@ class MasteryBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final track = Theme.of(context).colorScheme.outlineVariant;
     return Semantics(
-      label:
-          '${progress.secure} sicher, ${progress.learning} in Arbeit, '
-          '${progress.fresh} neu',
+      label: context.l10n.progressSummarySemantic(
+        secure: progress.secure,
+        learning: progress.learning,
+        fresh: progress.fresh,
+      ),
       child: TweenAnimationBuilder<Offset>(
         tween: Tween(
           begin: Offset.zero,
@@ -375,12 +378,12 @@ class AppSearchBar extends StatelessWidget {
     super.key,
     required this.controller,
     required this.onChanged,
-    this.hint = 'Thema oder Frage suchen',
+    this.hint,
   });
 
   final TextEditingController controller;
   final ValueChanged<String> onChanged;
-  final String hint;
+  final String? hint;
 
   @override
   Widget build(BuildContext context) {
@@ -399,7 +402,7 @@ class AppSearchBar extends StatelessWidget {
         style: theme.textTheme.bodyLarge!.copyWith(fontWeight: FontWeight.w500),
         cursorColor: scheme.primary,
         decoration: InputDecoration(
-          hintText: hint,
+          hintText: hint ?? context.l10n.searchHint,
           hintStyle: theme.textTheme.bodyLarge!.copyWith(
             color: scheme.onSurfaceVariant,
           ),
@@ -419,7 +422,7 @@ class AppSearchBar extends StatelessWidget {
                 ? const SizedBox.shrink(key: ValueKey('leer'))
                 : IconButton(
                     key: const ValueKey('x'),
-                    tooltip: 'Suche leeren',
+                    tooltip: context.l10n.searchClear,
                     icon: Icon(
                       Icons.close_rounded,
                       size: 22,

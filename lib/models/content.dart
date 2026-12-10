@@ -147,7 +147,7 @@ class Question {
 
   /// Beschreibt eine Antwort in Textzeilen, etwa für die Nachlese. Für
   /// Auswahlfragen leer, dort werden die Antwortmöglichkeiten gezeigt.
-  List<String> describe(List<int> answer) {
+  List<String> describe(List<int> answer, {required String unassigned}) {
     switch (type) {
       case QuestionType.single:
       case QuestionType.multiple:
@@ -166,7 +166,7 @@ class Question {
         return [
           for (final (left, right) in answer.indexed)
             if (left < lefts.length)
-              '${lefts[left]} → ${right >= 0 && right < options.length ? options[right] : 'nichts zugeordnet'}',
+              '${lefts[left]} → ${right >= 0 && right < options.length ? options[right] : unassigned}',
         ];
     }
   }

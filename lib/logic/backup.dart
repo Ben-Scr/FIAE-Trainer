@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import '../l10n/app_localizations.dart';
 import '../models/app_data.dart';
 
 /// Kennung, an der eine Sicherung dieser App erkannt wird.
@@ -22,35 +23,56 @@ class Backup {
   final DateTime? exportedAt;
 }
 
-/// Liest eine Sicherung. Wirft eine [FormatException] mit einer für
-/// Menschen lesbaren Meldung, wenn der Text keine gültige Sicherung ist.
+/// Warum ein Text nicht als Sicherung gelesen werden konnte.
+enum BackupError {
+  empty,
+  incomplete,
+  foreign,
+  newer,
+  noData,
+  corrupt;
+
+  String message(AppLocalizations l10n) => switch (this) {
+    empty => l10n.backupErrorEmpty,
+    incomplete => l10n.backupErrorIncomplete,
+    foreign => l10n.backupErrorForeign,
+    newer => l10n.backupErrorNewer,
+    noData => l10n.backupErrorNoData,
+    corrupt => l10n.backupErrorCorrupt,
+  };
+}
+
+class BackupFormatException extends FormatException {
+  const BackupFormatException(this.error);
+  final BackupError error;
+
+  @override
+  String get message => error.name;
+}
+
+/// Liest eine Sicherung. Wirft eine [BackupFormatException], wenn der Text
+/// keine gültige Sicherung ist.
 Backup decodeBackup(String text) {
   final trimmed = text.trim();
   if (trimmed.isEmpty) {
-    throw const FormatException('Das Feld ist leer.');
+    throw const BackupFormatException(BackupError.empty);
   }
   final Object? json;
   try {
     json = jsonDecode(trimmed);
   } on FormatException {
-    throw const FormatException(
-      'Der Text ist keine vollständige Sicherung. Wurde er ganz kopiert?',
-    );
+    throw const BackupFormatException(BackupError.incomplete);
   }
   if (json is! Map<String, dynamic> || json['app'] != backupMarker) {
-    throw const FormatException(
-      'Der Text stammt nicht aus einer Sicherung von FIAE Trainer.',
-    );
+    throw const BackupFormatException(BackupError.foreign);
   }
   final version = json['version'];
   if (version is! int || version > backupVersion) {
-    throw const FormatException(
-      'Die Sicherung stammt aus einer neueren Version der App.',
-    );
+    throw const BackupFormatException(BackupError.newer);
   }
   final data = json['data'];
   if (data is! Map<String, dynamic>) {
-    throw const FormatException('Die Sicherung enthält keine Daten.');
+    throw const BackupFormatException(BackupError.noData);
   }
   try {
     return Backup(
@@ -58,6 +80,6 @@ Backup decodeBackup(String text) {
       DateTime.tryParse(json['exportedAt'] as String? ?? ''),
     );
   } on Object {
-    throw const FormatException('Die Daten der Sicherung sind beschädigt.');
+    throw const BackupFormatException(BackupError.corrupt);
   }
 }

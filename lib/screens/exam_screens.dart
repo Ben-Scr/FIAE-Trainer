@@ -15,6 +15,7 @@ import '../theme/app_theme.dart';
 import '../widgets/common.dart';
 import '../widgets/question_widgets.dart';
 import 'study_screen.dart' show ReviewTile;
+import '../l10n/l10n.dart';
 
 class ExamConfig {
   const ExamConfig({
@@ -52,29 +53,29 @@ class _ExamSetupScreenState extends ConsumerState<ExamSetupScreen> {
         : content.subject(_subjectId!).questions.length;
     final count = math.min(_count, available);
     final title = _subjectId == null
-        ? 'Alle Fächer'
+        ? context.l10n.allSubjects
         : content.subject(_subjectId!).short;
 
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          tooltip: 'Zurück',
+          tooltip: context.l10n.back,
           icon: const Icon(Icons.arrow_back_rounded),
           onPressed: () => context.pop(),
         ),
-        title: const Text('Testprüfung'),
+        title: Text(context.l10n.mockExam),
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(AppSpace.page, 4, AppSpace.page, 32),
         children: [
-          Text('Fach', style: theme.textTheme.titleMedium),
+          Text(context.l10n.subject, style: theme.textTheme.titleMedium),
           const SizedBox(height: 10),
           Wrap(
             spacing: 8,
             runSpacing: 8,
             children: [
               _Choice(
-                label: 'Alle Fächer',
+                label: context.l10n.allSubjects,
                 selected: _subjectId == null,
                 onTap: () => setState(() => _subjectId = null),
               ),
@@ -88,7 +89,7 @@ class _ExamSetupScreenState extends ConsumerState<ExamSetupScreen> {
             ],
           ),
           const SizedBox(height: 22),
-          Text('Umfang', style: theme.textTheme.titleMedium),
+          Text(context.l10n.examLength, style: theme.textTheme.titleMedium),
           const SizedBox(height: 10),
           Wrap(
             spacing: 8,
@@ -96,7 +97,7 @@ class _ExamSetupScreenState extends ConsumerState<ExamSetupScreen> {
             children: [
               for (final n in const [5, 10, 20])
                 _Choice(
-                  label: '$n Fragen',
+                  label: context.l10n.nQuestions(n: n),
                   selected: _count == n,
                   onTap: () => setState(() => _count = n),
                 ),
@@ -109,23 +110,25 @@ class _ExamSetupScreenState extends ConsumerState<ExamSetupScreen> {
               children: [
                 _Rule(
                   Icons.quiz_rounded,
-                  '$count Fragen aus allen Kategorien${count < _count ? ' (mehr gibt es in diesem Fach noch nicht)' : ''}',
+                  count < _count
+                      ? context.l10n.examRuleQuestionsLimited(count: count)
+                      : context.l10n.examRuleQuestions(count: count),
                 ),
-                _Rule(Icons.timer_rounded, '$count Minuten Zeit'),
-                const _Rule(
+                _Rule(
+                  Icons.timer_rounded,
+                  context.l10n.examRuleTime(count: count),
+                ),
+                _Rule(
                   Icons.visibility_off_rounded,
-                  'Keine Auflösung während der Prüfung',
+                  context.l10n.examRuleNoFeedback,
                 ),
-                const _Rule(
-                  Icons.grading_rounded,
-                  'Note nach dem IHK-Schlüssel, bestanden ab 50 %',
-                ),
+                _Rule(Icons.grading_rounded, context.l10n.examRuleGrade),
               ],
             ),
           ),
           const SizedBox(height: 16),
           AppButton(
-            label: 'Prüfung starten',
+            label: context.l10n.startExam,
             icon: Icons.play_arrow_rounded,
             onPressed: () => context.push(
               '/exam/run',
@@ -138,11 +141,11 @@ class _ExamSetupScreenState extends ConsumerState<ExamSetupScreen> {
           ),
           if (exams.isNotEmpty) ...[
             SectionTitle(
-              'Letzte Ergebnisse',
+              context.l10n.latestResults,
               trailing: Pressable(
                 onTap: () => context.push('/exam/history'),
                 child: Text(
-                  'Verlauf ansehen',
+                  context.l10n.viewHistory,
                   style: theme.textTheme.labelMedium!.copyWith(
                     color: theme.colorScheme.primary,
                     fontWeight: FontWeight.w700,
@@ -231,9 +234,6 @@ class _Rule extends StatelessWidget {
 Color _gradeColor(BuildContext context, Grade grade) =>
     grade.passed ? AppColors.successOf(context) : AppColors.errorOf(context);
 
-String _formatDate(DateTime d) =>
-    '${d.day.toString().padLeft(2, '0')}.${d.month.toString().padLeft(2, '0')}.${d.year}';
-
 class ExamHistoryTile extends StatelessWidget {
   const ExamHistoryTile({super.key, required this.exam});
   final ExamRecord exam;
@@ -270,12 +270,12 @@ class ExamHistoryTile extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  '${exam.title} · ${exam.percent} %',
+                  '${exam.title} · ${context.l10n.percent(value: exam.percent)}',
                   style: theme.textTheme.titleSmall,
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  '${_formatDate(exam.finishedAt)} · ${exam.correctCount} von ${exam.total} richtig',
+                  '${formatDate(context, exam.finishedAt)} · ${context.l10n.correctOf(correct: exam.correctCount, total: exam.total)}',
                   style: theme.textTheme.bodySmall,
                 ),
               ],
@@ -401,22 +401,20 @@ class _ExamRunScreenState extends ConsumerState<ExamRunScreen> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Prüfung abgeben?'),
+        title: Text(context.l10n.submitExamTitle),
         content: Text(
           open == 0
-              ? 'Du hast alle Fragen beantwortet. Nach der Abgabe kannst du nichts mehr ändern.'
-              : open == 1
-              ? 'Eine Frage ist noch offen und zählt als falsch.'
-              : '$open Fragen sind noch offen und zählen als falsch.',
+              ? context.l10n.submitAllAnswered
+              : context.l10n.submitOpen(n: open),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
-            child: const Text('Weiter bearbeiten'),
+            child: Text(context.l10n.continueEditing),
           ),
           TextButton(
             onPressed: () => Navigator.of(context).pop(true),
-            child: const Text('Abgeben'),
+            child: Text(context.l10n.submit),
           ),
         ],
       ),
@@ -428,19 +426,17 @@ class _ExamRunScreenState extends ConsumerState<ExamRunScreen> {
     final leave = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Prüfung abbrechen?'),
-        content: const Text(
-          'Deine Antworten werden verworfen und es gibt kein Ergebnis.',
-        ),
+        title: Text(context.l10n.cancelExamTitle),
+        content: Text(context.l10n.cancelExamBody),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
-            child: const Text('Weiter bearbeiten'),
+            child: Text(context.l10n.continueEditing),
           ),
           TextButton(
             onPressed: () => Navigator.of(context).pop(true),
             child: Text(
-              'Abbrechen',
+              context.l10n.cancelExam,
               style: TextStyle(color: AppColors.errorOf(context)),
             ),
           ),
@@ -470,10 +466,14 @@ class _ExamRunScreenState extends ConsumerState<ExamRunScreen> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Übersicht', style: theme.textTheme.titleLarge),
+                Text(context.l10n.overview, style: theme.textTheme.titleLarge),
                 const SizedBox(height: 4),
                 Text(
-                  '${_answers.length} von ${_questions.length} beantwortet · ${_flagged.length} markiert',
+                  context.l10n.examOverviewStatus(
+                    answered: _answers.length,
+                    total: _questions.length,
+                    flagged: _flagged.length,
+                  ),
                   style: theme.textTheme.bodySmall,
                 ),
                 const SizedBox(height: 16),
@@ -507,10 +507,8 @@ class _ExamRunScreenState extends ConsumerState<ExamRunScreen> {
     final theme = Theme.of(context);
     if (_questions.isEmpty) {
       return Scaffold(
-        appBar: AppBar(title: const Text('Testprüfung')),
-        body: const Center(
-          child: Text('Für diese Auswahl gibt es noch keine Fragen.'),
-        ),
+        appBar: AppBar(title: Text(context.l10n.mockExam)),
+        body: Center(child: Text(context.l10n.noQuestionsForSelection)),
       );
     }
     final q = _questions[_index];
@@ -535,13 +533,16 @@ class _ExamRunScreenState extends ConsumerState<ExamRunScreen> {
                 child: Row(
                   children: [
                     IconButton(
-                      tooltip: 'Prüfung abbrechen',
+                      tooltip: context.l10n.cancelExamTooltip,
                       icon: const Icon(Icons.close_rounded),
                       onPressed: _confirmCancel,
                     ),
                     Expanded(
                       child: Text(
-                        'Frage ${_index + 1} von ${_questions.length}',
+                        context.l10n.questionOf(
+                          n: _index + 1,
+                          total: _questions.length,
+                        ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: theme.textTheme.titleSmall,
@@ -589,7 +590,7 @@ class _ExamRunScreenState extends ConsumerState<ExamRunScreen> {
                       ),
                     ),
                     IconButton(
-                      tooltip: 'Übersicht aller Fragen',
+                      tooltip: context.l10n.overviewTooltip,
                       icon: const Icon(Icons.grid_view_rounded),
                       onPressed: _showOverview,
                     ),
@@ -625,15 +626,17 @@ class _ExamRunScreenState extends ConsumerState<ExamRunScreen> {
                           ),
                           Pressable(
                             semanticLabel: flagged
-                                ? 'Markierung entfernen'
-                                : 'Frage markieren',
+                                ? context.l10n.unflag
+                                : context.l10n.flagQuestion,
                             onTap: () => setState(() {
                               if (!_flagged.remove(_index)) {
                                 _flagged.add(_index);
                               }
                             }),
                             child: Pill(
-                              label: flagged ? 'Markiert' : 'Markieren',
+                              label: flagged
+                                  ? context.l10n.flagged
+                                  : context.l10n.flag,
                               color: flagged
                                   ? AppColors.learning
                                   : theme.colorScheme.onSurfaceVariant,
@@ -670,7 +673,7 @@ class _ExamRunScreenState extends ConsumerState<ExamRunScreen> {
                   children: [
                     Expanded(
                       child: AppButton(
-                        label: 'Zurück',
+                        label: context.l10n.back,
                         kind: ButtonKind.outline,
                         onPressed: _index == 0
                             ? null
@@ -682,12 +685,12 @@ class _ExamRunScreenState extends ConsumerState<ExamRunScreen> {
                       flex: 2,
                       child: last
                           ? AppButton(
-                              label: 'Abgeben',
+                              label: context.l10n.submit,
                               icon: Icons.check_rounded,
                               onPressed: _confirmSubmit,
                             )
                           : AppButton(
-                              label: 'Weiter',
+                              label: context.l10n.next,
                               icon: Icons.arrow_forward_rounded,
                               kind: ButtonKind.tonal,
                               onPressed: () => setState(() => _index++),
@@ -726,7 +729,7 @@ class _OverviewCell extends StatelessWidget {
     return Pressable(
       onTap: onTap,
       semanticLabel:
-          'Frage $number, ${answered ? 'beantwortet' : 'offen'}${flagged ? ', markiert' : ''}',
+          '${context.l10n.questionNumber(n: number)}, ${answered ? context.l10n.answeredLower : context.l10n.openLower}${flagged ? ', ${context.l10n.flaggedLower}' : ''}',
       child: Stack(
         clipBehavior: Clip.none,
         children: [
@@ -789,8 +792,8 @@ class _ExamResultScreenState extends ConsumerState<ExamResultScreen> {
 
     if (exam == null) {
       return Scaffold(
-        appBar: AppBar(title: const Text('Ergebnis')),
-        body: const Center(child: Text('Dieses Ergebnis gibt es nicht mehr.')),
+        appBar: AppBar(title: Text(context.l10n.result)),
+        body: Center(child: Text(context.l10n.resultGone)),
       );
     }
 
@@ -814,7 +817,7 @@ class _ExamResultScreenState extends ConsumerState<ExamResultScreen> {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          tooltip: 'Schließen',
+          tooltip: context.l10n.close,
           icon: const Icon(Icons.close_rounded),
           onPressed: () => context.pop(),
         ),
@@ -842,30 +845,38 @@ class _ExamResultScreenState extends ConsumerState<ExamResultScreen> {
                           color: color,
                         ),
                       ),
-                      Text('Note', style: theme.textTheme.labelSmall),
+                      Text(
+                        context.l10n.grade,
+                        style: theme.textTheme.labelSmall,
+                      ),
                     ],
                   ),
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  grade.passed ? 'Bestanden' : 'Nicht bestanden',
+                  grade.passed ? context.l10n.passed : context.l10n.notPassed,
                   style: theme.textTheme.headlineMedium,
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  '${exam.percent} % · ${grade.label}',
+                  '${context.l10n.percent(value: exam.percent)} · ${grade.label(context.l10n)}',
                   style: theme.textTheme.titleMedium!.copyWith(color: color),
                 ),
                 const SizedBox(height: 10),
                 Text(
-                  '${exam.correctCount} von ${exam.total} richtig · ${formatClock(exam.durationSeconds)} von ${formatClock(exam.limitSeconds)} Minuten',
+                  context.l10n.examResultDetail(
+                    correct: exam.correctCount,
+                    total: exam.total,
+                    time: formatClock(exam.durationSeconds),
+                    limit: formatClock(exam.limitSeconds),
+                  ),
                   textAlign: TextAlign.center,
                   style: theme.textTheme.bodySmall,
                 ),
               ],
             ),
           ),
-          const SectionTitle('Nach Kategorie'),
+          SectionTitle(context.l10n.byCategory),
           AppCard(
             child: Column(
               children: [
@@ -879,9 +890,9 @@ class _ExamResultScreenState extends ConsumerState<ExamResultScreen> {
             ),
           ),
           SectionTitle(
-            'Alle Fragen',
+            context.l10n.allQuestions,
             trailing: _Choice(
-              label: 'Nur falsche',
+              label: context.l10n.onlyWrong,
               selected: _onlyWrong,
               onTap: () => setState(() => _onlyWrong = !_onlyWrong),
             ),
@@ -890,7 +901,7 @@ class _ExamResultScreenState extends ConsumerState<ExamResultScreen> {
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 20),
               child: Text(
-                'Keine falschen Antworten. Stark!',
+                context.l10n.noWrongAnswers,
                 textAlign: TextAlign.center,
                 style: theme.textTheme.bodyMedium,
               ),

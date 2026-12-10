@@ -5,6 +5,7 @@ import 'dart:math' as math;
 import 'package:fiae_trainer/app.dart';
 import 'package:fiae_trainer/data/content_loader.dart';
 import 'package:fiae_trainer/data/storage.dart';
+import 'package:fiae_trainer/l10n/l10n.dart';
 import 'package:fiae_trainer/logic/session.dart';
 import 'package:fiae_trainer/logic/stats.dart';
 import 'package:fiae_trainer/models/app_data.dart';
@@ -49,6 +50,8 @@ void main() {
     tester.view.physicalSize = const Size(1170, 2532);
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
+    tester.platformDispatcher.localesTestValue = const [Locale('de')];
+    addTearDown(tester.platformDispatcher.clearLocalesTestValue);
     await tester.pumpWidget(
       UncontrolledProviderScope(
         container: container,
@@ -154,6 +157,9 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         theme: buildTheme(Brightness.light),
+        locale: const Locale('de'),
+        supportedLocales: AppLocalizations.supportedLocales,
+        localizationsDelegates: appLocalizationsDelegates,
         home: const Scaffold(
           body: StreakCelebration(
             streak: 7,
@@ -278,6 +284,63 @@ void main() {
     expect(data.days[dayKey(now)]!.seconds, 12);
   });
 
+  testWidgets('Lernsitzung: überspringen, zurück- und wieder vorblättern', (
+    tester,
+  ) async {
+    await pumpApp(tester);
+    await tester.tap(find.text('10 Fragen lernen'));
+    await tester.pumpAndSettle();
+    expect(find.text('1/10'), findsOneWidget);
+
+    // Überspringen bewertet nichts.
+    await tester.tap(find.text('Überspringen'));
+    await tester.pumpAndSettle();
+    expect(find.text('2/10'), findsOneWidget);
+    expect(container.read(appStoreProvider).cards, isEmpty);
+
+    // Zurück zur übersprungenen Frage, sie lässt sich noch beantworten.
+    await tester.tap(find.byTooltip('Vorherige Frage'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining(RegExp(r'^1/')), findsOneWidget);
+    await answerCurrent(tester);
+    await tester.tap(find.text('Prüfen'));
+    await tester.pumpAndSettle();
+    expect(find.text('WARUM IST DAS SO?'), findsOneWidget);
+    expect(find.text('Überspringen'), findsNothing);
+    expect(container.read(appStoreProvider).cards, hasLength(1));
+
+    // Vor und wieder zurück: die Auflösung steht noch da.
+    await tester.tap(find.text('Weiter'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining(RegExp(r'^2/')), findsOneWidget);
+    expect(find.text('WARUM IST DAS SO?'), findsNothing);
+    await tester.tap(find.byTooltip('Vorherige Frage'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining(RegExp(r'^1/')), findsOneWidget);
+    expect(find.text('WARUM IST DAS SO?'), findsOneWidget);
+    expect(container.read(appStoreProvider).cards, hasLength(1));
+  });
+
+  testWidgets('Lernsitzung: Beenden fragt vorher nach', (tester) async {
+    await pumpApp(tester);
+    await tester.tap(find.text('10 Fragen lernen'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('Sitzung beenden'));
+    await tester.pumpAndSettle();
+    expect(find.text('Sitzung beenden?'), findsOneWidget);
+    await tester.tap(find.text('Weiterlernen'));
+    await tester.pumpAndSettle();
+    expect(find.text('1/10'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Sitzung beenden'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Beenden'));
+    await tester.pumpAndSettle();
+    expect(find.text('Heute'), findsOneWidget);
+    expect(find.text('1/10'), findsNothing);
+  });
+
   testWidgets('Tabs lassen sich wischen und bleiben mit der Leiste synchron', (
     tester,
   ) async {
@@ -304,7 +367,7 @@ void main() {
     await tester.tap(find.text('Einstellungen'));
     await tester.pumpAndSettle();
     expect(selected(), 3);
-    expect(find.text('Fortschritt zurücksetzen'), findsOneWidget);
+    expect(find.text('Neue Fragen pro Tag'), findsOneWidget);
     await tester.tap(find.text('Start'));
     await tester.pumpAndSettle();
     expect(selected(), 0);
@@ -386,7 +449,10 @@ void main() {
       expect(match.isCorrect([0, 1, 2, 3, 4]), isTrue);
       expect(match.isCorrect([1, 0, 2, 3, 4]), isFalse);
       expect(match.isComplete([0, 1, -1, 3, 4]), isFalse);
-      expect(match.describe([1, 0, 2, 3, 4]).first, 'HTTP → Port 443');
+      expect(
+        match.describe([1, 0, 2, 3, 4], unassigned: '-').first,
+        'HTTP → Port 443',
+      );
     });
 
     test('eine Reihenfolge-Frage startet nie schon gelöst', () {
@@ -408,6 +474,9 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(
           theme: buildTheme(Brightness.light),
+          locale: const Locale('de'),
+          supportedLocales: AppLocalizations.supportedLocales,
+          localizationsDelegates: appLocalizationsDelegates,
           home: Scaffold(
             body: SingleChildScrollView(
               child: StatefulBuilder(

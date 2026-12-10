@@ -2,6 +2,10 @@ import 'dart:io';
 import 'dart:math';
 
 import 'package:fiae_trainer/data/content_loader.dart';
+
+import 'dart:ui';
+
+import 'package:fiae_trainer/l10n/app_localizations.dart';
 import 'package:fiae_trainer/logic/fsrs.dart';
 import 'package:fiae_trainer/logic/session.dart';
 import 'package:fiae_trainer/logic/stats.dart';
@@ -20,6 +24,7 @@ DayActivity minutes(int m) => DayActivity(
 );
 
 void main() {
+  final l10n = lookupAppLocalizations(const Locale('de'));
   final now = DateTime(2026, 12, 10, 15);
 
   group('Fragen', () {
@@ -180,22 +185,25 @@ void main() {
     });
 
     test('Meilensteine werden genannt, gewöhnliche Tage nicht', () {
-      expect(streakHighlight(run(7), now), contains('Woche'));
-      expect(streakHighlight(run(30), now), contains('Monat'));
-      expect(streakHighlight(run(5), now), isNull);
+      expect(streakHighlight(run(7), now, l10n), contains('Woche'));
+      expect(streakHighlight(run(30), now, l10n), contains('Monat'));
+      expect(streakHighlight(run(5), now, l10n), isNull);
     });
 
     test('solange heute offen ist, gibt es keinen Anlass', () {
       final days = run(7, end: DateTime(2026, 12, 9));
       expect(currentStreak(days, now), 7);
-      expect(streakHighlight(days, now), isNull);
+      expect(streakHighlight(days, now, l10n), isNull);
     });
 
     test('ein neuer Rekord wird nur an dem Tag gemeldet, an dem er fällt', () {
       final old = run(4, end: DateTime(2026, 11, 20));
-      expect(streakHighlight({...old, ...run(4)}, now), isNull);
-      expect(streakHighlight({...old, ...run(5)}, now), contains('Rekord'));
-      expect(streakHighlight({...old, ...run(6)}, now), isNull);
+      expect(streakHighlight({...old, ...run(4)}, now, l10n), isNull);
+      expect(
+        streakHighlight({...old, ...run(5)}, now, l10n),
+        contains('Rekord'),
+      );
+      expect(streakHighlight({...old, ...run(6)}, now, l10n), isNull);
     });
   });
 
@@ -307,6 +315,7 @@ void main() {
           goalReachedToday: false,
           streak: 0,
           now: now,
+          l10n: l10n,
         ),
         isEmpty,
       );
@@ -318,12 +327,14 @@ void main() {
         goalReachedToday: false,
         streak: 0,
         now: now,
+        l10n: l10n,
       );
       final done = planReminders(
         settings: on,
         goalReachedToday: true,
         streak: 0,
         now: now,
+        l10n: l10n,
       );
       expect(open.first.when, DateTime(2026, 12, 10, 18));
       expect(done.first.when, DateTime(2026, 12, 11, 18));
@@ -336,6 +347,7 @@ void main() {
         goalReachedToday: false,
         streak: 0,
         now: late,
+        l10n: l10n,
       );
       expect(plan.first.when, DateTime(2026, 12, 11, 18));
     });
@@ -346,6 +358,7 @@ void main() {
         goalReachedToday: false,
         streak: 12,
         now: now,
+        l10n: l10n,
       );
       expect(plan.first.title, contains('12-Tage-Streak'));
       expect(plan[1].title, isNot(contains('Streak')));

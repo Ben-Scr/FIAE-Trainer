@@ -3,6 +3,7 @@ library;
 
 import 'dart:math' as math;
 
+import '../l10n/app_localizations.dart';
 import '../models/app_data.dart';
 import '../models/content.dart';
 import 'fsrs.dart';
@@ -39,9 +40,9 @@ class Scope {
       (topicId == null || q.topicId == topicId) &&
       (questionId == null || q.id == questionId);
 
-  String title(Content content) {
-    if (mistakesOnly) return 'Fehlerliste';
-    if (subjectId == null) return 'Heute fällig';
+  String title(Content content, AppLocalizations l10n) {
+    if (mistakesOnly) return l10n.mistakesTitle;
+    if (subjectId == null) return l10n.dueToday;
     final subject = content.subject(subjectId!);
     if (categoryId == null) return subject.short;
     final category = content.category('$subjectId/$categoryId')!;

@@ -7,6 +7,7 @@ import '../logic/backup.dart';
 import '../state/app_store.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common.dart';
+import '../l10n/l10n.dart';
 
 /// Datensicherung: Export als Text in die Zwischenablage und Import durch
 /// Einfügen. Kommt ohne Dateizugriff aus und funktioniert deshalb im
@@ -41,7 +42,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
     );
     await Clipboard.setData(ClipboardData(text: text));
     if (mounted) {
-      _notify('Sicherung kopiert. Füge sie in eine Notiz oder Mail ein.');
+      _notify(context.l10n.backupCopied);
     }
   }
 
@@ -50,7 +51,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
     if (!mounted) return;
     final text = clip?.text ?? '';
     if (text.isEmpty) {
-      setState(() => _error = 'Die Zwischenablage enthält keinen Text.');
+      setState(() => _error = context.l10n.clipboardEmpty);
       return;
     }
     setState(() {
@@ -63,35 +64,38 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
     final Backup backup;
     try {
       backup = decodeBackup(_controller.text);
-    } on FormatException catch (e) {
-      setState(() => _error = e.message);
+    } on BackupFormatException catch (e) {
+      setState(() => _error = e.error.message(context.l10n));
       return;
     }
     setState(() => _error = null);
     final data = backup.data;
     final at = backup.exportedAt;
-    final when = at == null
-        ? ''
-        : ' vom ${at.day.toString().padLeft(2, '0')}.'
-              '${at.month.toString().padLeft(2, '0')}.${at.year}';
+    final body = at == null
+        ? context.l10n.backupRestoreBody(
+            cards: data.cards.length,
+            exams: data.exams.length,
+            days: data.days.length,
+          )
+        : context.l10n.backupRestoreBodyDated(
+            date: formatDate(context, at),
+            cards: data.cards.length,
+            exams: data.exams.length,
+            days: data.days.length,
+          );
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Sicherung einspielen?'),
-        content: Text(
-          'Die Sicherung$when enthält ${data.cards.length} gelernte Fragen, '
-          '${data.exams.length} Testprüfungen und ${data.days.length} '
-          'Lerntage.\n\nDeine jetzigen Daten auf diesem Gerät werden damit '
-          'ersetzt. Das lässt sich nicht rückgängig machen.',
-        ),
+        title: Text(context.l10n.backupRestoreTitle),
+        content: Text(body),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
-            child: const Text('Abbrechen'),
+            child: Text(context.l10n.cancel),
           ),
           TextButton(
             onPressed: () => Navigator.of(context).pop(true),
-            child: const Text('Ersetzen'),
+            child: Text(context.l10n.replace),
           ),
         ],
       ),
@@ -99,7 +103,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
     if (confirmed != true || !mounted) return;
     ref.read(appStoreProvider.notifier).replaceData(data);
     _controller.clear();
-    _notify('Sicherung eingespielt');
+    _notify(context.l10n.backupRestored);
   }
 
   @override
@@ -111,48 +115,47 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          tooltip: 'Zurück',
+          tooltip: context.l10n.back,
           icon: const Icon(Icons.arrow_back_rounded),
           onPressed: () => context.pop(),
         ),
-        title: const Text('Datensicherung'),
+        title: Text(context.l10n.backupTitle),
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(AppSpace.page, 4, AppSpace.page, 32),
         children: [
           Text(
-            'Dein Fortschritt liegt nur auf diesem Gerät. Mit einer Sicherung '
-            'nimmst du ihn auf ein anderes Gerät oder in den Browser mit.',
+            context.l10n.backupIntro,
             style: theme.textTheme.bodyMedium!.copyWith(color: muted),
           ),
-          const SectionTitle('Exportieren'),
+          SectionTitle(context.l10n.exportTitle),
           AppCard(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  '${data.cards.length} gelernte Fragen · '
-                  '${data.exams.length} Testprüfungen · '
-                  '${data.days.length} Lerntage',
+                  context.l10n.backupSummary(
+                    cards: data.cards.length,
+                    exams: data.exams.length,
+                    days: data.days.length,
+                  ),
                   style: theme.textTheme.titleSmall,
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  'Die Sicherung ist ein Text. Er wird in die Zwischenablage '
-                  'kopiert; füge ihn in eine Notiz, Datei oder Mail an dich '
-                  'selbst ein.',
+                  context.l10n.backupExportHint,
                   style: theme.textTheme.bodySmall,
                 ),
                 const SizedBox(height: 14),
                 AppButton(
-                  label: 'Sicherung kopieren',
+                  label: context.l10n.backupCopy,
                   icon: Icons.copy_rounded,
                   onPressed: _export,
                 ),
               ],
             ),
           ),
-          const SectionTitle('Importieren'),
+          SectionTitle(context.l10n.importTitle),
           AppCard(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -168,7 +171,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
                     if (_error != null) setState(() => _error = null);
                   },
                   decoration: InputDecoration(
-                    hintText: 'Text der Sicherung hier einfügen',
+                    hintText: context.l10n.backupPasteHint,
                     errorText: _error,
                     errorMaxLines: 3,
                     border: OutlineInputBorder(
@@ -178,14 +181,14 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
                 ),
                 const SizedBox(height: 12),
                 AppButton(
-                  label: 'Aus Zwischenablage einfügen',
+                  label: context.l10n.paste,
                   icon: Icons.content_paste_rounded,
                   kind: ButtonKind.outline,
                   onPressed: _paste,
                 ),
                 const SizedBox(height: 10),
                 AppButton(
-                  label: 'Sicherung einspielen',
+                  label: context.l10n.backupRestore,
                   icon: Icons.restore_rounded,
                   onPressed: _import,
                 ),

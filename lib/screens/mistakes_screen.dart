@@ -7,6 +7,7 @@ import '../state/app_store.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common.dart';
 import 'study_screen.dart' show ReviewTile;
+import '../l10n/l10n.dart';
 
 /// Fehlerliste: alle Fragen, die zuletzt falsch beantwortet wurden und
 /// seitdem noch nicht zweimal richtig.
@@ -24,11 +25,11 @@ class MistakesScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          tooltip: 'Zurück',
+          tooltip: context.l10n.back,
           icon: const Icon(Icons.arrow_back_rounded),
           onPressed: () => context.pop(),
         ),
-        title: const Text('Fehlerliste'),
+        title: Text(context.l10n.mistakesTitle),
       ),
       body: questions.isEmpty
           ? Center(
@@ -44,15 +45,13 @@ class MistakesScreen extends ConsumerWidget {
                     ),
                     const SizedBox(height: 16),
                     Text(
-                      'Keine offenen Fehler',
+                      context.l10n.noOpenMistakes,
                       textAlign: TextAlign.center,
                       style: theme.textTheme.titleLarge,
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      'Falsch beantwortete Fragen landen hier, bis du sie '
-                      'zweimal richtig beantwortet hast. Du kannst Fragen auch in '
-                      'der Themenübersicht über das Lesezeichen aufnehmen.',
+                      context.l10n.mistakesEmptyBody,
                       textAlign: TextAlign.center,
                       style: theme.textTheme.bodyMedium!.copyWith(color: muted),
                     ),
@@ -74,16 +73,12 @@ class MistakesScreen extends ConsumerWidget {
                       ),
                       children: [
                         Text(
-                          questions.length == 1
-                              ? '1 offene Frage'
-                              : '${questions.length} offene Fragen',
+                          context.l10n.openQuestions(n: questions.length),
                           style: theme.textTheme.headlineMedium,
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          'Eine Frage verschwindet, sobald du sie zweimal '
-                          'richtig beantwortet hast. Tippe eine Frage an, um '
-                          'sie von Hand zu entfernen.',
+                          context.l10n.mistakesHint,
                           style: theme.textTheme.bodySmall,
                         ),
                         for (final subject in content.subjects)
@@ -108,11 +103,12 @@ class MistakesScreen extends ConsumerWidget {
                                       ..hideCurrentSnackBar()
                                       ..showSnackBar(
                                         SnackBar(
-                                          content: const Text(
-                                            'Aus der Fehlerliste entfernt',
+                                          margin: AppSpace.snackAboveButton,
+                                          content: Text(
+                                            context.l10n.mistakeRemoved,
                                           ),
                                           action: SnackBarAction(
-                                            label: 'Rückgängig',
+                                            label: context.l10n.undo,
                                             onPressed: () => store.setMistake(
                                               q.id,
                                               listed: true,
@@ -135,11 +131,11 @@ class MistakesScreen extends ConsumerWidget {
                       16,
                     ),
                     child: AppButton(
-                      label: questions.length > maxDueSessionSize
-                          ? '$maxDueSessionSize Fehler wiederholen'
-                          : questions.length == 1
-                          ? '1 Fehler wiederholen'
-                          : '${questions.length} Fehler wiederholen',
+                      label: context.l10n.reviewMistakes(
+                        n: questions.length > maxDueSessionSize
+                            ? maxDueSessionSize
+                            : questions.length,
+                      ),
                       icon: Icons.play_arrow_rounded,
                       onPressed: () =>
                           context.push('/study', extra: const Scope.mistakes()),

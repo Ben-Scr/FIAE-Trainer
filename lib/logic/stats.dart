@@ -1,6 +1,7 @@
 /// Auswertungen: Streak, Fortschritt, Lernzeit und Notenschlüssel.
 library;
 
+import '../l10n/app_localizations.dart';
 import '../models/app_data.dart';
 import '../models/content.dart';
 import 'fsrs.dart';
@@ -57,25 +58,28 @@ const List<int> streakTierStarts = [3, 7, 30, 100];
 int streakTier(int streak) =>
     streakTierStarts.where((start) => streak >= start).length;
 
-const Map<int, String> _streakMilestones = {
-  3: 'Drei Tage am Stück. Die Flamme wächst.',
-  7: 'Eine ganze Woche am Stück!',
-  14: 'Zwei Wochen am Stück!',
-  30: 'Ein ganzer Monat am Stück!',
-  50: '50 Tage am Stück!',
-  100: '100 Tage am Stück!',
-  200: '200 Tage am Stück!',
-  365: 'Ein ganzes Jahr am Stück!',
+String? _streakMilestone(int streak, AppLocalizations l10n) => switch (streak) {
+  3 => l10n.streakMilestone3,
+  7 => l10n.streakMilestone7,
+  14 => l10n.streakMilestone14,
+  30 => l10n.streakMilestone30,
+  50 || 100 || 200 => l10n.streakMilestoneDays(n: streak),
+  365 => l10n.streakMilestone365,
+  _ => null,
 };
 
 /// Besonderer Anlass am heutigen Tag: ein Meilenstein oder der Tag, an dem
 /// die laufende Serie den bisherigen Rekord übertrifft. Sonst null, auch
 /// solange das heutige Ziel noch offen ist.
-String? streakHighlight(Map<String, DayActivity> days, DateTime now) {
+String? streakHighlight(
+  Map<String, DayActivity> days,
+  DateTime now,
+  AppLocalizations l10n,
+) {
   final today = DateTime(now.year, now.month, now.day);
   if (!_dayCounts(days, today)) return null;
   final streak = currentStreak(days, now);
-  final milestone = _streakMilestones[streak];
+  final milestone = _streakMilestone(streak, l10n);
   if (milestone != null) return milestone;
 
   // Rekord vor der laufenden Serie. Gemeldet wird nur der eine Tag, an dem
@@ -85,9 +89,7 @@ String? streakHighlight(Map<String, DayActivity> days, DateTime now) {
     for (final e in days.entries)
       if (parseDayKey(e.key).isBefore(start)) e.key: e.value,
   });
-  return before > 0 && streak == before + 1
-      ? 'Neuer Rekord: deine längste Streak bisher!'
-      : null;
+  return before > 0 && streak == before + 1 ? l10n.streakRecord : null;
 }
 
 enum Mastery { fresh, learning, secure }
@@ -166,19 +168,27 @@ CategoryActivity totalActivity(Map<String, DayActivity> days) =>
 
 /// Notenschlüssel der IHK für Abschlussprüfungen.
 class Grade {
-  const Grade(this.value, this.label);
+  const Grade(this.value);
   final int value;
-  final String label;
+
+  String label(AppLocalizations l10n) => switch (value) {
+    1 => l10n.gradeVeryGood,
+    2 => l10n.gradeGood,
+    3 => l10n.gradeSatisfactory,
+    4 => l10n.gradeSufficient,
+    5 => l10n.gradePoor,
+    _ => l10n.gradeInsufficient,
+  };
 
   bool get passed => value <= 4;
 
   factory Grade.fromPercent(int percent) {
-    if (percent >= 92) return const Grade(1, 'sehr gut');
-    if (percent >= 81) return const Grade(2, 'gut');
-    if (percent >= 67) return const Grade(3, 'befriedigend');
-    if (percent >= 50) return const Grade(4, 'ausreichend');
-    if (percent >= 30) return const Grade(5, 'mangelhaft');
-    return const Grade(6, 'ungenügend');
+    if (percent >= 92) return const Grade(1);
+    if (percent >= 81) return const Grade(2);
+    if (percent >= 67) return const Grade(3);
+    if (percent >= 50) return const Grade(4);
+    if (percent >= 30) return const Grade(5);
+    return const Grade(6);
   }
 }
 

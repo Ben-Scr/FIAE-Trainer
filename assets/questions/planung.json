@@ -127,6 +127,80 @@
               ],
               "explanation": "Scrum kennt genau diese drei Verantwortlichkeiten. Der Product Owner entscheidet über das Was und die Reihenfolge, die Developers über das Wie, und der Scrum Master unterstützt beide dabei, wirksam nach Scrum zu arbeiten.",
               "source": "Scrum Guide 2020"
+            },
+            {
+              "id": "pl-scrum-007",
+              "type": "number",
+              "question": "Ein Scrum-Team hat in den letzten drei Sprints 21, 26 und 25 Story Points abgeschlossen. Im Product Backlog stehen noch Einträge mit zusammen 120 Story Points. Wie viele Sprints braucht das Team dafür voraussichtlich noch, wenn es mit der durchschnittlichen Velocity plant?",
+              "answer": 5,
+              "unit": "Sprints",
+              "explanation": "Die Velocity ist der Durchschnitt der abgeschlossenen Story Points je Sprint: (21 + 26 + 25) / 3 = 24. Für 120 Story Points ergibt das 120 / 24 = 5 Sprints. Die Velocity ist ein Erfahrungswert des Teams und dient der Prognose, sie ist keine Zusage."
+            },
+            {
+              "id": "pl-scrum-008",
+              "type": "match",
+              "question": "Welche maximale Dauer (Timebox) gilt für welches Ereignis bei einem Sprint von einem Monat?",
+              "pairs": [
+                [
+                  "Sprint Planning",
+                  "8 Stunden"
+                ],
+                [
+                  "Daily Scrum",
+                  "15 Minuten"
+                ],
+                [
+                  "Sprint Review",
+                  "4 Stunden"
+                ],
+                [
+                  "Sprint Retrospektive",
+                  "3 Stunden"
+                ]
+              ],
+              "explanation": "Jedes Scrum-Ereignis hat eine feste Obergrenze, damit es fokussiert bleibt. Die Werte gelten für einen einmonatigen Sprint, bei kürzeren Sprints fallen Planning, Review und Retrospektive in der Regel kürzer aus. Das Daily Scrum dauert unabhängig von der Sprintlänge höchstens 15 Minuten.",
+              "source": "Scrum Guide 2020"
+            },
+            {
+              "id": "pl-scrum-009",
+              "type": "multiple",
+              "question": "Welche zwei Aussagen über den laufenden Sprint treffen laut Scrum Guide zu?",
+              "options": [
+                "Es werden keine Änderungen vorgenommen, die das Sprint-Ziel gefährden.",
+                "Der Scrum Master weist den Entwicklern täglich ihre Aufgaben zu.",
+                "Nur der Product Owner darf einen Sprint abbrechen, wenn das Sprint-Ziel hinfällig geworden ist.",
+                "Das Sprint Backlog darf nach dem Sprint Planning nicht mehr verändert werden."
+              ],
+              "correct": [
+                0,
+                2
+              ],
+              "explanation": "Das Sprint-Ziel gibt dem Team Fokus und bleibt während des Sprints stabil. Wird es hinfällig, etwa weil sich der Markt geändert hat, kann der Product Owner den Sprint abbrechen. Der Weg zum Ziel ist dagegen flexibel: Die Entwickler organisieren ihre Arbeit selbst und passen das Sprint Backlog laufend an.",
+              "hints": {
+                "1": "Die Entwickler organisieren sich selbst. Der Scrum Master verteilt keine Aufgaben.",
+                "3": "Das Sprint Backlog ist ein lebender Plan der Entwickler und wird im Sprint laufend aktualisiert. Fest bleibt nur das Sprint-Ziel."
+              },
+              "source": "Scrum Guide 2020"
+            },
+            {
+              "id": "pl-scrum-010",
+              "type": "single",
+              "question": "Mitten im Sprint bittet ein Vertriebsleiter einen Entwickler, „schnell noch“ eine neue Funktion einzubauen. Wie geht das Team nach Scrum damit um?",
+              "options": [
+                "Der Entwickler setzt die Funktion sofort um, weil Stakeholder Vorrang haben.",
+                "Der Wunsch geht an den Product Owner, der ihn ins Product Backlog aufnimmt und einordnet.",
+                "Der Scrum Master entscheidet, ob die Funktion in den Sprint kommt.",
+                "Der Sprint wird abgebrochen und neu geplant."
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Neue Anforderungen laufen immer über den Product Owner, denn nur er verantwortet Inhalt und Reihenfolge des Product Backlogs. So bleibt das Team im Sprint auf das Sprint-Ziel konzentriert, und der Wunsch wird trotzdem sichtbar und gegen andere Einträge abgewogen.",
+              "hints": {
+                "0": "Niemand außer dem Product Owner darf dem Team Arbeit vorgeben. Sonst geraten Sprint-Ziel und Prioritäten durcheinander.",
+                "2": "Der Scrum Master schützt das Team vor Störungen, entscheidet aber nicht über Inhalte.",
+                "3": "Abgebrochen wird ein Sprint nur, wenn das Sprint-Ziel hinfällig ist, nicht wegen eines einzelnen Zusatzwunsches."
+              }
             }
           ]
         },
@@ -137,7 +211,10 @@
             "Wasserfallmodell: Phasen laufen nacheinander ab – Anforderungsanalyse, Entwurf, Implementierung, Test, Betrieb und Wartung.",
             "Das V-Modell stellt jeder Entwurfsphase eine Teststufe gegenüber.",
             "Klassische Modelle passen bei stabilen Anforderungen, agile bei sich ändernden.",
-            "Späte Änderungen sind im Wasserfallmodell teuer, weil frühere Phasen schon abgeschlossen sind."
+            "Späte Änderungen sind im Wasserfallmodell teuer, weil frühere Phasen schon abgeschlossen sind.",
+            "Spiralmodell: Jeder Umlauf hat vier Schritte – Ziele festlegen, Risiken analysieren, entwickeln und prüfen, nächsten Umlauf planen. Im Mittelpunkt steht die Risikoanalyse.",
+            "Ein Meilenstein ist ein fester Zeitpunkt, zu dem ein überprüfbares Zwischenergebnis vorliegen muss.",
+            "Zehnerregel: Je später ein Fehler entdeckt wird, desto teurer ist er – die Kosten steigen von Phase zu Phase etwa um das Zehnfache."
           ],
           "questions": [
             {
@@ -185,6 +262,109 @@
                 "Betrieb und Wartung"
               ],
               "explanation": "Im Wasserfallmodell wird jede Phase abgeschlossen, bevor die nächste beginnt: Erst wird geklärt, was gebraucht wird, dann wie es gebaut wird, dann wird programmiert, getestet und schließlich betrieben."
+            },
+            {
+              "id": "pl-vm-004",
+              "type": "match",
+              "question": "Welche Teststufe steht im V-Modell welcher Entwurfsphase gegenüber?",
+              "pairs": [
+                [
+                  "Anforderungsdefinition",
+                  "Abnahmetest"
+                ],
+                [
+                  "Funktionaler Systementwurf",
+                  "Systemtest"
+                ],
+                [
+                  "Technischer Systementwurf (Architektur)",
+                  "Integrationstest"
+                ],
+                [
+                  "Komponentenentwurf",
+                  "Komponententest"
+                ]
+              ],
+              "explanation": "Jede Teststufe prüft genau das, was auf gleicher Höhe im linken Ast festgelegt wurde. Die Architektur beschreibt, wie die Komponenten zusammenarbeiten, also prüft der Integrationstest dieses Zusammenspiel. Die Anforderungen des Auftraggebers werden ganz oben im Abnahmetest überprüft."
+            },
+            {
+              "id": "pl-vm-005",
+              "type": "order",
+              "question": "Das Spiralmodell durchläuft in jedem Umlauf vier Schritte. Bringe sie in die richtige Reihenfolge, vom ersten (oben) bis zum letzten Schritt (unten).",
+              "items": [
+                "Ziele, Alternativen und Rahmenbedingungen festlegen",
+                "Alternativen bewerten und Risiken analysieren",
+                "Zwischenprodukt entwickeln und überprüfen",
+                "Nächsten Umlauf planen"
+              ],
+              "explanation": "Das Spiralmodell nach Boehm ist risikogetrieben: Bevor in einem Umlauf entwickelt wird, werden die Risiken untersucht und möglichst entschärft, oft mit einem Prototyp. Erst danach entsteht das Zwischenprodukt, und am Ende wird entschieden, wie der nächste Umlauf aussieht."
+            },
+            {
+              "id": "pl-vm-006",
+              "type": "single",
+              "question": "Ein Kunde kann seine Anforderungen zu Projektbeginn nur grob beschreiben und rechnet damit, dass sie sich im Projekt noch ändern. Welches Vorgehen passt am besten?",
+              "options": [
+                "Wasserfallmodell, weil alle Phasen sauber abgeschlossen werden",
+                "V-Modell, weil jede Phase eine eigene Teststufe hat",
+                "Ein iteratives, agiles Vorgehen mit kurzen Zyklen und regelmäßigem Feedback",
+                "Ein Vorgehen ganz ohne Planung, weil sich ohnehin alles ändert"
+              ],
+              "correct": [
+                2
+              ],
+              "explanation": "Agile Vorgehensweisen liefern in kurzen Abständen lauffähige Zwischenstände, an denen der Kunde seine Anforderungen schärfen kann. Änderungen fließen in die nächste Iteration ein, statt abgeschlossene Phasen wieder aufzurollen. Klassische Modelle setzen dagegen voraus, dass die Anforderungen früh vollständig feststehen.",
+              "hints": {
+                "0": "Im Wasserfallmodell müssen die Anforderungen am Anfang vollständig feststehen. Späte Änderungen sind dort besonders teuer.",
+                "1": "Auch das V-Modell ist sequenziell und braucht früh stabile Anforderungen.",
+                "3": "Auch agile Teams planen, nur in kürzeren Abständen und weniger weit im Voraus."
+              }
+            },
+            {
+              "id": "pl-vm-007",
+              "type": "multiple",
+              "question": "Welche zwei Aussagen beschreiben typische Nachteile des Wasserfallmodells?",
+              "options": [
+                "Der Auftraggeber sieht lauffähige Software erst spät im Projekt.",
+                "Es gibt keine klar abgegrenzten Phasen und Meilensteine.",
+                "Fehler in den Anforderungen fallen oft erst beim Test auf und sind dann teuer zu beheben.",
+                "Der Projektfortschritt lässt sich nicht planen."
+              ],
+              "correct": [
+                0,
+                2
+              ],
+              "explanation": "Weil erst nach Analyse und Entwurf programmiert und ganz am Ende getestet wird, bekommt der Auftraggeber spät etwas zu sehen. Missverständnisse aus der Analyse bleiben so lange unentdeckt, und ihre Korrektur betrifft dann alle Phasen dazwischen. Klare Phasen und gute Planbarkeit zählen dagegen zu den Stärken des Modells.",
+              "hints": {
+                "1": "Klare Phasen mit Meilensteinen sind gerade das Kennzeichen des Wasserfallmodells.",
+                "3": "Die gute Planbarkeit bei stabilen Anforderungen ist ein Vorteil des Modells."
+              }
+            },
+            {
+              "id": "pl-vm-008",
+              "type": "number",
+              "question": "Nach der Zehnerregel der Fehlerkosten verzehnfachen sich die Kosten einer Fehlerbehebung mit jeder Phase, die der Fehler unentdeckt bleibt. Ein Anforderungsfehler hätte in der Anforderungsanalyse 50 € gekostet. Er wird erst in der Testphase gefunden, also nach den Phasen Entwurf und Implementierung. Wie viel kostet die Behebung nach dieser Regel?",
+              "answer": 50000,
+              "unit": "€",
+              "explanation": "Von der Anforderungsanalyse bis zum Test liegen drei Phasenübergänge: Entwurf, Implementierung, Test. Die Kosten steigen also auf 50 € · 10 · 10 · 10 = 50.000 €. Die Regel ist eine Faustformel, zeigt aber, warum sich Reviews von Anforderungen und Entwürfen lohnen."
+            },
+            {
+              "id": "pl-vm-009",
+              "type": "single",
+              "question": "Was ist ein Meilenstein in einem phasenorientierten Vorgehensmodell?",
+              "options": [
+                "Ein Arbeitspaket mit besonders langer Dauer",
+                "Ein festgelegter Zeitpunkt, zu dem ein überprüfbares Zwischenergebnis vorliegen muss",
+                "Die Zeitreserve zwischen zwei Phasen",
+                "Ein Mitarbeiter, der eine Phase verantwortet"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Ein Meilenstein hat selbst keine Dauer, er markiert einen Zeitpunkt, typischerweise das Ende einer Phase. Dort wird geprüft, ob das vereinbarte Ergebnis vorliegt, zum Beispiel das abgenommene Pflichtenheft, und entschieden, ob die nächste Phase beginnen kann.",
+              "hints": {
+                "0": "Ein Meilenstein ist kein Vorgang und hat keine Dauer.",
+                "2": "Eine Zeitreserve heißt Puffer."
+              }
             }
           ]
         }
@@ -202,7 +382,9 @@
             "Das Lastenheft schreibt der Auftraggeber: Was soll das System leisten und wofür?",
             "Das Pflichtenheft schreibt der Auftragnehmer: Wie und womit werden die Anforderungen umgesetzt?",
             "Funktionale Anforderungen beschreiben, was das System tut. Nichtfunktionale beschreiben, wie gut (z. B. Antwortzeit, Sicherheit, Bedienbarkeit).",
-            "Das Pflichtenheft wird vom Auftraggeber abgenommen und ist Grundlage des Vertrags."
+            "Das Pflichtenheft wird vom Auftraggeber abgenommen und ist Grundlage des Vertrags.",
+            "MoSCoW priorisiert Anforderungen: Must (unverzichtbar), Should (wichtig), Could (wünschenswert), Won’t (diesmal nicht).",
+            "Gute Anforderungen sind messbar formuliert, damit sie sich bei der Abnahme eindeutig prüfen lassen."
           ],
           "questions": [
             {
@@ -275,6 +457,110 @@
                 0
               ],
               "explanation": "Akzeptanzkriterien sind überprüfbare Bedingungen, zum Beispiel „Nach dreimaliger Falscheingabe wird das Konto gesperrt“. Sie schaffen ein gemeinsames Verständnis zwischen Auftraggeber und Team und sind die Grundlage für Abnahmetests."
+            },
+            {
+              "id": "pl-anf-005",
+              "type": "single",
+              "question": "Im Lastenheft einer Arztpraxis steht: „Patienten sollen Termine online buchen können.“ Welche Aussage gehört dazu typischerweise ins Pflichtenheft?",
+              "options": [
+                "Die Terminbuchung wird als responsive Webanwendung umgesetzt, die freie Termine über die Schnittstelle des Praxiskalenders abruft.",
+                "Die Praxis möchte ihre Telefonzentrale entlasten.",
+                "Für das Projekt stehen höchstens 40.000 € zur Verfügung.",
+                "Patienten sollen Termine auch online absagen können."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Das Pflichtenheft beschreibt aus Sicht des Auftragnehmers, wie und womit eine Anforderung umgesetzt wird. Ziele, Budget und weitere Wünsche stammen dagegen vom Auftraggeber und stehen im Lastenheft. Merke: Lastenheft = Was und Wofür, Pflichtenheft = Wie und Womit.",
+              "hints": {
+                "1": "Das ist ein Ziel des Auftraggebers und gehört ins Lastenheft.",
+                "2": "Das Budget ist eine Rahmenbedingung, die der Auftraggeber vorgibt.",
+                "3": "Das ist eine weitere Anforderung des Auftraggebers, noch keine Lösungsbeschreibung."
+              }
+            },
+            {
+              "id": "pl-anf-006",
+              "type": "order",
+              "question": "Bringe die Schritte eines Auftragsprojekts in die übliche Reihenfolge, vom ersten (oben) bis zum letzten Schritt (unten).",
+              "items": [
+                "Auftraggeber erstellt das Lastenheft",
+                "Auftragnehmer erstellt das Pflichtenheft",
+                "Auftraggeber gibt das Pflichtenheft frei",
+                "Auftragnehmer entwickelt die Software",
+                "Auftraggeber nimmt die Software ab"
+              ],
+              "explanation": "Erst beschreibt der Auftraggeber, was er braucht, dann antwortet der Auftragnehmer mit seiner geplanten Lösung. Mit der Freigabe des Pflichtenhefts ist verbindlich vereinbart, was geliefert wird. Bei der Abnahme am Ende wird die Software genau gegen diese Vereinbarung geprüft."
+            },
+            {
+              "id": "pl-anf-007",
+              "type": "number",
+              "question": "Ein Lastenheft enthält diese sechs Anforderungen: (1) Kunden können Rechnungen als PDF herunterladen. (2) Das System ist zu 99,5 % der Zeit verfügbar. (3) Jede Seite lädt in höchstens 3 Sekunden. (4) Administratoren können Benutzerkonten sperren. (5) Nach jeder Bestellung versendet das System eine Bestätigungs-E-Mail. (6) Die Anwendung läuft in den aktuellen Versionen von Chrome, Firefox und Safari. Wie viele davon sind nichtfunktionale Anforderungen?",
+              "answer": 3,
+              "explanation": "Nichtfunktional sind (2) Verfügbarkeit, (3) Ladezeit und (6) Browserkompatibilität: Sie beschreiben, wie gut bzw. unter welchen Bedingungen das System arbeitet. (1), (4) und (5) beschreiben dagegen, was das System tut, und sind damit funktionale Anforderungen."
+            },
+            {
+              "id": "pl-anf-008",
+              "type": "match",
+              "question": "Mit der MoSCoW-Methode werden Anforderungen priorisiert. Welche Bedeutung gehört zu welcher Stufe?",
+              "pairs": [
+                [
+                  "Must",
+                  "Unverzichtbar – ohne diese Anforderung ist das Produkt nicht einsetzbar"
+                ],
+                [
+                  "Should",
+                  "Wichtig, aber das Produkt funktioniert notfalls auch ohne"
+                ],
+                [
+                  "Could",
+                  "Wünschenswert, wird umgesetzt, wenn Zeit und Budget übrig sind"
+                ],
+                [
+                  "Won’t",
+                  "Wird in diesem Release bewusst nicht umgesetzt"
+                ]
+              ],
+              "explanation": "Die Priorisierung hilft, wenn Zeit oder Budget nicht für alles reichen: Zuerst werden die Must-Anforderungen gesichert, dann Should, dann Could. „Won’t“ hält ausdrücklich fest, was jetzt nicht geliefert wird, und beugt so falschen Erwartungen vor."
+            },
+            {
+              "id": "pl-anf-009",
+              "type": "single",
+              "question": "Welche Anforderung ist so formuliert, dass sie sich bei der Abnahme eindeutig überprüfen lässt?",
+              "options": [
+                "Die Anwendung soll schnell reagieren.",
+                "Die Bedienung soll möglichst intuitiv sein.",
+                "95 % aller Suchanfragen werden in höchstens einer Sekunde beantwortet.",
+                "Das System soll modernen Sicherheitsstandards genügen."
+              ],
+              "correct": [
+                2
+              ],
+              "explanation": "Eine gute Anforderung ist messbar: Sie nennt eine Größe und einen Grenzwert, gegen den getestet werden kann. Wörter wie „schnell“, „intuitiv“ oder „modern“ versteht jeder anders, sodass es bei der Abnahme zum Streit kommen kann, ob die Anforderung erfüllt ist.",
+              "hints": {
+                "0": "„Schnell“ ist nicht messbar. Es fehlt ein konkreter Wert.",
+                "1": "„Intuitiv“ ist subjektiv. Überprüfbar wäre etwa: „Neue Nutzer schließen eine Bestellung ohne Hilfe in höchstens 3 Minuten ab.“",
+                "3": "Welche Standards gemeint sind, bleibt offen. Überprüfbar wäre ein konkret benannter Standard oder eine konkrete Maßnahme."
+              }
+            },
+            {
+              "id": "pl-anf-010",
+              "type": "multiple",
+              "question": "Welche zwei Inhalte gehören typischerweise in ein Lastenheft?",
+              "options": [
+                "Zielsetzung und Einsatzbereich des Produkts",
+                "Das detaillierte Klassendiagramm der Lösung",
+                "Die Anforderungen an das Produkt aus Sicht des Auftraggebers",
+                "Die vom Auftragnehmer gewählte Programmiersprache mit Begründung"
+              ],
+              "correct": [
+                0,
+                2
+              ],
+              "explanation": "Das Lastenheft beschreibt die Aufgabe, nicht die Lösung: wozu das Produkt dient, wo es eingesetzt wird und was es leisten soll. Technische Entwürfe und die Wahl der Werkzeuge sind Sache des Auftragnehmers und stehen im Pflichtenheft oder in späteren Entwurfsdokumenten.",
+              "hints": {
+                "1": "Ein Klassendiagramm ist Teil des Entwurfs und entsteht erst beim Auftragnehmer.",
+                "3": "Wie und womit umgesetzt wird, legt der Auftragnehmer im Pflichtenheft dar."
+              }
             }
           ]
         }
@@ -429,6 +715,77 @@
                 ]
               ],
               "explanation": "Das Klassendiagramm ist ein Strukturdiagramm und zeigt den statischen Aufbau. Die anderen drei sind Verhaltensdiagramme: Das Sequenzdiagramm betont die Reihenfolge der Kommunikation, das Aktivitätsdiagramm den Ablauf eines Vorgangs und das Anwendungsfalldiagramm die Sicht von außen auf das System."
+            },
+            {
+              "id": "pl-uml-008",
+              "type": "multiple",
+              "question": "Welche zwei der folgenden UML-Diagramme sind Strukturdiagramme?",
+              "options": [
+                "Komponentendiagramm",
+                "Zustandsdiagramm",
+                "Objektdiagramm",
+                "Sequenzdiagramm"
+              ],
+              "correct": [
+                0,
+                2
+              ],
+              "explanation": "Strukturdiagramme zeigen den statischen Aufbau eines Systems: Das Komponentendiagramm die Bausteine und ihre Schnittstellen, das Objektdiagramm konkrete Objekte zu einem bestimmten Zeitpunkt. Zustands- und Sequenzdiagramm beschreiben dagegen, was zur Laufzeit geschieht, und sind Verhaltensdiagramme.",
+              "hints": {
+                "1": "Das Zustandsdiagramm zeigt, wie ein Objekt auf Ereignisse reagiert und seinen Zustand wechselt – das ist Verhalten.",
+                "3": "Das Sequenzdiagramm zeigt den Ablauf von Nachrichten und gehört zu den Verhaltensdiagrammen."
+              }
+            },
+            {
+              "id": "pl-uml-009",
+              "type": "match",
+              "question": "Welche Darstellung im UML-Klassendiagramm gehört zu welcher Beziehung?",
+              "pairs": [
+                [
+                  "Vererbung (Generalisierung)",
+                  "Durchgezogene Linie mit leerer Dreiecksspitze"
+                ],
+                [
+                  "Implementierung eines Interfaces",
+                  "Gestrichelte Linie mit leerer Dreiecksspitze"
+                ],
+                [
+                  "Abhängigkeit",
+                  "Gestrichelter Pfeil mit offener Spitze"
+                ],
+                [
+                  "Aggregation",
+                  "Durchgezogene Linie mit leerer Raute"
+                ]
+              ],
+              "explanation": "Die Dreiecksspitze zeigt immer auf das Allgemeinere: durchgezogen auf die Oberklasse, gestrichelt auf das Interface. Der gestrichelte Pfeil mit offener Spitze sagt nur, dass eine Klasse eine andere benutzt. Die leere Raute steht am Ganzen einer Teil-Ganzes-Beziehung, bei der die Teile auch allein bestehen können."
+            },
+            {
+              "id": "pl-uml-010",
+              "type": "single",
+              "question": "Im Anwendungsfalldiagramm eines Onlineshops gehört zum Anwendungsfall „Bestellung aufgeben“ in jedem Fall der Anwendungsfall „Zahlung durchführen“. Wie wird das modelliert?",
+              "options": [
+                "Mit einer «include»-Beziehung von „Bestellung aufgeben“ zu „Zahlung durchführen“",
+                "Mit einer «extend»-Beziehung von „Zahlung durchführen“ zu „Bestellung aufgeben“",
+                "Mit einer Generalisierung zwischen beiden Anwendungsfällen",
+                "Mit einer Komposition zwischen beiden Anwendungsfällen"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "«include» bedeutet, dass der eingebundene Anwendungsfall immer mit ausgeführt wird. Der gestrichelte Pfeil zeigt vom einbindenden zum eingebundenen Anwendungsfall. «extend» wäre richtig, wenn der zweite Anwendungsfall nur unter einer Bedingung hinzukommt, etwa „Gutschein einlösen“.",
+              "hints": {
+                "1": "«extend» beschreibt ein optionales Verhalten, das nur unter einer Bedingung ausgeführt wird. Hier wird aber immer bezahlt.",
+                "2": "Eine Generalisierung würde bedeuten, dass ein Anwendungsfall eine Spezialform des anderen ist.",
+                "3": "Die Komposition ist eine Beziehung zwischen Klassen im Klassendiagramm."
+              }
+            },
+            {
+              "id": "pl-uml-011",
+              "type": "number",
+              "question": "In einem Klassendiagramm ist die Klasse Bestellung über eine Komposition mit der Klasse Position verbunden. Auf der Seite von Position steht die Multiplizität 1..*, auf der Seite von Bestellung die 1. Wie viele Position-Objekte muss es mindestens geben, wenn 5 Bestellungen existieren?",
+              "answer": 5,
+              "explanation": "1..* heißt: Zu jeder Bestellung gehört mindestens eine Position. Die 1 auf der anderen Seite bedeutet, dass jede Position zu genau einer Bestellung gehört, zwei Bestellungen können sich also keine Position teilen. Für 5 Bestellungen sind deshalb mindestens 5 Positionen nötig."
             }
           ]
         },
@@ -442,7 +799,8 @@
             "1. Normalform: alle Attributwerte sind atomar.",
             "2. Normalform: 1. NF, und jedes Nichtschlüsselattribut hängt vom ganzen Primärschlüssel ab.",
             "3. Normalform: 2. NF, und kein Nichtschlüsselattribut hängt von einem anderen Nichtschlüsselattribut ab (keine transitive Abhängigkeit).",
-            "Normalisierung vermeidet Redundanz und damit Einfüge-, Änderungs- und Löschanomalien."
+            "Normalisierung vermeidet Redundanz und damit Einfüge-, Änderungs- und Löschanomalien.",
+            "Einfügeanomalie: Daten lassen sich nicht ohne andere speichern. Änderungsanomalie: Eine Änderung muss an mehreren Stellen erfolgen. Löschanomalie: Beim Löschen gehen weitere Informationen verloren."
           ],
           "questions": [
             {
@@ -539,6 +897,66 @@
               "question": "Zwischen Student und Kurs besteht eine m:n-Beziehung. Wie viele Tabellen entstehen bei der Umsetzung in einer relationalen Datenbank insgesamt?",
               "answer": 3,
               "explanation": "Eine m:n-Beziehung lässt sich nicht direkt abbilden. Sie wird über eine Zwischentabelle aufgelöst, die die Primärschlüssel beider Seiten als Fremdschlüssel enthält. So entstehen die Tabellen student, kurs und die Zwischentabelle, zum Beispiel belegung."
+            },
+            {
+              "id": "pl-db-007",
+              "type": "number",
+              "question": "Ein Datenmodell enthält die Entitätstypen Kunde, Bestellung und Artikel. Ein Kunde kann viele Bestellungen haben, jede Bestellung gehört zu genau einem Kunden. Eine Bestellung enthält mehrere Artikel, und ein Artikel kann in vielen Bestellungen vorkommen. Wie viele Fremdschlüsselspalten enthält das relationale Modell insgesamt?",
+              "answer": 3,
+              "explanation": "Die 1:n-Beziehung braucht einen Fremdschlüssel auf der n-Seite: kunde_id in der Tabelle bestellung. Die n:m-Beziehung wird über eine Zwischentabelle aufgelöst, die zwei Fremdschlüssel enthält: bestell_id und artikel_id. Zusammen sind das drei Fremdschlüsselspalten."
+            },
+            {
+              "id": "pl-db-008",
+              "type": "order",
+              "question": "In welcher Reihenfolge wird eine Tabelle bis zur dritten Normalform normalisiert? Ordne vom ersten (oben) bis zum letzten Schritt (unten).",
+              "items": [
+                "Felder mit mehreren Werten in atomare Werte auflösen",
+                "Attribute auslagern, die nur von einem Teil des zusammengesetzten Primärschlüssels abhängen",
+                "Attribute auslagern, die von einem anderen Nichtschlüsselattribut abhängen"
+              ],
+              "explanation": "Die Normalformen bauen aufeinander auf: Die 1NF verlangt atomare Werte, die 2NF beseitigt zusätzlich Abhängigkeiten von Teilen des Schlüssels, die 3NF beseitigt transitive Abhängigkeiten. Eine Tabelle kann nur in der 3NF sein, wenn sie die beiden vorherigen schon erfüllt."
+            },
+            {
+              "id": "pl-db-009",
+              "type": "single",
+              "question": "Die Tabelle mitarbeiter hat die Spalten mitarbeiter_id (Primärschlüssel), name, abteilung_id und abteilungsname. Alle Werte sind atomar. Welche Normalform ist verletzt?",
+              "options": [
+                "Die erste Normalform",
+                "Die zweite Normalform",
+                "Die dritte Normalform"
+              ],
+              "correct": [
+                2
+              ],
+              "explanation": "Der Abteilungsname hängt von abteilung_id ab und damit nur indirekt vom Primärschlüssel. Das ist eine transitive Abhängigkeit und verletzt die 3NF. Die Lösung ist eine eigene Tabelle abteilung mit abteilung_id und abteilungsname; in mitarbeiter bleibt nur der Fremdschlüssel.",
+              "hints": {
+                "0": "Alle Werte sind atomar, die 1NF ist also erfüllt.",
+                "1": "Die 2NF kann nur bei einem zusammengesetzten Primärschlüssel verletzt sein. Hier besteht der Schlüssel aus einer einzigen Spalte."
+              }
+            },
+            {
+              "id": "pl-db-010",
+              "type": "match",
+              "question": "In einer nicht normalisierten Tabelle stehen Kurs, Dozent und Teilnehmer gemeinsam in einer Zeile. Welches Beispiel gehört zu welchem Begriff?",
+              "pairs": [
+                [
+                  "Redundanz",
+                  "Der Name des Dozenten steht bei jedem Teilnehmer seines Kurses erneut"
+                ],
+                [
+                  "Einfügeanomalie",
+                  "Ein neuer Kurs lässt sich erst speichern, wenn sich jemand dafür angemeldet hat"
+                ],
+                [
+                  "Änderungsanomalie",
+                  "Nach einer Namensänderung trägt der Dozent in einigen Zeilen noch den alten Namen"
+                ],
+                [
+                  "Löschanomalie",
+                  "Meldet sich der letzte Teilnehmer ab, gehen auch die Daten des Kurses verloren"
+                ]
+              ],
+              "explanation": "Redundanz ist die Ursache, die Anomalien sind die Folgen: Weil dieselbe Information mehrfach und zusammen mit fremden Daten gespeichert ist, lassen sich Datensätze nicht unabhängig voneinander anlegen, ändern oder löschen. Die Normalisierung trennt die Daten in eigene Tabellen und beseitigt damit alle drei Probleme."
             }
           ]
         }
@@ -557,7 +975,10 @@
             "MVC trennt Model (Daten und Logik), View (Darstellung) und Controller (Steuerung).",
             "Client-Server: Der Client stellt Anfragen, der Server beantwortet sie.",
             "Singleton: genau eine Instanz einer Klasse. Observer: Beobachter werden über Änderungen benachrichtigt. Factory: kapselt die Objekterzeugung.",
-            "Ziel guter Architektur: lose Kopplung zwischen Bausteinen, hoher Zusammenhalt innerhalb."
+            "Ziel guter Architektur: lose Kopplung zwischen Bausteinen, hoher Zusammenhalt innerhalb.",
+            "Entwurfsmuster nach GoF: Erzeugungsmuster (Singleton, Fabrikmethode), Strukturmuster (Adapter, Fassade), Verhaltensmuster (Observer, Strategie).",
+            "Adapter übersetzt eine unpassende Schnittstelle. Fassade gibt einem Teilsystem eine einfache Schnittstelle. Strategie macht Algorithmen austauschbar.",
+            "Microservices: kleine, unabhängig auslieferbare Dienste, die über das Netzwerk kommunizieren. Der Monolith ist eine einzige, gemeinsam ausgelieferte Anwendung."
           ],
           "questions": [
             {
@@ -608,6 +1029,198 @@
                 1
               ],
               "explanation": "Die Präsentationsschicht zeigt an und nimmt Eingaben entgegen, die Logikschicht (auch Anwendungs- oder Geschäftsschicht) enthält die fachlichen Regeln, die Datenhaltungsschicht speichert. Jede Schicht spricht nur mit der direkt benachbarten, dadurch lassen sich einzelne Schichten austauschen."
+            },
+            {
+              "id": "pl-arch-004",
+              "type": "match",
+              "question": "Welchen Zweck hat welches Entwurfsmuster?",
+              "pairs": [
+                [
+                  "Observer",
+                  "Abhängige Objekte werden automatisch über Zustandsänderungen informiert"
+                ],
+                [
+                  "Fabrikmethode (Factory Method)",
+                  "Unterklassen entscheiden, welche konkrete Klasse erzeugt wird"
+                ],
+                [
+                  "Adapter",
+                  "Eine unpassende Schnittstelle wird in die erwartete Schnittstelle übersetzt"
+                ],
+                [
+                  "Strategie (Strategy)",
+                  "Algorithmen werden gekapselt und sind zur Laufzeit austauschbar"
+                ],
+                [
+                  "Fassade (Facade)",
+                  "Ein komplexes Teilsystem erhält eine einfache, einheitliche Schnittstelle"
+                ]
+              ],
+              "explanation": "Entwurfsmuster sind bewährte Lösungen für wiederkehrende Entwurfsprobleme. Adapter und Fassade lassen sich leicht verwechseln: Der Adapter passt eine vorhandene Schnittstelle an eine erwartete an, die Fassade schafft eine neue, vereinfachte Schnittstelle vor mehreren Klassen.",
+              "source": "Gamma et al., Design Patterns (GoF)"
+            },
+            {
+              "id": "pl-arch-005",
+              "type": "multiple",
+              "question": "Die Entwurfsmuster werden in Erzeugungs-, Struktur- und Verhaltensmuster eingeteilt. Welche zwei der folgenden Muster sind Erzeugungsmuster?",
+              "options": [
+                "Singleton",
+                "Observer",
+                "Fabrikmethode (Factory Method)",
+                "Adapter"
+              ],
+              "correct": [
+                0,
+                2
+              ],
+              "explanation": "Erzeugungsmuster regeln, wie Objekte entstehen: Das Singleton lässt nur eine Instanz zu, die Fabrikmethode verlagert die Entscheidung über die konkrete Klasse in Unterklassen. Strukturmuster wie der Adapter beschreiben den Aufbau aus Klassen und Objekten, Verhaltensmuster wie der Observer deren Zusammenspiel.",
+              "hints": {
+                "1": "Der Observer regelt die Kommunikation zwischen Objekten und ist ein Verhaltensmuster.",
+                "3": "Der Adapter verbindet Klassen mit unterschiedlichen Schnittstellen und ist ein Strukturmuster."
+              },
+              "source": "Gamma et al., Design Patterns (GoF)"
+            },
+            {
+              "id": "pl-arch-006",
+              "type": "single",
+              "question": "Was bedeutet hohe Kohäsion bei einem Softwarebaustein?",
+              "options": [
+                "Der Baustein hängt von möglichst vielen anderen Bausteinen ab.",
+                "Alle Teile des Bausteins dienen einer gemeinsamen, klar abgegrenzten Aufgabe.",
+                "Der Baustein enthält möglichst viele unterschiedliche Funktionen.",
+                "Der Baustein kann nur zusammen mit der Datenbank verwendet werden."
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Kohäsion beschreibt den inneren Zusammenhalt eines Bausteins. Ist sie hoch, hat der Baustein genau eine Aufgabe und lässt sich leicht verstehen, testen und wiederverwenden. Zusammen mit loser Kopplung sorgt das dafür, dass Änderungen auf wenige Stellen begrenzt bleiben.",
+              "hints": {
+                "0": "Viele Abhängigkeiten nach außen bedeuten starke Kopplung. Angestrebt wird das Gegenteil.",
+                "2": "Viele unterschiedliche Aufgaben in einem Baustein bedeuten niedrige Kohäsion."
+              }
+            },
+            {
+              "id": "pl-arch-007",
+              "type": "order",
+              "question": "Ein Benutzer ändert in einer MVC-Anwendung seine Adresse. Bringe die Schritte in die richtige Reihenfolge, vom ersten (oben) bis zum letzten Schritt (unten).",
+              "items": [
+                "Der Benutzer klickt in der View auf „Speichern“",
+                "Der Controller nimmt die Eingabe entgegen",
+                "Das Model prüft und speichert die neue Adresse",
+                "Die View zeigt die aktualisierte Adresse an"
+              ],
+              "explanation": "Die View löst nur das Ereignis aus, der Controller verarbeitet es und ruft das Model auf. Das Model enthält die Regeln und Daten und kennt die Oberfläche nicht. Erst nachdem es seinen Zustand geändert hat, wird die View mit den neuen Daten aktualisiert."
+            },
+            {
+              "id": "pl-arch-008",
+              "type": "multiple",
+              "question": "Welche zwei Aussagen treffen auf eine Microservice-Architektur im Vergleich zu einem Monolithen zu?",
+              "options": [
+                "Jeder Service kann unabhängig von den anderen entwickelt und ausgeliefert werden.",
+                "Alle Services müssen in derselben Programmiersprache geschrieben sein.",
+                "Die Services kommunizieren über Schnittstellen im Netzwerk, zum Beispiel per REST.",
+                "Betrieb und Überwachung werden einfacher, weil es weniger Bausteine gibt."
+              ],
+              "correct": [
+                0,
+                2
+              ],
+              "explanation": "Microservices sind kleine, eigenständige Anwendungen, die jeweils eine fachliche Aufgabe erfüllen und nur über ihre Schnittstellen zusammenarbeiten. Dadurch lassen sie sich einzeln ausliefern und skalieren. Der Preis dafür ist ein verteiltes System, das aufwendiger zu betreiben und zu überwachen ist als ein Monolith.",
+              "hints": {
+                "1": "Weil die Services nur über Schnittstellen sprechen, kann jeder seine eigene Technologie nutzen.",
+                "3": "Es gibt mehr Bausteine, nicht weniger. Deployment, Netzwerkfehler und Überwachung machen den Betrieb anspruchsvoller."
+              }
+            },
+            {
+              "id": "pl-arch-009",
+              "type": "number",
+              "question": "Bei einem Wetterdienst sind nach dem Observer-Muster 4 Anzeigen als Beobachter angemeldet. Eine Anzeige meldet sich ab. Danach ändert sich der Messwert dreimal, und der Wetterdienst benachrichtigt jedes Mal alle angemeldeten Beobachter. Wie viele Benachrichtigungen werden insgesamt verschickt?",
+              "answer": 9,
+              "explanation": "Nach der Abmeldung sind noch 3 Beobachter registriert. Bei jeder der 3 Änderungen geht das Subjekt seine Liste durch und benachrichtigt jeden angemeldeten Beobachter einmal: 3 · 3 = 9. Abgemeldete Beobachter erhalten nichts mehr, und das Subjekt muss dafür keine der Anzeigen konkret kennen."
+            }
+          ]
+        },
+        {
+          "id": "schnittstellen",
+          "title": "Schnittstellen und Datenformate",
+          "notes": [
+            "Eine API (Programmierschnittstelle) legt fest, wie Programme miteinander kommunizieren, ohne die Implementierung offenzulegen.",
+            "REST nutzt HTTP: Ressourcen werden über URLs adressiert, die HTTP-Methode bestimmt die Aktion.",
+            "GET liest, POST legt an, PUT ersetzt, PATCH ändert teilweise, DELETE löscht.",
+            "REST ist zustandslos: Jede Anfrage enthält alles, was der Server zur Bearbeitung braucht.",
+            "Statuscodes: 2xx Erfolg (200 OK, 201 Created), 4xx Fehler des Clients (400, 401, 404), 5xx Fehler des Servers (500).",
+            "JSON ist kompakt und besteht aus Objekten { } und Arrays [ ]. XML ist ausführlicher, nutzt Tags und lässt sich gegen ein Schema (XSD) validieren."
+          ],
+          "questions": [
+            {
+              "id": "pl-api-001",
+              "type": "match",
+              "question": "Welche HTTP-Methode steht in einer REST-Schnittstelle für welche Aktion?",
+              "pairs": [
+                [
+                  "GET",
+                  "Eine Ressource lesen"
+                ],
+                [
+                  "POST",
+                  "Eine neue Ressource anlegen"
+                ],
+                [
+                  "PUT",
+                  "Eine vorhandene Ressource vollständig ersetzen"
+                ],
+                [
+                  "DELETE",
+                  "Eine Ressource löschen"
+                ]
+              ],
+              "explanation": "REST bildet die Grundoperationen auf Daten (Anlegen, Lesen, Ändern, Löschen) auf die HTTP-Methoden ab. Die URL benennt nur die Ressource, zum Beispiel /kunden/42, und die Methode sagt, was damit geschehen soll. Dadurch sind REST-Schnittstellen einheitlich und leicht verständlich."
+            },
+            {
+              "id": "pl-api-002",
+              "type": "number",
+              "question": "Ein Client legt über POST /kunden erfolgreich einen neuen Kunden an. Mit welchem HTTP-Statuscode antwortet eine REST-Schnittstelle in diesem Fall üblicherweise?",
+              "answer": 201,
+              "explanation": "201 Created bedeutet: Die Anfrage war erfolgreich und es wurde eine neue Ressource angelegt. Der allgemeinere Code 200 OK steht für eine erfolgreiche Anfrage ohne Neuanlage, etwa bei GET. Die erste Ziffer zeigt die Gruppe: 2xx Erfolg, 4xx Fehler des Clients, 5xx Fehler des Servers."
+            },
+            {
+              "id": "pl-api-003",
+              "type": "single",
+              "question": "REST-Schnittstellen sind zustandslos. Was bedeutet das?",
+              "options": [
+                "Der Server speichert keine Daten dauerhaft.",
+                "Jede Anfrage enthält alle Informationen, die der Server zu ihrer Bearbeitung braucht.",
+                "Die Schnittstelle liefert bei jeder Anfrage dieselbe Antwort.",
+                "Der Client muss vor jeder Anfrage eine neue Verbindung aushandeln."
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Der Server merkt sich zwischen zwei Anfragen keinen Sitzungszustand des Clients. Deshalb schickt der Client zum Beispiel sein Zugriffstoken bei jeder Anfrage mit. Der Vorteil: Jede Anfrage kann von einem beliebigen Server bearbeitet werden, was die Lastverteilung und Skalierung erleichtert.",
+              "hints": {
+                "0": "Die Ressourcen selbst werden natürlich gespeichert, meist in einer Datenbank. Zustandslos bezieht sich nur auf den Gesprächszustand zwischen Client und Server.",
+                "2": "Die Antwort hängt vom aktuellen Stand der Ressource ab und kann sich ändern."
+              }
+            },
+            {
+              "id": "pl-api-004",
+              "type": "multiple",
+              "question": "Welche zwei Aussagen über die Datenformate JSON und XML treffen zu?",
+              "options": [
+                "JSON kennt Objekte aus Schlüssel-Wert-Paaren und Arrays als Strukturen.",
+                "In JSON wird jedes Element von einem öffnenden und einem schließenden Tag umschlossen.",
+                "XML-Dokumente lassen sich gegen ein Schema (XSD) validieren.",
+                "XML kann keine verschachtelten Daten abbilden."
+              ],
+              "correct": [
+                0,
+                2
+              ],
+              "explanation": "JSON beschreibt Daten mit Objekten in geschweiften und Arrays in eckigen Klammern und ist dadurch kompakt. XML umschließt jedes Element mit Tags, ist ausführlicher und kann mit einem XSD-Schema auf gültigen Aufbau geprüft werden. Beide Formate sind textbasiert und können beliebig tief verschachtelt werden.",
+              "hints": {
+                "1": "Tags sind das Kennzeichen von XML. JSON kommt mit Klammern, Doppelpunkten und Kommas aus.",
+                "3": "XML-Elemente können weitere Elemente enthalten, das Dokument bildet einen Baum."
+              }
             }
           ]
         }
@@ -627,7 +1240,9 @@
             "Äquivalenzklassen fassen Eingaben zusammen, die gleich behandelt werden; je Klasse genügt ein Vertreter.",
             "Grenzwertanalyse: an den Rändern der Klassen testen, dort treten Fehler am häufigsten auf.",
             "Ein Regressionstest prüft nach einer Änderung, ob vorher Funktionierendes weiter funktioniert.",
-            "Statische Tests (Review, Codeanalyse) führen den Code nicht aus, dynamische schon."
+            "Statische Tests (Review, Codeanalyse) führen den Code nicht aus, dynamische schon.",
+            "Eine Entscheidungstabelle hat bei n Ja/Nein-Bedingungen 2ⁿ Regeln, bevor Regeln zusammengefasst werden.",
+            "Testgetriebene Entwicklung (TDD): erst einen fehlschlagenden Test schreiben, dann den Code dazu, dann aufräumen (Refactoring)."
           ],
           "questions": [
             {
@@ -725,6 +1340,145 @@
                 ]
               ],
               "explanation": "Die Teststufen bauen aufeinander auf, vom Kleinen zum Großen. Je früher ein Fehler gefunden wird, desto günstiger ist die Korrektur. Deshalb gibt es viele schnelle Unit-Tests und wenige aufwendige Tests des Gesamtsystems."
+            },
+            {
+              "id": "pl-test-006",
+              "type": "number",
+              "question": "Ein Eingabefeld für das Alter akzeptiert ganze Zahlen von 18 bis 67. Es können nur ganze Zahlen eingegeben werden. Wie viele Äquivalenzklassen ergeben sich für dieses Feld?",
+              "answer": 3,
+              "explanation": "Es gibt eine gültige Klasse (18 bis 67) und zwei ungültige: Werte unter 18 und Werte über 67. Innerhalb einer Klasse verhält sich das Programm gleich, deshalb genügt je Klasse ein Testwert, zum Beispiel 10, 40 und 80."
+            },
+            {
+              "id": "pl-test-007",
+              "type": "number",
+              "question": "Ob ein Kunde Rabatt erhält, hängt von drei voneinander unabhängigen Ja/Nein-Bedingungen ab: Stammkunde, Bestellwert über 100 €, Gutschein vorhanden. Wie viele Regeln (Spalten) hat die vollständige Entscheidungstabelle, bevor Regeln zusammengefasst werden?",
+              "answer": 8,
+              "explanation": "Jede Bedingung kann zwei Werte annehmen, bei drei Bedingungen gibt es also 2 · 2 · 2 = 8 Kombinationen. Die vollständige Entscheidungstabelle führt jede davon als eigene Regel auf. So wird sichtbar, ob für alle Fälle ein Verhalten festgelegt ist, und jede Regel liefert einen Testfall."
+            },
+            {
+              "id": "pl-test-008",
+              "type": "multiple",
+              "question": "Welche zwei der folgenden Verfahren sind statische Testverfahren?",
+              "options": [
+                "Code-Review durch einen Kollegen",
+                "Unit-Test einer Methode",
+                "Analyse des Quellcodes durch ein Lint-Werkzeug",
+                "Lasttest mit 1.000 gleichzeitigen Benutzern"
+              ],
+              "correct": [
+                0,
+                2
+              ],
+              "explanation": "Statische Verfahren untersuchen den Code oder Dokumente, ohne das Programm auszuführen. Sie finden Fehler deshalb schon sehr früh, etwa Verstöße gegen Programmierrichtlinien oder nicht initialisierte Variablen. Unit-Test und Lasttest führen das Programm aus und sind dynamische Verfahren.",
+              "hints": {
+                "1": "Beim Unit-Test wird der Code ausgeführt und das Ergebnis geprüft – das ist ein dynamischer Test.",
+                "3": "Ein Lasttest misst das Verhalten des laufenden Systems und ist damit dynamisch."
+              }
+            },
+            {
+              "id": "pl-test-009",
+              "type": "order",
+              "question": "Bringe die Schritte der testgetriebenen Entwicklung (TDD) in die richtige Reihenfolge, vom ersten (oben) bis zum letzten Schritt (unten).",
+              "items": [
+                "Einen Test schreiben, der zunächst fehlschlägt",
+                "Gerade so viel Code schreiben, dass der Test besteht",
+                "Den Code aufräumen, ohne dass ein Test fehlschlägt (Refactoring)"
+              ],
+              "explanation": "Der Zyklus heißt auch Red – Green – Refactor. Der Test entsteht vor dem Code und beschreibt das gewünschte Verhalten; dass er zuerst fehlschlägt, zeigt, dass er wirklich etwas prüft. Beim Aufräumen danach sichern die vorhandenen Tests ab, dass sich das Verhalten nicht ändert."
+            }
+          ]
+        },
+        {
+          "id": "iso25010",
+          "title": "Softwarequalität nach ISO 25010",
+          "notes": [
+            "ISO/IEC 25010 beschreibt Produktqualität über acht Merkmale (Fassung 2011): funktionale Eignung, Leistungseffizienz, Kompatibilität, Benutzbarkeit, Zuverlässigkeit, Sicherheit, Wartbarkeit, Übertragbarkeit.",
+            "Funktionale Eignung: Die Software bietet die benötigten Funktionen vollständig und korrekt.",
+            "Leistungseffizienz: Antwortzeiten und Ressourcenverbrauch. Zuverlässigkeit: Verfügbarkeit, Fehlertoleranz, Wiederherstellbarkeit.",
+            "Benutzbarkeit: erlernbar, bedienbar, barrierefrei. Sicherheit: Vertraulichkeit, Integrität, Nachweisbarkeit.",
+            "Wartbarkeit: modular, analysierbar, änderbar, testbar. Übertragbarkeit: anpassbar, installierbar, austauschbar.",
+            "Kompatibilität: Die Software arbeitet mit anderen Systemen zusammen (Interoperabilität) und stört sie nicht.",
+            "Ein Qualitätsmerkmal wird erst durch ein messbares Kriterium überprüfbar, z. B. „Verfügbarkeit mindestens 99,5 %“."
+          ],
+          "questions": [
+            {
+              "id": "pl-iso-001",
+              "type": "match",
+              "question": "Welche Anforderung gehört zu welchem Qualitätsmerkmal nach ISO 25010?",
+              "pairs": [
+                [
+                  "Suchanfragen werden in höchstens 2 Sekunden beantwortet",
+                  "Leistungseffizienz"
+                ],
+                [
+                  "Das System ist zu 99,5 % der Zeit verfügbar",
+                  "Zuverlässigkeit"
+                ],
+                [
+                  "Neue Nutzer können ohne Schulung eine Bestellung aufgeben",
+                  "Benutzbarkeit"
+                ],
+                [
+                  "Nur berechtigte Personen können Kundendaten einsehen",
+                  "Sicherheit"
+                ],
+                [
+                  "Die Anwendung lässt sich unter Windows und Linux installieren",
+                  "Übertragbarkeit"
+                ]
+              ],
+              "explanation": "Die Norm ordnet nichtfunktionale Anforderungen in Qualitätsmerkmale. Antwortzeiten gehören zur Leistungseffizienz, die Verfügbarkeit zur Zuverlässigkeit und die Erlernbarkeit zur Benutzbarkeit. Vertraulichkeit ist ein Teil der Sicherheit, und der Wechsel der Betriebsumgebung betrifft die Übertragbarkeit.",
+              "source": "ISO/IEC 25010:2011"
+            },
+            {
+              "id": "pl-iso-002",
+              "type": "multiple",
+              "question": "Welche zwei der folgenden Teilmerkmale gehören nach ISO 25010 zum Qualitätsmerkmal Wartbarkeit?",
+              "options": [
+                "Modularität",
+                "Fehlertoleranz",
+                "Testbarkeit",
+                "Erlernbarkeit"
+              ],
+              "correct": [
+                0,
+                2
+              ],
+              "explanation": "Wartbarkeit beschreibt, wie leicht sich eine Software ändern und erweitern lässt. Dazu müssen die Bausteine sauber getrennt sein (Modularität), und Änderungen müssen sich zuverlässig überprüfen lassen (Testbarkeit). Weitere Teilmerkmale sind Wiederverwendbarkeit, Analysierbarkeit und Modifizierbarkeit.",
+              "hints": {
+                "1": "Fehlertoleranz gehört zur Zuverlässigkeit: Das System arbeitet trotz eines Fehlers weiter.",
+                "3": "Erlernbarkeit gehört zur Benutzbarkeit und betrifft die Anwender, nicht die Entwickler."
+              },
+              "source": "ISO/IEC 25010:2011"
+            },
+            {
+              "id": "pl-iso-003",
+              "type": "number",
+              "question": "Im Pflichtenheft ist für eine Webanwendung eine Verfügbarkeit von 99 % zugesagt. Wie viele Stunden darf die Anwendung in einem Monat mit 30 Tagen höchstens ausfallen?",
+              "answer": 7.2,
+              "unit": "Stunden",
+              "tolerance": 0.05,
+              "explanation": "Ein Monat mit 30 Tagen hat 30 · 24 = 720 Stunden. Bei 99 % Verfügbarkeit darf die Anwendung 1 % dieser Zeit ausfallen: 720 · 0,01 = 7,2 Stunden. Erst eine solche Zahl macht das Qualitätsmerkmal Zuverlässigkeit bei der Abnahme und im Betrieb überprüfbar."
+            },
+            {
+              "id": "pl-iso-004",
+              "type": "single",
+              "question": "Eine neue Lagerverwaltung soll Bestelldaten mit dem vorhandenen ERP-System austauschen können. Welchem Qualitätsmerkmal nach ISO 25010 ist diese Interoperabilität zugeordnet?",
+              "options": [
+                "Kompatibilität",
+                "Übertragbarkeit",
+                "Wartbarkeit",
+                "Leistungseffizienz"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Kompatibilität beschreibt, wie gut eine Software mit anderen Systemen zusammenarbeitet. Dazu gehören der Austausch von Informationen (Interoperabilität) und der störungsfreie Betrieb nebeneinander in derselben Umgebung (Koexistenz). In der Praxis wird das über definierte Schnittstellen und Datenformate erreicht.",
+              "hints": {
+                "1": "Übertragbarkeit betrifft den Wechsel der Umgebung, zum Beispiel auf ein anderes Betriebssystem, nicht die Zusammenarbeit mit anderen Systemen.",
+                "2": "Wartbarkeit beschreibt, wie leicht sich die Software selbst ändern und testen lässt."
+              },
+              "source": "ISO/IEC 25010:2011"
             }
           ]
         }

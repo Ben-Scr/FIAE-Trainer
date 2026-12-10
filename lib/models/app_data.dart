@@ -143,6 +143,9 @@ class ExamRecord {
 
 enum AppThemeMode { system, light, dark }
 
+/// Sprache der Oberfläche. [system] folgt der Sprache des Geräts.
+enum AppLanguage { system, de, en }
+
 class Settings {
   const Settings({
     this.examDate,
@@ -150,6 +153,7 @@ class Settings {
     this.reminderHour = 18,
     this.reminderMinute = 0,
     this.themeMode = AppThemeMode.system,
+    this.language = AppLanguage.system,
     this.newPerDay = 10,
     this.soundEnabled = true,
     this.onboarded = true,
@@ -160,6 +164,7 @@ class Settings {
   final int reminderHour;
   final int reminderMinute;
   final AppThemeMode themeMode;
+  final AppLanguage language;
 
   /// Höchstzahl neuer Fragen pro Tag im Modus „Heute fällig“.
   final int newPerDay;
@@ -177,6 +182,7 @@ class Settings {
     int? reminderHour,
     int? reminderMinute,
     AppThemeMode? themeMode,
+    AppLanguage? language,
     int? newPerDay,
     bool? soundEnabled,
     bool? onboarded,
@@ -186,6 +192,7 @@ class Settings {
     reminderHour: reminderHour ?? this.reminderHour,
     reminderMinute: reminderMinute ?? this.reminderMinute,
     themeMode: themeMode ?? this.themeMode,
+    language: language ?? this.language,
     newPerDay: newPerDay ?? this.newPerDay,
     soundEnabled: soundEnabled ?? this.soundEnabled,
     onboarded: onboarded ?? this.onboarded,
@@ -197,6 +204,7 @@ class Settings {
     'remH': reminderHour,
     'remM': reminderMinute,
     'theme': themeMode.name,
+    'lang': language.name,
     'newPerDay': newPerDay,
     'sound': soundEnabled,
     'onboarded': onboarded,
@@ -212,6 +220,10 @@ class Settings {
     themeMode: AppThemeMode.values.firstWhere(
       (m) => m.name == j['theme'],
       orElse: () => AppThemeMode.system,
+    ),
+    language: AppLanguage.values.firstWhere(
+      (l) => l.name == j['lang'],
+      orElse: () => AppLanguage.system,
     ),
     newPerDay: j['newPerDay'] as int? ?? 10,
     soundEnabled: j['sound'] as bool? ?? true,
