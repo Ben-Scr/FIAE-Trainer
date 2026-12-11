@@ -1,6 +1,8 @@
 /// Auswertungen: Streak, Fortschritt, Lernzeit und Notenschlüssel.
 library;
 
+import 'dart:math' as math;
+
 import '../l10n/app_localizations.dart';
 import '../models/app_data.dart';
 import '../models/content.dart';
@@ -16,6 +18,12 @@ bool dayGoalReached(DayActivity? day) =>
 /// Pro Frage zählen höchstens so viele Sekunden als Lernzeit. Verhindert,
 /// dass eine offen liegen gelassene App Lernzeit sammelt.
 const int maxSecondsPerQuestion = 60;
+
+/// Offene Aufgaben brauchen länger, für sie gilt diese Obergrenze.
+const int maxSecondsPerOpenTask = 300;
+
+int maxSecondsFor(Question question) =>
+    question.isOpen ? maxSecondsPerOpenTask : maxSecondsPerQuestion;
 
 /// Ab dieser Stabilität (in Tagen) gilt eine Frage als sicher.
 const double secureStabilityDays = 21;
@@ -153,6 +161,139 @@ double weightedProgress(Content content, Map<String, CardState> cards) {
     weights += s.weight;
   }
   return weights == 0 ? 0 : sum / weights;
+}
+
+/// Die Prognose fragt, was in so vielen Tagen noch gewusst wird. Das dämpft
+/// den Effekt gerade erst gesehener Fragen, die sonst als sicher gälten.
+const int readinessHorizonDays = 7;
+
+/// Ab so vielen gelernten Fragen wird eine Prognose genannt.
+const int readinessMinSeen = 10;
+
+/// Geschätzte Wahrscheinlichkeit, eine gelernte Frage in der Prüfung zu
+/// wissen.
+double expectedRecall(CardState card, DateTime now) => Fsrs.retrievabilityFor(
+  card.stability,
+  math.max(daysBetween(card.lastReview, now), readinessHorizonDays),
+);
+
+/// Prüfungsreife: welcher Anteil einer Prüfung voraussichtlich gelöst würde.
+/// Noch nicht gelernte Fragen zählen als nicht gewusst, die Schätzung ist
+/// also vorsichtig.
+class Readiness {
+  const Readiness({
+    required this.value,
+    required this.coverage,
+    required this.seen,
+  });
+
+  factory Readiness.of(
+    Iterable<Question> questions,
+    Map<String, CardState> cards,
+    DateTime now,
+  ) {
+    var total = 0, seen = 0;
+    var known = 0.0;
+    for (final q in questions) {
+      total++;
+      final card = cards[q.id];
+      if (card == null) continue;
+      seen++;
+      known += expectedRecall(card, now);
+    }
+    return Readiness(
+      value: total == 0 ? 0 : known / total,
+      coverage: total == 0 ? 0 : seen / total,
+      seen: seen,
+    );
+  }
+
+  /// Über alle Fächer, gewichtet nach ihrem Anteil an der Abschlussnote.
+  factory Readiness.overall(
+    Content content,
+    Map<String, CardState> cards,
+    DateTime now,
+  ) {
+    var value = 0.0, coverage = 0.0;
+    var weights = 0, seen = 0;
+    for (final s in content.subjects) {
+      final r = Readiness.of(s.questions, cards, now);
+      value += r.value * s.weight;
+      coverage += r.coverage * s.weight;
+      weights += s.weight;
+      seen += r.seen;
+    }
+    return Readiness(
+      value: weights == 0 ? 0 : value / weights,
+      coverage: weights == 0 ? 0 : coverage / weights,
+      seen: seen,
+    );
+  }
+
+  /// Erwarteter Anteil der Punkte, 0 bis 1.
+  final double value;
+
+  /// Anteil der Fragen, die schon mindestens einmal beantwortet wurden.
+  final double coverage;
+  final int seen;
+
+  /// Ob genug gelernt wurde, um eine Zahl zu nennen.
+  bool get hasData => seen >= readinessMinSeen;
+  int get percent => (value * 100).round();
+  int get coveragePercent => (coverage * 100).round();
+
+  /// Wie gut das bisher Gelernte sitzt, 0 bis 1.
+  double get retention => coverage == 0 ? 0 : value / coverage;
+  int get retentionPercent => (retention * 100).round();
+  Grade get grade => Grade.fromPercent(percent);
+}
+
+/// Ein begonnenes Thema mit seinem Lernstand.
+class TopicReadiness {
+  const TopicReadiness({
+    required this.subject,
+    required this.category,
+    required this.topic,
+    required this.readiness,
+  });
+  final Subject subject;
+  final Category category;
+  final Topic topic;
+  final Readiness readiness;
+}
+
+/// Unter dieser Sicherheit gilt ein begonnenes Thema als Schwachstelle.
+const double weakTopicRetention = 0.8;
+
+/// Die begonnenen Themen, in denen das Gelernte am schlechtesten sitzt.
+/// Themen, die noch gar nicht angefangen wurden, zählen nicht dazu.
+List<TopicReadiness> weakestTopics(
+  Content content,
+  Map<String, CardState> cards,
+  DateTime now, {
+  String? subjectId,
+  int count = 3,
+}) {
+  final weak = <TopicReadiness>[];
+  for (final subject in content.subjects) {
+    if (subjectId != null && subject.id != subjectId) continue;
+    for (final category in subject.categories) {
+      for (final topic in category.topics) {
+        final r = Readiness.of(topic.questions, cards, now);
+        if (r.seen < 2 || r.retention >= weakTopicRetention) continue;
+        weak.add(
+          TopicReadiness(
+            subject: subject,
+            category: category,
+            topic: topic,
+            readiness: r,
+          ),
+        );
+      }
+    }
+  }
+  weak.sort((a, b) => a.readiness.retention.compareTo(b.readiness.retention));
+  return weak.take(count).toList();
 }
 
 /// Summe der Aktivität je Kategorie über alle Tage.

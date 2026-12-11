@@ -81,20 +81,36 @@ class ExamAnswer {
     required this.questionId,
     required this.selected,
     required this.correct,
+    this.text,
+    this.points,
+    this.maxPoints,
   });
   final String questionId;
   final List<int> selected;
   final bool correct;
 
+  /// Offene Aufgabe: die in der App notierte Antwort.
+  final String? text;
+
+  /// Erreichte und erreichbare Punkte. Nur in der Prüfungssimulation gesetzt.
+  final int? points;
+  final int? maxPoints;
+
   Map<String, dynamic> toJson() => {
     'q': questionId,
     'sel': selected,
     'ok': correct,
+    'text': ?text,
+    'p': ?points,
+    'max': ?maxPoints,
   };
   factory ExamAnswer.fromJson(Map<String, dynamic> j) => ExamAnswer(
     questionId: j['q'] as String,
     selected: (j['sel'] as List).cast<int>(),
     correct: j['ok'] as bool,
+    text: j['text'] as String?,
+    points: j['p'] as int?,
+    maxPoints: j['max'] as int?,
   );
 }
 
@@ -117,7 +133,17 @@ class ExamRecord {
 
   int get total => answers.length;
   int get correctCount => answers.where((a) => a.correct).length;
-  int get percent => total == 0 ? 0 : (correctCount * 100 / total).round();
+
+  /// Ob nach Punkten gewertet wird (Prüfungssimulation) statt nach der Zahl
+  /// der richtigen Antworten.
+  bool get scored => answers.any((a) => a.maxPoints != null);
+  int get points => answers.fold(0, (sum, a) => sum + (a.points ?? 0));
+  int get maxPoints => answers.fold(0, (sum, a) => sum + (a.maxPoints ?? 0));
+
+  int get percent {
+    if (scored) return maxPoints == 0 ? 0 : (points * 100 / maxPoints).round();
+    return total == 0 ? 0 : (correctCount * 100 / total).round();
+  }
 
   Map<String, dynamic> toJson() => {
     'id': id,
@@ -238,7 +264,15 @@ class AppData {
     this.exams = const [],
     this.settings = const Settings(),
     this.mistakes = const {},
+    this.bookmarks = const {},
+    this.notes = const {},
   });
+
+  /// Merkliste: IDs der Fragen mit Lesezeichen.
+  final Set<String> bookmarks;
+
+  /// Eigene Notizen je Fragen-ID.
+  final Map<String, String> notes;
 
   /// Fehlerliste: Fragen-ID und wie oft die Frage noch richtig beantwortet
   /// werden muss, bis sie die Liste verlässt.
@@ -258,8 +292,12 @@ class AppData {
     List<ExamRecord>? exams,
     Settings? settings,
     Map<String, int>? mistakes,
+    Set<String>? bookmarks,
+    Map<String, String>? notes,
   }) => AppData(
     mistakes: mistakes ?? this.mistakes,
+    bookmarks: bookmarks ?? this.bookmarks,
+    notes: notes ?? this.notes,
     cards: cards ?? this.cards,
     days: days ?? this.days,
     exams: exams ?? this.exams,
@@ -273,9 +311,16 @@ class AppData {
     'exams': [for (final e in exams) e.toJson()],
     'settings': settings.toJson(),
     'mistakes': mistakes,
+    'bookmarks': bookmarks.toList(),
+    'notes': notes,
   };
 
   factory AppData.fromJson(Map<String, dynamic> j) => AppData(
+    bookmarks: (j['bookmarks'] as List? ?? const []).cast<String>().toSet(),
+    notes: {
+      for (final e in (j['notes'] as Map<String, dynamic>? ?? {}).entries)
+        e.key: e.value as String,
+    },
     mistakes: {
       for (final e in (j['mistakes'] as Map<String, dynamic>? ?? {}).entries)
         e.key: e.value as int,

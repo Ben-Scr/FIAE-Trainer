@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_name">FIAE Trainer: Streak</string>
+    <string name="widget_description">Streak and due questions at a glance</string>
+    <string name="widget_streak_label">days in a row</string>
+    <string name="widget_open_app">Open the app to get started</string>
+</resources>

@@ -8,10 +8,12 @@ import 'l10n/l10n.dart';
 import 'logic/session.dart';
 import 'models/app_data.dart';
 import 'screens/backup_screen.dart';
+import 'screens/bookmarks_screen.dart';
 import 'screens/exam_history_screen.dart';
 import 'screens/exam_screens.dart';
 import 'screens/home_screen.dart';
 import 'screens/mistakes_screen.dart';
+import 'screens/readiness_screen.dart';
 import 'screens/settings_screen.dart';
 import 'screens/stats_screen.dart';
 import 'screens/study_screen.dart';
@@ -90,7 +92,9 @@ GoRouter buildRouter({bool Function()? needsWelcome}) => GoRouter(
       ),
     ),
     GoRoute(path: '/mistakes', builder: (_, _) => const MistakesScreen()),
+    GoRoute(path: '/bookmarks', builder: (_, _) => const BookmarksScreen()),
     GoRoute(path: '/backup', builder: (_, _) => const BackupScreen()),
+    GoRoute(path: '/readiness', builder: (_, _) => const ReadinessScreen()),
     GoRoute(path: '/exam', builder: (_, _) => const ExamSetupScreen()),
     GoRoute(
       path: '/exam/history',

@@ -21,6 +21,25 @@
             "Dateneinheiten: Bit (1), Frame (2), Paket (3), Segment bei TCP bzw. Datagramm bei UDP (4).",
             "Das TCP/IP-Modell fasst die Schichten zu 4 zusammen: Netzzugang, Internet, Transport, Anwendung."
           ],
+          "sheet": [
+            {
+              "title": "Schichten im Überblick",
+              "code": "Nr Schicht        Einheit  Gerät\n7  Anwendung      Daten\n6  Darstellung    Daten\n5  Sitzung        Daten\n4  Transport      Segment\n3  Vermittlung    Paket    Router\n2  Sicherung      Frame    Switch\n1  Bitübertragung Bit      Hub"
+            },
+            {
+              "title": "Adressen und Protokolle",
+              "code": "Nr Adresse      Protokolle\n7  (Name, URL)  HTTP, SMTP, DNS, FTP\n4  Port         TCP, UDP\n3  IP-Adresse   IP, ICMP\n2  MAC-Adresse  Ethernet, WLAN\n1  keine        Kabel, Signale"
+            },
+            {
+              "title": "OSI ↔ TCP/IP-Modell",
+              "code": "OSI 5–7  →  Anwendung\nOSI 4    →  Transport\nOSI 3    →  Internet\nOSI 1–2  →  Netzzugang"
+            },
+            {
+              "title": "Kapselung beim Senden",
+              "text": "Jede Schicht setzt ihren Header vor die Daten der Schicht darüber. Der Empfänger packt in umgekehrter Reihenfolge wieder aus.",
+              "code": "Daten\n[TCP|Daten]           Segment\n[IP|TCP|Daten]        Paket\n[MAC|IP|TCP|Daten]    Frame\n1011010010…           Bits"
+            }
+          ],
           "questions": [
             {
               "id": "ap1-osi-001",
@@ -159,6 +178,18 @@
                 "0": "Die OSI-Schichten 1 und 2 bilden im TCP/IP-Modell die Netzzugangsschicht.",
                 "3": "Schicht 4 (Transport mit TCP und UDP) ist auch im TCP/IP-Modell eine eigene Schicht."
               }
+            },
+            {
+              "id": "ap1-osi-o01",
+              "type": "open",
+              "question": "Ordne Switch, Router, HTTP und TCP jeweils der passenden OSI-Schicht zu. Erkläre außerdem, worin sich Switch und Router bei der Weiterleitung von Daten unterscheiden.",
+              "points": 6,
+              "solution": "Switch: Schicht 2 (Sicherung). Router: Schicht 3 (Vermittlung). TCP: Schicht 4 (Transport). HTTP: Schicht 7 (Anwendung).\n\nEin Switch leitet Frames innerhalb eines Netzes anhand der MAC-Adresse weiter. Ein Router verbindet verschiedene Netze und leitet Pakete anhand der IP-Adresse weiter.",
+              "keyPoints": [
+                "Switch 2, Router 3, TCP 4, HTTP 7",
+                "Switch: MAC-Adressen, innerhalb eines Netzes",
+                "Router: IP-Adressen, zwischen Netzen"
+              ]
             }
           ]
         },
@@ -172,6 +203,30 @@
             "Netzadresse: alle Hostbits 0. Broadcastadresse: alle Hostbits 1.",
             "127.0.0.1 ist die Loopback-Adresse, 169.254.0.0/16 der APIPA-Bereich ohne DHCP-Server.",
             "IPv6 wird hexadezimal in 8 Blöcken geschrieben; führende Nullen entfallen, eine Folge von Nullblöcken wird einmal mit :: abgekürzt."
+          ],
+          "sheet": [
+            {
+              "title": "Aufbau einer IPv4-Adresse",
+              "text": "4 Oktette zu je 8 Bit. Die Präfixlänge (CIDR) sagt, wie viele Bit von links zum Netzanteil gehören. Die Subnetzmaske hat dort Einsen.",
+              "code": "Adresse 192.168.10.77/26\nMaske   255.255.255.192\n\n11111111.11111111.11111111.11000000\n|-------- Netzanteil -------||Host|"
+            },
+            {
+              "title": "Hosts berechnen",
+              "code": "Hostbits = 32 − Präfixlänge\nHosts    = 2^Hostbits − 2\n\n/24:  2^8 − 2 = 254\n/26:  2^6 − 2 =  62\n/28:  2^4 − 2 =  14"
+            },
+            {
+              "title": "Netz- und Broadcastadresse",
+              "text": "Beispiel `192.168.10.77/26`: Ein /26 hat 64 Adressen, die Netze beginnen bei 0, 64, 128, 192.",
+              "code": "Netzadresse   192.168.10.64\nerster Host   192.168.10.65\nletzter Host  192.168.10.126\nBroadcast     192.168.10.127"
+            },
+            {
+              "title": "Besondere Bereiche",
+              "code": "privat    10.0.0.0/8\n          172.16.0.0/12\n          (172.16.0.0–172.31.255.255)\n          192.168.0.0/16\nLoopback  127.0.0.1\nAPIPA     169.254.0.0/16"
+            },
+            {
+              "title": "Präfix und Maske",
+              "code": "/8   255.0.0.0\n/16  255.255.0.0\n/24  255.255.255.0"
+            }
           ],
           "questions": [
             {
@@ -343,6 +398,30 @@
             "Maskenwerte: /25 = 128, /26 = 192, /27 = 224, /28 = 240, /29 = 248, /30 = 252.",
             "Hosts in verschiedenen Subnetzen erreichen sich nur über einen Router (Gateway)."
           ],
+          "sheet": [
+            {
+              "title": "Formeln",
+              "code": "Hostbits   = 32 − Präfixlänge\nAdressen   = 2^Hostbits\nHosts      = 2^Hostbits − 2\nSubnetze   = 2^(zusätzliche Netzbits)\nBlockgröße = 256 − Maskenwert"
+            },
+            {
+              "title": "CIDR-Tabelle",
+              "code": "Präfix Maske            Adr. Hosts\n/24    255.255.255.0     256   254\n/25    255.255.255.128   128   126\n/26    255.255.255.192    64    62\n/27    255.255.255.224    32    30\n/28    255.255.255.240    16    14\n/29    255.255.255.248     8     6\n/30    255.255.255.252     4     2"
+            },
+            {
+              "title": "Rechenweg: Netz eines Hosts",
+              "text": "Beispiel `10.10.10.100/27`:",
+              "code": "1. Maske .224 → Block 256 − 224 = 32\n2. Netze: 0, 32, 64, 96, 128, …\n3. 100 liegt im Block 96–127\n\nNetzadresse   10.10.10.96\nerster Host   10.10.10.97\nletzter Host  10.10.10.126\nBroadcast     10.10.10.127"
+            },
+            {
+              "title": "Präfix kleiner als /24",
+              "text": "Die Blöcke liegen dann im dritten Oktett. Beispiel `172.16.45.200/20`:",
+              "code": "Maske 255.255.240.0\nBlock 256 − 240 = 16 (3. Oktett)\nNetze: 0, 16, 32, 48, …\n45 liegt im Block 32–47\n\nNetzadresse  172.16.32.0\nBroadcast    172.16.47.255"
+            },
+            {
+              "title": "Passendes Subnetz wählen",
+              "code": "50 Hosts gesucht:\n  2^5 − 2 = 30  zu klein\n  2^6 − 2 = 62  reicht → /26\n\n/24 in 4 Subnetze teilen:\n  2^2 = 4 → 2 Netzbits mehr → /26"
+            }
+          ],
           "questions": [
             {
               "id": "ap1-sub-001",
@@ -480,6 +559,18 @@
               "hints": {
                 "1": "Die 96 ist die Netzadresse selbst und darf keinem Host gegeben werden."
               }
+            },
+            {
+              "id": "ap1-sub-o01",
+              "type": "open",
+              "question": "Das Netz 192.168.10.0/24 soll in vier gleich große Subnetze geteilt werden. Gib die neue Subnetzmaske, die Zahl der nutzbaren Hostadressen je Subnetz sowie Netz- und Broadcast-Adresse aller vier Subnetze an.",
+              "points": 8,
+              "solution": "Für vier Subnetze werden 2 Bit vom Hostanteil gebraucht (2² = 4). Aus /24 wird /26, die Maske lautet 255.255.255.192.\n\nJe Subnetz bleiben 6 Hostbit: 2⁶ − 2 = 62 nutzbare Adressen.\n\n```\nSubnetz  Netzadresse      Broadcast\n1        192.168.10.0     192.168.10.63\n2        192.168.10.64    192.168.10.127\n3        192.168.10.128   192.168.10.191\n4        192.168.10.192   192.168.10.255\n```",
+              "keyPoints": [
+                "2 Bit geliehen: Präfix /26, Maske 255.255.255.192",
+                "62 nutzbare Hosts, weil Netz- und Broadcast-Adresse wegfallen",
+                "Blockgröße 64: Netze beginnen bei 0, 64, 128 und 192"
+              ]
             }
           ]
         },
@@ -493,6 +584,29 @@
             "Adresstypen: Global Unicast 2000::/3, Link-Local fe80::/10, Unique Local fc00::/7, Multicast ff00::/8, Loopback ::1.",
             "Es gibt keinen Broadcast mehr. NDP (Neighbor Discovery über ICMPv6) ersetzt ARP.",
             "SLAAC: Der Host bildet seine Adresse selbst aus dem Präfix, das der Router bekannt gibt. Dual Stack: IPv4 und IPv6 laufen parallel."
+          ],
+          "sheet": [
+            {
+              "title": "Aufbau",
+              "code": "2001:0db8:0000:0000:0000:ff00:0042:8329\n\n8 Blöcke × 16 Bit = 128 Bit\n1 Block = 4 Hexziffern\n\n/64: Blöcke 1–4 = Netzpräfix\n     Blöcke 5–8 = Interface Identifier"
+            },
+            {
+              "title": "Kürzen in zwei Schritten",
+              "code": "2001:0db8:0000:0000:0000:ff00:0042:8329\n\n1. führende Nullen je Block weglassen\n2001:db8:0:0:0:ff00:42:8329\n\n2. eine Folge von Nullblöcken → ::\n2001:db8::ff00:42:8329"
+            },
+            {
+              "title": "Ausschreiben",
+              "text": "`::` steht für so viele Nullblöcke, dass wieder 8 Blöcke entstehen.",
+              "code": "2001:db8::1\n3 Blöcke vorhanden → :: = 5 Nullblöcke\n2001:0db8:0000:0000:0000:0000:0000:0001"
+            },
+            {
+              "title": "Adresstypen",
+              "code": "::1        Loopback\nfe80::/10  Link-Local\nfc00::/7   Unique Local (privat)\n2000::/3   Global Unicast\nff00::/8   Multicast\nff02::1    alle Knoten im Segment"
+            },
+            {
+              "title": "Subnetze aus einem Präfix",
+              "code": "Subnetze = 2^(64 − Präfixlänge)\n\n/56 → 2^8  = 256 Subnetze (/64)\n/48 → 2^16 = 65.536 Subnetze (/64)"
+            }
           ],
           "questions": [
             {
@@ -671,6 +785,29 @@
             "Wichtige Ports: FTP 20/21, SSH 22, SMTP 25, HTTP 80, POP3 110, IMAP 143, HTTPS 443, RDP 3389.",
             "TCP ist verbindungsorientiert und zuverlässig (Drei-Wege-Handshake), UDP verbindungslos und schneller.",
             "NAT übersetzt private in öffentliche Adressen."
+          ],
+          "sheet": [
+            {
+              "title": "Port-Tabelle",
+              "code": "Port   Dienst  Aufgabe\n20/21  FTP     Dateien übertragen\n22     SSH     sicherer Fernzugriff\n25     SMTP    E-Mails versenden\n53     DNS     Namen auflösen\n67/68  DHCP    IP-Konfiguration\n80     HTTP    Webseiten\n110    POP3    E-Mails abholen\n123    NTP     Uhrzeit synchronisieren\n143    IMAP    E-Mails auf dem Server\n443    HTTPS   Webseiten mit TLS\n3389   RDP     Remote Desktop"
+            },
+            {
+              "title": "TCP und UDP im Vergleich",
+              "code": "             TCP          UDP\nVerbindung   ja           nein\nBestätigung  ja           nein\nReihenfolge  gesichert    nicht sicher\nTempo        langsamer    schneller\nEinsatz      HTTP, SMTP,  DNS, DHCP,\n             SSH, FTP     Video, VoIP"
+            },
+            {
+              "title": "Drei-Wege-Handshake (TCP)",
+              "code": "Client → Server   SYN\nServer → Client   SYN-ACK\nClient → Server   ACK"
+            },
+            {
+              "title": "DHCP-Ablauf (DORA)",
+              "code": "Client → alle     Discover\nServer → Client   Offer\nClient → Server   Request\nServer → Client   Acknowledge"
+            },
+            {
+              "title": "Socket",
+              "text": "IP-Adresse und Port zusammen bezeichnen einen Dienst auf einem Rechner. Die Ports 0 bis 1023 sind fest bekannten Diensten zugeordnet.",
+              "code": "IP-Adresse : Port\n192.168.1.10:443"
+            }
           ],
           "questions": [
             {
@@ -1180,6 +1317,26 @@
             "Digitale Signatur: mit dem privaten Schlüssel signieren, mit dem öffentlichen prüfen. Ein Hash sichert die Integrität.",
             "RAID 0 hat keine Redundanz, RAID 1 spiegelt, RAID 5 verträgt den Ausfall einer Platte. RAID ersetzt kein Backup."
           ],
+          "sheet": [
+            {
+              "title": "Sicherungsarten im Vergleich",
+              "code": "Art    sichert Änderungen seit\nVoll   (alles)\nDiff.  der letzten Vollsicherung\nInkr.  der letzten Sicherung\n\nArt    Sichern   Wiederherstellen\nVoll   langsam   schnell\nDiff.  mittel    mittel\nInkr.  schnell   langsam"
+            },
+            {
+              "title": "Sätze für die Wiederherstellung",
+              "text": "Sonntag Vollsicherung, Montag bis Samstag Teilsicherung, Ausfall am Donnerstagvormittag:",
+              "code": "inkrementell:\n  So + Mo + Di + Mi   = 4 Sätze\ndifferenziell:\n  So + Mi             = 2 Sätze"
+            },
+            {
+              "title": "RAID-Level",
+              "text": "n = Anzahl der Platten.",
+              "code": "RAID Prinzip     Platten Ausfall\n0    Striping    ab 2    keiner\n1    Spiegelung  ab 2    1 Platte\n5    Parität     ab 3    1 Platte\n\nNutzbar bei RAID 5: (n − 1) Platten"
+            },
+            {
+              "title": "Schutzziele und Maßnahmen",
+              "code": "Vertraulichkeit  Verschlüsselung,\n                 Zugriffsrechte\nIntegrität       Hash, Prüfsumme\nVerfügbarkeit    Redundanz, Backup, USV\nAuthentizität    Signatur, Zertifikat"
+            }
+          ],
           "questions": [
             {
               "id": "ap1-sec-001",
@@ -1361,6 +1518,31 @@
                 "3": "Das Schlüsselpaar ist das Kennzeichen der asymmetrischen Verschlüsselung.",
                 "4": "Wer den Schlüssel mitliest, kann alles entschlüsseln. Der Schlüsselaustausch ist gerade die Schwachstelle symmetrischer Verfahren."
               }
+            },
+            {
+              "id": "ap1-sec-o01",
+              "type": "open",
+              "question": "Erkläre die drei Schutzziele der Informationssicherheit und nenne zu jedem eine passende Maßnahme.",
+              "points": 6,
+              "solution": "Vertraulichkeit: Nur Berechtigte dürfen Informationen lesen. Maßnahme: Verschlüsselung oder ein Berechtigungskonzept.\n\nIntegrität: Daten sind vollständig und unverändert, Änderungen fallen auf. Maßnahme: Hashwerte oder digitale Signaturen.\n\nVerfügbarkeit: Systeme und Daten sind nutzbar, wenn sie gebraucht werden. Maßnahme: Datensicherung, Redundanz (RAID, USV).",
+              "keyPoints": [
+                "Vertraulichkeit, Integrität, Verfügbarkeit genannt",
+                "Jedes Ziel in eigenen Worten erklärt",
+                "Je eine Maßnahme, die zum Ziel passt"
+              ]
+            },
+            {
+              "id": "ap1-sec-o02",
+              "type": "open",
+              "question": "Erläutere den Unterschied zwischen Vollsicherung, differenzieller und inkrementeller Sicherung. Gib jeweils an, welche Sicherungen für eine vollständige Wiederherstellung nötig sind.",
+              "points": 6,
+              "solution": "Vollsicherung: Alle Daten werden gesichert. Zur Wiederherstellung genügt diese eine Sicherung.\n\nDifferenziell: Gesichert wird alles, was sich seit der letzten Vollsicherung geändert hat. Nötig sind die Vollsicherung und die letzte differenzielle Sicherung.\n\nInkrementell: Gesichert wird nur, was sich seit der letzten Sicherung (voll oder inkrementell) geändert hat. Nötig sind die Vollsicherung und alle inkrementellen Sicherungen seither, in der richtigen Reihenfolge.",
+              "keyPoints": [
+                "Differenziell bezieht sich auf die letzte Vollsicherung",
+                "Inkrementell bezieht sich auf die jeweils letzte Sicherung",
+                "Wiederherstellung: voll + letzte differenzielle bzw. voll + alle inkrementellen"
+              ],
+              "explanation": "Inkrementell spart beim Sichern Zeit und Platz, die Wiederherstellung dauert dafür am längsten."
             }
           ]
         },
@@ -1512,6 +1694,18 @@
                 "3": "Die Aufsichtsbehörde muss eine Auftragsverarbeitung nicht genehmigen."
               },
               "source": "Art. 28 DSGVO"
+            },
+            {
+              "id": "ap1-ds-o01",
+              "type": "open",
+              "question": "Nenne vier Rechte, die betroffene Personen nach der DSGVO gegenüber einem Unternehmen haben, und erläutere eines davon kurz.",
+              "points": 4,
+              "solution": "Mögliche Rechte: Auskunft, Berichtigung, Löschung („Recht auf Vergessenwerden“), Einschränkung der Verarbeitung, Datenübertragbarkeit, Widerspruch.\n\nBeispiel Auskunft: Die Person kann verlangen zu erfahren, ob und welche Daten über sie verarbeitet werden, zu welchem Zweck und an wen sie weitergegeben wurden.",
+              "keyPoints": [
+                "Vier Rechte aus Art. 15 bis 21 genannt",
+                "Eines davon inhaltlich richtig erläutert"
+              ],
+              "source": "Art. 15–21 DSGVO"
             }
           ]
         },
@@ -1525,6 +1719,29 @@
             "TLS sichert Verbindungen ab, zum Beispiel HTTPS: Der Server weist sich mit seinem Zertifikat aus, danach wird verschlüsselt übertragen.",
             "Ein VPN baut einen verschlüsselten Tunnel durch ein unsicheres Netz auf, etwa vom Homeoffice ins Firmennetz.",
             "Symmetrisch brauchen n Teilnehmer n × (n − 1) ÷ 2 Schlüssel, asymmetrisch genügt ein Schlüsselpaar je Teilnehmer."
+          ],
+          "sheet": [
+            {
+              "title": "Wer nutzt welchen Schlüssel?",
+              "text": "Anna sendet an Ben. Verschlüsselt wird mit dem Schlüsselpaar des Empfängers, signiert mit dem des Absenders.",
+              "code": "Ziel           Anna nimmt   Ben nimmt\nverschlüsseln  Bens         Bens\n               öffentlichen privaten\nsignieren      Annas        Annas\n               privaten     öffentlichen"
+            },
+            {
+              "title": "Symmetrisch und asymmetrisch",
+              "code": "           symmetrisch  asymmetrisch\nSchlüssel  1 gemeinsam  Paar je Person\nTempo      schnell      langsam\nNachteil   Schlüssel-   Rechen-\n           austausch    aufwand\nBeispiel   AES          RSA"
+            },
+            {
+              "title": "Anzahl der Schlüssel",
+              "code": "symmetrisch:   n × (n − 1) ÷ 2\nasymmetrisch:  n Schlüsselpaare\n\n10 Personen:\n  10 × 9 ÷ 2 = 45 Schlüssel\n  oder 10 Schlüsselpaare"
+            },
+            {
+              "title": "Digitale Signatur",
+              "code": "Anna:\n  h = Hash(Nachricht)\n  Signatur = h, verschlüsselt mit\n             Annas privatem Schlüssel\nBen:\n  h1 = Hash(Nachricht)\n  h2 = Signatur, entschlüsselt mit\n       Annas öffentlichem Schlüssel\n  h1 = h2 → echt und unverändert"
+            },
+            {
+              "title": "Welches Verfahren für welches Ziel?",
+              "code": "Vertraulichkeit  Verschlüsselung\nIntegrität       Hash (SHA-256)\nAuthentizität    Signatur, Zertifikat\nVerbindung       TLS (hybrid)"
+            }
           ],
           "questions": [
             {
@@ -1662,6 +1879,18 @@
                 "Die Daten werden symmetrisch verschlüsselt übertragen"
               ],
               "explanation": "Beim TLS-Handshake weist sich zuerst der Server mit seinem Zertifikat aus. Erst wenn der Browser es geprüft hat, wird der Sitzungsschlüssel ausgehandelt. Mit ihm läuft die eigentliche Übertragung symmetrisch und damit schnell. Das ist ein hybrides Verfahren."
+            },
+            {
+              "id": "ap1-kry-o01",
+              "type": "open",
+              "question": "Erkläre den Unterschied zwischen symmetrischer und asymmetrischer Verschlüsselung. Begründe, warum HTTPS beide Verfahren kombiniert.",
+              "points": 6,
+              "solution": "Symmetrisch: Derselbe geheime Schlüssel verschlüsselt und entschlüsselt (z. B. AES). Das Verfahren ist schnell, aber der Schlüssel muss sicher zum Partner gelangen.\n\nAsymmetrisch: Ein Schlüsselpaar aus öffentlichem und privatem Schlüssel (z. B. RSA). Was mit dem öffentlichen Schlüssel verschlüsselt wurde, kann nur der private entschlüsseln. Der Schlüsselaustausch ist damit gelöst, das Verfahren ist aber langsam.\n\nHTTPS nutzt deshalb ein hybrides Verfahren: Asymmetrisch wird ein Sitzungsschlüssel ausgehandelt, die eigentlichen Daten werden damit schnell symmetrisch verschlüsselt.",
+              "keyPoints": [
+                "Symmetrisch: ein gemeinsamer Schlüssel, schnell, Problem Schlüsselaustausch",
+                "Asymmetrisch: öffentlicher und privater Schlüssel, langsam",
+                "Hybrid: asymmetrisch den Sitzungsschlüssel, symmetrisch die Daten"
+              ]
             }
           ]
         },
@@ -1858,6 +2087,17 @@
                 "3": "Ohne Updates bleiben bekannte Sicherheitslücken offen.",
                 "4": "Das widerspricht dem Prinzip der minimalen Rechte: Jeder bekommt nur die Rechte, die er für seine Aufgabe braucht."
               }
+            },
+            {
+              "id": "ap1-bed-o01",
+              "type": "open",
+              "question": "Eine Mitarbeiterin erhält eine E-Mail, angeblich von der IT-Abteilung: Ihr Postfach sei voll, sie solle sich sofort über einen Link neu anmelden. Nenne drei Merkmale, an denen sich Phishing erkennen lässt, und zwei Schutzmaßnahmen.",
+              "points": 4,
+              "solution": "Merkmale: gefälschte oder unpassende Absenderadresse, Zeitdruck oder Drohung, unpersönliche Anrede, Link führt auf eine fremde Domain, Aufforderung zur Eingabe von Zugangsdaten, Rechtschreibfehler.\n\nSchutz: Mitarbeiter schulen, Zwei-Faktor-Authentifizierung, Spam- und Phishing-Filter, Links vor dem Klick prüfen und im Zweifel bei der IT nachfragen.",
+              "keyPoints": [
+                "Drei plausible Erkennungsmerkmale",
+                "Zwei Maßnahmen, technisch oder organisatorisch"
+              ]
             }
           ]
         }
@@ -1878,6 +2118,31 @@
             "Dezimalpräfixe (SI): 1 kB = 1000 Byte, 1 MB = 1000 kB. Binärpräfixe (IEC): 1 KiB = 1024 Byte, 1 MiB = 1024 KiB.",
             "Übertragungsraten werden in Bit pro Sekunde angegeben, Dateigrößen in Byte: durch 8 teilen bzw. mit 8 malnehmen.",
             "Bildspeicher unkomprimiert: Breite × Höhe × Farbtiefe in Bit, geteilt durch 8 ergibt Byte."
+          ],
+          "sheet": [
+            {
+              "title": "Dual → Dezimal",
+              "text": "Stellenwerte über die Ziffern schreiben und die Werte der gesetzten Stellen addieren.",
+              "code": "128  64  32  16   8   4   2   1\n  1   0   1   1   0   1   1   0\n\n128 + 32 + 16 + 4 + 2 = 182"
+            },
+            {
+              "title": "Dezimal → Dual",
+              "text": "Fortlaufend durch 2 teilen und die Reste von unten nach oben lesen.",
+              "code": "13 ÷ 2 = 6  Rest 1\n 6 ÷ 2 = 3  Rest 0\n 3 ÷ 2 = 1  Rest 1\n 1 ÷ 2 = 0  Rest 1   ↑ lesen\n\n13 = 1101"
+            },
+            {
+              "title": "Hexadezimal",
+              "text": "Je 4 Bit ergeben eine Hexziffer. Von rechts in Viererblöcke teilen.",
+              "code": "Hex   A   B   C   D   E   F\nDez  10  11  12  13  14  15\n\n1010 1100 → A C → AC\n2F = 2 × 16 + 15 = 47\n47 ÷ 16 = 2 Rest 15 → 2F"
+            },
+            {
+              "title": "Präfixe",
+              "code": "SI (Faktor 1000)   IEC (Faktor 1024)\n1 kB = 10^3 Byte   1 KiB = 2^10 Byte\n1 MB = 10^6 Byte   1 MiB = 2^20 Byte\n1 GB = 10^9 Byte   1 GiB = 2^30 Byte\n1 TB = 10^12 Byte  1 TiB = 2^40 Byte"
+            },
+            {
+              "title": "Rechenwege",
+              "code": "Übertragungszeit:\n  Zeit = Größe in Bit ÷ Datenrate\n  100 MB × 8 = 800 Mbit\n  800 Mbit ÷ 50 Mbit/s = 16 s\n\nBildgröße:\n  Breite × Höhe × Farbtiefe ÷ 8\n  1024 × 768 × 24 ÷ 8\n  = 2.359.296 Byte\n  ÷ 1024 ÷ 1024 = 2,25 MiB\n\nZustände mit n Bit: 2^n"
+            }
           ],
           "questions": [
             {
@@ -2026,6 +2291,18 @@
                 ]
               ],
               "explanation": "Jede Hexziffer steht für genau vier Bit, deshalb wird jeder Viererblock einzeln umgerechnet. Beispiel: 1010 = 8 + 2 = 10 = A und 1100 = 8 + 4 = 12 = C, zusammen AC. Den Umweg über die Dezimalzahl brauchst du dafür nicht."
+            },
+            {
+              "id": "ap1-zahl-o01",
+              "type": "open",
+              "question": "Wandle die Dezimalzahl 202 in eine Dualzahl und in eine Hexadezimalzahl um. Gib den Rechenweg an.",
+              "points": 4,
+              "solution": "Zerlegung in Zweierpotenzen: 202 = 128 + 64 + 8 + 2.\n\n```\nStelle  128 64 32 16  8  4  2  1\nBit       1  1  0  0  1  0  1  0\n```\n\nDual: 1100 1010. Je vier Bit ergeben eine Hexadezimalziffer: 1100 = C, 1010 = A. Hexadezimal: CA.",
+              "keyPoints": [
+                "Dual 11001010",
+                "Hexadezimal CA (12 · 16 + 10 = 202)",
+                "Rechenweg nachvollziehbar"
+              ]
             }
           ]
         },
@@ -2139,6 +2416,18 @@
                 "3": "Flash-Zellen vertragen nur eine begrenzte Zahl von Schreibvorgängen. Die Lebensdauer wird als TBW angegeben.",
                 "4": "Beide sind nichtflüchtige Speicher und behalten ihre Daten auch ohne Strom."
               }
+            },
+            {
+              "id": "ap1-hw-o01",
+              "type": "open",
+              "question": "Ein Server erhält vier Festplatten mit je 4 TB. Vergleiche RAID 0, RAID 1 (mit zwei der Platten) und RAID 5 (mit allen vier): Wie groß ist jeweils die nutzbare Kapazität, und wie viele Platten dürfen ausfallen? Begründe, warum ein RAID keine Datensicherung ersetzt.",
+              "points": 8,
+              "solution": "RAID 0 (vier Platten): 16 TB nutzbar. Keine Redundanz, fällt eine Platte aus, sind alle Daten verloren.\n\nRAID 1 (zwei Platten): 4 TB nutzbar, die Daten werden gespiegelt. Eine Platte darf ausfallen.\n\nRAID 5 (vier Platten): (4 − 1) · 4 TB = 12 TB nutzbar, die Parität ist über alle Platten verteilt. Eine Platte darf ausfallen.\n\nEin RAID schützt nur vor dem Ausfall von Festplatten. Gelöschte oder überschriebene Dateien, Schadsoftware, Diebstahl oder ein Brand treffen alle Platten zugleich. Dagegen hilft nur eine getrennt aufbewahrte Sicherung.",
+              "keyPoints": [
+                "RAID 0: 16 TB, kein Ausfall verkraftbar",
+                "RAID 1: 4 TB, RAID 5: 12 TB, je eine Platte darf ausfallen",
+                "RAID erhöht die Verfügbarkeit, schützt aber nicht vor Löschen, Schadsoftware oder Brand"
+              ]
             }
           ]
         },
@@ -2480,6 +2769,18 @@
               "hints": {
                 "1": "Fällt der Speicher aus, sind VM und Snapshot gemeinsam verloren. Ein Snapshot ist deshalb kein Backup."
               }
+            },
+            {
+              "id": "ap1-cl-o01",
+              "type": "open",
+              "question": "Erkläre die Cloud-Servicemodelle IaaS, PaaS und SaaS. Gib an, was der Kunde jeweils selbst verwaltet, und nenne je ein Beispiel.",
+              "points": 6,
+              "solution": "IaaS (Infrastructure as a Service): Der Anbieter stellt virtuelle Rechner, Speicher und Netz. Der Kunde verwaltet Betriebssystem, Laufzeit und Anwendungen selbst. Beispiel: virtuelle Maschinen bei AWS EC2 oder Azure.\n\nPaaS (Platform as a Service): Der Anbieter stellt zusätzlich Betriebssystem und Laufzeitumgebung. Der Kunde kümmert sich nur um seine Anwendung und deren Daten. Beispiel: Azure App Service, Heroku.\n\nSaaS (Software as a Service): Der Anbieter betreibt die fertige Anwendung. Der Kunde nutzt sie und verwaltet nur Benutzer und Inhalte. Beispiel: Microsoft 365, Salesforce.",
+              "keyPoints": [
+                "IaaS: Infrastruktur gemietet, ab Betriebssystem selbst verwaltet",
+                "PaaS: Plattform gemietet, nur die eigene Anwendung selbst",
+                "SaaS: fertige Software, nur Nutzung"
+              ]
             }
           ]
         },
@@ -2786,6 +3087,18 @@
               "answer": 375,
               "unit": "W",
               "explanation": "Der Wirkungsgrad ist abgegebene durch aufgenommene Leistung. Aufgenommene Leistung = 300 W ÷ 0,8 = 375 W. Die Differenz von 75 W wird im Netzteil zu Wärme. Ein effizienteres Netzteil spart also Strom und Kühlung."
+            },
+            {
+              "id": "ap1-erg-o01",
+              "type": "open",
+              "question": "Ein PC nimmt im Betrieb durchschnittlich 150 W auf. Er läuft an 220 Arbeitstagen je 8 Stunden. Die Kilowattstunde kostet 0,35 €. Berechne die jährlichen Stromkosten mit Rechenweg.",
+              "points": 4,
+              "solution": "```\nEnergie = 0,150 kW · 8 h · 220 Tage = 264 kWh\nKosten  = 264 kWh · 0,35 €/kWh  = 92,40 €\n```",
+              "keyPoints": [
+                "Watt in Kilowatt umgerechnet",
+                "264 kWh im Jahr",
+                "92,40 € Stromkosten"
+              ]
             }
           ]
         },
@@ -3009,6 +3322,26 @@
             "Gesamtpuffer = spätester Anfang − frühester Anfang.",
             "Das Gantt-Diagramm zeigt Vorgänge als Balken über der Zeit."
           ],
+          "sheet": [
+            {
+              "title": "Netzplan: Abkürzungen",
+              "code": "FAZ  frühester Anfangszeitpunkt\nFEZ  frühester Endzeitpunkt\nSAZ  spätester Anfangszeitpunkt\nSEZ  spätester Endzeitpunkt\nGP   Gesamtpuffer"
+            },
+            {
+              "title": "Rechenregeln",
+              "code": "Vorwärts (Start → Ende):\n  FAZ = größter FEZ der Vorgänger\n  FEZ = FAZ + Dauer\n\nRückwärts (Ende → Start):\n  SEZ = kleinster SAZ der Nachfolger\n  SAZ = SEZ − Dauer\n\nGP = SAZ − FAZ = SEZ − FEZ"
+            },
+            {
+              "title": "Beispiel",
+              "text": "A (3 Tage), danach B (4) und C (6) parallel, danach D (2). Der erste Vorgang startet bei 0.",
+              "code": "Vorg. Dauer FAZ FEZ SAZ SEZ GP\nA       3     0   3   0   3  0\nB       4     3   7   5   9  2\nC       6     3   9   3   9  0\nD       2     9  11   9  11  0\n\nKritischer Pfad: A–C–D = 11 Tage"
+            },
+            {
+              "title": "Typischer Vorgangsknoten",
+              "text": "Die Anordnung der Felder ist nicht einheitlich. In der Prüfung gilt die Legende der Aufgabe.",
+              "code": "+-----+---------+-----+\n| FAZ |  Dauer  | FEZ |\n+-----+---------+-----+\n|       Vorgang       |\n+-----+---------+-----+\n| SAZ |   GP    | SEZ |\n+-----+---------+-----+"
+            }
+          ],
           "questions": [
             {
               "id": "ap1-pm-001",
@@ -3133,6 +3466,18 @@
                 ]
               ],
               "explanation": "Das Lastenheft beschreibt, was der Auftraggeber wofür haben möchte. Das Pflichtenheft antwortet darauf mit dem Wie und Womit des Auftragnehmers. Der Projektstrukturplan zerlegt die Arbeit, das Gantt-Diagramm bringt sie in eine zeitliche Abfolge, und Meilensteine markieren darin die Prüfpunkte."
+            },
+            {
+              "id": "ap1-pm-o01",
+              "type": "open",
+              "question": "Erkläre, wofür die Buchstaben der SMART-Formel stehen. Formuliere anschließend ein SMARTes Ziel für das Projekt „Austausch von 20 Arbeitsplatzrechnern“.",
+              "points": 6,
+              "solution": "S: spezifisch (eindeutig beschrieben). M: messbar. A: attraktiv bzw. akzeptiert. R: realistisch. T: terminiert.\n\nBeispiel: „Bis zum 30. Juni sind alle 20 Arbeitsplatzrechner der Buchhaltung durch neue Geräte ersetzt, eingerichtet und von den Nutzern abgenommen, ohne das Budget von 24.000 € zu überschreiten.“",
+              "keyPoints": [
+                "Alle fünf Kriterien richtig benannt",
+                "Das Ziel nennt einen Termin",
+                "Das Ziel ist messbar (Anzahl, Abnahme, Budget)"
+              ]
             }
           ]
         },
@@ -3145,6 +3490,30 @@
             "Amortisationszeit = Investition ÷ jährlicher Rückfluss.",
             "Fixkosten fallen unabhängig von der Menge an, variable Kosten steigen mit der Menge.",
             "Bei einer Nutzwertanalyse werden Kriterien gewichtet, bewertet und die Produkte aufsummiert."
+          ],
+          "sheet": [
+            {
+              "title": "Bezugskalkulation",
+              "code": "  Listeneinkaufspreis    800,00 €\n− Rabatt 15 %            120,00 €\n= Zieleinkaufspreis      680,00 €\n− Skonto 2 %              13,60 €\n= Bareinkaufspreis       666,40 €\n+ Bezugskosten            23,60 €\n= Bezugspreis            690,00 €"
+            },
+            {
+              "title": "Vom Bezugspreis zum Verkaufspreis",
+              "text": "Jeder Prozentsatz bezieht sich auf die Zeile direkt darüber, nicht auf den Ausgangswert.",
+              "code": "  Bezugspreis            200,00 €\n+ Handlungskosten 25 %    50,00 €\n= Selbstkostenpreis      250,00 €\n+ Gewinn 10 %             25,00 €\n= Barverkaufspreis       275,00 €"
+            },
+            {
+              "title": "Amortisation",
+              "code": "Rückfluss = Einsparung − lfd. Kosten\nZeit      = Investition ÷ Rückfluss\n\n7.500 € − 1.500 € = 6.000 € je Jahr\n18.000 € ÷ 6.000 € = 3 Jahre"
+            },
+            {
+              "title": "Nutzwertanalyse",
+              "text": "Nutzwert = Summe aus Gewicht × Punkte. Die Gewichte ergeben zusammen 100 %.",
+              "code": "Kriterium  Gewicht  Punkte  G × P\nPreis       0,40       8     3,2\nLeistung    0,35       6     2,1\nService     0,25      10     2,5\nNutzwert                     7,8"
+            },
+            {
+              "title": "Kosten",
+              "code": "Gesamtkosten = Fixkosten\n             + variable Stückkosten\n               × Menge"
+            }
           ],
           "questions": [
             {
@@ -3249,6 +3618,18 @@
                 "3": "Die Provision entsteht nur, wenn ein Gerät verkauft wird, sie hängt also von der Menge ab.",
                 "4": "Der Wareneinsatz steigt mit jedem verkauften Gerät und ist deshalb variabel."
               }
+            },
+            {
+              "id": "ap1-wi-o01",
+              "type": "open",
+              "question": "Ein Lieferant bietet einen Server zum Listenpreis von 1.200,00 € netto an. Er gewährt 10 % Rabatt und 2 % Skonto. Für die Lieferung fallen 25,00 € Bezugskosten an. Berechne den Bezugspreis mit Rechenweg.",
+              "points": 4,
+              "solution": "```\nListeneinkaufspreis   1.200,00 €\n− 10 % Rabatt           120,00 €\n= Zieleinkaufspreis   1.080,00 €\n− 2 % Skonto             21,60 €\n= Bareinkaufspreis    1.058,40 €\n+ Bezugskosten           25,00 €\n= Bezugspreis         1.083,40 €\n```",
+              "keyPoints": [
+                "Skonto wird vom Zieleinkaufspreis berechnet, nicht vom Listenpreis",
+                "Bezugskosten kommen am Ende dazu",
+                "Ergebnis 1.083,40 €"
+              ]
             }
           ]
         },
@@ -3588,6 +3969,30 @@
             "Schreibtischtest: Das Programm wird von Hand durchgespielt, die Werte der Variablen werden Schritt für Schritt in einer Tabelle notiert.",
             "Versionsverwaltung (z. B. Git) speichert jeden Stand des Quelltexts, macht Änderungen nachvollziehbar und ermöglicht paralleles Arbeiten."
           ],
+          "sheet": [
+            {
+              "title": "Datentypen",
+              "code": "Typ      Beispiel       Inhalt\nInteger  42             ganze Zahl\nFloat    3,14           Kommazahl\nBoolean  true / false   Wahrheitswert\nChar     'A'            ein Zeichen\nString   \"Hallo Welt\"   Zeichenkette"
+            },
+            {
+              "title": "Pseudocode: Kontrollstrukturen",
+              "code": "wenn x > 0 dann\n    ausgabe \"positiv\"\nsonst\n    ausgabe \"nicht positiv\"\n\nfür i von 1 bis 5\n    summe = summe + i\n\nsolange x < 50\n    x = x * 2"
+            },
+            {
+              "title": "Operatoren",
+              "text": "`mod` liefert den Rest einer Division: `7 mod 2 = 1`. Gerade Zahlen erkennst du an `i mod 2 = 0`.",
+              "code": "A      B      A UND B  A ODER B\nwahr   wahr   wahr     wahr\nwahr   falsch falsch   wahr\nfalsch wahr   falsch   wahr\nfalsch falsch falsch   falsch\n\nNICHT wahr = falsch"
+            },
+            {
+              "title": "Schreibtischtest",
+              "text": "Für jeden Durchlauf eine Zeile, für jede Variable eine Spalte. Beispiel: `x = 1`, dann `solange x < 50` mit `x = x * 2`.",
+              "code": "Durchlauf   x  x < 50?  x danach\n1           1  ja          2\n2           2  ja          4\n3           4  ja          8\n4           8  ja         16\n5          16  ja         32\n6          32  ja         64\n–          64  nein     Ende"
+            },
+            {
+              "title": "Git-Grundbefehle",
+              "code": "commit  Stand lokal speichern\npush    Commits zum Server senden\npull    Stände der anderen holen"
+            }
+          ],
           "questions": [
             {
               "id": "ap1-prg-001",
@@ -3749,6 +4154,18 @@
               "hints": {
                 "1": "Das NICHT dreht den zweiten Teilausdruck von falsch auf wahr um."
               }
+            },
+            {
+              "id": "ap1-prg-o01",
+              "type": "open",
+              "question": "Schreibe in Pseudocode eine Funktion durchschnitt(werte). Sie erhält ein Array mit Messwerten und gibt den Durchschnitt aller Werte zurück, die größer als 0 sind. Gibt es keinen solchen Wert, liefert sie 0.",
+              "points": 8,
+              "solution": "```\nfunktion durchschnitt(werte)\n    summe := 0\n    anzahl := 0\n    für jeden wert in werte\n        wenn wert > 0 dann\n            summe := summe + wert\n            anzahl := anzahl + 1\n        ende wenn\n    ende für\n    wenn anzahl = 0 dann\n        rückgabe 0\n    ende wenn\n    rückgabe summe / anzahl\nende funktion\n```",
+              "keyPoints": [
+                "Schleife über alle Werte mit Bedingung wert > 0",
+                "Summe und Anzahl werden getrennt mitgezählt",
+                "Kein gültiger Wert: Rückgabe 0 statt Division durch null"
+              ]
             }
           ]
         },
@@ -3762,6 +4179,30 @@
             "CSV: Werte durch Trennzeichen getrennt, eine Zeile je Datensatz. XML: Daten zwischen öffnenden und schließenden Tags. JSON: Schlüssel-Wert-Paare in geschweiften Klammern.",
             "ASCII codiert 128 Zeichen mit 7 Bit, ohne Umlaute. UTF-8 kann alle Unicode-Zeichen darstellen und braucht 1 bis 4 Byte je Zeichen.",
             "Bildformate: JPEG komprimiert verlustbehaftet (Fotos), PNG verlustfrei (Screenshots, Grafiken mit Transparenz)."
+          ],
+          "sheet": [
+            {
+              "title": "Tabellen und Schlüssel",
+              "text": "`KundenNr` ist in `Kunde` der Primärschlüssel und in `Bestellung` der Fremdschlüssel.",
+              "code": "Kunde(KundenNr, Name, Ort)\nBestellung(BestellNr, Datum, KundenNr)\n\nBestellung.KundenNr → Kunde.KundenNr"
+            },
+            {
+              "title": "SQL-Grundbefehle",
+              "text": "Texte stehen in einfachen Anführungszeichen. `UPDATE` und `DELETE` ohne `WHERE` treffen alle Zeilen.",
+              "code": "SELECT Name, Ort FROM Kunde\nWHERE Ort = 'Nürnberg';\n\nINSERT INTO Kunde (KundenNr, Name)\nVALUES (7, 'Anna');\n\nUPDATE Kunde SET Ort = 'Fürth'\nWHERE KundenNr = 7;\n\nDELETE FROM Kunde\nWHERE KundenNr = 7;"
+            },
+            {
+              "title": "Derselbe Datensatz in drei Formaten",
+              "code": "CSV:\nname;alter\nAnna;30\n\nJSON:\n{\"name\": \"Anna\", \"alter\": 30}\n\nXML:\n<person>\n  <name>Anna</name>\n  <alter>30</alter>\n</person>"
+            },
+            {
+              "title": "JSON-Regeln",
+              "code": "{ }   Objekt\n[ ]   Liste\n\"…\"   Schlüssel und Texte\n:     trennt Schlüssel und Wert\n,     trennt Paare und Elemente\n30    Zahlen ohne Anführungszeichen"
+            },
+            {
+              "title": "Zeichencodierung",
+              "code": "ASCII  7 Bit → 2^7 = 128 Zeichen\n       keine Umlaute\nUTF-8  1 bis 4 Byte je Zeichen\n       Umlaut = 2 Byte\n\n„MÃ¼ller“ statt „Müller“:\nUTF-8 mit falscher Codierung gelesen"
+            }
           ],
           "questions": [
             {
@@ -3931,6 +4372,17 @@
                 "2": "Unkomprimierte Bilder sind unnötig groß.",
                 "3": "MP4 ist ein Videoformat."
               }
+            },
+            {
+              "id": "ap1-dat-o01",
+              "type": "open",
+              "question": "Gegeben ist die Tabelle Geraet. Schreibe zwei SQL-Abfragen: a) Bezeichnung und Preis aller Geräte in Raum 'A101', die mehr als 500 € gekostet haben, teuerstes zuerst. b) Die Anzahl der Geräte je Raum.\n\nGeraet(GeraeteID, Bezeichnung, Raum, Kaufdatum, Preis)",
+              "points": 6,
+              "solution": "a)\n```\nSELECT Bezeichnung, Preis\nFROM Geraet\nWHERE Raum = 'A101' AND Preis > 500\nORDER BY Preis DESC;\n```\n\nb)\n```\nSELECT Raum, COUNT(*) AS Anzahl\nFROM Geraet\nGROUP BY Raum;\n```",
+              "keyPoints": [
+                "a) beide Bedingungen mit AND verknüpft, ORDER BY … DESC",
+                "b) COUNT(*) zusammen mit GROUP BY Raum"
+              ]
             }
           ]
         },

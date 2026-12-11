@@ -426,7 +426,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mistakesEmptyBody =>
-      'Questions you answer incorrectly end up here until you have answered them correctly twice. You can also add questions with the bookmark in the topic overview.';
+      'Questions you answer incorrectly end up here until you have answered them correctly twice. You can also add questions from a question\'s menu in the topic overview.';
 
   @override
   String openQuestions({required num n}) {
@@ -726,13 +726,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get typeMatch => 'Matching';
 
   @override
-  String get notesCollapse => 'Collapse study notes';
+  String get notesCollapse => 'Collapse cheat sheet';
 
   @override
-  String get notesExpand => 'Open study notes';
+  String get notesExpand => 'Open cheat sheet';
 
   @override
-  String get studyNotes => 'Study notes';
+  String get studyNotes => 'Cheat sheet';
 
   @override
   String notesCount({required Object n}) {
@@ -1156,4 +1156,345 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get reminderChannelDescription =>
       'Daily reminder for your study round';
+
+  @override
+  String get instructionOpen =>
+      'Open task: solve it yourself first, then compare with the model solution';
+
+  @override
+  String get openAnswerHint =>
+      'Your answer (optional). You can also write on paper.';
+
+  @override
+  String get selfNone => 'Didn\'t know';
+
+  @override
+  String get selfPartly => 'Partly';
+
+  @override
+  String get selfSolved => 'Knew it';
+
+  @override
+  String get selfEasy => 'Easy';
+
+  @override
+  String selfRatedAs({required Object rating}) {
+    return 'Your rating: $rating';
+  }
+
+  @override
+  String get modelSolution => 'MODEL SOLUTION';
+
+  @override
+  String get keyPoints => 'KEY POINTS';
+
+  @override
+  String get remark => 'NOTE';
+
+  @override
+  String get nothingNoted => 'Nothing noted in the app';
+
+  @override
+  String get selfRatingPrompt => 'How good was your answer?';
+
+  @override
+  String get showSolution => 'Show solution';
+
+  @override
+  String get typeOpen => 'Open task';
+
+  @override
+  String get examKind => 'Type';
+
+  @override
+  String get quickTest => 'Quick test';
+
+  @override
+  String get examSimulation => 'Exam simulation';
+
+  @override
+  String simulationOf({required Object subject}) {
+    return '$subject simulation';
+  }
+
+  @override
+  String simRuleTasks({required Object points}) {
+    return 'Open tasks and questions, $points points in total';
+  }
+
+  @override
+  String simRuleClosedOnly({required Object points}) {
+    return 'Questions from all categories, $points points in total';
+  }
+
+  @override
+  String simRuleTime({required Object minutes}) {
+    return '$minutes minutes, as in the real exam';
+  }
+
+  @override
+  String get simRuleSelf =>
+      'After submitting, you grade the open tasks yourself against the model solution';
+
+  @override
+  String pointsOf({required Object points, required Object max}) {
+    return '$points of $max points';
+  }
+
+  @override
+  String pointsShort({required num n}) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n points',
+      one: '1 point',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String taskNumber({required Object n}) {
+    return 'Task $n';
+  }
+
+  @override
+  String get gradingTitle => 'Grade open tasks';
+
+  @override
+  String get gradingIntro =>
+      'Compare your answers with the model solution and rate yourself honestly. “Partly” earns half the points.';
+
+  @override
+  String gradingProgress({required Object rated, required Object total}) {
+    return '$rated of $total graded';
+  }
+
+  @override
+  String get showResult => 'Show result';
+
+  @override
+  String examResultPoints({
+    required Object points,
+    required Object max,
+    required Object time,
+    required Object limit,
+  }) {
+    return '$points of $max points · $time of $limit minutes';
+  }
+
+  @override
+  String get readinessTitle => 'Exam readiness';
+
+  @override
+  String readinessValue({required Object percent, required Object grade}) {
+    return '≈ $percent% · grade $grade';
+  }
+
+  @override
+  String readinessHomeDetail({required Object coverage}) {
+    return 'Estimate for today · $coverage% of the material studied';
+  }
+
+  @override
+  String readinessNoData({required Object n}) {
+    return 'Answer at least $n questions to get an estimate.';
+  }
+
+  @override
+  String get readinessHeadline =>
+      'This is what you would probably score today.';
+
+  @override
+  String readinessGrade({required Object grade, required Object label}) {
+    return 'Grade $grade · $label';
+  }
+
+  @override
+  String get readinessCoverage => 'Material studied';
+
+  @override
+  String get readinessRetention => 'of which sticks';
+
+  @override
+  String get readinessBySubject => 'By subject';
+
+  @override
+  String get readinessSubjectNoData => 'No estimate yet';
+
+  @override
+  String readinessSubjectDetail({
+    required Object coverage,
+    required Object retention,
+  }) {
+    return '$coverage% studied, of which $retention% sticks';
+  }
+
+  @override
+  String get readinessWeakTopics => 'Weakest topics';
+
+  @override
+  String readinessTopicDetail({
+    required Object subject,
+    required Object percent,
+  }) {
+    return '$subject · $percent% sticks';
+  }
+
+  @override
+  String get readinessNoWeak =>
+      'There is currently no weak spot among the topics you have started.';
+
+  @override
+  String get readinessHowTitle => 'How it is calculated';
+
+  @override
+  String get readinessHowBody =>
+      'The estimate uses your learning progress to gauge how many questions you would still know a week from now. Questions you have never answered count as not known. The estimate is therefore cautious and rises as you cover more material. Subjects are weighted by their share of the final grade. It is an estimate, not a guarantee.';
+
+  @override
+  String get readinessStartSimulation => 'Start exam simulation';
+
+  @override
+  String get bookmarksTitle => 'Saved questions';
+
+  @override
+  String get bookmarkAdd => 'Save this question';
+
+  @override
+  String get bookmarkRemove => 'Remove from saved questions';
+
+  @override
+  String get bookmarksEmptyTitle => 'Nothing saved yet';
+
+  @override
+  String get bookmarksEmptyBody =>
+      'Bookmark a question or write yourself a note about it. You will find both here, for example to go through shortly before the exam.';
+
+  @override
+  String get bookmarksHint =>
+      'Questions with a bookmark or a note of your own. Tap a question to see the solution and your note.';
+
+  @override
+  String savedQuestions({required num n}) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n saved questions',
+      one: '1 saved question',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String practiceBookmarks({required num n}) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Practise $n bookmarked questions',
+      one: 'Practise 1 bookmarked question',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeBookmarksDetail({required num n}) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n questions saved',
+      one: '1 question saved',
+      zero: 'Bookmarks and your own notes',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get weakTrainingTitle => 'Weak spot training';
+
+  @override
+  String get weakTrainingUnavailable =>
+      'Practises your 3 weakest topics once you have answered a few';
+
+  @override
+  String get weakTrainingEmptyTitle => 'No weak spots to see yet';
+
+  @override
+  String get weakTrainingEmptyBody =>
+      'Weak spot training picks the three topics where what you have learned sticks least. For that you need to have practised a few topics first.';
+
+  @override
+  String get questionMenu => 'More about this question';
+
+  @override
+  String get noteTitle => 'My note';
+
+  @override
+  String get noteAdd => 'Add a note';
+
+  @override
+  String get noteEdit => 'Edit note';
+
+  @override
+  String get noteDelete => 'Delete note';
+
+  @override
+  String get noteHint => 'For example: look at this again before the exam';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get cheatSheet => 'Cheat sheet';
+
+  @override
+  String get cheatSheetOpen => 'Cheat sheet for this topic';
+
+  @override
+  String get cheatSheetSummary => 'Key points, formulas and syntax to look up';
+
+  @override
+  String get reportQuestion => 'Report this question';
+
+  @override
+  String get reportLinkCopied =>
+      'GitHub could not be opened. The link for your report is on the clipboard.';
+
+  @override
+  String get onMistakesList => 'On the mistakes list';
+
+  @override
+  String get imageZoomHint => 'Tap to enlarge';
+
+  @override
+  String widgetStreakLabel({required num n}) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'days in a row',
+      one: 'day in a row',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String widgetDue({required num n}) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n questions due',
+      one: '1 question due',
+      zero: 'All done for today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get widgetOpenApp => 'Open the app to get started';
+
+  @override
+  String get widgetAddTitle => 'Add widget';
+
+  @override
+  String get widgetAddSubtitle =>
+      'Streak and due questions on your home screen';
 }

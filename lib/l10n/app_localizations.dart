@@ -677,7 +677,7 @@ abstract class AppLocalizations {
   /// No description provided for @mistakesEmptyBody.
   ///
   /// In de, this message translates to:
-  /// **'Falsch beantwortete Fragen landen hier, bis du sie zweimal richtig beantwortet hast. Du kannst Fragen auch in der Themenübersicht über das Lesezeichen aufnehmen.'**
+  /// **'Falsch beantwortete Fragen landen hier, bis du sie zweimal richtig beantwortet hast. Du kannst Fragen auch in der Themenübersicht über das Menü einer Frage aufnehmen.'**
   String get mistakesEmptyBody;
 
   /// No description provided for @openQuestions.
@@ -1187,19 +1187,19 @@ abstract class AppLocalizations {
   /// No description provided for @notesCollapse.
   ///
   /// In de, this message translates to:
-  /// **'Lernzettel zuklappen'**
+  /// **'Spickzettel zuklappen'**
   String get notesCollapse;
 
   /// No description provided for @notesExpand.
   ///
   /// In de, this message translates to:
-  /// **'Lernzettel öffnen'**
+  /// **'Spickzettel öffnen'**
   String get notesExpand;
 
   /// No description provided for @studyNotes.
   ///
   /// In de, this message translates to:
-  /// **'Lernzettel'**
+  /// **'Spickzettel'**
   String get studyNotes;
 
   /// No description provided for @notesCount.
@@ -1900,6 +1900,491 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Tägliche Erinnerung an die Lernrunde'**
   String get reminderChannelDescription;
+
+  /// No description provided for @instructionOpen.
+  ///
+  /// In de, this message translates to:
+  /// **'Offene Aufgabe: erst selbst lösen, dann mit der Musterlösung vergleichen'**
+  String get instructionOpen;
+
+  /// No description provided for @openAnswerHint.
+  ///
+  /// In de, this message translates to:
+  /// **'Deine Antwort (freiwillig). Du kannst auch auf Papier schreiben.'**
+  String get openAnswerHint;
+
+  /// No description provided for @selfNone.
+  ///
+  /// In de, this message translates to:
+  /// **'Nicht gewusst'**
+  String get selfNone;
+
+  /// No description provided for @selfPartly.
+  ///
+  /// In de, this message translates to:
+  /// **'Teilweise'**
+  String get selfPartly;
+
+  /// No description provided for @selfSolved.
+  ///
+  /// In de, this message translates to:
+  /// **'Gewusst'**
+  String get selfSolved;
+
+  /// No description provided for @selfEasy.
+  ///
+  /// In de, this message translates to:
+  /// **'Leicht'**
+  String get selfEasy;
+
+  /// No description provided for @selfRatedAs.
+  ///
+  /// In de, this message translates to:
+  /// **'Deine Einschätzung: {rating}'**
+  String selfRatedAs({required Object rating});
+
+  /// No description provided for @modelSolution.
+  ///
+  /// In de, this message translates to:
+  /// **'MUSTERLÖSUNG'**
+  String get modelSolution;
+
+  /// No description provided for @keyPoints.
+  ///
+  /// In de, this message translates to:
+  /// **'DARAUF KOMMT ES AN'**
+  String get keyPoints;
+
+  /// No description provided for @remark.
+  ///
+  /// In de, this message translates to:
+  /// **'ANMERKUNG'**
+  String get remark;
+
+  /// No description provided for @nothingNoted.
+  ///
+  /// In de, this message translates to:
+  /// **'Nichts in der App notiert'**
+  String get nothingNoted;
+
+  /// No description provided for @selfRatingPrompt.
+  ///
+  /// In de, this message translates to:
+  /// **'Wie gut war deine Antwort?'**
+  String get selfRatingPrompt;
+
+  /// No description provided for @showSolution.
+  ///
+  /// In de, this message translates to:
+  /// **'Lösung zeigen'**
+  String get showSolution;
+
+  /// No description provided for @typeOpen.
+  ///
+  /// In de, this message translates to:
+  /// **'Offene Aufgabe'**
+  String get typeOpen;
+
+  /// No description provided for @examKind.
+  ///
+  /// In de, this message translates to:
+  /// **'Art'**
+  String get examKind;
+
+  /// No description provided for @quickTest.
+  ///
+  /// In de, this message translates to:
+  /// **'Kurztest'**
+  String get quickTest;
+
+  /// No description provided for @examSimulation.
+  ///
+  /// In de, this message translates to:
+  /// **'Prüfungssimulation'**
+  String get examSimulation;
+
+  /// No description provided for @simulationOf.
+  ///
+  /// In de, this message translates to:
+  /// **'Simulation {subject}'**
+  String simulationOf({required Object subject});
+
+  /// No description provided for @simRuleTasks.
+  ///
+  /// In de, this message translates to:
+  /// **'Offene Aufgaben und Fragen, zusammen {points} Punkte'**
+  String simRuleTasks({required Object points});
+
+  /// No description provided for @simRuleClosedOnly.
+  ///
+  /// In de, this message translates to:
+  /// **'Fragen aus allen Kategorien, zusammen {points} Punkte'**
+  String simRuleClosedOnly({required Object points});
+
+  /// No description provided for @simRuleTime.
+  ///
+  /// In de, this message translates to:
+  /// **'{minutes} Minuten wie in der echten Prüfung'**
+  String simRuleTime({required Object minutes});
+
+  /// No description provided for @simRuleSelf.
+  ///
+  /// In de, this message translates to:
+  /// **'Offene Aufgaben bewertest du nach der Abgabe selbst anhand der Musterlösung'**
+  String get simRuleSelf;
+
+  /// No description provided for @pointsOf.
+  ///
+  /// In de, this message translates to:
+  /// **'{points} von {max} Punkten'**
+  String pointsOf({required Object points, required Object max});
+
+  /// No description provided for @pointsShort.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{1 Punkt} other{{n} Punkte}}'**
+  String pointsShort({required num n});
+
+  /// No description provided for @taskNumber.
+  ///
+  /// In de, this message translates to:
+  /// **'Aufgabe {n}'**
+  String taskNumber({required Object n});
+
+  /// No description provided for @gradingTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Offene Aufgaben bewerten'**
+  String get gradingTitle;
+
+  /// No description provided for @gradingIntro.
+  ///
+  /// In de, this message translates to:
+  /// **'Vergleiche deine Antworten mit der Musterlösung und schätze dich ehrlich ein. Für „Teilweise“ gibt es die halben Punkte.'**
+  String get gradingIntro;
+
+  /// No description provided for @gradingProgress.
+  ///
+  /// In de, this message translates to:
+  /// **'{rated} von {total} bewertet'**
+  String gradingProgress({required Object rated, required Object total});
+
+  /// No description provided for @showResult.
+  ///
+  /// In de, this message translates to:
+  /// **'Auswertung anzeigen'**
+  String get showResult;
+
+  /// No description provided for @examResultPoints.
+  ///
+  /// In de, this message translates to:
+  /// **'{points} von {max} Punkten · {time} von {limit} Minuten'**
+  String examResultPoints({
+    required Object points,
+    required Object max,
+    required Object time,
+    required Object limit,
+  });
+
+  /// No description provided for @readinessTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Prüfungsreife'**
+  String get readinessTitle;
+
+  /// No description provided for @readinessValue.
+  ///
+  /// In de, this message translates to:
+  /// **'≈ {percent} % · Note {grade}'**
+  String readinessValue({required Object percent, required Object grade});
+
+  /// No description provided for @readinessHomeDetail.
+  ///
+  /// In de, this message translates to:
+  /// **'Prognose für heute · {coverage} % des Stoffs gelernt'**
+  String readinessHomeDetail({required Object coverage});
+
+  /// No description provided for @readinessNoData.
+  ///
+  /// In de, this message translates to:
+  /// **'Beantworte mindestens {n} Fragen für eine Prognose.'**
+  String readinessNoData({required Object n});
+
+  /// No description provided for @readinessHeadline.
+  ///
+  /// In de, this message translates to:
+  /// **'So viel würdest du heute voraussichtlich erreichen.'**
+  String get readinessHeadline;
+
+  /// No description provided for @readinessGrade.
+  ///
+  /// In de, this message translates to:
+  /// **'Note {grade} · {label}'**
+  String readinessGrade({required Object grade, required Object label});
+
+  /// No description provided for @readinessCoverage.
+  ///
+  /// In de, this message translates to:
+  /// **'Stoff gelernt'**
+  String get readinessCoverage;
+
+  /// No description provided for @readinessRetention.
+  ///
+  /// In de, this message translates to:
+  /// **'davon sitzt'**
+  String get readinessRetention;
+
+  /// No description provided for @readinessBySubject.
+  ///
+  /// In de, this message translates to:
+  /// **'Nach Fach'**
+  String get readinessBySubject;
+
+  /// No description provided for @readinessSubjectNoData.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch keine Prognose'**
+  String get readinessSubjectNoData;
+
+  /// No description provided for @readinessSubjectDetail.
+  ///
+  /// In de, this message translates to:
+  /// **'{coverage} % gelernt, davon sitzt {retention} %'**
+  String readinessSubjectDetail({
+    required Object coverage,
+    required Object retention,
+  });
+
+  /// No description provided for @readinessWeakTopics.
+  ///
+  /// In de, this message translates to:
+  /// **'Schwächste Themen'**
+  String get readinessWeakTopics;
+
+  /// No description provided for @readinessTopicDetail.
+  ///
+  /// In de, this message translates to:
+  /// **'{subject} · sitzt zu {percent} %'**
+  String readinessTopicDetail({
+    required Object subject,
+    required Object percent,
+  });
+
+  /// No description provided for @readinessNoWeak.
+  ///
+  /// In de, this message translates to:
+  /// **'Unter den begonnenen Themen gibt es gerade keine Schwachstelle.'**
+  String get readinessNoWeak;
+
+  /// No description provided for @readinessHowTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'So wird gerechnet'**
+  String get readinessHowTitle;
+
+  /// No description provided for @readinessHowBody.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Prognose schätzt aus deinem Lernstand, wie viele Fragen du in einer Woche noch wüsstest. Fragen, die du noch nie beantwortet hast, zählen als nicht gewusst. Die Schätzung ist deshalb vorsichtig und steigt, je mehr Stoff du lernst. Die Fächer gehen mit ihrem Anteil an der Abschlussnote ein. Es ist eine Schätzung, keine Garantie.'**
+  String get readinessHowBody;
+
+  /// No description provided for @readinessStartSimulation.
+  ///
+  /// In de, this message translates to:
+  /// **'Prüfungssimulation starten'**
+  String get readinessStartSimulation;
+
+  /// No description provided for @bookmarksTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Merkliste'**
+  String get bookmarksTitle;
+
+  /// No description provided for @bookmarkAdd.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf die Merkliste setzen'**
+  String get bookmarkAdd;
+
+  /// No description provided for @bookmarkRemove.
+  ///
+  /// In de, this message translates to:
+  /// **'Von der Merkliste nehmen'**
+  String get bookmarkRemove;
+
+  /// No description provided for @bookmarksEmptyTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch nichts gemerkt'**
+  String get bookmarksEmptyTitle;
+
+  /// No description provided for @bookmarksEmptyBody.
+  ///
+  /// In de, this message translates to:
+  /// **'Setze bei einer Frage das Lesezeichen oder schreibe dir eine Notiz dazu. Beides findest du hier wieder, etwa zum Durchsehen kurz vor der Prüfung.'**
+  String get bookmarksEmptyBody;
+
+  /// No description provided for @bookmarksHint.
+  ///
+  /// In de, this message translates to:
+  /// **'Fragen mit Lesezeichen oder eigener Notiz. Tippe eine Frage an, um Lösung und Notiz zu sehen.'**
+  String get bookmarksHint;
+
+  /// No description provided for @savedQuestions.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{1 gemerkte Frage} other{{n} gemerkte Fragen}}'**
+  String savedQuestions({required num n});
+
+  /// No description provided for @practiceBookmarks.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{1 Frage mit Lesezeichen üben} other{{n} Fragen mit Lesezeichen üben}}'**
+  String practiceBookmarks({required num n});
+
+  /// No description provided for @homeBookmarksDetail.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =0{Lesezeichen und eigene Notizen} =1{1 Frage gemerkt} other{{n} Fragen gemerkt}}'**
+  String homeBookmarksDetail({required num n});
+
+  /// No description provided for @weakTrainingTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Schwächen-Training'**
+  String get weakTrainingTitle;
+
+  /// No description provided for @weakTrainingUnavailable.
+  ///
+  /// In de, this message translates to:
+  /// **'Übt deine 3 schwächsten Themen, sobald du einige beantwortet hast'**
+  String get weakTrainingUnavailable;
+
+  /// No description provided for @weakTrainingEmptyTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch keine Schwächen erkennbar'**
+  String get weakTrainingEmptyTitle;
+
+  /// No description provided for @weakTrainingEmptyBody.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Schwächen-Training sucht die drei Themen heraus, in denen das Gelernte am schlechtesten sitzt. Dafür musst du erst ein paar Themen geübt haben.'**
+  String get weakTrainingEmptyBody;
+
+  /// No description provided for @questionMenu.
+  ///
+  /// In de, this message translates to:
+  /// **'Mehr zur Frage'**
+  String get questionMenu;
+
+  /// No description provided for @noteTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Meine Notiz'**
+  String get noteTitle;
+
+  /// No description provided for @noteAdd.
+  ///
+  /// In de, this message translates to:
+  /// **'Notiz hinzufügen'**
+  String get noteAdd;
+
+  /// No description provided for @noteEdit.
+  ///
+  /// In de, this message translates to:
+  /// **'Notiz bearbeiten'**
+  String get noteEdit;
+
+  /// No description provided for @noteDelete.
+  ///
+  /// In de, this message translates to:
+  /// **'Notiz löschen'**
+  String get noteDelete;
+
+  /// No description provided for @noteHint.
+  ///
+  /// In de, this message translates to:
+  /// **'Zum Beispiel: nochmal vor der Prüfung anschauen'**
+  String get noteHint;
+
+  /// No description provided for @save.
+  ///
+  /// In de, this message translates to:
+  /// **'Speichern'**
+  String get save;
+
+  /// No description provided for @cheatSheet.
+  ///
+  /// In de, this message translates to:
+  /// **'Spickzettel'**
+  String get cheatSheet;
+
+  /// No description provided for @cheatSheetOpen.
+  ///
+  /// In de, this message translates to:
+  /// **'Spickzettel zum Thema'**
+  String get cheatSheetOpen;
+
+  /// No description provided for @cheatSheetSummary.
+  ///
+  /// In de, this message translates to:
+  /// **'Merksätze, Formeln und Syntax zum Nachlesen'**
+  String get cheatSheetSummary;
+
+  /// No description provided for @reportQuestion.
+  ///
+  /// In de, this message translates to:
+  /// **'Frage melden'**
+  String get reportQuestion;
+
+  /// No description provided for @reportLinkCopied.
+  ///
+  /// In de, this message translates to:
+  /// **'GitHub ließ sich nicht öffnen. Der Link zur Meldung ist in der Zwischenablage.'**
+  String get reportLinkCopied;
+
+  /// No description provided for @onMistakesList.
+  ///
+  /// In de, this message translates to:
+  /// **'Steht auf der Fehlerliste'**
+  String get onMistakesList;
+
+  /// No description provided for @imageZoomHint.
+  ///
+  /// In de, this message translates to:
+  /// **'Antippen zum Vergrößern'**
+  String get imageZoomHint;
+
+  /// No description provided for @widgetStreakLabel.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Tag in Folge} other{Tage in Folge}}'**
+  String widgetStreakLabel({required num n});
+
+  /// No description provided for @widgetDue.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =0{Für heute alles erledigt} =1{1 Frage fällig} other{{n} Fragen fällig}}'**
+  String widgetDue({required num n});
+
+  /// No description provided for @widgetOpenApp.
+  ///
+  /// In de, this message translates to:
+  /// **'App öffnen und loslegen'**
+  String get widgetOpenApp;
+
+  /// No description provided for @widgetAddTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Widget hinzufügen'**
+  String get widgetAddTitle;
+
+  /// No description provided for @widgetAddSubtitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Streak und fällige Fragen auf dem Startbildschirm'**
+  String get widgetAddSubtitle;
 }
 
 class _AppLocalizationsDelegate

@@ -14,7 +14,10 @@ Lern-App zur Vorbereitung auf die Abschlussprüfung Fachinformatiker Anwendungse
 - **Vier Fächer:** AP1, Planung, Algorithmen und WiSo, gegliedert in Kategorien und Themen, mit Suche.
 - **Fünf Fragearten:** Einfach- und Mehrfachauswahl, Zahleneingabe, Reihenfolge und Zuordnung.
 - **Erklärungen:** Jede Frage erklärt die richtige Antwort, teils mit Hinweisen zu den falschen Antworten und einer Quelle.
+- **Offene Aufgaben:** Pseudocode, SQL und Erklärungen wie in der schriftlichen Prüfung. Erst selbst lösen, dann mit der Musterlösung vergleichen und sich selbst einschätzen.
 - **Testprüfung:** 5, 10 oder 20 Fragen auf Zeit, ohne Auflösung während der Prüfung, Note nach dem IHK-Schlüssel.
+- **Prüfungssimulation:** Ein Fach in der echten Prüfungszeit mit 100 Punkten aus offenen Aufgaben und Fragen. Die offenen Aufgaben bewertet man nach der Abgabe selbst.
+- **Prüfungsreife:** Schätzt aus dem Lernstand das voraussichtliche Ergebnis je Fach und nennt die schwächsten Themen.
 - **Fehlerliste:** Falsch beantwortete Fragen gezielt wiederholen.
 - **Statistik und Streak:** Lernzeit, Trefferquote und Lerntage. Ein Tag zählt ab 10 beantworteten Fragen.
 - **Töne:** Kurze Rückmeldung beim Auswählen, bei richtigen und falschen Antworten und am Ende einer Runde, abschaltbar.
@@ -87,6 +90,7 @@ Die Fragen stehen in `assets/questions/<fach>.json`, gegliedert nach Fach → Ka
 | `number` | `answer` als Zahl, optional `tolerance` (erlaubte Abweichung) und `unit` (Einheit hinter dem Eingabefeld). |
 | `order` | `items`: mindestens drei Einträge in der richtigen Reihenfolge. Die App mischt sie. |
 | `match` | `pairs`: mindestens zwei Paare `["links", "rechts"]`, die zusammengehören. |
+| `open` | Offene Aufgabe. `solution`: Musterlösung, Code zwischen zwei Zeilen mit drei Backticks. Optional `keyPoints` (worauf es ankommt) und `points` (gerade Zahl, Standard 6). `explanation` ist hier freiwillig. |
 
 ## Lizenzen
 

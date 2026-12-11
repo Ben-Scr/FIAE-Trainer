@@ -22,9 +22,24 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
+  // Die Tests hier beantworten zufällig gezogene Fragen über „Prüfen“.
+  // Offene Aufgaben haben einen anderen Ablauf (siehe open_tasks_test.dart)
+  // und bleiben deshalb außen vor.
+  String closedOnly(String document) {
+    final subject = jsonDecode(document) as Map<String, dynamic>;
+    for (final category in subject['categories'] as List) {
+      for (final topic in (category as Map)['topics'] as List) {
+        ((topic as Map)['questions'] as List).removeWhere(
+          (q) => (q as Map)['type'] == 'open',
+        );
+      }
+    }
+    return jsonEncode(subject);
+  }
+
   final content = parseContent([
     for (final name in subjectFiles)
-      File('assets/questions/$name.json').readAsStringSync(),
+      closedOnly(File('assets/questions/$name.json').readAsStringSync()),
   ]);
 
   late MemoryStorage storage;
@@ -211,6 +226,8 @@ void main() {
           .first,
     );
     expect(find.text('1 Frage zuletzt falsch beantwortet'), findsOneWidget);
+    await tester.ensureVisible(find.text('Fehlerliste'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Fehlerliste'));
     await tester.pumpAndSettle();
     expect(find.text('1 offene Frage'), findsOneWidget);

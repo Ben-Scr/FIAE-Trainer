@@ -36,7 +36,9 @@ void main() {
         expect(content.subjects.map((s) => s.id), subjectFiles);
         expect(content.allQuestions.length, greaterThanOrEqualTo(50));
         for (final q in content.allQuestions) {
-          expect(q.explanation.length, greaterThan(40), reason: q.id);
+          // Bei offenen Aufgaben erklärt die Musterlösung, was richtig ist.
+          final text = q.isOpen ? q.modelAnswer : q.explanation;
+          expect(text.length, greaterThan(40), reason: q.id);
         }
       },
     );

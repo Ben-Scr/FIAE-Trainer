@@ -9,6 +9,11 @@ import '../theme/app_theme.dart';
 import '../widgets/common.dart';
 import '../l10n/l10n.dart';
 
+/// Ob der Startbildschirm das Hinzufügen des Widgets aus der App anbietet.
+final _canPinWidgetProvider = FutureProvider<bool>(
+  (ref) => ref.watch(homeWidgetServiceProvider).canPin(),
+);
+
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
 
@@ -19,6 +24,7 @@ class SettingsScreen extends ConsumerWidget {
     final store = ref.read(appStoreProvider.notifier);
     final reminders = ref.watch(reminderServiceProvider);
     final examDate = settings.examDate;
+    final canPinWidget = ref.watch(_canPinWidgetProvider).value ?? false;
 
     Future<void> toggleReminder(bool enable) async {
       if (enable) {
@@ -233,6 +239,15 @@ class SettingsScreen extends ConsumerWidget {
               padding: EdgeInsets.zero,
               child: Column(
                 children: [
+                  if (canPinWidget) ...[
+                    _Row(
+                      icon: Icons.widgets_outlined,
+                      title: context.l10n.widgetAddTitle,
+                      subtitle: context.l10n.widgetAddSubtitle,
+                      onTap: ref.read(homeWidgetServiceProvider).requestPin,
+                    ),
+                    const Divider(indent: 62),
+                  ],
                   _Row(
                     icon: Icons.save_alt_rounded,
                     title: context.l10n.backupTitle,

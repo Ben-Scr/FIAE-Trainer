@@ -22,6 +22,25 @@
             "Die Ausbildung endet mit Bestehen der Abschlussprüfung, spätestens mit Ablauf der Vertragszeit.",
             "Duales System: Lernorte sind Betrieb und Berufsschule."
           ],
+          "sheet": [
+            {
+              "title": "Fristen im Überblick",
+              "code": "Probezeit            1 bis 4 Monate\nKündigung in der\nProbezeit            jederzeit,\n                     ohne Frist\nKündigung durch\nAzubi danach         4 Wochen\nfristlose Kündigung  binnen 2 Wochen\n                     ab Kenntnis\nPrüfung wiederholen  höchstens 2-mal\nVerlängerung nach\nNichtbestehen        höchstens 1 Jahr"
+            },
+            {
+              "title": "Kündigung: wer, wann, wie?",
+              "text": "Jede Kündigung muss schriftlich erfolgen, nach der Probezeit mit Angabe der Gründe.",
+              "code": "In der Probezeit:\n  beide Seiten, ohne Frist,\n  ohne Grund\n\nNach der Probezeit:\n  beide Seiten fristlos, aber nur\n  aus wichtigem Grund\n  Azubi mit 4 Wochen Frist bei\n  Aufgabe oder Berufswechsel"
+            },
+            {
+              "title": "Ende der Ausbildung",
+              "code": "Prüfung bestanden\n  → Ende mit Bekanntgabe des\n    Ergebnisses\nVertragszeit abgelaufen\n  → Ende mit Ablauf\nPrüfung nicht bestanden\n  → auf Verlangen Verlängerung bis\n    zur nächsten Wiederholung\nWeiterarbeit ohne Vereinbarung\n  → unbefristetes Arbeitsverhältnis"
+            },
+            {
+              "title": "Unterlagen der dualen Ausbildung",
+              "code": "Ausbildungsordnung\n  bundesweit, für den Betrieb\nRahmenlehrplan\n  für die Berufsschule\nBetrieblicher Ausbildungsplan\n  Gliederung im einzelnen Betrieb\nAusbildungsnachweis\n  führen die Auszubildenden"
+            }
+          ],
           "questions": [
             {
               "id": "ws-bbig-001",
@@ -656,6 +675,29 @@
             "Grundsätzlich keine Arbeit zwischen 20 und 6 Uhr; tägliche Freizeit mindestens 12 Stunden.",
             "Vor Beginn ist eine ärztliche Erstuntersuchung nötig, nach einem Jahr eine Nachuntersuchung."
           ],
+          "sheet": [
+            {
+              "title": "Arbeitszeit",
+              "code": "Jugendliche        15 bis unter 18 Jahre\nje Tag             höchstens 8 h\nje Woche           höchstens 40 h\nArbeitstage        5 je Woche\nBeschäftigung      6 bis 20 Uhr\ntägliche Freizeit  mindestens 12 h"
+            },
+            {
+              "title": "Ruhepausen",
+              "code": "Arbeitszeit           Pause\nmehr als 4,5 bis 6 h  30 min\nmehr als 6 h          60 min\n\nEine Pause zählt erst ab 15 min."
+            },
+            {
+              "title": "Mindesturlaub",
+              "text": "Maßgeblich ist das Alter am 1. Januar.",
+              "code": "Alter zu Jahresbeginn  Werktage\nunter 16 Jahre         30\nunter 17 Jahre         27\nunter 18 Jahre         25\nab 18 Jahre (BUrlG)    24"
+            },
+            {
+              "title": "Jugendliche und Erwachsene",
+              "code": "              JArbSchG   ArbZG\nje Tag        8 h        8 h (bis 10)\nPause > 6 h   60 min     30 min\nRuhe/Freizeit 12 h       11 h"
+            },
+            {
+              "title": "Berufsschule und Untersuchung",
+              "code": "Berufsschultag mit mehr als\n5 Unterrichtsstunden (je 45 min):\n  einmal je Woche danach frei\n\nErstuntersuchung:\n  höchstens 14 Monate alt\nNachuntersuchung:\n  1 Jahr nach Beginn"
+            }
+          ],
           "questions": [
             {
               "id": "ws-ju-001",
@@ -1000,6 +1042,30 @@
             "Außerordentliche (fristlose) Kündigung: nur aus wichtigem Grund und innerhalb von 2 Wochen nach Kenntnis. Vor einer verhaltensbedingten Kündigung steht in der Regel die Abmahnung.",
             "Arbeitsgerichtsbarkeit: Arbeitsgericht, Landesarbeitsgericht, Bundesarbeitsgericht. Das Zeugnis muss wahr und wohlwollend sein."
           ],
+          "sheet": [
+            {
+              "title": "Gesetzliche Kündigungsfristen",
+              "text": "Die verlängerten Fristen gelten für die Kündigung durch den Arbeitgeber, jeweils zum Monatsende.",
+              "code": "Probezeit (max. 6 Monate)  2 Wochen\nGrundfrist                 4 Wochen\n  zum 15. oder zum Monatsende\n\nIm Betrieb seit   Frist\n 2 Jahren         1 Monat\n 5 Jahren         2 Monate\n 8 Jahren         3 Monate\n10 Jahren         4 Monate\n12 Jahren         5 Monate\n15 Jahren         6 Monate\n20 Jahren         7 Monate"
+            },
+            {
+              "title": "Kündigungsarten",
+              "text": "Jede Kündigung muss schriftlich erfolgen.",
+              "code": "ordentlich\n  mit Frist\naußerordentlich (fristlos)\n  wichtiger Grund nötig\n  binnen 2 Wochen ab Kenntnis"
+            },
+            {
+              "title": "Kündigungsgründe (KSchG)",
+              "code": "personenbedingt\n  kann nicht mehr, z. B. Verlust\n  der Fahrerlaubnis\nverhaltensbedingt\n  will nicht, z. B. wiederholtes\n  Zuspätkommen → erst Abmahnung\nbetriebsbedingt\n  Arbeitsplatz fällt weg\n  → Sozialauswahl"
+            },
+            {
+              "title": "Befristung ohne Sachgrund",
+              "code": "Dauer           höchstens 2 Jahre\nVerlängerungen  höchstens 3\nForm            schriftlich"
+            },
+            {
+              "title": "Instanzen",
+              "code": "Arbeitsgericht\n   |  Berufung\n   v\nLandesarbeitsgericht\n   |  Revision\n   v\nBundesarbeitsgericht"
+            }
+          ],
           "questions": [
             {
               "id": "ws-av-001",
@@ -1183,6 +1249,29 @@
             "Steuerklassen: I ledig, II alleinerziehend, III und V Ehepaare mit unterschiedlich hohem Einkommen, IV Ehepaare mit ähnlichem Einkommen, VI weiteres Arbeitsverhältnis.",
             "Der Einkommensteuertarif ist progressiv: Bis zum Grundfreibetrag fällt keine Steuer an, darüber steigt der Steuersatz mit dem Einkommen.",
             "Personalkosten des Arbeitgebers: Bruttoentgelt plus Arbeitgeberanteile zur Sozialversicherung. Einkommen über der Beitragsbemessungsgrenze bleibt beitragsfrei."
+          ],
+          "sheet": [
+            {
+              "title": "Schema Brutto → Netto",
+              "text": "AN = Arbeitnehmer, AG = Arbeitgeber.",
+              "code": "  Bruttoentgelt\n− Lohnsteuer\n− Solidaritätszuschlag\n− Kirchensteuer\n− Krankenversicherung (AN-Anteil)\n− Pflegeversicherung (AN-Anteil)\n− Rentenversicherung (AN-Anteil)\n− Arbeitslosenvers. (AN-Anteil)\n= Nettoentgelt\n− sonstige Abzüge (z. B. Vorschuss)\n= Auszahlungsbetrag"
+            },
+            {
+              "title": "Rechenbeispiel",
+              "code": "  Bruttoentgelt         2.800,00 €\n− Lohnsteuer              300,00 €\n− Kirchensteuer            27,00 €\n− Sozialvers. 20 %        560,00 €\n= Nettoentgelt          1.913,00 €"
+            },
+            {
+              "title": "Wovon wird gerechnet?",
+              "code": "Kirchensteuer = Lohnsteuer × Satz\n  400 € × 9 % = 36 €\n\nSolidaritätszuschlag\n  = Lohnsteuer × Satz\n\nSozialversicherung (AN-Anteil)\n  = Bruttoentgelt × Satz\n  2.800 € × 20 % = 560 €"
+            },
+            {
+              "title": "Personalkosten des Arbeitgebers",
+              "code": "Personalkosten\n  = Bruttoentgelt + AG-Anteile\n\n3.000 € × 21 % = 630 €\n3.000 € + 630 € = 3.630 €"
+            },
+            {
+              "title": "Wohin fließt was?",
+              "code": "Lohnsteuer, Soli,\nKirchensteuer       → Finanzamt\n\nSozialversicherung\n(AN- und AG-Anteil) → Krankenkasse\n                      (Einzugsstelle)"
+            }
           ],
           "questions": [
             {
@@ -1722,6 +1811,26 @@
             "Brutto − Lohnsteuer (gegebenenfalls Kirchensteuer, Solidaritätszuschlag) − Arbeitnehmeranteile zur Sozialversicherung = Netto.",
             "Die Unfallversicherung deckt Arbeitsunfälle, Wegeunfälle und Berufskrankheiten ab."
           ],
+          "sheet": [
+            {
+              "title": "Zweige, Träger, Beitragszahler",
+              "text": "AG = Arbeitgeber, AN = Arbeitnehmer.",
+              "code": "Zweig          Träger           zahlt\nKranken-       Krankenkassen    AG + AN\nPflege-        Pflegekassen     AG + AN\nRenten-        Deutsche Renten- AG + AN\n               versicherung\nArbeitslosen-  Bundesagentur    AG + AN\n               für Arbeit\nUnfall-        Berufsgenossen-  nur AG\n               schaften"
+            },
+            {
+              "title": "Typische Leistungen",
+              "code": "Kranken-       Behandlung,\n               Krankengeld\nPflege-        Pflegegeld\nRenten-        Altersrente,\n               Erwerbsminderungsrente\nArbeitslosen-  Arbeitslosengeld,\n               Kurzarbeitergeld\nUnfall-        Heilbehandlung,\n               Verletztengeld"
+            },
+            {
+              "title": "Arbeitnehmeranteil berechnen",
+              "text": "Den Beitragssatz nennt die Aufgabe. Bei hälftiger Teilung:",
+              "code": "AN-Anteil = Brutto × Beitragssatz ÷ 2\n\nRentenversicherung, Satz 18,6 %:\n18,6 % ÷ 2 = 9,3 %\n3.000 € × 9,3 % = 279 €"
+            },
+            {
+              "title": "Wer ist zuständig?",
+              "code": "Arbeitsunfall, Wegeunfall,\nBerufskrankheit   → Berufsgenossen-\n                    schaft\nKrankheit, Unfall\nin der Freizeit   → Krankenkasse"
+            }
+          ],
           "questions": [
             {
               "id": "ws-sv-001",
@@ -2147,6 +2256,28 @@
             "AG: Mindestgrundkapital 50.000 €. Organe: Vorstand, Aufsichtsrat, Hauptversammlung.",
             "Personengesellschaften: GbR, OHG, KG. Kapitalgesellschaften: GmbH, UG, AG."
           ],
+          "sheet": [
+            {
+              "title": "Kapital und Haftung",
+              "code": "Form        Kapital   Haftung\nEinzelunt.  keins     unbeschränkt\nGbR, OHG    keins     alle unbeschränkt\nKG          keins     Komplementär voll,\n                      Kommanditist nur\n                      mit Einlage\nUG          ab 1 €    nur Gesellschaft\nGmbH        25.000 €  nur Gesellschaft\nAG          50.000 €  nur Gesellschaft"
+            },
+            {
+              "title": "Geschäftsführung",
+              "code": "Einzelunt.  Inhaber\nOHG         alle Gesellschafter\nKG          Komplementäre\nGmbH        Geschäftsführer\nAG          Vorstand"
+            },
+            {
+              "title": "Organe der Kapitalgesellschaften",
+              "code": "GmbH:\n  Gesellschafterversammlung\n  Geschäftsführer\n\nAG:\n  Hauptversammlung (Aktionäre)\n    | wählt\n    v\n  Aufsichtsrat\n    | bestellt und überwacht\n    v\n  Vorstand (leitet die AG)"
+            },
+            {
+              "title": "Personen- und Kapitalgesellschaft",
+              "code": "                Personen-    Kapital-\n                gesellsch.   gesellsch.\nBeispiele       GbR, OHG,    UG, GmbH,\n                KG           AG\njurist. Person  nein         ja\nMindestkapital  nein         ja\nHaftung privat  ja           nein"
+            },
+            {
+              "title": "Rücklage der UG",
+              "code": "Rücklage = Jahresüberschuss ÷ 4\n\n12.000 € ÷ 4 = 3.000 €\n\nPflicht, bis das Stammkapital\n25.000 € erreicht"
+            }
+          ],
           "questions": [
             {
               "id": "ws-rf-001",
@@ -2369,6 +2500,25 @@
             "Käufermarkt: Angebot größer als Nachfrage. Verkäufermarkt: Nachfrage größer als Angebot.",
             "Das ökonomische Prinzip: mit gegebenen Mitteln möglichst viel erreichen (Maximalprinzip) oder ein gegebenes Ziel mit möglichst wenig Mitteln (Minimalprinzip)."
           ],
+          "sheet": [
+            {
+              "title": "Gleichgewichtspreis ablesen",
+              "text": "Gesucht ist die Zeile, in der Nachfrage und Angebot gleich sind.",
+              "code": "Preis  Nachfr.  Angebot  Lage\n10 €   500      200      N > A\n12 €   400      300      N > A\n14 €   350      350      Gleichgewicht\n16 €   250      450      A > N"
+            },
+            {
+              "title": "Preisbildung",
+              "code": "Preis über dem Gleichgewicht\n  → Angebotsüberhang (Käufermarkt)\n  → Preis sinkt\n\nPreis unter dem Gleichgewicht\n  → Nachfrageüberhang\n    (Verkäufermarkt)\n  → Preis steigt\n\nNachfrage steigt  → Preis steigt\nAngebot steigt    → Preis sinkt"
+            },
+            {
+              "title": "Marktformen",
+              "code": "Anbieter  Nachfrager  Marktform\nviele     viele       Polypol\nwenige    viele       Angebotsoligopol\neiner     viele       Angebotsmonopol\nviele     wenige      Nachfrageoligopol\nviele     einer       Nachfragemonopol"
+            },
+            {
+              "title": "Vom Bedürfnis zur Nachfrage",
+              "code": "Bedürfnis  Mangelempfinden\n   v\nBedarf     Bedürfnis + Kaufkraft\n   v\nNachfrage  Bedarf wird am Markt\n           wirksam"
+            }
+          ],
           "questions": [
             {
               "id": "ws-mk-001",
@@ -2535,6 +2685,28 @@
             "Gewährleistung: gesetzliche Haftung des Verkäufers für Mängel, bei beweglichen Sachen 2 Jahre ab Übergabe. Garantie: freiwillige zusätzliche Zusage von Hersteller oder Händler.",
             "Zahlungsverzug: durch Mahnung nach Fälligkeit, ohne Mahnung bei kalendermäßig bestimmtem Zahlungstermin, spätestens 30 Tage nach Fälligkeit und Zugang der Rechnung.",
             "Lieferungsverzug: Die Lieferung ist fällig, der Verkäufer liefert schuldhaft nicht und wurde gemahnt. Bei fest vereinbartem Liefertermin ist keine Mahnung nötig."
+          ],
+          "sheet": [
+            {
+              "title": "So entsteht der Vertrag",
+              "code": "Anfrage       unverbindlich\nAngebot       Antrag\nBestellung    Annahme\n  → Kaufvertrag geschlossen\n    (Verpflichtungsgeschäft)\nLieferung und\nZahlung       Erfüllungsgeschäft\n  → Käufer wird Eigentümer"
+            },
+            {
+              "title": "Störungen und Rechte",
+              "code": "Mangelhafte Lieferung\n  1. Nacherfüllung: Nachbesserung\n     oder Ersatzlieferung\n  2. erst danach: Rücktritt,\n     Minderung, Schadensersatz\n\nLieferungsverzug\n  Lieferung verlangen und\n  Verzugsschaden; nach Nachfrist\n  Rücktritt oder Schadensersatz\n\nZahlungsverzug\n  Zahlung verlangen, Verzugszinsen"
+            },
+            {
+              "title": "Mängelarten",
+              "code": "Sachmangel      Beschaffenheit weicht ab\nFalschlieferung andere Sache\nMengenmangel    zu wenig geliefert\nMontagemangel   fehlerhaft aufgebaut\nRechtsmangel    Rechte Dritter"
+            },
+            {
+              "title": "Fristen",
+              "code": "Gewährleistung, bewegliche\nSachen                     2 Jahre\nZahlungsverzug ohne\nMahnung spätestens nach    30 Tagen\nWiderruf im Fernabsatz\n(Verbraucher)              14 Tage"
+            },
+            {
+              "title": "Besitz und Eigentum",
+              "code": "Besitzer    hat die Sache\nEigentümer  ihm gehört die Sache\n\nEigentumsvorbehalt:\n  Käufer ist Besitzer,\n  Verkäufer bleibt Eigentümer\n  bis zur vollständigen Zahlung"
+            }
           ],
           "questions": [
             {
@@ -3462,6 +3634,28 @@
             "Die Europäische Zentralbank (EZB) sichert die Preisstabilität im Euroraum. Höhere Leitzinsen verteuern Kredite und bremsen Nachfrage und Preise, niedrigere Leitzinsen beleben.",
             "Antizyklische Fiskalpolitik: Der Staat gibt im Abschwung mehr aus oder senkt Steuern und hält sich im Boom zurück.",
             "EU-Binnenmarkt: freier Verkehr von Waren, Personen, Dienstleistungen und Kapital."
+          ],
+          "sheet": [
+            {
+              "title": "Konjunkturphasen",
+              "code": "Phase       Produk-  Arbeits-   Preis-\n            tion     losigkeit  anstieg\nAufschwung  steigt   sinkt      mäßig\nBoom        maximal  niedrig    stark\nAbschwung   sinkt    steigt     schwach\nTiefstand   niedrig  hoch       kaum"
+            },
+            {
+              "title": "Magisches Viereck: Ziele und Messgrößen",
+              "code": "Stabiles Preisniveau\n  → Inflationsrate\nHoher Beschäftigungsstand\n  → Arbeitslosenquote\nAußenwirtschaftliches Gleichgewicht\n  → Außenbeitrag (Export − Import)\nStetiges, angemessenes Wachstum\n  → reales Bruttoinlandsprodukt"
+            },
+            {
+              "title": "Inflationsrate berechnen",
+              "code": "Rate = (neu − alt) ÷ alt × 100\n\nWarenkorb: 400 € → 412 €\n(412 − 400) ÷ 400 × 100 = 3 %"
+            },
+            {
+              "title": "Wirkung der Leitzinsen (EZB)",
+              "code": "Leitzins steigt\n  → Kredite teurer\n  → Nachfrage sinkt\n  → Preisauftrieb lässt nach\n\nLeitzins sinkt\n  → Kredite billiger\n  → Nachfrage steigt\n  → Konjunktur wird belebt"
+            },
+            {
+              "title": "Antizyklische Fiskalpolitik (Staat)",
+              "code": "Abschwung  Ausgaben erhöhen,\n           Steuern senken\nBoom       Ausgaben bremsen,\n           Schulden abbauen"
+            }
           ],
           "questions": [
             {

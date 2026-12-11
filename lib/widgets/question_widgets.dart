@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../models/content.dart';
 import '../theme/app_theme.dart';
 import 'common.dart';
+import 'rich_content.dart';
 import '../l10n/l10n.dart';
 
 enum OptionState {
@@ -118,7 +119,7 @@ class AnswerOption extends StatelessWidget {
             child: AnimatedOpacity(
               duration: AppMotion.quick,
               opacity: state == OptionState.dimmed ? 0.55 : 1,
-              child: Text(
+              child: ContentText(
                 text,
                 style: theme.textTheme.bodyLarge!.copyWith(
                   fontWeight: FontWeight.w500,
@@ -171,8 +172,8 @@ class AnswerOption extends StatelessWidget {
   }
 }
 
-/// Fragetext in Bold. Folgt nach einer Leerzeile Code (Pseudocode oder SQL),
-/// wird er in einem eigenen Kasten mit fester Zeichenbreite gezeigt.
+/// Fragetext in Bold. Code (Pseudocode oder SQL) steht in einem eigenen
+/// Kasten mit fester Zeichenbreite, ein Bild zur Frage darunter.
 class QuestionText extends StatelessWidget {
   const QuestionText(this.question, {super.key});
   final Question question;
@@ -180,35 +181,17 @@ class QuestionText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final parts = question.text.split('\n\n');
-    final text = parts.first;
-    final code = parts.length > 1 ? parts.sublist(1).join('\n\n') : null;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(text, style: theme.textTheme.headlineSmall),
-        if (code != null) ...[
+        RichContent(
+          question.text,
+          style: theme.textTheme.headlineSmall,
+          codeAfterBlankLine: true,
+        ),
+        if (question.image != null) ...[
           const SizedBox(height: 14),
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
-              color: theme.colorScheme.onSurface.withValues(alpha: 0.06),
-              borderRadius: BorderRadius.circular(AppSpace.radiusSmall),
-            ),
-            child: SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: Text(
-                code,
-                style: const TextStyle(
-                  fontFamily: 'monospace',
-                  fontFamilyFallback: ['Menlo', 'Roboto Mono', 'Courier New'],
-                  fontSize: 14,
-                  height: 1.5,
-                ),
-              ),
-            ),
-          ),
+          QuestionImage(asset: question.image!, label: question.imageAlt ?? ''),
         ],
         if (_instruction(question.type, context.l10n) case (
           final icon,
@@ -244,7 +227,303 @@ class QuestionText extends StatelessWidget {
       QuestionType.number => (Icons.pin_outlined, l.instructionNumber),
       QuestionType.order => (Icons.swap_vert_rounded, l.instructionOrder),
       QuestionType.match => (Icons.compare_arrows_rounded, l.instructionMatch),
+      QuestionType.open => (Icons.edit_note_rounded, l.instructionOpen),
     };
+
+/// Mehrzeiliges Feld für die eigene Antwort auf eine offene Aufgabe.
+class OpenAnswerField extends StatefulWidget {
+  const OpenAnswerField({
+    super.key,
+    required this.text,
+    required this.onChanged,
+    this.readOnly = false,
+  });
+
+  final String text;
+  final ValueChanged<String> onChanged;
+  final bool readOnly;
+
+  @override
+  State<OpenAnswerField> createState() => _OpenAnswerFieldState();
+}
+
+class _OpenAnswerFieldState extends State<OpenAnswerField> {
+  late final TextEditingController _controller = TextEditingController(
+    text: widget.text,
+  );
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+      decoration: _fieldDecoration(
+        context,
+        active: !widget.readOnly && _controller.text.trim().isNotEmpty,
+      ),
+      child: TextField(
+        controller: _controller,
+        readOnly: widget.readOnly,
+        minLines: 4,
+        maxLines: 14,
+        keyboardType: TextInputType.multiline,
+        textCapitalization: TextCapitalization.sentences,
+        style: theme.textTheme.bodyLarge,
+        cursorColor: theme.colorScheme.primary,
+        decoration: InputDecoration(
+          border: InputBorder.none,
+          hintText: context.l10n.openAnswerHint,
+          hintMaxLines: 3,
+          hintStyle: theme.textTheme.bodyLarge!.copyWith(
+            color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.6),
+          ),
+        ),
+        onChanged: (text) {
+          widget.onChanged(text);
+          setState(() {});
+        },
+      ),
+    );
+  }
+}
+
+String selfRatingLabel(SelfRating rating, AppLocalizations l) =>
+    switch (rating) {
+      SelfRating.none => l.selfNone,
+      SelfRating.partly => l.selfPartly,
+      SelfRating.solved => l.selfSolved,
+      SelfRating.easy => l.selfEasy,
+    };
+
+Color selfRatingColor(BuildContext context, SelfRating rating) =>
+    switch (rating) {
+      SelfRating.none => AppColors.errorOf(context),
+      SelfRating.partly => AppColors.learning,
+      SelfRating.solved => AppColors.successOf(context),
+      SelfRating.easy => Theme.of(context).colorScheme.primary,
+    };
+
+IconData _selfRatingIcon(SelfRating rating) => switch (rating) {
+  SelfRating.none => Icons.close_rounded,
+  SelfRating.partly => Icons.remove_rounded,
+  SelfRating.solved => Icons.check_rounded,
+  SelfRating.easy => Icons.bolt_rounded,
+};
+
+/// Knöpfe zur Selbsteinschätzung nach dem Vergleich mit der Musterlösung.
+/// Mit [detail] steht unter jedem Knopf eine Zusatzzeile, etwa die Punkte.
+class SelfRatingBar extends StatelessWidget {
+  const SelfRatingBar({
+    super.key,
+    required this.options,
+    required this.selected,
+    required this.onSelected,
+    this.detail,
+  });
+
+  final List<SelfRating> options;
+  final SelfRating? selected;
+  final ValueChanged<SelfRating> onSelected;
+  final String Function(SelfRating)? detail;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        for (final (i, option) in options.indexed) ...[
+          if (i > 0) const SizedBox(width: 8),
+          Expanded(
+            child: Builder(
+              builder: (context) {
+                final color = selfRatingColor(context, option);
+                final active = option == selected;
+                return Semantics(
+                  selected: active,
+                  child: Pressable(
+                    onTap: () => onSelected(option),
+                    child: AnimatedContainer(
+                      duration: AppMotion.quick,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 4,
+                        vertical: 10,
+                      ),
+                      decoration: BoxDecoration(
+                        color: color.withValues(alpha: active ? 0.20 : 0.08),
+                        borderRadius: BorderRadius.circular(
+                          AppSpace.radiusSmall + 2,
+                        ),
+                        border: Border.all(
+                          color: active ? color : color.withValues(alpha: 0.4),
+                          width: active ? 2 : 1.5,
+                        ),
+                      ),
+                      child: Column(
+                        children: [
+                          Icon(_selfRatingIcon(option), color: color, size: 22),
+                          const SizedBox(height: 4),
+                          Text(
+                            selfRatingLabel(option, context.l10n),
+                            textAlign: TextAlign.center,
+                            style: theme.textTheme.labelMedium!.copyWith(
+                              fontWeight: FontWeight.w700,
+                              color: color,
+                            ),
+                          ),
+                          if (detail != null)
+                            Text(
+                              detail!(option),
+                              style: theme.textTheme.labelSmall,
+                            ),
+                        ],
+                      ),
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+/// Auflösung einer offenen Aufgabe: Musterlösung, die entscheidenden Punkte
+/// und, wenn schon bewertet, die eigene Einschätzung.
+class SolutionPanel extends StatelessWidget {
+  const SolutionPanel({super.key, required this.question, this.rating});
+
+  final Question question;
+  final SelfRating? rating;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final rating = this.rating;
+    final color = rating == null
+        ? theme.colorScheme.primary
+        : selfRatingColor(context, rating);
+    final label = theme.textTheme.labelSmall!.copyWith(letterSpacing: 0.8);
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(AppSpace.radius),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (rating != null) ...[
+            Row(
+              children: [
+                Icon(_selfRatingIcon(rating), color: color, size: 24),
+                const SizedBox(width: 8),
+                Flexible(
+                  child: Text(
+                    context.l10n.selfRatedAs(
+                      rating: selfRatingLabel(rating, context.l10n),
+                    ),
+                    style: theme.textTheme.titleMedium!.copyWith(color: color),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 14),
+          ],
+          Text(context.l10n.modelSolution, style: label),
+          const SizedBox(height: 6),
+          RichContent(question.modelAnswer),
+          if (question.keyPoints.isNotEmpty) ...[
+            const SizedBox(height: 16),
+            Text(context.l10n.keyPoints, style: label),
+            const SizedBox(height: 6),
+            for (final point in question.keyPoints)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 6),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.only(top: 3),
+                      child: Icon(
+                        Icons.check_rounded,
+                        size: 18,
+                        color: AppColors.successOf(context),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(point, style: theme.textTheme.bodyMedium),
+                    ),
+                  ],
+                ),
+              ),
+          ],
+          if (question.explanation.isNotEmpty) ...[
+            const SizedBox(height: 10),
+            Text(context.l10n.remark, style: label),
+            const SizedBox(height: 4),
+            Text(question.explanation, style: theme.textTheme.bodyMedium),
+          ],
+          if (question.source != null) ...[
+            const SizedBox(height: 12),
+            Pill(
+              label: question.source!,
+              color: theme.colorScheme.onSurfaceVariant,
+              icon: Icons.menu_book_rounded,
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// Die in der App notierte Antwort auf eine offene Aufgabe, zum Vergleich
+/// mit der Musterlösung.
+class OwnAnswer extends StatelessWidget {
+  const OwnAnswer(this.text, {super.key});
+  final String? text;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final text = this.text?.trim() ?? '';
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(AppSpace.radiusSmall + 2),
+        border: Border.all(color: theme.colorScheme.outlineVariant, width: 1.5),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            context.l10n.yourAnswer,
+            style: theme.textTheme.labelSmall!.copyWith(letterSpacing: 0.8),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            text.isEmpty ? context.l10n.nothingNoted : text,
+            style: theme.textTheme.bodyLarge!.copyWith(
+              color: text.isEmpty ? theme.colorScheme.onSurfaceVariant : null,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
 
 /// Auflösung nach einer Antwort: Ergebnis, gezielter Hinweis zur gewählten
 /// falschen Antwort, Erklärung und Quelle.
@@ -328,7 +607,7 @@ class ExplanationPanel extends StatelessWidget {
               style: theme.textTheme.labelMedium!.copyWith(color: color),
             ),
             const SizedBox(height: 4),
-            Text(question.hints[i]!, style: theme.textTheme.bodyLarge),
+            RichContent(question.hints[i]!),
             const SizedBox(height: 14),
           ],
           if (solution.isNotEmpty) ...[
@@ -353,7 +632,7 @@ class ExplanationPanel extends StatelessWidget {
             style: theme.textTheme.labelSmall!.copyWith(letterSpacing: 0.8),
           ),
           const SizedBox(height: 4),
-          Text(question.explanation, style: theme.textTheme.bodyLarge),
+          RichContent(question.explanation),
           if (question.source != null) ...[
             const SizedBox(height: 12),
             Pill(
@@ -453,6 +732,9 @@ class AnswerInput extends StatelessWidget {
           resolved: resolved,
           onChanged: onChanged,
         );
+      case QuestionType.open:
+        // Offene Aufgaben haben ein eigenes Textfeld, siehe [OpenAnswerField].
+        return const SizedBox.shrink();
     }
   }
 }
@@ -621,7 +903,7 @@ class _OrderInput extends StatelessWidget {
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.symmetric(vertical: 6),
-                child: Text(
+                child: ContentText(
                   question.options[item],
                   style: theme.textTheme.bodyLarge!.copyWith(
                     fontWeight: FontWeight.w500,
@@ -760,7 +1042,7 @@ class _MatchInput extends StatelessWidget {
                     child: Row(
                       children: [
                         Expanded(
-                          child: Text(
+                          child: ContentText(
                             answer[left] >= 0
                                 ? question.options[answer[left]]
                                 : context.l10n.select,
@@ -851,7 +1133,7 @@ class _MatchSheet extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
+                        ContentText(
                           text,
                           style: theme.textTheme.bodyLarge!.copyWith(
                             fontWeight: FontWeight.w500,

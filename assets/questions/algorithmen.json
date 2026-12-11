@@ -22,6 +22,29 @@
             "Modulo (%) liefert den Rest einer Ganzzahldivision, etwa zum Prüfen auf gerade Zahlen.",
             "UND ist nur wahr, wenn beide Seiten wahr sind; ODER, wenn mindestens eine wahr ist."
           ],
+          "sheet": [
+            {
+              "title": "Verzweigung",
+              "code": "wenn a > b dann\n  max := a\nsonst\n  max := b\nende wenn"
+            },
+            {
+              "title": "Schleifen",
+              "code": "Zählschleife:\nfür i von 1 bis 4\n  summe := summe + i\nende für\n\nKopfgesteuert (0 bis n Durchläufe):\nsolange i > 0\n  i := i - 3\nende solange\n\nFußgesteuert (1 bis n Durchläufe):\nwiederhole\n  x := x * 2\nsolange x < 20"
+            },
+            {
+              "title": "div und mod",
+              "code": "17 div 5 = 3   ganzzahliger Quotient\n17 mod 5 = 2   Rest\nProbe: 3 * 5 + 2 = 17\n\nn mod 2 = 0    n ist gerade\nn mod 10       letzte Ziffer von n\nn div 10       n ohne letzte Ziffer"
+            },
+            {
+              "title": "Logik",
+              "code": "A      B      A UND B  A ODER B\nwahr   wahr   wahr     wahr\nwahr   falsch falsch   wahr\nfalsch wahr   falsch   wahr\nfalsch falsch falsch   falsch\n\nDe Morgan:\nNICHT (A UND B)\n  = (NICHT A) ODER (NICHT B)\nNICHT (A ODER B)\n  = (NICHT A) UND (NICHT B)"
+            },
+            {
+              "title": "Schreibtischtest",
+              "text": "Beispiel: `i := 10`, dann `solange i > 0` mit `i := i - 3`. Jede Prüfung bekommt eine Zeile.",
+              "code": "i    i > 0?   i danach\n10   wahr      7\n 7   wahr      4\n 4   wahr      1\n 1   wahr     −2\n−2   falsch   Ende\n\n→ 4 Durchläufe"
+            }
+          ],
           "questions": [
             {
               "id": "al-ktrl-001",
@@ -201,6 +224,18 @@
                 "0": "Das wäre der dann-Zweig. Er läuft nicht, weil b > 3 bei b = 3 falsch ist.",
                 "3": "Einer der beiden Zweige wird immer ausgeführt, hier der sonst-Zweig."
               }
+            },
+            {
+              "id": "al-ktrl-o01",
+              "type": "open",
+              "question": "Schreibe in Pseudocode eine Funktion istPrimzahl(n). Sie gibt wahr zurück, wenn die ganze Zahl n eine Primzahl ist, sonst falsch.",
+              "points": 8,
+              "solution": "```\nfunktion istPrimzahl(n)\n    wenn n < 2 dann\n        rückgabe falsch\n    ende wenn\n    teiler := 2\n    solange teiler * teiler <= n\n        wenn n mod teiler = 0 dann\n            rückgabe falsch\n        ende wenn\n        teiler := teiler + 1\n    ende solange\n    rückgabe wahr\nende funktion\n```\n\nEs genügt, Teiler bis zur Wurzel von n zu prüfen. Eine Schleife bis n − 1 ist ebenfalls richtig, nur langsamer.",
+              "keyPoints": [
+                "Zahlen kleiner als 2 sind keine Primzahlen",
+                "Schleife prüft mit Modulo, ob ein Teiler ohne Rest teilt",
+                "Beim ersten Teiler sofort falsch, nach der Schleife wahr"
+              ]
             }
           ]
         },
@@ -214,6 +249,26 @@
             "Selectionsort sucht jeweils das kleinste Element und setzt es nach vorn, Insertionsort fügt jedes Element in den sortierten Teil ein. Beide O(n²).",
             "Quicksort und Mergesort teilen das Problem und erreichen im Mittel O(n log n).",
             "Rekursion: Eine Funktion ruft sich selbst auf und braucht eine Abbruchbedingung."
+          ],
+          "sheet": [
+            {
+              "title": "Suchverfahren im Vergleich",
+              "code": "               linear    binär\nAufwand        O(n)      O(log n)\nsortiert?      egal      nötig\n\nVergleiche höchstens:\nn              linear    binär\n7              7         3\n1.000          1.000     ca. 10\n1.000.000      1.000.000 ca. 20"
+            },
+            {
+              "title": "Binäre Suche",
+              "code": "links := 0\nrechts := länge(liste) - 1\nsolange links <= rechts\n  mitte := (links + rechts) div 2\n  wenn liste[mitte] = gesucht dann\n    gib mitte zurück\n  ende wenn\n  wenn liste[mitte] < gesucht dann\n    links := mitte + 1\n  sonst\n    rechts := mitte - 1\n  ende wenn\nende solange\ngib -1 zurück"
+            },
+            {
+              "title": "Binäre Suche: Beispiel",
+              "text": "Gesucht ist die 30 in `[3, 8, 12, 17, 21, 26, 30]`.",
+              "code": "links rechts mitte Wert\n0     6      3     17  → rechts weiter\n4     6      5     26  → rechts weiter\n6     6      6     30  → gefunden\n\n3 Vergleiche"
+            },
+            {
+              "title": "Bubblesort: ein Durchlauf",
+              "text": "Nachbarn vergleichen, bei falscher Reihenfolge tauschen. Danach steht das größte Element hinten.",
+              "code": "[5, 3, 8, 1]   5 > 3  tauschen\n[3, 5, 8, 1]   5 < 8  bleibt\n[3, 5, 8, 1]   8 > 1  tauschen\n[3, 5, 1, 8]"
+            }
           ],
           "questions": [
             {
@@ -376,6 +431,20 @@
                 ]
               ],
               "explanation": "Die beiden Suchverfahren unterscheiden sich darin, ob sie die Sortierung ausnutzen: Nur die binäre Suche kann ganze Hälften verwerfen. Bubblesort und Insertionsort sind einfache Verfahren mit O(n²), Mergesort arbeitet nach „Teile und herrsche“ und erreicht O(n log n)."
+            },
+            {
+              "id": "al-such-o01",
+              "type": "open",
+              "question": "Schreibe in Pseudocode die Funktion binaereSuche(werte, gesucht). Das Array werte ist aufsteigend sortiert und beginnt bei Index 0. Die Funktion gibt den Index des gesuchten Wertes zurück oder -1, wenn er nicht vorkommt.",
+              "points": 10,
+              "solution": "```\nfunktion binaereSuche(werte, gesucht)\n    links := 0\n    rechts := länge(werte) - 1\n    solange links <= rechts\n        mitte := (links + rechts) div 2\n        wenn werte[mitte] = gesucht dann\n            rückgabe mitte\n        sonst wenn werte[mitte] < gesucht dann\n            links := mitte + 1\n        sonst\n            rechts := mitte - 1\n        ende wenn\n    ende solange\n    rückgabe -1\nende funktion\n```",
+              "keyPoints": [
+                "Grenzen links und rechts, Schleife solange links <= rechts",
+                "Mitte mit ganzzahliger Division bestimmt",
+                "Grenze wird auf mitte + 1 bzw. mitte - 1 gesetzt, sonst Endlosschleife",
+                "Rückgabe -1, wenn nichts gefunden wurde"
+              ],
+              "explanation": "Mit jedem Schritt halbiert sich der Suchbereich, die Laufzeit ist O(log n)."
             }
           ]
         },
@@ -389,6 +458,31 @@
             "Queue (Warteschlange): FIFO – zuerst hinein, zuerst heraus.",
             "Map bzw. Dictionary: speichert Schlüssel-Wert-Paare, Schlüssel sind eindeutig.",
             "Ein Baum ist hierarchisch; im binären Suchbaum liegen kleinere Werte links, größere rechts."
+          ],
+          "sheet": [
+            {
+              "title": "Stack (LIFO)",
+              "text": "`push(x)` legt oben ab, `pop()` entnimmt das oberste Element.",
+              "code": "Operation    Stack (oben = rechts)\npush(3)      3\npush(7)      3 7\npop() → 7    3\npush(5)      3 5\npush(2)      3 5 2\npop() → 2    3 5"
+            },
+            {
+              "title": "Queue (FIFO)",
+              "text": "Hinten wird angefügt (oft `enqueue`), vorn entnommen (oft `dequeue`).",
+              "code": "Operation       Queue (vorn = links)\neinfügen A      A\neinfügen B      A B\neinfügen C      A B C\nentnehmen → A   B C\nentnehmen → B   C"
+            },
+            {
+              "title": "Strukturen im Vergleich",
+              "code": "Struktur  Zugriff\nArray     direkt über Index\nListe     vom Anfang durchlaufen\nStack     nur oben\nQueue     hinten rein, vorn raus\nMap       über eindeutigen Schlüssel\nBaum      von der Wurzel abwärts"
+            },
+            {
+              "title": "Binärer Suchbaum",
+              "text": "Einfügen von 50, 30, 70, 20, 40: an jedem Knoten gilt kleiner nach links, größer nach rechts.",
+              "code": "        50\n       /  \\\n     30    70\n    /  \\\n  20    40"
+            },
+            {
+              "title": "Map",
+              "code": "m := leere Map\nm[\"a\"] := 1    neuer Eintrag\nm[\"b\"] := 2    neuer Eintrag\nm[\"a\"] := 5    überschreibt die 1\n\nm = { \"a\": 5, \"b\": 2 }"
+            }
           ],
           "questions": [
             {
@@ -558,6 +652,18 @@
                 ]
               ],
               "explanation": "Rückgängig braucht die letzte Aktion zuerst (LIFO), die Druckerwarteschlange den ältesten Auftrag zuerst (FIFO). Die Map findet einen Wert über seinen eindeutigen Schlüssel, der Baum bildet Hierarchien ab. Bei fester Anzahl und Zugriff über die Position genügt ein Array."
+            },
+            {
+              "id": "al-ds-o01",
+              "type": "open",
+              "question": "Erkläre den Unterschied zwischen den Datenstrukturen Stack und Queue. Nenne das jeweilige Prinzip und je ein Anwendungsbeispiel.",
+              "points": 4,
+              "solution": "Stack (Stapel): LIFO, Last In First Out. Das zuletzt abgelegte Element wird zuerst entnommen (push und pop). Beispiele: Rückgängig-Funktion, Aufrufstapel bei Funktionsaufrufen.\n\nQueue (Warteschlange): FIFO, First In First Out. Das zuerst eingereihte Element wird zuerst entnommen (enqueue und dequeue). Beispiele: Druckerwarteschlange, Nachrichtenverarbeitung.",
+              "keyPoints": [
+                "Stack: LIFO, Zugriff nur am oberen Ende",
+                "Queue: FIFO, hinten anfügen, vorn entnehmen",
+                "Je ein passendes Beispiel"
+              ]
             }
           ]
         },
@@ -697,6 +803,18 @@
                 "0": "Eine Ausnahme unterbricht den normalen Ablauf. Der Rest der Funktion wird nicht mehr ausgeführt.",
                 "2": "Es gibt keinen Rückgabewert. Die Funktion wird ohne Ergebnis verlassen."
               }
+            },
+            {
+              "id": "al-err-o01",
+              "type": "open",
+              "question": "Der folgende Pseudocode soll alle Werte eines Arrays addieren, bricht aber mit einem Laufzeitfehler ab. Das Array beginnt bei Index 0. Finde den Fehler, erkläre ihn und gib die korrigierte Zeile an.\n\nsumme := 0\nfür i von 0 bis länge(werte)\n    summe := summe + werte[i]\nende für",
+              "points": 4,
+              "solution": "Die Schleife läuft einen Schritt zu weit. Der letzte gültige Index ist länge(werte) − 1, im letzten Durchlauf wird aber auf werte[länge(werte)] zugegriffen. Dieses Element gibt es nicht, es kommt zu einem Zugriff außerhalb der Array-Grenzen (Index out of bounds).\n\nKorrektur:\n```\nfür i von 0 bis länge(werte) - 1\n```",
+              "keyPoints": [
+                "Fehlerart: Zugriff außerhalb der Array-Grenzen (Off-by-one)",
+                "Letzter gültiger Index ist länge − 1",
+                "Korrigierte Schleifengrenze angegeben"
+              ]
             }
           ]
         },
@@ -711,6 +829,30 @@
             "Die O-Notation beschreibt, wie der Aufwand mit der Datenmenge n wächst; konstante Faktoren fallen weg.",
             "Einfache Schleife über n Elemente: O(n). Zwei geschachtelte Schleifen über n: O(n²). Fortgesetztes Halbieren: O(log n).",
             "Bei O(n²) vervierfacht sich der Aufwand, wenn sich die Datenmenge verdoppelt."
+          ],
+          "sheet": [
+            {
+              "title": "Rekursionsschema",
+              "text": "Erst der Basisfall, dann der Selbstaufruf mit einem kleineren Wert.",
+              "code": "funktion f(n)\n  wenn n <= 1 dann\n    gib 1 zurück\n  sonst\n    gib n * f(n - 1) zurück\nende funktion"
+            },
+            {
+              "title": "Aufrufe von Hand auflösen",
+              "code": "f(4) = 4 * f(3)\n     = 4 * 3 * f(2)\n     = 4 * 3 * 2 * f(1)\n     = 4 * 3 * 2 * 1\n     = 24"
+            },
+            {
+              "title": "Laufzeitklassen, schnell → langsam",
+              "code": "O(1)        Indexzugriff im Array\nO(log n)    binäre Suche\nO(n)        eine Schleife über n\nO(n log n)  Mergesort\nO(n²)       zwei geschachtelte\n            Schleifen über n"
+            },
+            {
+              "title": "Klasse am Code erkennen",
+              "code": "für i von 1 bis n        → O(n)\n\nfür i von 1 bis n\n  für j von 1 bis n      → O(n²)\n\nsolange i > 1\n  i := i div 2           → O(log n)"
+            },
+            {
+              "title": "Hochrechnen",
+              "text": "Wächst die Datenmenge um den Faktor k, wächst der Aufwand so:",
+              "code": "O(n)    Faktor k\nO(n²)   Faktor k²\n\n1.000 → 3.000 Datensätze: k = 3\nO(n²):  2 s × 3² = 18 s"
+            }
           ],
           "questions": [
             {
@@ -814,6 +956,18 @@
                 ]
               ],
               "explanation": "Der Indexzugriff dauert immer gleich lang. Die binäre Suche halbiert den Suchbereich in jedem Schritt. Eine einfache Schleife fasst jedes Element einmal an. Zwei geschachtelte Schleifen über alle Elemente ergeben n · n Schritte."
+            },
+            {
+              "id": "al-rek-o01",
+              "type": "open",
+              "question": "Schreibe in Pseudocode eine rekursive Funktion fakultaet(n) für n ≥ 0. Erkläre, wozu die Abbruchbedingung dient.",
+              "points": 6,
+              "solution": "```\nfunktion fakultaet(n)\n    wenn n <= 1 dann\n        rückgabe 1\n    ende wenn\n    rückgabe n * fakultaet(n - 1)\nende funktion\n```\n\nDie Abbruchbedingung (n ≤ 1) beendet die Kette der Selbstaufrufe. Ohne sie würde sich die Funktion endlos selbst aufrufen, bis der Aufrufstapel überläuft (Stack Overflow).",
+              "keyPoints": [
+                "Abbruchfall liefert 1 (gilt auch für 0! = 1)",
+                "Rekursiver Aufruf mit n - 1, also einem kleineren Problem",
+                "Ohne Abbruchbedingung endlose Rekursion und Stapelüberlauf"
+              ]
             }
           ]
         },
@@ -828,6 +982,25 @@
             "Kurzschlussauswertung: Steht bei UND die linke Seite auf falsch (bei ODER auf wahr), wird die rechte Seite nicht mehr ausgewertet.",
             "Bitoperatoren arbeiten stellenweise: & (UND), | (ODER), ^ (XOR), << und >> (Schieben). Einmal links schieben verdoppelt den Wert.",
             "Einfache Typen werden als Wert kopiert. Bei Arrays und Objekten wird in den meisten Sprachen nur die Referenz kopiert – beide Variablen zeigen auf dieselben Daten."
+          ],
+          "sheet": [
+            {
+              "title": "Wertebereiche von Ganzzahlen",
+              "code": "n Bit ohne Vorzeichen:\n  0 … 2^n − 1\nn Bit mit Vorzeichen:\n  −2^(n−1) … 2^(n−1) − 1\n\nBit  ohne Vorz.   mit Vorzeichen\n 8   0 … 255      −128 … 127\n16   0 … 65.535   −32.768 … 32.767"
+            },
+            {
+              "title": "Rangfolge der Operatoren",
+              "text": "Von oben nach unten, bei gleichem Rang von links nach rechts.",
+              "code": "1.  ( )\n2.  *  div  mod\n3.  +  -\n4.  <  <=  >  >=  =  !=\n5.  NICHT\n6.  UND\n7.  ODER\n\n10 + 6 div 4 * 3 - 5 mod 3\n= 10 + 1 * 3 - 2\n= 10 + 3 - 2 = 11"
+            },
+            {
+              "title": "Bitoperatoren",
+              "code": "  110 (6)     110 (6)     110 (6)\n& 011 (3)   | 011 (3)   ^ 011 (3)\n= 010 (2)   = 111 (7)   = 101 (5)\n\n6 << 1 = 1100 = 12   verdoppelt\n6 >> 1 =   11 =  3   halbiert"
+            },
+            {
+              "title": "Umwandlung und Überlauf",
+              "code": "(int) 7.9    = 7    abschneiden,\n                    nicht runden\n\"12\" + \"3\"   = \"123\"  Verkettung\n\n8 Bit ohne Vorzeichen:\n250 + 10 = 260\n260 − 256 = 4       Überlauf"
+            }
           ],
           "questions": [
             {
@@ -989,6 +1162,28 @@
             "Eine Zeichenkette verhält sich wie ein Array aus Zeichen: text[0] ist das erste Zeichen, länge(text) liefert die Anzahl.",
             "Der Operator + verkettet Zeichenketten: \"12\" + \"3\" ergibt \"123\", nicht 15."
           ],
+          "sheet": [
+            {
+              "title": "Index und Länge",
+              "code": "werte := [4, 7, 2, 9, 5]\nIndex     0  1  2  3  4\n\nAnzahl n = 5\nerster Index  = 0\nletzter Index = n − 1 = 4"
+            },
+            {
+              "title": "Standardmuster: Summe und Maximum",
+              "code": "summe := 0\nmax := werte[0]\nfür i von 0 bis länge(werte) - 1\n  summe := summe + werte[i]\n  wenn werte[i] > max dann\n    max := werte[i]\n  ende wenn\nende für"
+            },
+            {
+              "title": "Tauschen mit Hilfsvariable",
+              "code": "tmp := a[i]\na[i] := a[j]\na[j] := tmp"
+            },
+            {
+              "title": "Zweidimensionales Array",
+              "code": "m := [[1, 2, 3],\n      [4, 5, 6],\n      [7, 8, 9]]\n\nm[zeile][spalte]    m[1][2] = 6\n\nfür z von 0 bis 2\n  für s von 0 bis 2\n    summe := summe + m[z][s]\n  ende für\nende für"
+            },
+            {
+              "title": "Zeichenketten",
+              "code": "text := \"Informatik\"\n\ntext[0]                  \"I\"\nlänge(text)              10\ntext[länge(text) - 1]    \"k\"\nteilstring(text, 2, 5)   \"forma\"\n\"12\" + \"3\"               \"123\""
+            }
+          ],
           "questions": [
             {
               "id": "al-arr-001",
@@ -1105,6 +1300,19 @@
                 "2": "Zwischen Zeichenketten verkettet der Operator +. Das Ergebnis ist die Zeichenkette \"123\".",
                 "3": "Ein Zugriff hinter das Ende ist ein Laufzeitfehler. Dynamisch wachsen nur Listen."
               }
+            },
+            {
+              "id": "al-arr-o01",
+              "type": "open",
+              "question": "Schreibe in Pseudocode eine Funktion istPalindrom(text). Sie gibt wahr zurück, wenn die Zeichenkette vorwärts und rückwärts gleich lautet, etwa „OTTO“ oder „RENTNER“. Die Zeichen sind über text[0] bis text[länge(text) - 1] erreichbar.",
+              "points": 6,
+              "solution": "```\nfunktion istPalindrom(text)\n    links := 0\n    rechts := länge(text) - 1\n    solange links < rechts\n        wenn text[links] <> text[rechts] dann\n            rückgabe falsch\n        ende wenn\n        links := links + 1\n        rechts := rechts - 1\n    ende solange\n    rückgabe wahr\nende funktion\n```",
+              "keyPoints": [
+                "Vergleich des ersten mit dem letzten Zeichen, dann nach innen",
+                "Abbruch mit falsch beim ersten Unterschied",
+                "Die Schleife endet in der Mitte der Zeichenkette"
+              ],
+              "explanation": "Die Zeichenkette erst umzukehren und dann mit dem Original zu vergleichen ist ebenfalls eine richtige Lösung."
             }
           ]
         },
@@ -1119,6 +1327,31 @@
             "Quicksort teilt anhand eines Pivotelements in kleinere und größere Elemente. Im Mittel O(n log n), bei ungünstigem Pivot O(n²).",
             "Mergesort halbiert die Liste, sortiert die Hälften und mischt sie zusammen. Immer O(n log n), braucht aber zusätzlichen Speicher.",
             "Ein Verfahren ist stabil, wenn Elemente mit gleichem Schlüssel ihre ursprüngliche Reihenfolge behalten."
+          ],
+          "sheet": [
+            {
+              "title": "Vergleichstabelle",
+              "text": "Bester Fall bei schon sortierten Daten: Insertionsort O(n). Mergesort braucht zusätzlichen Speicher.",
+              "code": "Verfahren      im Mittel   schlechtest\nBubblesort     O(n²)       O(n²)\nSelectionsort  O(n²)       O(n²)\nInsertionsort  O(n²)       O(n²)\nQuicksort      O(n log n)  O(n²)\nMergesort      O(n log n)  O(n log n)"
+            },
+            {
+              "title": "Bubblesort",
+              "text": "n = Anzahl der Elemente.",
+              "code": "für i von 0 bis n - 2\n  für j von 0 bis n - 2 - i\n    wenn a[j] > a[j + 1] dann\n      tmp := a[j]\n      a[j] := a[j + 1]\n      a[j + 1] := tmp\n    ende wenn\n  ende für\nende für\n\nVergleiche: n · (n − 1) / 2\nn = 6:      6 · 5 / 2 = 15"
+            },
+            {
+              "title": "Insertionsort und Selectionsort",
+              "text": "Der Strich trennt den sortierten vom unsortierten Teil.",
+              "code": "Insertionsort    Selectionsort\n[5 | 2, 4, 1]    [| 7, 2, 9, 4]\n[2, 5 | 4, 1]    [2 | 7, 9, 4]\n[2, 4, 5 | 1]    [2, 4 | 9, 7]\n[1, 2, 4, 5]     [2, 4, 7, 9]"
+            },
+            {
+              "title": "Quicksort: ein Teilungsschritt",
+              "code": "[6, 2, 9, 4, 7]   Pivot = 6\n\nkleiner   Pivot   größer\n[2, 4]      6     [9, 7]\n\nBeide Teillisten rekursiv sortieren."
+            },
+            {
+              "title": "Mergesort: Ebenen",
+              "code": "8 Elemente\n→ 4 + 4\n→ 2 + 2 + 2 + 2\n→ 8 × 1 Element\n\nlog₂ 8 = 3 Ebenen, dann mischen"
+            }
           ],
           "questions": [
             {
@@ -1261,6 +1494,20 @@
               "hints": {
                 "3": "Das ist der beste Fall: Die Liste wird jedes Mal halbiert, die Laufzeit ist O(n log n)."
               }
+            },
+            {
+              "id": "al-sort-o01",
+              "type": "open",
+              "question": "Schreibe in Pseudocode eine Prozedur bubbleSort(werte), die ein Array ganzer Zahlen aufsteigend sortiert. Das Array beginnt bei Index 0.",
+              "points": 8,
+              "solution": "```\nprozedur bubbleSort(werte)\n    n := länge(werte)\n    für i von 0 bis n - 2\n        für j von 0 bis n - 2 - i\n            wenn werte[j] > werte[j + 1] dann\n                hilf := werte[j]\n                werte[j] := werte[j + 1]\n                werte[j + 1] := hilf\n            ende wenn\n        ende für\n    ende für\nende prozedur\n```",
+              "keyPoints": [
+                "Zwei geschachtelte Schleifen",
+                "Benachbarte Elemente werden verglichen und bei falscher Reihenfolge getauscht",
+                "Tausch über eine Hilfsvariable",
+                "Die innere Schleife läuft nicht über das Array hinaus (j + 1 bleibt gültig)"
+              ],
+              "explanation": "Nach jedem äußeren Durchlauf steht das größte verbleibende Element am Ende, deshalb darf die innere Schleife jedes Mal um eins kürzer werden."
             }
           ]
         }
@@ -1282,6 +1529,29 @@
             "Überschreiben: gleiche Signatur in der Unterklasse. Überladen: gleicher Name, andere Parameter.",
             "Abstrakte Klassen lassen sich nicht instanziieren. Ein Interface legt nur fest, welche Methoden es geben muss.",
             "Der Konstruktor wird beim Erzeugen eines Objekts aufgerufen. Statische Elemente gehören zur Klasse, nicht zum Objekt."
+          ],
+          "sheet": [
+            {
+              "title": "Klasse und Objekt",
+              "code": "klasse Konto\n  privat saldo := 0\n  statisch anzahl := 0\n  konstruktor()\n    anzahl := anzahl + 1\n  methode einzahlen(betrag)\n    saldo := saldo + betrag\n  methode gibSaldo(): gib saldo zurück\nende klasse\n\nk := neues Konto()\nk.einzahlen(50)"
+            },
+            {
+              "title": "Vererbung und Polymorphie",
+              "code": "klasse Fahrzeug\n  methode raeder(): gib 4 zurück\nklasse Motorrad erbt von Fahrzeug\n  methode raeder(): gib 2 zurück\nklasse Bus erbt von Fahrzeug\n\na := neues Motorrad()\nb := neuer Bus()\na.raeder()   → 2  überschrieben\nb.raeder()   → 4  geerbt"
+            },
+            {
+              "title": "Überladen und Überschreiben",
+              "code": "           Überladen    Überschreiben\nWo?        eine Klasse  Unterklasse\nName       gleich       gleich\nParameter  verschieden  gleich"
+            },
+            {
+              "title": "Sichtbarkeit",
+              "text": "Wer darf zugreifen?",
+              "code": "           Klasse  Unterklasse  außen\nprivate    ja      nein         nein\nprotected  ja      ja           nein\npublic     ja      ja           ja"
+            },
+            {
+              "title": "Beziehungen erkennen",
+              "code": "„ist ein“       Vererbung\n„hat ein“       Aggregation\n„besteht aus“   Komposition\n„kann“          Interface"
+            }
           ],
           "questions": [
             {
@@ -1489,6 +1759,18 @@
                 ]
               ],
               "explanation": "Vererbung ist eine „ist ein“-Beziehung. Komposition und Aggregation sind „hat ein“-Beziehungen zwischen Ganzem und Teilen: Bei der Komposition hängt die Lebensdauer der Teile am Ganzen, bei der Aggregation nicht. Ein Interface gibt nur die Methoden vor, die Klasse liefert die Umsetzung."
+            },
+            {
+              "id": "al-oop-o01",
+              "type": "open",
+              "question": "Erkläre die Begriffe Kapselung, Vererbung und Polymorphie und gib zu jedem ein kurzes Beispiel.",
+              "points": 6,
+              "solution": "Kapselung: Die Attribute eines Objekts sind von außen nicht direkt zugänglich, der Zugriff läuft über Methoden. Beispiel: Das Attribut saldo ist privat und wird nur über einzahlen() und abheben() verändert.\n\nVererbung: Eine Unterklasse übernimmt Attribute und Methoden der Oberklasse und kann sie erweitern. Beispiel: Sparkonto erbt von Konto und ergänzt einen Zinssatz.\n\nPolymorphie: Derselbe Methodenaufruf führt je nach Klasse des Objekts zu unterschiedlichem Verhalten. Beispiel: flaeche() liefert für Kreis und Rechteck jeweils die passende Berechnung, obwohl beide als Form angesprochen werden.",
+              "keyPoints": [
+                "Kapselung: Daten verbergen, Zugriff über Methoden",
+                "Vererbung: Unterklasse übernimmt und erweitert die Oberklasse",
+                "Polymorphie: gleicher Aufruf, unterschiedliches Verhalten je Objekt"
+              ]
             }
           ]
         },
@@ -1503,6 +1785,26 @@
             "Bei überladenen Methoden wählt der Compiler die Variante anhand von Anzahl und Typ der Argumente.",
             "Generische Typen wie Liste<Kunde> legen den Elementtyp fest; falsche Typen fallen schon beim Übersetzen auf.",
             "UML-Sichtbarkeiten: + public, − private, # protected, ~ package."
+          ],
+          "sheet": [
+            {
+              "title": "super und Konstruktoren",
+              "text": "Konstruktoren laufen von der Oberklasse zur Unterklasse.",
+              "code": "klasse Mitarbeiter\n  methode gehalt(): gib 3000 zurück\nklasse Leiter erbt von Mitarbeiter\n  methode gehalt():\n    gib super.gehalt() + 500 zurück\n\nMitarbeiter m := neuer Leiter()\nm.gehalt()   → 3500"
+            },
+            {
+              "title": "Referenzen",
+              "code": "p1 := neuer Punkt()   Objekt A\np2 := neuer Punkt()   Objekt B\np3 := p1              kein neues Objekt\np3.x := 5             ändert Objekt A\n\np1, p3  → Objekt A (x = 5)\np2      → Objekt B"
+            },
+            {
+              "title": "Abstrakte Klasse und Interface",
+              "code": "                  abstrakte\n                  Klasse     Interface\nObjekte erzeugen  nein       nein\nAttribute         ja         nein\nfertige Methoden  ja         nein\nje Klasse         nur eine   mehrere"
+            },
+            {
+              "title": "Überladene Methoden",
+              "text": "Anzahl und Typ der Argumente entscheiden, welche Variante läuft.",
+              "code": "methode drucke(seiten: Ganzzahl)\nmethode drucke(text: Zeichenkette)\nmethode drucke(von: Ganzzahl,\n               bis: Ganzzahl)\n\ndrucke(5)      → 1. Variante\ndrucke(\"5\")    → 2. Variante\ndrucke(1, 5)   → 3. Variante"
+            }
           ],
           "questions": [
             {
@@ -1638,6 +1940,18 @@
               "question": "Welchen Wert hat das Attribut alter des Objekts am Ende?\n\nklasse Person\n  privat alter := 0\n  methode setzeAlter(a)\n    wenn a >= 0 dann\n      alter := a\n    ende wenn\nende klasse\n\np := neue Person()\np.setzeAlter(30)\np.setzeAlter(-5)",
               "answer": 30,
               "explanation": "Der Setter prüft den neuen Wert, bevor er ihn übernimmt. 30 ist gültig und wird gespeichert. −5 besteht die Prüfung nicht, das Attribut bleibt unverändert bei 30. Genau dafür ist Kapselung da: Das Objekt kann nicht in einen ungültigen Zustand gebracht werden."
+            },
+            {
+              "id": "al-kl-o01",
+              "type": "open",
+              "question": "Schreibe eine Klasse Konto in einer Programmiersprache deiner Wahl oder in Pseudocode. Sie hat ein privates Attribut saldo, einen Konstruktor mit Startsaldo sowie die Methoden einzahlen(betrag) und abheben(betrag). Das Konto darf nicht überzogen werden: abheben gibt zurück, ob die Abhebung geklappt hat.",
+              "points": 8,
+              "solution": "```\nclass Konto {\n    private double saldo;\n\n    public Konto(double startsaldo) {\n        this.saldo = startsaldo;\n    }\n\n    public void einzahlen(double betrag) {\n        if (betrag > 0) {\n            saldo = saldo + betrag;\n        }\n    }\n\n    public boolean abheben(double betrag) {\n        if (betrag <= 0 || betrag > saldo) {\n            return false;\n        }\n        saldo = saldo - betrag;\n        return true;\n    }\n}\n```",
+              "keyPoints": [
+                "saldo ist privat, Zugriff nur über die Methoden",
+                "Der Konstruktor setzt den Startsaldo",
+                "abheben prüft vorher, ob der Saldo reicht, und gibt einen Wahrheitswert zurück"
+              ]
             }
           ]
         },
@@ -1842,6 +2156,29 @@
             "UPDATE und DELETE ohne WHERE betreffen alle Zeilen.",
             "LIKE mit % für beliebig viele und _ für genau ein Zeichen. Auf NULL wird mit IS NULL geprüft, nicht mit =.",
             "DISTINCT entfernt doppelte Zeilen, ORDER BY sortiert aufsteigend (ASC) oder absteigend (DESC)."
+          ],
+          "sheet": [
+            {
+              "title": "SELECT-Grundform",
+              "text": "Geschrieben wird von oben nach unten. Die Zahl rechts zeigt, in welcher Reihenfolge die Datenbank logisch auswertet.",
+              "code": "SELECT   spalten              5\nFROM     tabelle              1\nWHERE    zeilenbedingung      2\nGROUP BY spalten              3\nHAVING   gruppenbedingung     4\nORDER BY spalten ASC | DESC;  6"
+            },
+            {
+              "title": "Beispiel mit allen Klauseln",
+              "code": "SELECT kunde, SUM(betrag) AS summe\nFROM bestellung\nWHERE betrag > 0\nGROUP BY kunde\nHAVING SUM(betrag) > 100\nORDER BY summe DESC;"
+            },
+            {
+              "title": "Aggregatfunktionen",
+              "code": "COUNT(*)       Anzahl der Zeilen\nCOUNT(spalte)  Anzahl der Werte\n               ohne NULL\nSUM(spalte)    Summe\nAVG(spalte)    Durchschnitt\nMIN(spalte)    kleinster Wert\nMAX(spalte)    größter Wert"
+            },
+            {
+              "title": "Bedingungen in WHERE",
+              "code": "=  <>  <  <=  >  >=\nAND   OR   NOT\npreis BETWEEN 10 AND 20\nort IN ('Berlin', 'Hamburg')\nname LIKE 'M%'      beginnt mit M\nname LIKE 'Me_er'   _ = ein Zeichen\ntelefon IS NULL\ntelefon IS NOT NULL"
+            },
+            {
+              "title": "Daten ändern",
+              "code": "INSERT INTO artikel (id, name, preis)\nVALUES (1, 'Maus', 19.90);\n\nUPDATE artikel\nSET preis = preis * 1.1\nWHERE id = 1;\n\nDELETE FROM artikel\nWHERE id = 1;"
+            }
           ],
           "questions": [
             {
@@ -2112,6 +2449,20 @@
                 "ORDER BY"
               ],
               "explanation": "Die Auswertung weicht von der Schreibreihenfolge ab: Zuerst werden mit FROM die Tabellen bestimmt, dann filtert WHERE die Zeilen, GROUP BY bildet Gruppen und HAVING filtert sie. Erst danach berechnet SELECT die Ausgabespalten, zuletzt sortiert ORDER BY. Deshalb kann WHERE keine Aggregatfunktionen verwenden."
+            },
+            {
+              "id": "al-sql-o01",
+              "type": "open",
+              "question": "Schreibe eine SQL-Abfrage: Sie liefert den Namen jedes Kunden aus Nürnberg zusammen mit der Summe seiner Bestellbeträge. Es sollen nur Kunden erscheinen, deren Summe über 1000 liegt, die höchste Summe zuerst.\n\nKunde(KundenID, Name, Ort)\nBestellung(BestellID, KundenID, Datum, Betrag)",
+              "points": 8,
+              "solution": "```\nSELECT k.Name, SUM(b.Betrag) AS Umsatz\nFROM Kunde k\nJOIN Bestellung b ON b.KundenID = k.KundenID\nWHERE k.Ort = 'Nürnberg'\nGROUP BY k.KundenID, k.Name\nHAVING SUM(b.Betrag) > 1000\nORDER BY Umsatz DESC;\n```",
+              "keyPoints": [
+                "JOIN über KundenID",
+                "WHERE filtert die Zeilen vor dem Gruppieren (Ort)",
+                "GROUP BY je Kunde, HAVING filtert die Gruppen (Summe)",
+                "ORDER BY … DESC"
+              ],
+              "explanation": "Eine Bedingung auf SUM gehört in HAVING. In WHERE ist eine Aggregatfunktion nicht erlaubt."
             }
           ]
         },
@@ -2125,6 +2476,25 @@
             "Isolation heißt: Gleichzeitig laufende Transaktionen beeinflussen sich nicht.",
             "Stürzt das System vor dem COMMIT ab, werden alle Änderungen der Transaktion zurückgenommen.",
             "Deadlock: Zwei Transaktionen warten gegenseitig auf Sperren, die die jeweils andere hält. Die Datenbank bricht eine der beiden ab."
+          ],
+          "sheet": [
+            {
+              "title": "Transaktion in SQL",
+              "text": "Beispiel Überweisung: Beide Buchungen gelten gemeinsam oder gar nicht.",
+              "code": "BEGIN TRANSACTION;\nUPDATE konto\n  SET saldo = saldo - 100\n  WHERE id = 1;\nUPDATE konto\n  SET saldo = saldo + 100\n  WHERE id = 2;\nCOMMIT;\n\nBei einem Fehler statt COMMIT:\nROLLBACK;"
+            },
+            {
+              "title": "ACID",
+              "code": "A  Atomicity    Atomarität\n   ganz oder gar nicht\nC  Consistency  Konsistenz\n   Integritätsregeln bleiben erfüllt\nI  Isolation    Isolation\n   Transaktionen stören sich nicht\nD  Durability   Dauerhaftigkeit\n   Bestätigtes übersteht einen Absturz"
+            },
+            {
+              "title": "COMMIT und ROLLBACK verfolgen",
+              "code": "Befehl                 Saldo\n(Anfang)               500\nBEGIN; UPDATE … − 100  400 (vorläufig)\nCOMMIT                 400 (fest)\nBEGIN; UPDATE … − 250  150 (vorläufig)\nROLLBACK               400"
+            },
+            {
+              "title": "Deadlock",
+              "code": "T1: sperrt A, wartet auf B\nT2: sperrt B, wartet auf A\n\n→ keine kommt weiter\n→ die Datenbank bricht eine ab\n  (ROLLBACK), die andere läuft durch"
+            }
           ],
           "questions": [
             {
@@ -2250,6 +2620,19 @@
                 "1": "Ein Rollback ist die Lösung, nicht der Name des Problems: Die Datenbank rollt eine der Transaktionen zurück.",
                 "2": "Ein Dirty Read liegt vor, wenn eine Transaktion noch nicht bestätigte Daten einer anderen liest."
               }
+            },
+            {
+              "id": "al-tx-o01",
+              "type": "open",
+              "question": "Erkläre die vier ACID-Eigenschaften einer Datenbanktransaktion.",
+              "points": 4,
+              "solution": "Atomicity (Atomarität): Eine Transaktion wird ganz oder gar nicht ausgeführt. Schlägt ein Schritt fehl, wird alles zurückgerollt.\n\nConsistency (Konsistenz): Die Datenbank wechselt von einem gültigen Zustand in einen gültigen Zustand, alle Integritätsregeln bleiben erfüllt.\n\nIsolation: Gleichzeitig laufende Transaktionen beeinflussen sich nicht gegenseitig.\n\nDurability (Dauerhaftigkeit): Nach dem Commit bleiben die Änderungen erhalten, auch bei einem Systemausfall.",
+              "keyPoints": [
+                "Atomarität: ganz oder gar nicht",
+                "Konsistenz: Integritätsregeln bleiben erfüllt",
+                "Isolation: keine gegenseitige Beeinflussung",
+                "Dauerhaftigkeit: bestätigte Änderungen bleiben erhalten"
+              ]
             }
           ]
         },
@@ -2264,6 +2647,31 @@
             "2. Normalform: 1. NF, und jedes Nichtschlüsselattribut hängt vom gesamten Primärschlüssel ab, nicht nur von einem Teil.",
             "3. Normalform: 2. NF, und kein Nichtschlüsselattribut hängt von einem anderen Nichtschlüsselattribut ab (keine transitive Abhängigkeit).",
             "Normalisierung vermeidet Redundanz und damit Einfüge-, Änderungs- und Löschanomalien."
+          ],
+          "sheet": [
+            {
+              "title": "Normalformen: Kurzregeln",
+              "text": "Die 2NF kann nur bei einem zusammengesetzten Primärschlüssel verletzt sein.",
+              "code": "1NF  jedes Feld atomar\n2NF  1NF + jedes Attribut hängt\n     am ganzen Schlüssel\n3NF  2NF + kein Attribut hängt an\n     einem Nichtschlüsselattribut"
+            },
+            {
+              "title": "Verstöße erkennen",
+              "text": "`A → B` heißt: Zu jedem Wert von A gehört genau ein Wert von B.",
+              "code": "gegen 1NF:\n  telefon = '0911 123, 0171 456'\n\ngegen 2NF:\n  Schlüssel (bestell_nr, artikel_nr)\n  artikel_nr → artikelbezeichnung\n\ngegen 3NF:\n  pers_nr → abt_nr → abt_name"
+            },
+            {
+              "title": "Zerlegung bis zur 3NF",
+              "text": "Jede Abhängigkeit bekommt ihre eigene Tabelle. Der Schlüssel steht jeweils vorn.",
+              "code": "rechnung(rech_nr, art_nr, datum,\n  kd_nr, kd_name, art_bez, menge)\n\nwird zu:\nrechnung(rech_nr, datum, kd_nr)\nkunde(kd_nr, kd_name)\nartikel(art_nr, art_bez)\nposition(rech_nr, art_nr, menge)"
+            },
+            {
+              "title": "Schlüsselarten",
+              "code": "Primärschlüssel   identifiziert jede\n                  Zeile eindeutig\nFremdschlüssel    verweist auf einen\n                  Primärschlüssel\nzusammengesetzt   mehrere Spalten sind\n                  erst gemeinsam\n                  eindeutig"
+            },
+            {
+              "title": "Beziehungen umsetzen",
+              "code": "1:n  Fremdschlüssel auf der n-Seite\nm:n  Zwischentabelle mit zwei\n     Fremdschlüsseln\n\nschueler(schueler_id, name)\nkurs(kurs_id, titel)\nbelegung(schueler_id, kurs_id)"
+            }
           ],
           "questions": [
             {
@@ -2401,6 +2809,18 @@
               "question": "Die Tabelle rechnung(rech_nr, art_nr, datum, kd_nr, kd_name, art_bez, menge) hat den Primärschlüssel (rech_nr, art_nr). Es gilt: rech_nr bestimmt datum und kd_nr, kd_nr bestimmt kd_name, art_nr bestimmt art_bez. In wie viele Tabellen muss man sie zerlegen, um die 3. Normalform zu erreichen?",
               "answer": 4,
               "explanation": "Für die 2. Normalform wandern Attribute, die nur von einem Teil des Schlüssels abhängen, in eigene Tabellen: rechnung(rech_nr, datum, kd_nr, kd_name) und artikel(art_nr, art_bez); übrig bleibt position(rech_nr, art_nr, menge). Für die 3. Normalform wird die transitive Abhängigkeit kd_nr → kd_name ausgelagert: kunde(kd_nr, kd_name). Ergebnis: rechnung, kunde, artikel und position."
+            },
+            {
+              "id": "al-nf-o01",
+              "type": "open",
+              "question": "Die folgende Tabelle liegt in der ersten Normalform vor, ihr Primärschlüssel ist (BestellNr, ArtikelNr). Überführe sie in die dritte Normalform und gib die entstehenden Tabellen mit ihren Schlüsseln an.\n\nBestellung(BestellNr, ArtikelNr, Datum, KundenNr, KundenName,\n           KundenOrt, ArtikelBez, Einzelpreis, Menge)",
+              "points": 8,
+              "solution": "```\nKunde(KundenNr, KundenName, KundenOrt)\nBestellung(BestellNr, Datum, ↑KundenNr)\nArtikel(ArtikelNr, ArtikelBez, Einzelpreis)\nBestellposition(↑BestellNr, ↑ArtikelNr, Menge)\n```\n\nZweite Normalform: Datum und Kundendaten hängen nur von BestellNr ab, Artikeldaten nur von ArtikelNr. Diese Teilabhängigkeiten werden in eigene Tabellen ausgelagert. Nur die Menge hängt vom ganzen Schlüssel ab.\n\nDritte Normalform: KundenName und KundenOrt hängen von KundenNr ab und damit nur indirekt von BestellNr (transitive Abhängigkeit). Sie wandern in die Tabelle Kunde.",
+              "keyPoints": [
+                "2NF: kein Attribut hängt nur von einem Teil des Schlüssels ab",
+                "3NF: keine transitiven Abhängigkeiten (Kundendaten in eigener Tabelle)",
+                "Vier Tabellen, Bestellposition mit zusammengesetztem Schlüssel und Menge"
+              ]
             }
           ]
         },
@@ -2414,6 +2834,30 @@
             "Zeilen ohne Partner findet man mit LEFT JOIN … WHERE rechte_tabelle.id IS NULL.",
             "Eine Unterabfrage (Subselect) steht in Klammern und wird zuerst ausgewertet; mit IN wird gegen eine Liste, mit EXISTS auf Vorhandensein geprüft.",
             "COUNT(*) zählt Zeilen, COUNT(spalte) zählt nur Werte, die nicht NULL sind."
+          ],
+          "sheet": [
+            {
+              "title": "Join-Syntax",
+              "code": "SELECT m.name, a.name\nFROM mitarbeiter m\nINNER JOIN abteilung a\n  ON m.abt_id = a.id;"
+            },
+            {
+              "title": "Join-Arten im Vergleich",
+              "text": "`mitarbeiter` (links) hat 5 Zeilen, davon eine ohne Abteilung. `abteilung` (rechts) hat 3 Zeilen, davon eine ohne Mitarbeiter. 4 Paare passen.",
+              "code": "Join          Zeilen\nINNER         4       nur Paare\nLEFT          4 + 1   alle von links\nRIGHT         4 + 1   alle von rechts\nFULL OUTER    4 + 2   alle von beiden\nKreuzprodukt  5 × 3   jede mit jeder"
+            },
+            {
+              "title": "Zeilen ohne Partner finden",
+              "code": "SELECT a.name\nFROM abteilung a\nLEFT JOIN mitarbeiter m\n  ON m.abt_id = a.id\nWHERE m.id IS NULL;"
+            },
+            {
+              "title": "Join mit Gruppierung",
+              "text": "`COUNT(m.id)` liefert 0 für eine Abteilung ohne Mitarbeiter. `COUNT(*)` würde dort 1 liefern, weil die aufgefüllte Zeile mitzählt.",
+              "code": "SELECT a.name, COUNT(m.id)\nFROM abteilung a\nLEFT JOIN mitarbeiter m\n  ON m.abt_id = a.id\nGROUP BY a.name;"
+            },
+            {
+              "title": "Unterabfragen",
+              "code": "Vergleich mit einem Wert:\nWHERE gehalt >\n  (SELECT AVG(gehalt)\n   FROM mitarbeiter)\n\nVergleich mit einer Liste:\nWHERE abt_id IN\n  (SELECT id FROM abteilung\n   WHERE name = 'Vertrieb')\n\nPrüfung auf Vorhandensein:\nWHERE NOT EXISTS\n  (SELECT * FROM mitarbeiter m\n   WHERE m.abt_id = a.id)"
+            }
           ],
           "questions": [
             {
@@ -2529,6 +2973,19 @@
               "hints": {
                 "0": "Das wäre das Ergebnis ohne das NOT."
               }
+            },
+            {
+              "id": "al-join-o01",
+              "type": "open",
+              "question": "Schreibe eine SQL-Abfrage, die die Namen aller Kunden liefert, die noch nie etwas bestellt haben.\n\nKunde(KundenID, Name, Ort)\nBestellung(BestellID, KundenID, Datum, Betrag)",
+              "points": 6,
+              "solution": "Mit LEFT JOIN:\n```\nSELECT k.Name\nFROM Kunde k\nLEFT JOIN Bestellung b ON b.KundenID = k.KundenID\nWHERE b.BestellID IS NULL;\n```\n\nOder mit einer Unterabfrage:\n```\nSELECT Name\nFROM Kunde\nWHERE KundenID NOT IN (SELECT KundenID FROM Bestellung);\n```",
+              "keyPoints": [
+                "LEFT JOIN behält auch Kunden ohne Bestellung",
+                "Bei ihnen sind die Spalten der Bestellung NULL, geprüft mit IS NULL",
+                "Gleichwertig: NOT IN oder NOT EXISTS mit Unterabfrage"
+              ],
+              "explanation": "Ein INNER JOIN wäre falsch: Er liefert nur Kunden, zu denen es mindestens eine Bestellung gibt."
             }
           ]
         },
@@ -2543,6 +3000,28 @@
             "Datentypen: INTEGER, DECIMAL(stellen, nachkomma) für Geld, VARCHAR(n) für Text, DATE, BOOLEAN.",
             "Ein Index beschleunigt die Suche, kostet aber Speicher und bremst Schreibzugriffe. Eine View ist eine gespeicherte Abfrage, die sich wie eine Tabelle abfragen lässt.",
             "GRANT vergibt Rechte, REVOKE entzieht sie. Grundsatz: nur so viele Rechte wie nötig."
+          ],
+          "sheet": [
+            {
+              "title": "CREATE TABLE mit Constraints",
+              "code": "CREATE TABLE bestellung (\n  id       INTEGER PRIMARY KEY,\n  kunde_id INTEGER NOT NULL,\n  status   VARCHAR(20) DEFAULT 'neu',\n  betrag   DECIMAL(8,2)\n           CHECK (betrag > 0),\n  FOREIGN KEY (kunde_id)\n    REFERENCES kunde(id)\n    ON DELETE CASCADE\n);"
+            },
+            {
+              "title": "Constraints",
+              "code": "PRIMARY KEY  eindeutig und nicht NULL\nFOREIGN KEY  Wert muss in der anderen\n             Tabelle existieren\nNOT NULL     Pflichtfeld\nUNIQUE       keine doppelten Werte\nCHECK        Bedingung, z. B. preis > 0\nDEFAULT      Vorgabewert"
+            },
+            {
+              "title": "Struktur ändern und löschen",
+              "code": "ALTER TABLE kunde\n  ADD email VARCHAR(100);\n\nDROP TABLE kunde;    Tabelle weg\nDELETE FROM kunde;   nur Zeilen weg"
+            },
+            {
+              "title": "Rechte",
+              "code": "GRANT SELECT, INSERT\n  ON artikel TO lager;\n\nREVOKE INSERT\n  ON artikel FROM lager;\n\nGRANT … ON … TO …\nREVOKE … ON … FROM …"
+            },
+            {
+              "title": "Index und View",
+              "code": "CREATE INDEX idx_kunde_name\n  ON kunde (name);\n\nCREATE VIEW teure_artikel AS\n  SELECT name, preis\n  FROM artikel\n  WHERE preis > 100;"
+            }
           ],
           "questions": [
             {
@@ -2720,6 +3199,19 @@
               "question": "Wie viele Zeilen enthält die Tabelle, nachdem alle fünf INSERT-Befehle einzeln ausgeführt wurden?\n\nCREATE TABLE artikel (\n  id INTEGER PRIMARY KEY,\n  name VARCHAR(50) NOT NULL,\n  preis DECIMAL(8,2) CHECK (preis > 0)\n);\nINSERT INTO artikel VALUES (1, 'Maus', 19.90);\nINSERT INTO artikel VALUES (2, NULL, 5.00);\nINSERT INTO artikel VALUES (1, 'Tastatur', 30.00);\nINSERT INTO artikel VALUES (3, 'Kabel', 0);\nINSERT INTO artikel VALUES (4, 'Hub', 12.50);",
               "answer": 2,
               "explanation": "Nur Maus und Hub werden gespeichert. Der zweite Befehl verletzt NOT NULL (kein Name), der dritte den Primärschlüssel (id 1 gibt es schon), der vierte die CHECK-Bedingung (0 ist nicht größer als 0). Jeder abgelehnte Befehl endet mit einer Fehlermeldung, die übrigen laufen normal."
+            },
+            {
+              "id": "al-ddl-o01",
+              "type": "open",
+              "question": "Schreibe die SQL-Anweisung, die die Tabelle Bestellung anlegt: BestellID als Primärschlüssel, KundenID als Pflichtfeld und Fremdschlüssel auf die Tabelle Kunde, Datum als Pflichtfeld und Betrag als Dezimalzahl mit zwei Nachkommastellen und dem Standardwert 0.",
+              "points": 6,
+              "solution": "```\nCREATE TABLE Bestellung (\n    BestellID INT PRIMARY KEY,\n    KundenID  INT NOT NULL,\n    Datum     DATE NOT NULL,\n    Betrag    DECIMAL(10,2) DEFAULT 0,\n    FOREIGN KEY (KundenID) REFERENCES Kunde(KundenID)\n);\n```",
+              "keyPoints": [
+                "PRIMARY KEY auf BestellID",
+                "NOT NULL für die Pflichtfelder",
+                "FOREIGN KEY … REFERENCES Kunde(KundenID)",
+                "DECIMAL mit zwei Nachkommastellen und DEFAULT 0"
+              ]
             }
           ]
         },
@@ -2918,6 +3410,26 @@
             "Testgetriebene Entwicklung (TDD): erst der fehlschlagende Test, dann der Code, dann aufräumen (Red, Green, Refactor).",
             "Debugger: Haltepunkt (Breakpoint) setzen, Programm schrittweise ausführen, Variablen beobachten."
           ],
+          "sheet": [
+            {
+              "title": "Äquivalenzklassen und Grenzwerte",
+              "text": "Beispiel: gültig sind 18 bis 65.",
+              "code": " ungültig |   gültig   | ungültig\n   … 17   |  18 … 65   |  66 …\n\nKlassen:     < 18,  18–65,  > 65\nVertreter:   10,    40,     80\nGrenzwerte:  17, 18, 65, 66\n\nBereich a bis b:\nGrenzwerte a − 1, a, b, b + 1"
+            },
+            {
+              "title": "Aufbau eines Unit-Tests",
+              "code": "test rabattAb100()\n  // Arrange: vorbereiten\n  betrag := 150\n  // Act: ausführen\n  r := rabatt(betrag, falsch)\n  // Assert: prüfen\n  erwarte r = 5\nende test"
+            },
+            {
+              "title": "Überdeckungsmaße",
+              "text": "Für die Funktion `rabatt` mit zwei aufeinanderfolgenden `wenn` ohne `sonst`:",
+              "code": "Maß        verlangt            Tests\nAnweisung  jede Anweisung 1×   1\nZweig      jede Bedingung      2\n           wahr und falsch\nPfad       jede Kombination    4\n\nAnweisung: (150, wahr)\nZweig:     (150, wahr), (50, falsch)\nPfad:      alle 2 × 2 Kombinationen"
+            },
+            {
+              "title": "Überdeckung berechnen",
+              "code": "Zweigüberdeckung =\n  durchlaufene Zweige / alle Zweige\n\nrabatt(150, falsch):\n  1. wenn: wahr    2. wenn: falsch\n  2 von 4 Zweigen = 50 %"
+            }
+          ],
           "questions": [
             {
               "id": "al-test-001",
@@ -3047,6 +3559,18 @@
                 "Den Code aufräumen, die Tests bleiben grün (Refactor)"
               ],
               "explanation": "Bei TDD entsteht der Test vor dem Code. Der fehlschlagende Test beschreibt die Anforderung, der einfachste passende Code erfüllt sie, und das Refactoring verbessert die Struktur. Die vorhandenen Tests sichern dabei ab, dass nichts kaputtgeht."
+            },
+            {
+              "id": "al-test-o01",
+              "type": "open",
+              "question": "Eine Funktion berechnet den Rabatt nach dem Bestellwert: unter 100 € gibt es keinen Rabatt, von 100 € bis unter 500 € sind es 5 %, ab 500 € sind es 10 %. Negative Bestellwerte sind ungültig. Bilde die Äquivalenzklassen und nenne die Grenzwerte, die du testen würdest.",
+              "points": 6,
+              "solution": "Äquivalenzklassen:\n– ungültig: Bestellwert < 0\n– 0 % Rabatt: 0 ≤ Bestellwert < 100\n– 5 % Rabatt: 100 ≤ Bestellwert < 500\n– 10 % Rabatt: Bestellwert ≥ 500\n\nGrenzwerte liegen direkt an den Klassengrenzen: −0,01 und 0, dann 99,99 und 100, dann 499,99 und 500.\n\nAus jeder Klasse genügt zusätzlich ein Vertreter aus der Mitte, etwa 50, 250 und 800.",
+              "keyPoints": [
+                "Drei gültige Klassen und eine ungültige",
+                "Grenzwerte beiderseits jeder Grenze: 99,99 und 100 sowie 499,99 und 500",
+                "Auch die Grenze zum ungültigen Bereich (unter 0) bedacht"
+              ]
             }
           ]
         },
@@ -3227,6 +3751,18 @@
               "hints": {
                 "1": "SQL-Injection zielt auf die Datenbank auf dem Server, nicht auf den Browser anderer Nutzer."
               }
+            },
+            {
+              "id": "al-sec-o01",
+              "type": "open",
+              "question": "Erkläre, warum Passwörter in einer Datenbank nicht im Klartext gespeichert werden dürfen und wie man sie stattdessen sicher ablegt. Gehe auch auf den Begriff Salt ein.",
+              "points": 4,
+              "solution": "Bei Klartext kennt jeder mit Zugriff auf die Datenbank alle Passwörter, auch ein Angreifer nach einem Datenleck. Weil viele Nutzer Passwörter mehrfach verwenden, sind dann auch andere Konten gefährdet.\n\nGespeichert wird stattdessen ein Hashwert, berechnet mit einem dafür gedachten, absichtlich langsamen Verfahren (bcrypt, scrypt, Argon2). Ein Hash lässt sich nicht zurückrechnen. Bei der Anmeldung wird das eingegebene Passwort erneut gehasht und mit dem gespeicherten Wert verglichen.\n\nEin Salt ist ein zufälliger Wert je Benutzer, der vor dem Hashen an das Passwort gehängt wird. So ergeben gleiche Passwörter verschiedene Hashwerte, und vorberechnete Tabellen (Rainbow Tables) sind nutzlos.",
+              "keyPoints": [
+                "Klartext: nach einem Datenleck sind alle Passwörter bekannt",
+                "Speichern als Hash mit langsamem Verfahren, nicht umkehrbar",
+                "Salt: zufällig je Benutzer, schützt vor Rainbow Tables"
+              ]
             }
           ]
         }

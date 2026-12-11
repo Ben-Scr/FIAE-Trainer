@@ -4,4 +4,8 @@
          (lib/theme/app_theme.dart), damit der Übergang in die Startanimation
          nahtlos ist. -->
     <color name="launch_background">#F4F3EF</color>
+    <!-- Homescreen-Widget: Fläche und Schrift wie die Karten der App. -->
+    <color name="widget_background">#FFFFFF</color>
+    <color name="widget_text">#17171A</color>
+    <color name="widget_text_muted">#6B6B74</color>
 </resources>

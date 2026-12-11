@@ -8,7 +8,10 @@ import '../logic/stats.dart';
 import '../models/content.dart';
 import '../state/app_store.dart';
 import '../theme/app_theme.dart';
+import '../logic/markup.dart';
 import '../widgets/common.dart';
+import '../widgets/question_actions.dart';
+import '../widgets/rich_content.dart';
 import 'home_screen.dart';
 import '../l10n/l10n.dart';
 
@@ -614,9 +617,9 @@ class TopicScreen extends ConsumerWidget {
                   MasteryBar(progress: progress, color: color, height: 6),
                   const SizedBox(height: 10),
                   _Legend(progress: progress, color: color),
-                  if (topic.notes.isNotEmpty) ...[
+                  if (topic.hasCheatSheet) ...[
                     const SizedBox(height: 20),
-                    _NotesCard(notes: topic.notes, color: color),
+                    _NotesCard(topic: topic, color: color),
                   ],
                   SectionTitle(
                     context.l10n.questions,
@@ -638,6 +641,7 @@ class TopicScreen extends ConsumerWidget {
                             mastery: masteryOf(data.cards[q.id]),
                             color: color,
                             listed: data.mistakes.containsKey(q.id),
+                            hasNote: data.notes.containsKey(q.id),
                             onTap: () => context.push(
                               '/study',
                               extra: Scope(
@@ -647,25 +651,6 @@ class TopicScreen extends ConsumerWidget {
                                 questionId: q.id,
                               ),
                             ),
-                            onToggleListed: () {
-                              final listed = data.mistakes.containsKey(q.id);
-                              ref
-                                  .read(appStoreProvider.notifier)
-                                  .setMistake(q.id, listed: !listed);
-                              ScaffoldMessenger.of(context)
-                                ..hideCurrentSnackBar()
-                                ..showSnackBar(
-                                  SnackBar(
-                                    margin: AppSpace.snackAboveButton,
-                                    duration: const Duration(seconds: 2),
-                                    content: Text(
-                                      listed
-                                          ? context.l10n.mistakeRemoved
-                                          : context.l10n.mistakeAdded,
-                                    ),
-                                  ),
-                                );
-                            },
                           ),
                         ],
                       ],
@@ -695,28 +680,32 @@ class TopicScreen extends ConsumerWidget {
 }
 
 /// Eine Frage in der Liste eines Themas. Ein Tipp startet genau diese
-/// Frage, das Symbol rechts pflegt die Fehlerliste.
+/// Frage, rechts stehen das Lesezeichen und das Menü mit Notiz, Fehlerliste
+/// und „Frage melden“.
 class _QuestionRow extends StatelessWidget {
   const _QuestionRow({
     required this.question,
     required this.mastery,
     required this.color,
     required this.listed,
+    required this.hasNote,
     required this.onTap,
-    required this.onToggleListed,
   });
 
   final Question question;
   final Mastery mastery;
   final Color color;
+
+  /// Ob die Frage auf der Fehlerliste steht.
   final bool listed;
+
+  /// Ob es eine eigene Notiz zur Frage gibt.
+  final bool hasNote;
   final VoidCallback onTap;
-  final VoidCallback onToggleListed;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final muted = theme.colorScheme.onSurfaceVariant;
     final (String state, Color dot) = switch (mastery) {
       Mastery.fresh => (
         context.l10n.masteryFresh,
@@ -734,6 +723,7 @@ class _QuestionRow extends StatelessWidget {
       QuestionType.number => context.l10n.typeNumber,
       QuestionType.order => context.l10n.typeOrder,
       QuestionType.match => context.l10n.typeMatch,
+      QuestionType.open => context.l10n.typeOpen,
     };
     return Row(
       children: [
@@ -747,7 +737,7 @@ class _QuestionRow extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    question.text.split('\n').first,
+                    plainFirstLine(question.text),
                     style: theme.textTheme.titleSmall,
                   ),
                   const SizedBox(height: 6),
@@ -762,7 +752,30 @@ class _QuestionRow extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(width: 6),
-                      Text('$state · $kind', style: theme.textTheme.labelSmall),
+                      Flexible(
+                        child: Text(
+                          '$state · $kind',
+                          style: theme.textTheme.labelSmall,
+                        ),
+                      ),
+                      if (listed) ...[
+                        const SizedBox(width: 8),
+                        Icon(
+                          Icons.replay_rounded,
+                          size: 15,
+                          color: AppColors.errorOf(context),
+                          semanticLabel: context.l10n.onMistakesList,
+                        ),
+                      ],
+                      if (hasNote) ...[
+                        const SizedBox(width: 8),
+                        Icon(
+                          Icons.edit_note_rounded,
+                          size: 17,
+                          color: AppColors.learning,
+                          semanticLabel: context.l10n.noteTitle,
+                        ),
+                      ],
                     ],
                   ),
                 ],
@@ -770,27 +783,22 @@ class _QuestionRow extends StatelessWidget {
             ),
           ),
         ),
-        IconButton(
-          tooltip: listed
-              ? context.l10n.removeFromMistakes
-              : context.l10n.addToMistakes,
-          icon: Icon(
-            listed ? Icons.bookmark_rounded : Icons.bookmark_outline_rounded,
-            color: listed ? AppColors.errorOf(context) : muted,
-          ),
-          onPressed: onToggleListed,
+        BookmarkButton(questionId: question.id),
+        QuestionMenuButton(
+          question: question,
+          showSheet: false,
+          showMistakeToggle: true,
         ),
-        const SizedBox(width: 4),
       ],
     );
   }
 }
 
-/// Lernzettel eines Themas. Zugeklappt, damit die Fragen sofort zu sehen
-/// sind; ein Tipp zeigt die Merksätze.
+/// Spickzettel eines Themas. Zugeklappt, damit die Fragen sofort zu sehen
+/// sind; ein Tipp zeigt Merksätze, Formeln und Syntax.
 class _NotesCard extends StatefulWidget {
-  const _NotesCard({required this.notes, required this.color});
-  final List<String> notes;
+  const _NotesCard({required this.topic, required this.color});
+  final Topic topic;
   final Color color;
 
   @override
@@ -829,7 +837,11 @@ class _NotesCardState extends State<_NotesCard> {
                         ),
                         const SizedBox(height: 2),
                         Text(
-                          context.l10n.notesCount(n: widget.notes.length),
+                          widget.topic.sheet.isEmpty
+                              ? context.l10n.notesCount(
+                                  n: widget.topic.notes.length,
+                                )
+                              : context.l10n.cheatSheetSummary,
                           style: theme.textTheme.bodySmall,
                         ),
                       ],
@@ -855,39 +867,9 @@ class _NotesCardState extends State<_NotesCard> {
                 ? const SizedBox(width: double.infinity)
                 : Padding(
                     padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        for (final (i, note) in widget.notes.indexed)
-                          Padding(
-                            padding: EdgeInsets.only(top: i == 0 ? 0 : 12),
-                            child: Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Padding(
-                                  padding: const EdgeInsets.only(
-                                    top: 9,
-                                    right: 12,
-                                  ),
-                                  child: Container(
-                                    width: 6,
-                                    height: 6,
-                                    decoration: BoxDecoration(
-                                      color: widget.color,
-                                      shape: BoxShape.circle,
-                                    ),
-                                  ),
-                                ),
-                                Expanded(
-                                  child: Text(
-                                    note,
-                                    style: theme.textTheme.bodyLarge,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                      ],
+                    child: CheatSheetView(
+                      topic: widget.topic,
+                      color: widget.color,
                     ),
                   ),
           ),

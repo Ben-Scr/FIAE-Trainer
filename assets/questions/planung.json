@@ -21,6 +21,25 @@
             "Im Review geht es um das Produkt, in der Retrospektive um die Zusammenarbeit.",
             "Die Definition of Done legt fest, wann ein Eintrag als fertig gilt."
           ],
+          "sheet": [
+            {
+              "title": "Rollen",
+              "code": "Product Owner  Was? Ordnet das\n               Product Backlog\nScrum Master   Prozess, räumt\n               Hindernisse aus\nDevelopers     Wie? Erstellen\n               das Inkrement"
+            },
+            {
+              "title": "Ereignisse und Timeboxen",
+              "text": "Höchstwerte für einen Sprint von einem Monat. Bei kürzeren Sprints fallen sie meist kürzer aus.",
+              "code": "Ereignis         max.     Thema\nSprint           1 Monat\nSprint Planning  8 h      Plan\nDaily Scrum      15 min   Abstimmung\nSprint Review    4 h      Produkt\nRetrospektive    3 h      Zusammenarbeit"
+            },
+            {
+              "title": "Artefakte und ihre Zusage",
+              "code": "Artefakt         Zusage (Commitment)\nProduct Backlog  Produkt-Ziel\nSprint Backlog   Sprint-Ziel\nInkrement        Definition of Done"
+            },
+            {
+              "title": "Velocity",
+              "code": "Velocity = abgeschlossene Story Points\n           je Sprint (Durchschnitt)\n\n(21 + 26 + 25) / 3 = 24\nRest 120 SP: 120 / 24 = 5 Sprints"
+            }
+          ],
           "questions": [
             {
               "id": "pl-scrum-001",
@@ -201,6 +220,18 @@
                 "2": "Der Scrum Master schützt das Team vor Störungen, entscheidet aber nicht über Inhalte.",
                 "3": "Abgebrochen wird ein Sprint nur, wenn das Sprint-Ziel hinfällig ist, nicht wegen eines einzelnen Zusatzwunsches."
               }
+            },
+            {
+              "id": "pl-scrum-o01",
+              "type": "open",
+              "question": "Nenne die drei Rollen (Verantwortlichkeiten) in Scrum und beschreibe jeweils die wichtigste Aufgabe.",
+              "points": 6,
+              "solution": "Product Owner: verantwortet den Wert des Produkts. Er pflegt und priorisiert das Product Backlog und vertritt die Interessen der Stakeholder.\n\nScrum Master: sorgt dafür, dass Scrum verstanden und eingehalten wird. Er räumt Hindernisse aus dem Weg und unterstützt das Team, hat aber keine Weisungsbefugnis.\n\nEntwickler (Developers): setzen die Einträge des Sprint Backlogs um und liefern am Ende jedes Sprints ein nutzbares Inkrement. Sie organisieren ihre Arbeit selbst.",
+              "keyPoints": [
+                "Product Owner: Backlog und Priorisierung",
+                "Scrum Master: Prozess und Hindernisse, kein Vorgesetzter",
+                "Entwickler: selbstorganisierte Umsetzung, Inkrement je Sprint"
+              ]
             }
           ]
         },
@@ -365,6 +396,18 @@
                 "0": "Ein Meilenstein ist kein Vorgang und hat keine Dauer.",
                 "2": "Eine Zeitreserve heißt Puffer."
               }
+            },
+            {
+              "id": "pl-vm-o01",
+              "type": "open",
+              "question": "Vergleiche das Wasserfallmodell mit einem agilen Vorgehen. Nenne je einen Vorteil und einen Nachteil und gib an, für welche Art von Projekt sich welches Vorgehen eignet.",
+              "points": 6,
+              "solution": "Wasserfallmodell: Die Phasen laufen nacheinander ab, jede endet mit einem abgenommenen Ergebnis. Vorteil: klare Planung, feste Meilensteine und gute Dokumentation. Nachteil: Änderungen sind spät teuer, der Kunde sieht erst am Ende ein lauffähiges Produkt. Geeignet für Projekte mit stabilen, früh bekannten Anforderungen.\n\nAgil (z. B. Scrum): Entwicklung in kurzen Iterationen mit regelmäßig lauffähigen Zwischenständen. Vorteil: frühe Rückmeldung des Kunden, Änderungen lassen sich einplanen. Nachteil: Gesamtaufwand und Endtermin sind anfangs schwerer zu bestimmen, der Kunde muss laufend mitarbeiten. Geeignet, wenn Anforderungen unklar sind oder sich ändern.",
+              "keyPoints": [
+                "Wasserfall: sequenziell, planbar, aber unflexibel bei Änderungen",
+                "Agil: iterativ, frühes Feedback, aber schwerer fest zu kalkulieren",
+                "Zuordnung: stabile Anforderungen gegen unklare oder wechselnde"
+              ]
             }
           ]
         },
@@ -534,6 +577,31 @@
             "Aufwand (Personentage) = Dauer × Zahl der Personen × Verfügbarkeit. Dreipunktschätzung (PERT): (optimistisch + 4 × wahrscheinlich + pessimistisch) / 6.",
             "Risikowert = Eintrittswahrscheinlichkeit × Schadenshöhe. Risiken kann man vermeiden, vermindern, übertragen (z. B. versichern) oder akzeptieren."
           ],
+          "sheet": [
+            {
+              "title": "Typischer Vorgangsknoten",
+              "text": "Die Anordnung der Felder ist nicht einheitlich. In der Prüfung gilt die Legende der Aufgabe.",
+              "code": "+-----+---------+-----+\n| FAZ |  Dauer  | FEZ |\n+-----+---------+-----+\n|       Vorgang       |\n+-----+---------+-----+\n| SAZ |   GP    | SEZ |\n+-----+---------+-----+"
+            },
+            {
+              "title": "Netzplan durchrechnen",
+              "text": "A (3 Tage), danach B (5) und C (2), danach D (4). Erst alle FAZ/FEZ von vorn, dann alle SEZ/SAZ von hinten.",
+              "code": "Vorg. Dauer FAZ FEZ SAZ SEZ GP\nA       3     0   3   0   3  0\nB       5     3   8   3   8  0\nC       2     3   5   6   8  3\nD       4     8  12   8  12  0\n\nKritischer Pfad: A–B–D = 12 Tage"
+            },
+            {
+              "title": "Puffer",
+              "code": "Gesamtpuffer = SAZ − FAZ = SEZ − FEZ\nFreier Puffer = kleinster FAZ der\n                Nachfolger − FEZ\n\nKritisch: Gesamtpuffer = 0"
+            },
+            {
+              "title": "Aufwand und Dauer",
+              "text": "PT = Personentage.",
+              "code": "Aufwand = Dauer × Personen\n          × Verfügbarkeit\nDauer   = Aufwand\n          / (Personen × Verfügbarkeit)\n\n120 PT / (4 × 0,75) = 40 Arbeitstage"
+            },
+            {
+              "title": "Schätzung und Risiko",
+              "code": "PERT = (O + 4 × W + P) / 6\n  O optimistisch, W wahrscheinlich,\n  P pessimistisch\n  (4 + 4 × 6 + 14) / 6 = 7 Tage\n\nRisikowert = Wahrscheinlichkeit\n             × Schadenshöhe\n  0,20 × 15.000 € = 3.000 €"
+            }
+          ],
           "questions": [
             {
               "id": "pl-pp-001",
@@ -667,6 +735,28 @@
                 "Termine und Personal im Gantt-Diagramm einplanen"
               ],
               "explanation": "Erst muss klar sein, was zu tun ist (Projektstrukturplan). Dann wird jedes Arbeitspaket geschätzt. Mit Dauern und Abhängigkeiten lässt sich der Netzplan berechnen, der die Projektdauer und den kritischen Pfad liefert. Daraus entsteht der Terminplan mit konkreten Kalenderdaten und Zuständigkeiten."
+            },
+            {
+              "id": "pl-pp-011",
+              "type": "number",
+              "question": "Wie viele Tage dauert das Projekt laut dem abgebildeten Netzplan mindestens?",
+              "image": "netzplan_abcde.svg",
+              "imageAlt": "Netzplan mit fünf Vorgängen: A dauert 2 Tage. Von A führen Pfeile zu B (6 Tage) und zu C (4 Tage). Von C führt ein Pfeil zu D (3 Tage). Von B und von D führen Pfeile zu E (3 Tage).",
+              "answer": 12,
+              "unit": "Tage",
+              "explanation": "Es gibt zwei Wege: A–B–E mit 2 + 6 + 3 = 11 Tagen und A–C–D–E mit 2 + 4 + 3 + 3 = 12 Tagen. Der längste Weg bestimmt die Projektdauer, also 12 Tage. A–C–D–E ist der kritische Pfad, Vorgang B hat einen Tag Puffer."
+            },
+            {
+              "id": "pl-pp-o01",
+              "type": "open",
+              "question": "Für ein Projekt gilt die folgende Vorgangsliste. Bestimme die Gesamtdauer, den kritischen Pfad und den Gesamtpuffer von Vorgang C.\n\nVorgang  Dauer (Tage)  Vorgänger\nA        3             –\nB        4             A\nC        2             A\nD        5             B, C\nE        1             D",
+              "points": 8,
+              "solution": "Vorwärtsrechnung (frühester Anfang bis frühestes Ende):\n\n```\nA  0 –  3\nB  3 –  7\nC  3 –  5\nD  7 – 12   (wartet auf B, das später endet)\nE 12 – 13\n```\n\nGesamtdauer: 13 Tage. Kritischer Pfad: A – B – D – E.\n\nC darf spätestens an Tag 7 enden und endet frühestens an Tag 5. Gesamtpuffer von C: 2 Tage.",
+              "keyPoints": [
+                "D beginnt erst nach dem späteren der beiden Vorgänger",
+                "Gesamtdauer 13 Tage, kritischer Pfad A – B – D – E",
+                "Puffer C = spätestes Ende 7 − frühestes Ende 5 = 2 Tage"
+              ]
             }
           ]
         },
@@ -1036,6 +1126,17 @@
                 "1": "Ein Klassendiagramm ist Teil des Entwurfs und entsteht erst beim Auftragnehmer.",
                 "3": "Wie und womit umgesetzt wird, legt der Auftragnehmer im Pflichtenheft dar."
               }
+            },
+            {
+              "id": "pl-anf-o01",
+              "type": "open",
+              "question": "Erkläre den Unterschied zwischen Lastenheft und Pflichtenheft. Gehe darauf ein, wer das Dokument jeweils erstellt und welche Frage es beantwortet.",
+              "points": 4,
+              "solution": "Lastenheft: Der Auftraggeber beschreibt, was er haben möchte und wofür, also alle Anforderungen aus seiner Sicht. Es dient als Grundlage für Angebote.\n\nPflichtenheft: Der Auftragnehmer beschreibt, wie und womit er die Anforderungen des Lastenhefts umsetzt. Nach der Abnahme durch den Auftraggeber ist es die verbindliche Grundlage für Entwicklung und Abnahme.",
+              "keyPoints": [
+                "Lastenheft: vom Auftraggeber, beschreibt WAS und WOFÜR",
+                "Pflichtenheft: vom Auftragnehmer, beschreibt WIE und WOMIT"
+              ]
             }
           ]
         },
@@ -1192,6 +1293,18 @@
               "hints": {
                 "1": "Die Reihenfolge bestimmt der Product Owner, dafür braucht es kein Planning Poker."
               }
+            },
+            {
+              "id": "pl-us-o01",
+              "type": "open",
+              "question": "In einem Onlineshop sollen Kunden ihr Passwort zurücksetzen können. Formuliere dazu eine User Story nach dem üblichen Schema und drei Akzeptanzkriterien.",
+              "points": 6,
+              "solution": "User Story: „Als registrierter Kunde möchte ich mein Passwort über meine E-Mail-Adresse zurücksetzen können, damit ich wieder Zugang zu meinem Konto bekomme, wenn ich es vergessen habe.“\n\nAkzeptanzkriterien, zum Beispiel:\n– Nach Eingabe der E-Mail-Adresse wird ein Link zum Zurücksetzen verschickt.\n– Der Link ist nur einmal und höchstens 30 Minuten gültig.\n– Das neue Passwort muss den Passwortregeln entsprechen, sonst erscheint eine Fehlermeldung.\n– Die Seite verrät nicht, ob zu einer E-Mail-Adresse ein Konto existiert.",
+              "keyPoints": [
+                "Schema: Als (Rolle) möchte ich (Funktion), damit (Nutzen)",
+                "Drei Kriterien, die sich eindeutig prüfen lassen",
+                "Kriterien beschreiben Verhalten, nicht die technische Umsetzung"
+              ]
             }
           ]
         }
@@ -1213,6 +1326,31 @@
             "Multiplizitäten: 1, 0..1, * bzw. 0..*, 1..*.",
             "Anwendungsfalldiagramm: «include» wird immer ausgeführt, «extend» nur unter einer Bedingung.",
             "Das Sequenzdiagramm zeigt den Nachrichtenaustausch zwischen Objekten in zeitlicher Reihenfolge."
+          ],
+          "sheet": [
+            {
+              "title": "Klasse im Klassendiagramm",
+              "text": "Drei Fächer: Name, Attribute, Methoden. Attribut: `name: Typ`. Methode: `name(parameter: Typ): Rückgabetyp`. Abstraktes steht kursiv, Statisches unterstrichen.",
+              "code": "+------------------------------+\n|            Konto             |\n+------------------------------+\n| − nummer: String             |\n| # saldo: double              |\n+------------------------------+\n| + einzahlen(betrag: double)  |\n| + getSaldo(): double         |\n+------------------------------+"
+            },
+            {
+              "title": "Sichtbarkeiten",
+              "code": "+  public     überall\n−  private    nur in der Klasse\n#  protected  Klasse und Unterklassen\n~  package    im selben Paket"
+            },
+            {
+              "title": "Beziehungen",
+              "text": "Hier steht `<>` für die leere Raute, `<#>` für die gefüllte Raute und `|>` für die leere Dreiecksspitze. Die Raute sitzt am Ganzen, die Dreiecksspitze am Allgemeineren.",
+              "code": "A --------- B   Assoziation\nA --------> B   gerichtete Assoziation\nA <>------- B   Aggregation\nA <#>------ B   Komposition\nA --------|> B  Vererbung\nA - - - - |> B  Implementierung\nA - - - - > B   Abhängigkeit"
+            },
+            {
+              "title": "Multiplizitäten",
+              "code": "1      genau eins\n0..1   keins oder eins\n*      beliebig viele (= 0..*)\n1..*   mindestens eins\n2..5   zwei bis fünf\n\nBestellung 1 <#>------ 1..* Position"
+            },
+            {
+              "title": "Anwendungsfalldiagramm",
+              "text": "Beide Beziehungen sind gestrichelte Pfeile. Auf die Richtung achten:",
+              "code": "Basis  - - «include» - -> Teilfall\n  Teilfall läuft immer mit\n\nZusatz - - «extend» - - > Basis\n  Zusatz läuft nur bei Bedingung"
+            }
           ],
           "questions": [
             {
@@ -1417,6 +1555,40 @@
               "question": "In einem Klassendiagramm ist die Klasse Bestellung über eine Komposition mit der Klasse Position verbunden. Auf der Seite von Position steht die Multiplizität 1..*, auf der Seite von Bestellung die 1. Wie viele Position-Objekte muss es mindestens geben, wenn 5 Bestellungen existieren?",
               "answer": 5,
               "explanation": "1..* heißt: Zu jeder Bestellung gehört mindestens eine Position. Die 1 auf der anderen Seite bedeutet, dass jede Position zu genau einer Bestellung gehört, zwei Bestellungen können sich also keine Position teilen. Für 5 Bestellungen sind deshalb mindestens 5 Positionen nötig."
+            },
+            {
+              "id": "pl-uml-012",
+              "type": "single",
+              "question": "Welche Aussage passt zum abgebildeten Klassendiagramm?",
+              "image": "uml_pkw_motor.svg",
+              "imageAlt": "Klassendiagramm: Von der Klasse Pkw führt eine Linie mit leerer Dreiecksspitze zur Klasse Fahrzeug. Zwischen Pkw und Motor verläuft eine Linie mit ausgefüllter Raute an der Seite von Pkw, an beiden Enden steht die Multiplizität 1.",
+              "options": [
+                "Pkw erbt von Fahrzeug, und der Motor kann ohne seinen Pkw nicht bestehen",
+                "Fahrzeug erbt von Pkw, und der Motor kann ohne seinen Pkw nicht bestehen",
+                "Pkw erbt von Fahrzeug, und der Motor besteht auch ohne den Pkw weiter",
+                "Motor erbt von Pkw, und Pkw ist Teil von Fahrzeug"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Die leere Dreiecksspitze zeigt immer auf die Oberklasse: Pkw erbt von Fahrzeug. Die ausgefüllte Raute steht am Ganzen und bedeutet Komposition. Der Motor ist also ein Teil des Pkw, das ohne ihn nicht existiert.",
+              "hints": {
+                "1": "Die Dreiecksspitze zeigt auf die Oberklasse, und sie liegt bei Fahrzeug.",
+                "2": "Das wäre eine Aggregation mit leerer Raute. Hier ist die Raute ausgefüllt.",
+                "3": "Zwischen Pkw und Motor steht eine Raute, kein Dreieck. Eine Raute bedeutet nie Vererbung."
+              }
+            },
+            {
+              "id": "pl-uml-o01",
+              "type": "open",
+              "question": "Eine Bibliothek verleiht Bücher und DVDs. Jedes Medium hat einen Titel, ein Buch zusätzlich eine ISBN, eine DVD eine Laufzeit. Ein Kunde kann beliebig viele Medien ausleihen, ein Medium ist höchstens an einen Kunden verliehen. Beschreibe das UML-Klassendiagramm: Klassen mit Attributen, Vererbung und die Assoziation mit Multiplizitäten.",
+              "points": 8,
+              "solution": "```\nMedium {abstract}\n  - titel: String\n\nBuch                 DVD\n  - isbn: String       - laufzeit: int\n\nKunde\n  - name: String\n\nBuch ────▷ Medium      (Vererbung)\nDVD  ────▷ Medium      (Vererbung)\nKunde 0..1 ──── * Medium   (leiht aus)\n```\n\nMedium ist die abstrakte Oberklasse, Buch und DVD erben den Titel und ergänzen ihr eigenes Attribut. Die Assoziation zwischen Kunde und Medium trägt auf der Seite des Kunden 0..1 und auf der Seite des Mediums * (beliebig viele).",
+              "keyPoints": [
+                "Medium als (abstrakte) Oberklasse, Buch und DVD als Unterklassen",
+                "Gemeinsames Attribut titel steht nur in Medium",
+                "Multiplizitäten: ein Kunde zu beliebig vielen Medien, ein Medium zu 0..1 Kunden"
+              ]
             }
           ]
         },
@@ -1432,6 +1604,31 @@
             "3. Normalform: 2. NF, und kein Nichtschlüsselattribut hängt von einem anderen Nichtschlüsselattribut ab (keine transitive Abhängigkeit).",
             "Normalisierung vermeidet Redundanz und damit Einfüge-, Änderungs- und Löschanomalien.",
             "Einfügeanomalie: Daten lassen sich nicht ohne andere speichern. Änderungsanomalie: Eine Änderung muss an mehreren Stellen erfolgen. Löschanomalie: Beim Löschen gehen weitere Informationen verloren."
+          ],
+          "sheet": [
+            {
+              "title": "ER-Diagramm (Chen-Notation)",
+              "text": "Rechteck = Entitätstyp, Raute = Beziehung, Ellipse = Attribut, unterstrichenes Attribut = Primärschlüssel. Die Kardinalität steht an der Linie.",
+              "code": "[Kunde]--1--<erteilt>--n--[Bestellung]\n\nLies: 1 Kunde erteilt n Bestellungen,\n      1 Bestellung gehört zu 1 Kunden."
+            },
+            {
+              "title": "Kardinalitäten umsetzen",
+              "text": "FK = Fremdschlüssel.",
+              "code": "1:1  FK auf einer der beiden Seiten\n1:n  FK auf der n-Seite\nn:m  Zwischentabelle mit zwei FK"
+            },
+            {
+              "title": "1:n im relationalen Modell",
+              "code": "kunde(kunde_id, name)\nbestellung(bestell_id, datum, kunde_id)\n\nbestellung.kunde_id → kunde.kunde_id"
+            },
+            {
+              "title": "n:m auflösen",
+              "text": "Der Primärschlüssel der Zwischentabelle ist meist die Kombination beider Fremdschlüssel.",
+              "code": "student(student_id, name)\nkurs(kurs_id, titel)\nbelegung(student_id, kurs_id)\n\nbelegung.student_id → student\nbelegung.kurs_id    → kurs"
+            },
+            {
+              "title": "Transitive Abhängigkeit beseitigen",
+              "code": "Vorher (verletzt 3NF):\nmitarbeiter(mitarbeiter_id, name,\n  abteilung_id, abteilungsname)\n\nNachher:\nmitarbeiter(mitarbeiter_id, name,\n  abteilung_id)\nabteilung(abteilung_id, abteilungsname)"
+            }
           ],
           "questions": [
             {
@@ -1588,6 +1785,28 @@
                 ]
               ],
               "explanation": "Redundanz ist die Ursache, die Anomalien sind die Folgen: Weil dieselbe Information mehrfach und zusammen mit fremden Daten gespeichert ist, lassen sich Datensätze nicht unabhängig voneinander anlegen, ändern oder löschen. Die Normalisierung trennt die Daten in eigene Tabellen und beseitigt damit alle drei Probleme."
+            },
+            {
+              "id": "pl-db-011",
+              "type": "number",
+              "question": "Das abgebildete ER-Diagramm wird in ein relationales Modell überführt. Wie viele Tabellen entstehen dabei?",
+              "image": "er_abteilung_projekt.svg",
+              "imageAlt": "ER-Diagramm: Abteilung und Mitarbeiter sind über die Beziehung „beschäftigt“ verbunden, mit 1 an der Abteilung und n am Mitarbeiter. Mitarbeiter und Projekt sind über die Beziehung „arbeitet an“ verbunden, mit n am Mitarbeiter und m am Projekt.",
+              "answer": 4,
+              "unit": "Tabellen",
+              "explanation": "Jeder der drei Entitätstypen wird eine Tabelle: abteilung, mitarbeiter und projekt. Die 1:n-Beziehung „beschäftigt“ braucht keine eigene Tabelle, dafür genügt ein Fremdschlüssel in mitarbeiter. Die n:m-Beziehung „arbeitet an“ wird über eine Zwischentabelle aufgelöst. Zusammen sind das 4 Tabellen."
+            },
+            {
+              "id": "pl-db-o01",
+              "type": "open",
+              "question": "Ein Kunde kann mehrere Bestellungen aufgeben, jede Bestellung gehört zu genau einem Kunden. Eine Bestellung enthält mehrere Artikel, jeweils mit einer Menge, und ein Artikel kann in vielen Bestellungen vorkommen. Leite daraus das relationale Modell ab: Tabellen mit Primär- und Fremdschlüsseln.",
+              "points": 8,
+              "solution": "```\nKunde(KundenNr, Name)\nBestellung(BestellNr, Datum, ↑KundenNr)\nArtikel(ArtikelNr, Bezeichnung, Preis)\nBestellposition(↑BestellNr, ↑ArtikelNr, Menge)\n```\n\nPrimärschlüssel: KundenNr, BestellNr, ArtikelNr und in Bestellposition die Kombination aus BestellNr und ArtikelNr. Mit ↑ markierte Attribute sind Fremdschlüssel.\n\nDie 1:n-Beziehung zwischen Kunde und Bestellung wird durch den Fremdschlüssel KundenNr in Bestellung abgebildet. Die n:m-Beziehung zwischen Bestellung und Artikel wird über die Zwischentabelle Bestellposition aufgelöst, dort steht auch die Menge.",
+              "keyPoints": [
+                "1:n: Fremdschlüssel auf der n-Seite (Bestellung)",
+                "n:m: eigene Zwischentabelle mit zusammengesetztem Primärschlüssel",
+                "Die Menge gehört in die Zwischentabelle"
+              ]
             }
           ]
         },
@@ -1601,6 +1820,32 @@
             "Kombinierte Fragmente im Sequenzdiagramm: alt (Alternative), opt (optional), loop (Wiederholung), par (parallel).",
             "Zustandsdiagramm: Zustände als abgerundete Rechtecke, Übergänge als Pfeile mit der Beschriftung Ereignis [Bedingung] / Aktion.",
             "Programmablaufplan (DIN 66001): abgerundetes Symbol = Start/Ende, Rechteck = Anweisung, Raute = Verzweigung, Parallelogramm = Ein-/Ausgabe. Das Struktogramm (Nassi-Shneiderman, DIN 66261) kommt ohne Pfeile und Sprünge aus."
+          ],
+          "sheet": [
+            {
+              "title": "Sequenzdiagramm lesen",
+              "text": "Durchgezogen = Aufruf, gestrichelt = Antwort. Die Zeit läuft nach unten.",
+              "code": " :Kunde            :Shop\n    |                 |\n    |   bestellen()   |\n    |---------------->|\n    |   Bestätigung   |\n    |<- - - - - - - - |\n    |                 |"
+            },
+            {
+              "title": "Fragmente ↔ Kontrollstrukturen",
+              "code": "alt   wenn … sonst …\nopt   wenn … (ohne sonst)\nloop  Schleife\npar   parallele Abläufe"
+            },
+            {
+              "title": "Übergang im Zustandsdiagramm",
+              "text": "Schema: `Ereignis [Bedingung] / Aktion`. Bedingung und Aktion sind optional.",
+              "code": "(neu)\n  |  zahlungEingegangen\n  |  [betrag >= summe]\n  |  / rechnungSenden\n  v\n(bezahlt)"
+            },
+            {
+              "title": "Programmablaufplan (Skizze)",
+              "text": "Hier: `( )` Start/Ende, `[ ]` Anweisung, `< >` Verzweigung (Raute), `/ /` Ein-/Ausgabe.",
+              "code": "   ( Start )\n       |\n  / Eingabe x /\n       |\n   < x > 0 ? >--nein--+\n       | ja           |\n  [ y = x * 2 ]       |\n       |<-------------+\n   ( Ende )"
+            },
+            {
+              "title": "Struktogramm (Skizze)",
+              "text": "Verzweigung als Dreieck mit zwei Spalten, Schleife als Block mit eingerücktem Rumpf.",
+              "code": "+-------------------------+\n| \\       x > 0 ?       / |\n|  ja \\             / nein|\n+------------+------------+\n| y = x * 2  | y = 0      |\n+------------+------------+\n| solange x < 50          |\n|   +---------------------+\n|   | x = x * 2           |\n+---+---------------------+"
+            }
           ],
           "questions": [
             {
@@ -1774,6 +2019,18 @@
                 "1": "Für kopf- und fußgesteuerte Schleifen gibt es eigene Blöcke.",
                 "3": "Wie der Programmablaufplan ist auch das Struktogramm sprachunabhängig."
               }
+            },
+            {
+              "id": "pl-vd-o01",
+              "type": "open",
+              "question": "Eine Bestellung in einem Onlineshop durchläuft mehrere Zustände. Beschreibe ein UML-Zustandsdiagramm mit mindestens vier Zuständen und den Ereignissen, die die Übergänge auslösen. Auch eine Stornierung soll möglich sein.",
+              "points": 6,
+              "solution": "```\n● ──▶ Offen\nOffen ── Zahlung eingegangen ──▶ Bezahlt\nBezahlt ── Paket übergeben ──▶ Versendet\nVersendet ── Zustellung bestätigt ──▶ Zugestellt ──▶ ◉\nOffen ── Kunde storniert ──▶ Storniert ──▶ ◉\nBezahlt ── Kunde storniert ──▶ Storniert\n```\n\nDas Diagramm beginnt am Startknoten und endet in einem Endzustand. Jeder Übergang ist mit dem auslösenden Ereignis beschriftet. Nach dem Versand ist keine Stornierung mehr möglich.",
+              "keyPoints": [
+                "Start- und Endzustand vorhanden",
+                "Mindestens vier sinnvolle Zustände",
+                "Übergänge mit Ereignissen beschriftet, Stornierung eingebaut"
+              ]
             }
           ]
         }
@@ -1990,6 +2247,19 @@
                 "3": "Die DIN 66001 legt die Symbole des Programmablaufplans fest."
               },
               "source": "BITV 2.0, § 12a BGG"
+            },
+            {
+              "id": "pl-ux-o01",
+              "type": "open",
+              "question": "Nenne vier Grundsätze der Dialoggestaltung nach DIN EN ISO 9241-110 und erläutere zwei davon am Beispiel eines Bestellformulars.",
+              "points": 6,
+              "solution": "Grundsätze (Fassung 2020): Aufgabenangemessenheit, Selbstbeschreibungsfähigkeit, Erwartungskonformität, Erlernbarkeit, Steuerbarkeit, Robustheit gegen Benutzungsfehler, Benutzerbindung.\n\nBeispiele am Formular:\n– Selbstbeschreibungsfähigkeit: Jedes Feld hat eine Beschriftung, Pflichtfelder sind markiert, beim Datum steht das erwartete Format.\n– Robustheit gegen Benutzungsfehler: Eine falsche Postleitzahl wird direkt am Feld gemeldet, die übrigen Eingaben bleiben erhalten.\n– Erwartungskonformität: „Weiter“ steht auf jeder Seite an derselben Stelle.",
+              "keyPoints": [
+                "Vier Grundsätze richtig benannt",
+                "Zwei davon mit einem passenden Beispiel am Formular"
+              ],
+              "explanation": "In älteren Aufgaben heißen drei Grundsätze noch Fehlertoleranz, Lernförderlichkeit und Individualisierbarkeit. Beide Benennungen werden anerkannt.",
+              "source": "DIN EN ISO 9241-110"
             }
           ]
         }
@@ -2170,6 +2440,18 @@
               "question": "Bei einem Wetterdienst sind nach dem Observer-Muster 4 Anzeigen als Beobachter angemeldet. Eine Anzeige meldet sich ab. Danach ändert sich der Messwert dreimal, und der Wetterdienst benachrichtigt jedes Mal alle angemeldeten Beobachter. Wie viele Benachrichtigungen werden insgesamt verschickt?",
               "answer": 9,
               "explanation": "Nach der Abmeldung sind noch 3 Beobachter registriert. Bei jeder der 3 Änderungen geht das Subjekt seine Liste durch und benachrichtigt jeden angemeldeten Beobachter einmal: 3 · 3 = 9. Abgemeldete Beobachter erhalten nichts mehr, und das Subjekt muss dafür keine der Anzeigen konkret kennen."
+            },
+            {
+              "id": "pl-arch-o01",
+              "type": "open",
+              "question": "Erkläre das Architekturmuster Model-View-Controller: Welche Aufgabe hat jede der drei Komponenten, und welchen Vorteil bringt die Trennung?",
+              "points": 6,
+              "solution": "Model: enthält die Daten und die Geschäftslogik, unabhängig von der Darstellung.\n\nView: stellt die Daten des Models dar und nimmt Eingaben der Benutzer entgegen.\n\nController: verarbeitet die Eingaben, ruft die passende Logik im Model auf und wählt die View aus.\n\nVorteil: Darstellung und Logik sind entkoppelt. Die Oberfläche lässt sich austauschen oder um eine zweite ergänzen (Web, App), ohne die Logik zu ändern. Die Teile lassen sich getrennt entwickeln und testen.",
+              "keyPoints": [
+                "Model: Daten und Geschäftslogik",
+                "View: Darstellung, Controller: Steuerung zwischen beiden",
+                "Vorteil: Austauschbarkeit, Wiederverwendung, bessere Testbarkeit"
+              ]
             }
           ]
         },
@@ -2185,6 +2467,28 @@
             "JSON ist kompakt und besteht aus Objekten { } und Arrays [ ]. XML ist ausführlicher, nutzt Tags und lässt sich gegen ein Schema (XSD) validieren.",
             "401 Unauthorized: nicht angemeldet. 403 Forbidden: angemeldet, aber ohne Berechtigung. Idempotent sind GET, PUT und DELETE, nicht aber POST.",
             "SOAP ist ein XML-basiertes Protokoll mit formaler Schnittstellenbeschreibung (WSDL). Zugriff auf APIs wird oft über Tokens geregelt (z. B. OAuth 2.0)."
+          ],
+          "sheet": [
+            {
+              "title": "HTTP-Methoden ↔ CRUD",
+              "code": "CRUD     Methode  Beispiel\nCreate   POST     POST   /kunden\nRead     GET      GET    /kunden/42\nUpdate   PUT      PUT    /kunden/42\n         PATCH    PATCH  /kunden/42\nDelete   DELETE   DELETE /kunden/42\n\nSQL: INSERT, SELECT, UPDATE, DELETE"
+            },
+            {
+              "title": "Statuscodes",
+              "code": "2xx  Erfolg\n  200 OK\n  201 Created\n  204 No Content\n3xx  Umleitung\n4xx  Fehler des Clients\n  400 Bad Request\n  401 Unauthorized\n  403 Forbidden\n  404 Not Found\n5xx  Fehler des Servers\n  500 Internal Server Error"
+            },
+            {
+              "title": "Anfrage und Antwort",
+              "code": "POST /api/v1/kunden HTTP/1.1\nContent-Type: application/json\nAuthorization: Bearer <Token>\n\n{\"name\": \"Anna\"}\n\nHTTP/1.1 201 Created"
+            },
+            {
+              "title": "JSON und XML im Vergleich",
+              "code": "{\n  \"id\": 42,\n  \"name\": \"Anna\",\n  \"aktiv\": true,\n  \"tags\": [\"neu\", \"premium\"]\n}\n\n<kunde id=\"42\">\n  <name>Anna</name>\n  <aktiv>true</aktiv>\n  <tags>\n    <tag>neu</tag>\n    <tag>premium</tag>\n  </tags>\n</kunde>"
+            },
+            {
+              "title": "REST und SOAP",
+              "code": "              REST         SOAP\nArt           Architektur  Protokoll\nDatenformat   meist JSON   XML\nBeschreibung  (frei)       WSDL"
+            }
           ],
           "questions": [
             {
@@ -2355,6 +2659,18 @@
                 "1": "Das Token wird gerade verwendet, damit das Passwort nicht ständig übertragen werden muss.",
                 "2": "Im Gegenteil: Ohne HTTPS könnte das Token mitgelesen und missbraucht werden."
               }
+            },
+            {
+              "id": "pl-api-o01",
+              "type": "open",
+              "question": "Entwirf für eine REST-Schnittstelle die Endpunkte zum Anlegen, Lesen (alle und einzeln), Ändern und Löschen der Ressource Kunde. Gib jeweils HTTP-Methode und Pfad an. Nenne außerdem den passenden Statuscode für ein erfolgreiches Anlegen und für einen nicht gefundenen Kunden.",
+              "points": 6,
+              "solution": "```\nPOST    /kunden        Kunden anlegen\nGET     /kunden        alle Kunden lesen\nGET     /kunden/{id}   einen Kunden lesen\nPUT     /kunden/{id}   Kunden ändern (PATCH für Teiländerung)\nDELETE  /kunden/{id}   Kunden löschen\n```\n\nErfolgreich angelegt: 201 Created. Kunde nicht gefunden: 404 Not Found.",
+              "keyPoints": [
+                "Ressource als Substantiv im Pfad, die Aktion steckt in der HTTP-Methode",
+                "POST anlegen, GET lesen, PUT/PATCH ändern, DELETE löschen",
+                "201 Created und 404 Not Found"
+              ]
             }
           ]
         },
@@ -2946,6 +3262,18 @@
               "question": "Eine App sichert den Zugang mit einer PIN aus genau 4 Ziffern (0 bis 9). Wie viele verschiedene PINs sind möglich?",
               "answer": 10000,
               "explanation": "Für jede der 4 Stellen gibt es 10 Möglichkeiten: 10⁴ = 10.000 Kombinationen. Ein Programm probiert die in Sekundenbruchteilen durch. Deshalb braucht eine kurze PIN immer eine zusätzliche Sperre, etwa nach drei Fehlversuchen. Mit jeder weiteren Stelle verzehnfacht sich die Zahl der Möglichkeiten."
+            },
+            {
+              "id": "pl-sec-o01",
+              "type": "open",
+              "question": "Erkläre, wie ein SQL-Injection-Angriff funktioniert, und nenne zwei Maßnahmen, mit denen eine Anwendung davor geschützt wird.",
+              "points": 6,
+              "solution": "Bei einer SQL-Injection wird eine Benutzereingabe ungeprüft in einen SQL-Befehl eingebaut. Der Angreifer gibt statt eines normalen Wertes SQL-Code ein, etwa `' OR '1'='1`, und verändert damit den Befehl. So kann er die Anmeldung umgehen, fremde Daten lesen oder Daten löschen.\n\nSchutz:\n– Prepared Statements (parametrisierte Abfragen): Eingaben werden als Daten übergeben und nie als Teil des Befehls ausgeführt.\n– Eingaben serverseitig validieren (Typ, Länge, erlaubte Zeichen).\n– Datenbankbenutzer der Anwendung nur mit den nötigen Rechten ausstatten.",
+              "keyPoints": [
+                "Ursache: Eingabe wird ungeprüft in den SQL-Befehl eingefügt",
+                "Folge: Befehl wird verändert, Daten werden gelesen oder manipuliert",
+                "Prepared Statements als wichtigste Maßnahme, dazu Validierung oder minimale Rechte"
+              ]
             }
           ]
         },
@@ -2959,6 +3287,30 @@
             "Ein Pull Request (Merge Request) bittet darum, einen Branch zu übernehmen, und ist der Ort für Code-Review und automatische Prüfungen.",
             "Semantische Versionierung MAJOR.MINOR.PATCH: inkompatible Änderung erhöht MAJOR, neue abwärtskompatible Funktion MINOR, Fehlerbehebung PATCH.",
             "Pipeline: Commit, Build, automatische Tests, Staging, Produktion. Staging ist der Produktion möglichst ähnlich. Ein Rollback stellt die vorherige Version wieder her."
+          ],
+          "sheet": [
+            {
+              "title": "Git: der tägliche Ablauf",
+              "code": "git clone <url>       Repo kopieren\ngit status            Änderungen zeigen\ngit add <datei>       vormerken\ngit commit -m \"Text\"  lokal speichern\ngit push              zum Server senden\ngit pull              holen und mergen\ngit log               Historie zeigen"
+            },
+            {
+              "title": "Wo liegt was?",
+              "code": "Arbeitsverzeichnis\n   |  git add\n   v\nStaging-Bereich (vorgemerkt)\n   |  git commit\n   v\nlokales Repository\n   |  git push      ^  git pull\n   v                |\nentferntes Repository"
+            },
+            {
+              "title": "Git: Branches",
+              "code": "git branch feature    Branch anlegen\ngit checkout feature  Branch wechseln\ngit merge feature     feature in den\n                      aktuellen Branch\n                      übernehmen"
+            },
+            {
+              "title": "Merge-Konflikt in der Datei",
+              "text": "Git markiert beide Fassungen. Du entscheidest, entfernst die Markierungen und schließt mit einem Commit ab.",
+              "code": "<<<<<<< HEAD\neigene Fassung\n=======\nFassung aus dem anderen Branch\n>>>>>>> feature"
+            },
+            {
+              "title": "Semantische Versionierung",
+              "text": "Die Stellen rechts von der erhöhten Stelle werden auf 0 gesetzt.",
+              "code": "MAJOR.MINOR.PATCH     Ausgang: 2.4.1\n\nFehlerbehebung        → 2.4.2\nneue Funktion         → 2.5.0\ninkompatible Änderung → 3.0.0"
+            }
           ],
           "questions": [
             {
@@ -3149,6 +3501,18 @@
                 0
               ],
               "explanation": "Zugangsdaten bleiben in der Historie erhalten, auch wenn die Datei später gelöscht wird, und sind für jeden lesbar, der Zugriff auf das Repository hat. Sie werden deshalb außerhalb verwaltet, etwa über Umgebungsvariablen oder einen Secret-Speicher, und entsprechende Dateien über .gitignore ausgeschlossen. Quellcode, Tests und Pipeline-Konfiguration gehören dagegen gemeinsam versioniert."
+            },
+            {
+              "id": "pl-git-o01",
+              "type": "open",
+              "question": "Beschreibe die Schritte eines Feature-Branch-Workflows mit Git, vom Beginn der Arbeit an einer neuen Funktion bis zur Übernahme in den Hauptzweig. Erkläre außerdem, wann ein Merge-Konflikt entsteht.",
+              "points": 6,
+              "solution": "1. Aktuellen Stand des Hauptzweigs holen (`git pull`).\n2. Einen eigenen Branch für die Funktion anlegen (`git switch -c feature/login`).\n3. Änderungen in kleinen Schritten committen (`git add`, `git commit`).\n4. Branch auf den Server übertragen (`git push`) und einen Pull bzw. Merge Request stellen.\n5. Code-Review und automatische Tests.\n6. Branch in den Hauptzweig mergen und danach löschen.\n\nEin Merge-Konflikt entsteht, wenn in beiden Zweigen dieselbe Stelle einer Datei unterschiedlich geändert wurde. Git kann dann nicht selbst entscheiden und der Entwickler muss die Stelle von Hand zusammenführen.",
+              "keyPoints": [
+                "Eigener Branch je Funktion, Hauptzweig bleibt lauffähig",
+                "Commit, Push, Pull/Merge Request mit Review, dann Merge",
+                "Konflikt: dieselbe Stelle in beiden Zweigen verschieden geändert"
+              ]
             }
           ]
         }
@@ -3171,6 +3535,30 @@
             "Statische Tests (Review, Codeanalyse) führen den Code nicht aus, dynamische schon.",
             "Eine Entscheidungstabelle hat bei n Ja/Nein-Bedingungen 2ⁿ Regeln, bevor Regeln zusammengefasst werden.",
             "Testgetriebene Entwicklung (TDD): erst einen fehlschlagenden Test schreiben, dann den Code dazu, dann aufräumen (Refactoring)."
+          ],
+          "sheet": [
+            {
+              "title": "Äquivalenzklassen und Grenzwerte",
+              "text": "Beispiel: Ein Feld akzeptiert ganze Zahlen von 18 bis 67.",
+              "code": " ungültig |   gültig   | ungültig\n   … 17   |  18 … 67   |  68 …\n\nKlassen:     < 18,  18–67,  > 67\nVertreter:   10,    40,     80\nGrenzwerte:  17, 18, 67, 68"
+            },
+            {
+              "title": "Testfall-Tabelle",
+              "code": "Nr  Eingabe  erwartetes Ergebnis\n1   17       Fehlermeldung\n2   18       wird akzeptiert\n3   67       wird akzeptiert\n4   68       Fehlermeldung"
+            },
+            {
+              "title": "Entscheidungstabelle",
+              "text": "Regeln = 2ⁿ bei n Ja/Nein-Bedingungen. Oben die Bedingungen, unten die Aktionen. Beispiel mit 2 Bedingungen:",
+              "code": "                R1  R2  R3  R4\nStammkunde      J   J   N   N\nWert > 100 €    J   N   J   N\n------------------------------\nRabatt 10 %     X   –   –   –\nRabatt 5 %      –   X   X   –\nkein Rabatt     –   –   –   X"
+            },
+            {
+              "title": "Teststufen",
+              "code": "Stufe        prüft\nUnit         eine Funktion oder Klasse\nIntegration  Zusammenspiel der Teile\nSystem       Gesamtsystem gegen die\n             Anforderungen\nAbnahme      Auftraggeber akzeptiert"
+            },
+            {
+              "title": "TDD-Zyklus",
+              "code": "Red       Test schreiben, schlägt fehl\nGreen     Code, bis der Test besteht\nRefactor  aufräumen, Tests bleiben grün"
+            }
           ],
           "questions": [
             {
@@ -3313,6 +3701,18 @@
                 "Den Code aufräumen, ohne dass ein Test fehlschlägt (Refactoring)"
               ],
               "explanation": "Der Zyklus heißt auch Red – Green – Refactor. Der Test entsteht vor dem Code und beschreibt das gewünschte Verhalten; dass er zuerst fehlschlägt, zeigt, dass er wirklich etwas prüft. Beim Aufräumen danach sichern die vorhandenen Tests ab, dass sich das Verhalten nicht ändert."
+            },
+            {
+              "id": "pl-test-o01",
+              "type": "open",
+              "question": "Erkläre den Unterschied zwischen Blackbox- und Whitebox-Tests. Nenne außerdem die vier Teststufen des V-Modells in der Reihenfolge, in der sie durchgeführt werden.",
+              "points": 6,
+              "solution": "Blackbox-Test: Die Testfälle werden aus der Spezifikation abgeleitet, der Quellcode ist nicht bekannt. Geprüft wird, ob die Ausgaben zu den Eingaben passen (z. B. Äquivalenzklassen, Grenzwerte).\n\nWhitebox-Test: Die Testfälle werden aus dem Quellcode abgeleitet. Ziel ist, möglichst alle Anweisungen, Zweige oder Pfade zu durchlaufen.\n\nTeststufen: Komponententest (Unit-Test), Integrationstest, Systemtest, Abnahmetest.",
+              "keyPoints": [
+                "Blackbox: ohne Kenntnis des Codes, aus der Spezifikation",
+                "Whitebox: mit Kenntnis des Codes, Abdeckung von Anweisungen und Zweigen",
+                "Komponenten-, Integrations-, System-, Abnahmetest"
+              ]
             }
           ]
         },

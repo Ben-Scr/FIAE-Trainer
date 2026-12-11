@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 200">
+  <rect x="40" y="10" width="120" height="62" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.6"/>
+  <line x1="40" y1="34" x2="160" y2="34" stroke="#1F2937" stroke-width="1.6"/>
+  <text x="100" y="27" font-family="sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#1F2937">Fahrzeug</text>
+  <text x="48" y="56" font-family="sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#1F2937">+ starten()</text>
+  <rect x="40" y="130" width="120" height="58" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.6"/>
+  <line x1="40" y1="154" x2="160" y2="154" stroke="#1F2937" stroke-width="1.6"/>
+  <text x="100" y="147" font-family="sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#1F2937">Pkw</text>
+  <text x="48" y="175" font-family="sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#1F2937">− sitze: int</text>
+  <line x1="100" y1="86" x2="100" y2="130" stroke="#1F2937" stroke-width="1.6"/>
+  <polygon points="100,72 92,86 108,86" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.6"/>
+  <rect x="250" y="130" width="120" height="58" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.6"/>
+  <line x1="250" y1="154" x2="370" y2="154" stroke="#1F2937" stroke-width="1.6"/>
+  <text x="310" y="147" font-family="sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#1F2937">Motor</text>
+  <text x="258" y="175" font-family="sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#1F2937">− leistung: int</text>
+  <line x1="182" y1="159" x2="250" y2="159" stroke="#1F2937" stroke-width="1.6"/>
+  <polygon points="160,159 171,152.5 182,159 171,165.5" fill="#1F2937" stroke="#1F2937" stroke-width="1.6"/>
+  <text x="190" y="151" font-family="sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#1F2937">1</text>
+  <text x="241" y="151" font-family="sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#1F2937">1</text>
+</svg>

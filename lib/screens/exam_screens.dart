@@ -14,6 +14,7 @@ import '../state/app_store.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common.dart';
 import '../widgets/question_widgets.dart';
+import '../widgets/rich_content.dart';
 import 'study_screen.dart' show ReviewTile;
 import '../l10n/l10n.dart';
 
@@ -22,13 +23,20 @@ class ExamConfig {
     required this.subjectId,
     required this.count,
     required this.title,
+    this.simulationMinutes,
   });
   final String? subjectId;
   final int count;
   final String title;
 
-  /// Eine Minute pro Frage.
-  int get limitSeconds => count * 60;
+  /// Dauer einer Prüfungssimulation. `null` bei einem Kurztest.
+  final int? simulationMinutes;
+
+  bool get simulation => simulationMinutes != null;
+
+  /// Im Kurztest eine Minute pro Frage, in der Simulation die echte
+  /// Prüfungszeit des Fachs.
+  int get limitSeconds => (simulationMinutes ?? count) * 60;
 }
 
 /// Auswahl einer Testprüfung und Verlauf der bisherigen Ergebnisse.
@@ -42,19 +50,23 @@ class ExamSetupScreen extends ConsumerStatefulWidget {
 class _ExamSetupScreenState extends ConsumerState<ExamSetupScreen> {
   String? _subjectId;
   int _count = 10;
+  bool _simulation = false;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final content = ref.watch(contentProvider);
     final exams = ref.watch(appStoreProvider.select((d) => d.exams));
-    final available = _subjectId == null
-        ? content.allQuestions.length
-        : content.subject(_subjectId!).questions.length;
+    final subject = _subjectId == null ? null : content.subject(_subjectId!);
+    final available = (subject?.questions ?? content.allQuestions)
+        .where((q) => !q.isOpen)
+        .length;
     final count = math.min(_count, available);
-    final title = _subjectId == null
+    final title = subject == null
         ? context.l10n.allSubjects
-        : content.subject(_subjectId!).short;
+        : _simulation
+        ? context.l10n.simulationOf(subject: subject.short)
+        : subject.short;
 
     return Scaffold(
       appBar: AppBar(
@@ -68,17 +80,41 @@ class _ExamSetupScreenState extends ConsumerState<ExamSetupScreen> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(AppSpace.page, 4, AppSpace.page, 32),
         children: [
-          Text(context.l10n.subject, style: theme.textTheme.titleMedium),
+          Text(context.l10n.examKind, style: theme.textTheme.titleMedium),
           const SizedBox(height: 10),
           Wrap(
             spacing: 8,
             runSpacing: 8,
             children: [
               _Choice(
-                label: context.l10n.allSubjects,
-                selected: _subjectId == null,
-                onTap: () => setState(() => _subjectId = null),
+                label: context.l10n.quickTest,
+                selected: !_simulation,
+                onTap: () => setState(() => _simulation = false),
               ),
+              _Choice(
+                label: context.l10n.examSimulation,
+                selected: _simulation,
+                // Eine Simulation gilt immer genau einem Fach.
+                onTap: () => setState(() {
+                  _simulation = true;
+                  _subjectId ??= content.subjects.first.id;
+                }),
+              ),
+            ],
+          ),
+          const SizedBox(height: 22),
+          Text(context.l10n.subject, style: theme.textTheme.titleMedium),
+          const SizedBox(height: 10),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              if (!_simulation)
+                _Choice(
+                  label: context.l10n.allSubjects,
+                  selected: _subjectId == null,
+                  onTap: () => setState(() => _subjectId = null),
+                ),
               for (final s in content.subjects)
                 _Choice(
                   label: s.short,
@@ -88,40 +124,63 @@ class _ExamSetupScreenState extends ConsumerState<ExamSetupScreen> {
                 ),
             ],
           ),
-          const SizedBox(height: 22),
-          Text(context.l10n.examLength, style: theme.textTheme.titleMedium),
-          const SizedBox(height: 10),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              for (final n in const [5, 10, 20])
-                _Choice(
-                  label: context.l10n.nQuestions(n: n),
-                  selected: _count == n,
-                  onTap: () => setState(() => _count = n),
-                ),
-            ],
-          ),
+          if (!_simulation) ...[
+            const SizedBox(height: 22),
+            Text(context.l10n.examLength, style: theme.textTheme.titleMedium),
+            const SizedBox(height: 10),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final n in const [5, 10, 20])
+                  _Choice(
+                    label: context.l10n.nQuestions(n: n),
+                    selected: _count == n,
+                    onTap: () => setState(() => _count = n),
+                  ),
+              ],
+            ),
+          ],
           const SizedBox(height: 22),
           AppCard(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _Rule(
-                  Icons.quiz_rounded,
-                  count < _count
-                      ? context.l10n.examRuleQuestionsLimited(count: count)
-                      : context.l10n.examRuleQuestions(count: count),
-                ),
-                _Rule(
-                  Icons.timer_rounded,
-                  context.l10n.examRuleTime(count: count),
-                ),
-                _Rule(
-                  Icons.visibility_off_rounded,
-                  context.l10n.examRuleNoFeedback,
-                ),
+                if (_simulation && subject != null) ...[
+                  _Rule(
+                    Icons.quiz_rounded,
+                    subject.questions.any((q) => q.isOpen)
+                        ? context.l10n.simRuleTasks(points: simulationPoints)
+                        : context.l10n.simRuleClosedOnly(
+                            points: simulationPoints,
+                          ),
+                  ),
+                  _Rule(
+                    Icons.timer_rounded,
+                    context.l10n.simRuleTime(minutes: subject.examMinutes),
+                  ),
+                  _Rule(
+                    Icons.visibility_off_rounded,
+                    context.l10n.examRuleNoFeedback,
+                  ),
+                  if (subject.questions.any((q) => q.isOpen))
+                    _Rule(Icons.rate_review_rounded, context.l10n.simRuleSelf),
+                ] else ...[
+                  _Rule(
+                    Icons.quiz_rounded,
+                    count < _count
+                        ? context.l10n.examRuleQuestionsLimited(count: count)
+                        : context.l10n.examRuleQuestions(count: count),
+                  ),
+                  _Rule(
+                    Icons.timer_rounded,
+                    context.l10n.examRuleTime(count: count),
+                  ),
+                  _Rule(
+                    Icons.visibility_off_rounded,
+                    context.l10n.examRuleNoFeedback,
+                  ),
+                ],
                 _Rule(Icons.grading_rounded, context.l10n.examRuleGrade),
               ],
             ),
@@ -136,6 +195,7 @@ class _ExamSetupScreenState extends ConsumerState<ExamSetupScreen> {
                 subjectId: _subjectId,
                 count: count,
                 title: title,
+                simulationMinutes: _simulation ? subject?.examMinutes : null,
               ),
             ),
           ),
@@ -275,7 +335,7 @@ class ExamHistoryTile extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  '${formatDate(context, exam.finishedAt)} · ${context.l10n.correctOf(correct: exam.correctCount, total: exam.total)}',
+                  '${formatDate(context, exam.finishedAt)} · ${exam.scored ? context.l10n.pointsOf(points: exam.points, max: exam.maxPoints) : context.l10n.correctOf(correct: exam.correctCount, total: exam.total)}',
                   style: theme.textTheme.bodySmall,
                 ),
               ],
@@ -311,6 +371,16 @@ class _ExamRunScreenState extends ConsumerState<ExamRunScreen> {
 
   /// Angefangene, noch unvollständige Eingaben (etwa halbe Zuordnungen).
   final Map<int, List<int>> _drafts = {};
+
+  /// Notierte Antworten auf offene Aufgaben.
+  final Map<int, String> _texts = {};
+
+  /// Selbsteinschätzung der offenen Aufgaben nach der Abgabe.
+  final Map<int, SelfRating> _ratings = {};
+
+  /// Die Zeit ist um oder es wurde abgegeben, jetzt werden die offenen
+  /// Aufgaben mit der Musterlösung verglichen.
+  bool _grading = false;
   final Set<int> _flagged = {};
   final _stopwatch = Stopwatch();
   Timer? _ticker;
@@ -324,17 +394,25 @@ class _ExamRunScreenState extends ConsumerState<ExamRunScreen> {
   void initState() {
     super.initState();
     final random = math.Random();
-    _questions = buildExam(
-      content: ref.read(contentProvider),
-      subjectId: widget.config.subjectId,
-      count: widget.config.count,
-      random: random,
-    );
+    _questions = widget.config.simulation
+        ? buildSimulation(
+            content: ref.read(contentProvider),
+            subjectId: widget.config.subjectId!,
+            random: random,
+          )
+        : buildExam(
+            content: ref.read(contentProvider),
+            subjectId: widget.config.subjectId,
+            count: widget.config.count,
+            random: random,
+          );
     _orders = [for (final q in _questions) shuffledOrder(q, random)];
     _stopwatch.start();
     _ticker = Timer.periodic(const Duration(seconds: 1), (_) {
       if (!mounted) return;
       if (_remaining == 0) {
+        // Ein noch offener Dialog darf die Abgabe nicht überdecken.
+        Navigator.of(context).popUntil((route) => route is! PopupRoute);
         _submit();
       } else {
         setState(() {});
@@ -363,11 +441,39 @@ class _ExamRunScreenState extends ConsumerState<ExamRunScreen> {
     });
   }
 
+  bool _answered(int i) => _questions[i].isOpen
+      ? (_texts[i]?.trim().isNotEmpty ?? false)
+      : _answers.containsKey(i);
+
+  int get _answeredCount =>
+      [for (var i = 0; i < _questions.length; i++) i].where(_answered).length;
+
+  List<int> get _openTasks => [
+    for (var i = 0; i < _questions.length; i++)
+      if (_questions[i].isOpen) i,
+  ];
+
+  /// Beendet die Bearbeitung. Gibt es offene Aufgaben, folgt erst die
+  /// Selbstbewertung, sonst gleich die Auswertung.
   void _submit() {
-    if (_submitted) return;
-    _submitted = true;
+    if (_submitted || _grading) return;
     _ticker?.cancel();
     _stopwatch.stop();
+    if (_openTasks.isEmpty) {
+      _finish();
+    } else {
+      FocusManager.instance.primaryFocus?.unfocus();
+      setState(() => _grading = true);
+    }
+  }
+
+  void _finish() {
+    if (_submitted) return;
+    _submitted = true;
+    for (final i in _openTasks) {
+      _answers[i] = [(_ratings[i] ?? SelfRating.none).index];
+    }
+    final scored = widget.config.simulation;
     final now = ref.read(clockProvider)();
     final record = ExamRecord(
       id: now.millisecondsSinceEpoch.toString(),
@@ -387,6 +493,11 @@ class _ExamRunScreenState extends ConsumerState<ExamRunScreen> {
                 ? (List.of(_answers[i] ?? const <int>[])..sort())
                 : (_answers[i] ?? const []),
             correct: _questions[i].isCorrect(_answers[i] ?? const []),
+            text: _questions[i].isOpen ? (_texts[i]?.trim() ?? '') : null,
+            points: scored
+                ? _questions[i].pointsFor(_answers[i] ?? const [])
+                : null,
+            maxPoints: scored ? _questions[i].points : null,
           ),
       ],
     );
@@ -397,7 +508,7 @@ class _ExamRunScreenState extends ConsumerState<ExamRunScreen> {
   }
 
   Future<void> _confirmSubmit() async {
-    final open = _questions.length - _answers.length;
+    final open = _questions.length - _answeredCount;
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
@@ -470,7 +581,7 @@ class _ExamRunScreenState extends ConsumerState<ExamRunScreen> {
                 const SizedBox(height: 4),
                 Text(
                   context.l10n.examOverviewStatus(
-                    answered: _answers.length,
+                    answered: _answeredCount,
                     total: _questions.length,
                     flagged: _flagged.length,
                   ),
@@ -484,7 +595,7 @@ class _ExamRunScreenState extends ConsumerState<ExamRunScreen> {
                     for (var i = 0; i < _questions.length; i++)
                       _OverviewCell(
                         number: i + 1,
-                        answered: _answers.containsKey(i),
+                        answered: _answered(i),
                         flagged: _flagged.contains(i),
                         current: i == _index,
                         onTap: () {
@@ -502,6 +613,90 @@ class _ExamRunScreenState extends ConsumerState<ExamRunScreen> {
     );
   }
 
+  /// Selbstbewertung: jede offene Aufgabe mit eigener Antwort und
+  /// Musterlösung, darunter die Einschätzung.
+  Widget _buildGrading(BuildContext context) {
+    final theme = Theme.of(context);
+    final tasks = _openTasks;
+    final rated = tasks.where(_ratings.containsKey).length;
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop && !_submitted) _confirmCancel();
+      },
+      child: Scaffold(
+        appBar: AppBar(
+          leading: IconButton(
+            tooltip: context.l10n.cancelExamTooltip,
+            icon: const Icon(Icons.close_rounded),
+            onPressed: _confirmCancel,
+          ),
+          title: Text(context.l10n.gradingTitle),
+        ),
+        body: SafeArea(
+          top: false,
+          child: Column(
+            children: [
+              Expanded(
+                child: ListView(
+                  padding: const EdgeInsets.fromLTRB(
+                    AppSpace.page,
+                    4,
+                    AppSpace.page,
+                    16,
+                  ),
+                  children: [
+                    Text(
+                      context.l10n.gradingIntro,
+                      style: theme.textTheme.bodyMedium!.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                    const SizedBox(height: 14),
+                    for (final i in tasks)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 14),
+                        child: _GradingCard(
+                          number: i + 1,
+                          question: _questions[i],
+                          text: _texts[i],
+                          rating: _ratings[i],
+                          onRated: (rating) {
+                            ref
+                                .read(appStoreProvider.notifier)
+                                .playSound(UiSound.select);
+                            setState(() => _ratings[i] = rating);
+                          },
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpace.page,
+                  8,
+                  AppSpace.page,
+                  16,
+                ),
+                child: AppButton(
+                  label: rated < tasks.length
+                      ? context.l10n.gradingProgress(
+                          rated: rated,
+                          total: tasks.length,
+                        )
+                      : context.l10n.showResult,
+                  icon: rated < tasks.length ? null : Icons.check_rounded,
+                  onPressed: rated < tasks.length ? null : _finish,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -511,6 +706,7 @@ class _ExamRunScreenState extends ConsumerState<ExamRunScreen> {
         body: Center(child: Text(context.l10n.noQuestionsForSelection)),
       );
     }
+    if (_grading) return _buildGrading(context);
     final q = _questions[_index];
     final order = _orders[_index];
     final answer = _drafts[_index] ?? q.initialAnswer(order);
@@ -624,6 +820,13 @@ class _ExamRunScreenState extends ConsumerState<ExamRunScreen> {
                               ),
                             ),
                           ),
+                          if (widget.config.simulation) ...[
+                            Pill(
+                              label: context.l10n.pointsShort(n: q.points),
+                              color: theme.colorScheme.onSurfaceVariant,
+                            ),
+                            const SizedBox(width: 8),
+                          ],
                           Pressable(
                             semanticLabel: flagged
                                 ? context.l10n.unflag
@@ -658,6 +861,13 @@ class _ExamRunScreenState extends ConsumerState<ExamRunScreen> {
                         resolved: false,
                         onChanged: _setAnswer,
                       ),
+                      if (q.isOpen)
+                        OpenAnswerField(
+                          key: ValueKey('text-$_index'),
+                          text: _texts[_index] ?? '',
+                          onChanged: (text) =>
+                              setState(() => _texts[_index] = text),
+                        ),
                     ],
                   ),
                 ),
@@ -702,6 +912,63 @@ class _ExamRunScreenState extends ConsumerState<ExamRunScreen> {
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// Eine offene Aufgabe in der Selbstbewertung nach der Abgabe.
+class _GradingCard extends StatelessWidget {
+  const _GradingCard({
+    required this.number,
+    required this.question,
+    required this.text,
+    required this.rating,
+    required this.onRated,
+  });
+
+  final int number;
+  final Question question;
+  final String? text;
+  final SelfRating? rating;
+  final ValueChanged<SelfRating> onRated;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return AppCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            '${context.l10n.taskNumber(n: number)} · ${context.l10n.pointsShort(n: question.points)}',
+            style: theme.textTheme.labelMedium!.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+          const SizedBox(height: 6),
+          RichContent(
+            question.text,
+            style: theme.textTheme.titleMedium,
+            codeAfterBlankLine: true,
+          ),
+          const SizedBox(height: 14),
+          OwnAnswer(text),
+          const SizedBox(height: 10),
+          SolutionPanel(question: question),
+          const SizedBox(height: 14),
+          SelfRatingBar(
+            options: const [
+              SelfRating.none,
+              SelfRating.partly,
+              SelfRating.solved,
+            ],
+            selected: rating,
+            onSelected: onRated,
+            detail: (option) =>
+                context.l10n.pointsShort(n: question.pointsFor([option.index])),
+          ),
+        ],
       ),
     );
   }
@@ -806,7 +1073,10 @@ class _ExamResultScreenState extends ConsumerState<ExamResultScreen> {
       final q = content.question(a.questionId);
       if (q == null) continue;
       final (right, total) = perCategory[q.categoryKey] ?? (0, 0);
-      perCategory[q.categoryKey] = (right + (a.correct ? 1 : 0), total + 1);
+      // In der Simulation zählen Punkte, sonst richtige Antworten.
+      perCategory[q.categoryKey] = exam.scored
+          ? (right + (a.points ?? 0), total + (a.maxPoints ?? 0))
+          : (right + (a.correct ? 1 : 0), total + 1);
     }
 
     final shown = [
@@ -864,12 +1134,19 @@ class _ExamResultScreenState extends ConsumerState<ExamResultScreen> {
                 ),
                 const SizedBox(height: 10),
                 Text(
-                  context.l10n.examResultDetail(
-                    correct: exam.correctCount,
-                    total: exam.total,
-                    time: formatClock(exam.durationSeconds),
-                    limit: formatClock(exam.limitSeconds),
-                  ),
+                  exam.scored
+                      ? context.l10n.examResultPoints(
+                          points: exam.points,
+                          max: exam.maxPoints,
+                          time: formatClock(exam.durationSeconds),
+                          limit: formatClock(exam.limitSeconds),
+                        )
+                      : context.l10n.examResultDetail(
+                          correct: exam.correctCount,
+                          total: exam.total,
+                          time: formatClock(exam.durationSeconds),
+                          limit: formatClock(exam.limitSeconds),
+                        ),
                   textAlign: TextAlign.center,
                   style: theme.textTheme.bodySmall,
                 ),
@@ -916,6 +1193,13 @@ class _ExamResultScreenState extends ConsumerState<ExamResultScreen> {
                   answer: exam.answers[i].selected,
                   correct: exam.answers[i].correct,
                   number: i + 1,
+                  text: exam.answers[i].text,
+                  detail: exam.answers[i].maxPoints == null
+                      ? null
+                      : context.l10n.pointsOf(
+                          points: exam.answers[i].points ?? 0,
+                          max: exam.answers[i].maxPoints!,
+                        ),
                 ),
               ),
         ],
@@ -963,7 +1247,7 @@ class _CategoryResult extends StatelessWidget {
           ),
           const SizedBox(width: 10),
           SizedBox(
-            width: 34,
+            width: 46,
             child: Text(
               '$right/$total',
               textAlign: TextAlign.right,

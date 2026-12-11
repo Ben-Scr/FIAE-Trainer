@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Texte des Homescreen-Widgets, solange die App noch keine eigenen
+         geliefert hat, und sein Eintrag in der Widget-Auswahl. -->
+    <string name="widget_name">FIAE Trainer: Streak</string>
+    <string name="widget_description">Streak und fällige Fragen auf einen Blick</string>
+    <string name="widget_streak_label">Tage in Folge</string>
+    <string name="widget_open_app">App öffnen und loslegen</string>
+</resources>

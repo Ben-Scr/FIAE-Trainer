@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'app.dart';
 import 'data/content_loader.dart';
 import 'data/storage.dart';
+import 'services/home_widget_service.dart';
 import 'services/reminder_service.dart';
 import 'services/sound_service.dart';
 import 'state/app_store.dart';
@@ -24,6 +25,7 @@ Future<void> main() async {
       initialDataProvider.overrideWithValue(data),
       reminderServiceProvider.overrideWithValue(reminders),
       soundServiceProvider.overrideWithValue(AudioSoundService()),
+      homeWidgetServiceProvider.overrideWithValue(AndroidHomeWidgetService()),
     ],
   );
 
@@ -41,4 +43,6 @@ Future<void> main() async {
   } on Object catch (error) {
     debugPrint('Erinnerungen konnten nicht geplant werden: $error');
   }
+  // Auch ohne neue Antwort ändert sich der Stand des Widgets von Tag zu Tag.
+  await container.read(appStoreProvider.notifier).syncHomeWidget();
 }

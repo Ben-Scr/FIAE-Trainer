@@ -164,7 +164,7 @@ void main() {
     expect(content.allQuestions.where(scope.contains).map((q) => q.id), [q.id]);
   });
 
-  testWidgets('Themenseite zeigt Lernzettel und Fragen, Quiz startet unten', (
+  testWidgets('Themenseite zeigt Spickzettel und Fragen, Quiz startet unten', (
     tester,
   ) async {
     await pumpApp(tester);
@@ -175,13 +175,13 @@ void main() {
 
     // Kein Quiz, sondern die Übersicht des Themas.
     expect(find.text('Prüfen'), findsNothing);
-    expect(find.text('Lernzettel'), findsOne);
+    expect(find.text('Spickzettel'), findsOne);
     final first = content.subject('ap1').categories.first.topics.first;
     expect(find.text(first.notes.first), findsNothing);
-    await tester.tap(find.text('Lernzettel'));
+    await tester.tap(find.text('Spickzettel'));
     await tester.pumpAndSettle();
     expect(find.text(first.notes.first), findsOne);
-    await tester.tap(find.text('Lernzettel'));
+    await tester.tap(find.text('Spickzettel'));
     await tester.pumpAndSettle();
     expect(find.text('Quiz starten'), findsOne);
     expect(first.id, 'osi');
@@ -202,14 +202,23 @@ void main() {
       scrollable: list,
     );
 
-    // Lesezeichen nimmt die Frage in die Fehlerliste auf.
+    // Das Lesezeichen setzt die Frage auf die Merkliste.
     await tester.pumpAndSettle();
     await tester.ensureVisible(
-      find.byTooltip('Zur Fehlerliste hinzufügen').first,
+      find.byTooltip('Auf die Merkliste setzen').first,
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Zur Fehlerliste hinzufügen').first);
+    await tester.tap(find.byTooltip('Auf die Merkliste setzen').first);
     await tester.pump();
+    expect(container.read(appStoreProvider).bookmarks, {
+      first.questions.first.id,
+    });
+
+    // Das Menü der Frage nimmt sie in die Fehlerliste auf.
+    await tester.tap(find.byTooltip('Mehr zur Frage').first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Zur Fehlerliste hinzufügen'));
+    await tester.pumpAndSettle();
     expect(container.read(appStoreProvider).mistakes.keys, [
       first.questions.first.id,
     ]);

@@ -323,7 +323,7 @@
   "backupErrorNoData": "Die Sicherung enthält keine Daten.",
   "backupErrorCorrupt": "Die Daten der Sicherung sind beschädigt.",
   "noOpenMistakes": "Keine offenen Fehler",
-  "mistakesEmptyBody": "Falsch beantwortete Fragen landen hier, bis du sie zweimal richtig beantwortet hast. Du kannst Fragen auch in der Themenübersicht über das Lesezeichen aufnehmen.",
+  "mistakesEmptyBody": "Falsch beantwortete Fragen landen hier, bis du sie zweimal richtig beantwortet hast. Du kannst Fragen auch in der Themenübersicht über das Menü einer Frage aufnehmen.",
   "openQuestions": "{n, plural, =1{1 offene Frage} other{{n} offene Fragen}}",
   "@openQuestions": {
     "placeholders": {
@@ -505,9 +505,9 @@
   "typeNumber": "Zahl",
   "typeOrder": "Reihenfolge",
   "typeMatch": "Zuordnung",
-  "notesCollapse": "Lernzettel zuklappen",
-  "notesExpand": "Lernzettel öffnen",
-  "studyNotes": "Lernzettel",
+  "notesCollapse": "Spickzettel zuklappen",
+  "notesExpand": "Spickzettel öffnen",
+  "studyNotes": "Spickzettel",
   "notesCount": "{n} Merksätze zum Nachlesen",
   "@notesCount": {
     "placeholders": {
@@ -806,5 +806,258 @@
     }
   },
   "reminderDefaultBody": "Eine kurze Runde reicht, um dranzubleiben.",
-  "reminderChannelDescription": "Tägliche Erinnerung an die Lernrunde"
+  "reminderChannelDescription": "Tägliche Erinnerung an die Lernrunde",
+  "instructionOpen": "Offene Aufgabe: erst selbst lösen, dann mit der Musterlösung vergleichen",
+  "openAnswerHint": "Deine Antwort (freiwillig). Du kannst auch auf Papier schreiben.",
+  "selfNone": "Nicht gewusst",
+  "selfPartly": "Teilweise",
+  "selfSolved": "Gewusst",
+  "selfEasy": "Leicht",
+  "selfRatedAs": "Deine Einschätzung: {rating}",
+  "@selfRatedAs": {
+    "placeholders": {
+      "rating": {
+        "type": "Object"
+      }
+    }
+  },
+  "modelSolution": "MUSTERLÖSUNG",
+  "keyPoints": "DARAUF KOMMT ES AN",
+  "remark": "ANMERKUNG",
+  "nothingNoted": "Nichts in der App notiert",
+  "selfRatingPrompt": "Wie gut war deine Antwort?",
+  "showSolution": "Lösung zeigen",
+  "typeOpen": "Offene Aufgabe",
+  "examKind": "Art",
+  "quickTest": "Kurztest",
+  "examSimulation": "Prüfungssimulation",
+  "simulationOf": "Simulation {subject}",
+  "@simulationOf": {
+    "placeholders": {
+      "subject": {
+        "type": "Object"
+      }
+    }
+  },
+  "simRuleTasks": "Offene Aufgaben und Fragen, zusammen {points} Punkte",
+  "@simRuleTasks": {
+    "placeholders": {
+      "points": {
+        "type": "Object"
+      }
+    }
+  },
+  "simRuleClosedOnly": "Fragen aus allen Kategorien, zusammen {points} Punkte",
+  "@simRuleClosedOnly": {
+    "placeholders": {
+      "points": {
+        "type": "Object"
+      }
+    }
+  },
+  "simRuleTime": "{minutes} Minuten wie in der echten Prüfung",
+  "@simRuleTime": {
+    "placeholders": {
+      "minutes": {
+        "type": "Object"
+      }
+    }
+  },
+  "simRuleSelf": "Offene Aufgaben bewertest du nach der Abgabe selbst anhand der Musterlösung",
+  "pointsOf": "{points} von {max} Punkten",
+  "@pointsOf": {
+    "placeholders": {
+      "points": {
+        "type": "Object"
+      },
+      "max": {
+        "type": "Object"
+      }
+    }
+  },
+  "pointsShort": "{n, plural, =1{1 Punkt} other{{n} Punkte}}",
+  "@pointsShort": {
+    "placeholders": {
+      "n": {
+        "type": "num"
+      }
+    }
+  },
+  "taskNumber": "Aufgabe {n}",
+  "@taskNumber": {
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "gradingTitle": "Offene Aufgaben bewerten",
+  "gradingIntro": "Vergleiche deine Antworten mit der Musterlösung und schätze dich ehrlich ein. Für „Teilweise“ gibt es die halben Punkte.",
+  "gradingProgress": "{rated} von {total} bewertet",
+  "@gradingProgress": {
+    "placeholders": {
+      "rated": {
+        "type": "Object"
+      },
+      "total": {
+        "type": "Object"
+      }
+    }
+  },
+  "showResult": "Auswertung anzeigen",
+  "examResultPoints": "{points} von {max} Punkten · {time} von {limit} Minuten",
+  "@examResultPoints": {
+    "placeholders": {
+      "points": {
+        "type": "Object"
+      },
+      "max": {
+        "type": "Object"
+      },
+      "time": {
+        "type": "Object"
+      },
+      "limit": {
+        "type": "Object"
+      }
+    }
+  },
+  "readinessTitle": "Prüfungsreife",
+  "readinessValue": "≈ {percent} % · Note {grade}",
+  "@readinessValue": {
+    "placeholders": {
+      "percent": {
+        "type": "Object"
+      },
+      "grade": {
+        "type": "Object"
+      }
+    }
+  },
+  "readinessHomeDetail": "Prognose für heute · {coverage} % des Stoffs gelernt",
+  "@readinessHomeDetail": {
+    "placeholders": {
+      "coverage": {
+        "type": "Object"
+      }
+    }
+  },
+  "readinessNoData": "Beantworte mindestens {n} Fragen für eine Prognose.",
+  "@readinessNoData": {
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "readinessHeadline": "So viel würdest du heute voraussichtlich erreichen.",
+  "readinessGrade": "Note {grade} · {label}",
+  "@readinessGrade": {
+    "placeholders": {
+      "grade": {
+        "type": "Object"
+      },
+      "label": {
+        "type": "Object"
+      }
+    }
+  },
+  "readinessCoverage": "Stoff gelernt",
+  "readinessRetention": "davon sitzt",
+  "readinessBySubject": "Nach Fach",
+  "readinessSubjectNoData": "Noch keine Prognose",
+  "readinessSubjectDetail": "{coverage} % gelernt, davon sitzt {retention} %",
+  "@readinessSubjectDetail": {
+    "placeholders": {
+      "coverage": {
+        "type": "Object"
+      },
+      "retention": {
+        "type": "Object"
+      }
+    }
+  },
+  "readinessWeakTopics": "Schwächste Themen",
+  "readinessTopicDetail": "{subject} · sitzt zu {percent} %",
+  "@readinessTopicDetail": {
+    "placeholders": {
+      "subject": {
+        "type": "Object"
+      },
+      "percent": {
+        "type": "Object"
+      }
+    }
+  },
+  "readinessNoWeak": "Unter den begonnenen Themen gibt es gerade keine Schwachstelle.",
+  "readinessHowTitle": "So wird gerechnet",
+  "readinessHowBody": "Die Prognose schätzt aus deinem Lernstand, wie viele Fragen du in einer Woche noch wüsstest. Fragen, die du noch nie beantwortet hast, zählen als nicht gewusst. Die Schätzung ist deshalb vorsichtig und steigt, je mehr Stoff du lernst. Die Fächer gehen mit ihrem Anteil an der Abschlussnote ein. Es ist eine Schätzung, keine Garantie.",
+  "readinessStartSimulation": "Prüfungssimulation starten",
+  "bookmarksTitle": "Merkliste",
+  "bookmarkAdd": "Auf die Merkliste setzen",
+  "bookmarkRemove": "Von der Merkliste nehmen",
+  "bookmarksEmptyTitle": "Noch nichts gemerkt",
+  "bookmarksEmptyBody": "Setze bei einer Frage das Lesezeichen oder schreibe dir eine Notiz dazu. Beides findest du hier wieder, etwa zum Durchsehen kurz vor der Prüfung.",
+  "bookmarksHint": "Fragen mit Lesezeichen oder eigener Notiz. Tippe eine Frage an, um Lösung und Notiz zu sehen.",
+  "savedQuestions": "{n, plural, =1{1 gemerkte Frage} other{{n} gemerkte Fragen}}",
+  "@savedQuestions": {
+    "placeholders": {
+      "n": {
+        "type": "num"
+      }
+    }
+  },
+  "practiceBookmarks": "{n, plural, =1{1 Frage mit Lesezeichen üben} other{{n} Fragen mit Lesezeichen üben}}",
+  "@practiceBookmarks": {
+    "placeholders": {
+      "n": {
+        "type": "num"
+      }
+    }
+  },
+  "homeBookmarksDetail": "{n, plural, =0{Lesezeichen und eigene Notizen} =1{1 Frage gemerkt} other{{n} Fragen gemerkt}}",
+  "@homeBookmarksDetail": {
+    "placeholders": {
+      "n": {
+        "type": "num"
+      }
+    }
+  },
+  "weakTrainingTitle": "Schwächen-Training",
+  "weakTrainingUnavailable": "Übt deine 3 schwächsten Themen, sobald du einige beantwortet hast",
+  "weakTrainingEmptyTitle": "Noch keine Schwächen erkennbar",
+  "weakTrainingEmptyBody": "Das Schwächen-Training sucht die drei Themen heraus, in denen das Gelernte am schlechtesten sitzt. Dafür musst du erst ein paar Themen geübt haben.",
+  "questionMenu": "Mehr zur Frage",
+  "noteTitle": "Meine Notiz",
+  "noteAdd": "Notiz hinzufügen",
+  "noteEdit": "Notiz bearbeiten",
+  "noteDelete": "Notiz löschen",
+  "noteHint": "Zum Beispiel: nochmal vor der Prüfung anschauen",
+  "save": "Speichern",
+  "cheatSheet": "Spickzettel",
+  "cheatSheetOpen": "Spickzettel zum Thema",
+  "cheatSheetSummary": "Merksätze, Formeln und Syntax zum Nachlesen",
+  "reportQuestion": "Frage melden",
+  "reportLinkCopied": "GitHub ließ sich nicht öffnen. Der Link zur Meldung ist in der Zwischenablage.",
+  "onMistakesList": "Steht auf der Fehlerliste",
+  "imageZoomHint": "Antippen zum Vergrößern",
+  "widgetStreakLabel": "{n, plural, =1{Tag in Folge} other{Tage in Folge}}",
+  "@widgetStreakLabel": {
+    "placeholders": {
+      "n": {
+        "type": "num"
+      }
+    }
+  },
+  "widgetDue": "{n, plural, =0{Für heute alles erledigt} =1{1 Frage fällig} other{{n} Fragen fällig}}",
+  "@widgetDue": {
+    "placeholders": {
+      "n": {
+        "type": "num"
+      }
+    }
+  },
+  "widgetOpenApp": "App öffnen und loslegen",
+  "widgetAddTitle": "Widget hinzufügen",
+  "widgetAddSubtitle": "Streak und fällige Fragen auf dem Startbildschirm"
 }

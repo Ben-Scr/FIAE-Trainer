@@ -12,7 +12,42 @@ library;
 ///   order             Indizes der Einträge in der gewählten Reihenfolge
 ///   match             je linkem Eintrag der Index des zugeordneten rechten,
 ///                     -1 für „noch nichts zugeordnet“
-enum QuestionType { single, multiple, number, order, match }
+///   open              ein Eintrag: die Selbsteinschätzung nach dem Vergleich
+///                     mit der Musterlösung, siehe [SelfRating]
+enum QuestionType { single, multiple, number, order, match, open }
+
+/// Selbsteinschätzung einer offenen Aufgabe. Der Index ist zugleich der Wert,
+/// der als Antwort gespeichert wird.
+enum SelfRating {
+  /// Nicht gewusst.
+  none,
+
+  /// Teilweise gelöst: zählt nicht als richtig, gibt aber halbe Punkte.
+  partly,
+
+  /// Gelöst.
+  solved,
+
+  /// Gelöst, und es fiel leicht.
+  easy;
+
+  bool get passed => index >= SelfRating.solved.index;
+
+  /// Anteil der Punkte, den diese Einschätzung einbringt.
+  double get share => switch (this) {
+    SelfRating.none => 0,
+    SelfRating.partly => 0.5,
+    SelfRating.solved || SelfRating.easy => 1,
+  };
+
+  static SelfRating? of(List<int> answer) =>
+      answer.length == 1 && answer.first >= 0 && answer.first < values.length
+      ? values[answer.first]
+      : null;
+}
+
+/// Punkte einer geschlossenen Frage in der Prüfungssimulation.
+const int closedQuestionPoints = 2;
 
 /// Wandelt eine Eingabe wie „1.250,5“ oder „12.5“ in Tausendstel um.
 /// Liefert `null`, wenn die Eingabe keine Zahl ist.
@@ -40,6 +75,9 @@ String formatThousandths(int thousandths) {
   return '${negative ? '-' : ''}$whole${fraction.isEmpty ? '' : ',$fraction'}';
 }
 
+/// Ordner der Bilder, auf die Fragen mit `image` verweisen.
+const String questionImageDir = 'assets/images/questions/';
+
 class Question {
   Question({
     required this.id,
@@ -57,6 +95,11 @@ class Question {
     this.solution = 0,
     this.tolerance = 0,
     this.unit,
+    this.image,
+    this.imageAlt,
+    this.modelAnswer = '',
+    this.keyPoints = const [],
+    this.points = closedQuestionPoints,
   });
 
   final String id;
@@ -81,7 +124,26 @@ class Question {
   /// Nur Zahleneingabe: Einheit hinter dem Eingabefeld, z. B. „€“.
   final String? unit;
 
-  /// Warum die richtige Antwort richtig ist. Pflichtfeld.
+  /// Nur offene Aufgaben: die Musterlösung. Code steht zwischen Zeilen mit
+  /// drei Backticks.
+  final String modelAnswer;
+
+  /// Nur offene Aufgaben: worauf es bei der Lösung ankommt.
+  final List<String> keyPoints;
+
+  /// Erreichbare Punkte in der Prüfungssimulation.
+  final int points;
+
+  /// Optionales Bild zur Frage, etwa ein UML- oder ER-Diagramm: Pfad einer
+  /// SVG- oder PNG-Datei unter assets/images/questions/.
+  final String? image;
+
+  /// Beschreibung des Bildes für Screenreader. Pflicht, wenn [image] gesetzt
+  /// ist.
+  final String? imageAlt;
+
+  /// Warum die richtige Antwort richtig ist. Pflichtfeld, außer bei offenen
+  /// Aufgaben: dort ist es eine optionale Anmerkung zur Musterlösung.
   final String explanation;
 
   /// Optionaler Hinweis je falscher Antwortmöglichkeit (Index → Text).
@@ -100,12 +162,20 @@ class Question {
   bool get isChoice =>
       type == QuestionType.single || type == QuestionType.multiple;
 
+  bool get isOpen => type == QuestionType.open;
+
+  /// Punkte, die eine Antwort in der Prüfungssimulation einbringt.
+  int pointsFor(List<int> answer) => isOpen
+      ? (points * (SelfRating.of(answer)?.share ?? 0)).round()
+      : (isCorrect(answer) ? points : 0);
+
   /// Die richtige Antwort in der Schreibweise von [QuestionType].
   List<int> get solutionAnswer => switch (type) {
     QuestionType.single || QuestionType.multiple => correct.toList()..sort(),
     QuestionType.number => [solution],
     QuestionType.order ||
     QuestionType.match => List.generate(options.length, (i) => i),
+    QuestionType.open => [SelfRating.solved.index],
   };
 
   bool isCorrect(Iterable<int> answer) {
@@ -124,13 +194,15 @@ class Question {
           if (given[i] != i) return false;
         }
         return true;
+      case QuestionType.open:
+        return SelfRating.of(given)?.passed ?? false;
     }
   }
 
   /// Ob die Antwort vollständig genug ist, um sie zu prüfen.
   bool isComplete(List<int> answer) => switch (type) {
     QuestionType.single || QuestionType.multiple => answer.isNotEmpty,
-    QuestionType.number => answer.length == 1,
+    QuestionType.number || QuestionType.open => answer.length == 1,
     QuestionType.order => answer.length == options.length,
     QuestionType.match =>
       answer.length == options.length && !answer.contains(-1),
@@ -151,6 +223,7 @@ class Question {
     switch (type) {
       case QuestionType.single:
       case QuestionType.multiple:
+      case QuestionType.open:
         return const [];
       case QuestionType.number:
         if (answer.length != 1) return const [];
@@ -179,7 +252,7 @@ class Question {
   }) {
     final id = json['id'] as String;
     final explanation = (json['explanation'] as String?)?.trim() ?? '';
-    if (explanation.isEmpty) {
+    if (explanation.isEmpty && json['type'] != 'open') {
       throw FormatException('Frage $id hat keine Erklärung.');
     }
     final type = switch (json['type']) {
@@ -188,6 +261,7 @@ class Question {
       'number' => QuestionType.number,
       'order' => QuestionType.order,
       'match' => QuestionType.match,
+      'open' => QuestionType.open,
       final other => throw FormatException(
         'Frage $id: Typ "$other" unbekannt.',
       ),
@@ -198,6 +272,9 @@ class Question {
     var lefts = const <String>[];
     var solution = 0;
     var tolerance = 0;
+    var modelAnswer = '';
+    var keyPoints = const <String>[];
+    var points = closedQuestionPoints;
     final hints = <int, String>{};
 
     switch (type) {
@@ -255,6 +332,30 @@ class Question {
             options.toSet().length != options.length) {
           throw FormatException('Frage $id: Paare sind nicht eindeutig.');
         }
+      case QuestionType.open:
+        modelAnswer = (json['solution'] as String?)?.trim() ?? '';
+        if (modelAnswer.isEmpty) {
+          throw FormatException('Aufgabe $id hat keine Musterlösung.');
+        }
+        keyPoints = (json['keyPoints'] as List? ?? const []).cast<String>();
+        points = json['points'] as int? ?? 6;
+        // Gerade Punktzahlen, damit „teilweise gelöst“ ganze Punkte ergibt.
+        if (points < 2 || points.isOdd) {
+          throw FormatException(
+            'Aufgabe $id: "points" muss gerade und mindestens 2 sein.',
+          );
+        }
+    }
+
+    final image = json['image'] as String?;
+    final imageAlt = (json['imageAlt'] as String?)?.trim();
+    if (image != null) {
+      if (!RegExp(r'^[a-z0-9_\-]+\.(svg|png)$').hasMatch(image)) {
+        throw FormatException('Frage $id: Bild "$image" ist kein Dateiname.');
+      }
+      if (imageAlt == null || imageAlt.isEmpty) {
+        throw FormatException('Frage $id: Bild ohne Beschreibung (imageAlt).');
+      }
     }
 
     return Question(
@@ -267,6 +368,11 @@ class Question {
       solution: solution,
       tolerance: tolerance,
       unit: json['unit'] as String?,
+      image: image == null ? null : '$questionImageDir$image',
+      imageAlt: imageAlt,
+      modelAnswer: modelAnswer,
+      keyPoints: keyPoints,
+      points: points,
       explanation: explanation,
       hints: hints,
       source: json['source'] as String?,
@@ -277,19 +383,48 @@ class Question {
   }
 }
 
+/// Ein Abschnitt des Spickzettels: Formel, Syntax oder Notation. [text] darf
+/// `Code` in Backticks enthalten, [code] wird als Block mit fester
+/// Zeichenbreite gezeigt.
+class SheetSection {
+  const SheetSection({required this.title, this.text, this.code});
+  final String title;
+  final String? text;
+  final String? code;
+
+  factory SheetSection.fromJson(Map<String, dynamic> json, String topicId) {
+    final title = (json['title'] as String?)?.trim() ?? '';
+    final text = json['text'] as String?;
+    final code = json['code'] as String?;
+    if (title.isEmpty || (text == null && code == null)) {
+      throw FormatException(
+        'Thema $topicId: Spickzettel-Abschnitt braucht Titel und Inhalt.',
+      );
+    }
+    return SheetSection(title: title, text: text, code: code);
+  }
+}
+
 class Topic {
   Topic({
     required this.id,
     required this.title,
     required this.questions,
     this.notes = const [],
+    this.sheet = const [],
   });
   final String id;
   final String title;
   final List<Question> questions;
 
-  /// Lernzettel: die wichtigsten Merksätze zum Thema.
+  /// Die wichtigsten Merksätze zum Thema.
   final List<String> notes;
+
+  /// Formeln, Syntax und Notation zum Nachschlagen. Bildet zusammen mit
+  /// [notes] den Spickzettel des Themas.
+  final List<SheetSection> sheet;
+
+  bool get hasCheatSheet => notes.isNotEmpty || sheet.isNotEmpty;
 }
 
 class Category {
@@ -353,6 +488,12 @@ class Subject {
                   id: t['id'] as String,
                   title: t['title'] as String,
                   notes: (t['notes'] as List? ?? const []).cast<String>(),
+                  sheet: [
+                    for (final section
+                        in (t['sheet'] as List? ?? const [])
+                            .cast<Map<String, dynamic>>())
+                      SheetSection.fromJson(section, t['id'] as String),
+                  ],
                   questions: [
                     for (final q
                         in (t['questions'] as List)
@@ -401,4 +542,7 @@ class Content {
 
   Topic topicOf(Question q) =>
       _categories[q.categoryKey]!.topics.firstWhere((t) => t.id == q.topicId);
+
+  /// Schlüssel eines Themas über alle Fächer hinweg.
+  static String topicKey(Question q) => '${q.categoryKey}/${q.topicId}';
 }

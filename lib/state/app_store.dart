@@ -9,6 +9,7 @@ import '../logic/session.dart';
 import '../logic/stats.dart';
 import '../models/app_data.dart';
 import '../models/content.dart';
+import '../services/home_widget_service.dart';
 import '../services/reminder_service.dart';
 import '../services/sound_service.dart';
 
@@ -20,10 +21,23 @@ final reminderServiceProvider = Provider<ReminderService>(
   (_) => NoopReminderService(),
 );
 
+final homeWidgetServiceProvider = Provider<HomeWidgetService>(
+  (_) => NoopHomeWidgetService(),
+);
+
 final soundServiceProvider = Provider<SoundService>((_) => NoopSoundService());
 
 /// Uhr der App. In Tests austauschbar.
 final clockProvider = Provider<DateTime Function()>((_) => DateTime.now);
+
+/// Übersetzt die Selbsteinschätzung einer offenen Aufgabe in eine Bewertung
+/// für den Wiederholungsplan.
+Rating ratingOf(SelfRating rating) => switch (rating) {
+  SelfRating.none => Rating.again,
+  SelfRating.partly => Rating.hard,
+  SelfRating.solved => Rating.good,
+  SelfRating.easy => Rating.easy,
+};
 
 final appStoreProvider = NotifierProvider<AppStore, AppData>(AppStore.new);
 
@@ -44,6 +58,30 @@ class AppStore extends Notifier<AppData> {
   void _commit(AppData next) {
     state = next;
     ref.read(storageProvider).save(next);
+    syncHomeWidget();
+  }
+
+  /// Bringt das Homescreen-Widget auf den aktuellen Stand.
+  Future<void> syncHomeWidget() async {
+    final service = ref.read(homeWidgetServiceProvider);
+    if (!service.supported) return;
+    final l10n = l10nFor(state.settings.language);
+    await service.update(
+      buildWidgetForecast(
+        content: ref.read(contentProvider),
+        data: state,
+        now: _now,
+        l10n: l10n,
+      ),
+      // Ist die Vorschau abgelaufen, wurde lange nicht gelernt: Die Streak
+      // ist gerissen, und wie viel fällig ist, weiß nur die App.
+      WidgetDay(
+        streak: 0,
+        streakLabel: l10n.widgetStreakLabel(n: 0),
+        dueLabel: l10n.widgetOpenApp,
+        goalReached: false,
+      ),
+    );
   }
 
   /// Verbucht eine Antwort aus einer Lernsitzung.
@@ -149,7 +187,9 @@ class AppStore extends Notifier<AppData> {
       mistakes = trackMistake(mistakes, question.id, correct: answer.correct);
       cards[question.id] = _fsrs.review(
         previous,
-        answer.correct ? Rating.good : Rating.again,
+        question.isOpen
+            ? ratingOf(SelfRating.of(answer.selected) ?? SelfRating.none)
+            : (answer.correct ? Rating.good : Rating.again),
         now,
         examDate: state.settings.examDate,
       );
@@ -192,6 +232,31 @@ class AppStore extends Notifier<AppData> {
     _commit(state.copyWith(mistakes: next));
   }
 
+  /// Setzt oder entfernt das Lesezeichen einer Frage.
+  void setBookmark(String questionId, {required bool marked}) {
+    if (state.bookmarks.contains(questionId) == marked) return;
+    final next = {...state.bookmarks};
+    if (marked) {
+      next.add(questionId);
+    } else {
+      next.remove(questionId);
+    }
+    _commit(state.copyWith(bookmarks: next));
+  }
+
+  /// Speichert die eigene Notiz zu einer Frage. Ein leerer Text löscht sie.
+  void setNote(String questionId, String text) {
+    final trimmed = text.trim();
+    if ((state.notes[questionId] ?? '') == trimmed) return;
+    final next = {...state.notes};
+    if (trimmed.isEmpty) {
+      next.remove(questionId);
+    } else {
+      next[questionId] = trimmed;
+    }
+    _commit(state.copyWith(notes: next));
+  }
+
   /// Ersetzt alle Nutzerdaten, etwa beim Import einer Sicherung.
   void replaceData(AppData data) {
     _commit(data);
@@ -203,9 +268,17 @@ class AppStore extends Notifier<AppData> {
     syncReminders();
   }
 
-  /// Löscht Lernstände, Statistik und Testergebnisse. Einstellungen bleiben.
+  /// Löscht Lernstände, Statistik und Testergebnisse. Einstellungen bleiben,
+  /// ebenso Lesezeichen und Notizen: Sie sind kein Lernstand, sondern selbst
+  /// Geschriebenes.
   void resetProgress() {
-    _commit(AppData(settings: state.settings));
+    _commit(
+      AppData(
+        settings: state.settings,
+        bookmarks: state.bookmarks,
+        notes: state.notes,
+      ),
+    );
     syncReminders();
   }
 

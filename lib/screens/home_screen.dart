@@ -11,6 +11,7 @@ import '../state/app_store.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common.dart';
 import '../l10n/l10n.dart';
+import 'readiness_screen.dart' show readinessColor;
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -28,6 +29,7 @@ class HomeScreen extends ConsumerWidget {
     final due = dueCount(content, data, now);
     final overall = weightedProgress(content, data.cards);
     final examDate = data.settings.examDate;
+    final weak = weakestTopics(content, data.cards, now);
 
     return Scaffold(
       body: SafeArea(
@@ -78,6 +80,10 @@ class HomeScreen extends ConsumerWidget {
               const SizedBox(height: 12),
               _ExamCountdown(days: daysBetween(now, examDate)),
             ],
+            const SizedBox(height: 12),
+            _ReadinessCard(
+              readiness: Readiness.overall(content, data.cards, now),
+            ),
             SectionTitle(
               context.l10n.subjects,
               trailing: Text(
@@ -104,6 +110,17 @@ class HomeScreen extends ConsumerWidget {
               child: Column(
                 children: [
                   _ActionRow(
+                    icon: Icons.fitness_center_rounded,
+                    color: AppColors.learning,
+                    title: context.l10n.weakTrainingTitle,
+                    detail: weak.isEmpty
+                        ? context.l10n.weakTrainingUnavailable
+                        : weak.map((w) => w.topic.title).join(' · '),
+                    onTap: () =>
+                        context.push('/study', extra: const Scope.weakest()),
+                  ),
+                  const Divider(indent: 18, endIndent: 18),
+                  _ActionRow(
                     icon: Icons.replay_rounded,
                     color: AppColors.errorOf(context),
                     title: context.l10n.mistakesTitle,
@@ -111,6 +128,16 @@ class HomeScreen extends ConsumerWidget {
                       n: data.mistakes.length,
                     ),
                     onTap: () => context.push('/mistakes'),
+                  ),
+                  const Divider(indent: 18, endIndent: 18),
+                  _ActionRow(
+                    icon: Icons.bookmark_rounded,
+                    color: theme.colorScheme.primary,
+                    title: context.l10n.bookmarksTitle,
+                    detail: context.l10n.homeBookmarksDetail(
+                      n: savedQuestions(content, data).length,
+                    ),
+                    onTap: () => context.push('/bookmarks'),
                   ),
                   const Divider(indent: 18, endIndent: 18),
                   _ActionRow(
@@ -544,6 +571,59 @@ class _ExamCountdown extends StatelessWidget {
           Icon(Icons.event_rounded, color: theme.colorScheme.primary),
           const SizedBox(width: 12),
           Expanded(child: Text(text, style: theme.textTheme.titleSmall)),
+        ],
+      ),
+    );
+  }
+}
+
+/// Geschätztes Prüfungsergebnis in einer Zeile. Führt zur Aufschlüsselung
+/// nach Fach und zu den schwächsten Themen.
+class _ReadinessCard extends StatelessWidget {
+  const _ReadinessCard({required this.readiness});
+  final Readiness readiness;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final hasData = readiness.hasData;
+    final color = hasData
+        ? readinessColor(context, readiness)
+        : theme.colorScheme.onSurfaceVariant;
+    return AppCard(
+      padding: const EdgeInsets.fromLTRB(18, 14, 12, 14),
+      onTap: () => context.push('/readiness'),
+      child: Row(
+        children: [
+          Icon(Icons.insights_rounded, color: color),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  hasData
+                      ? '${context.l10n.readinessTitle} ${context.l10n.readinessValue(percent: readiness.percent, grade: readiness.grade.value)}'
+                      : context.l10n.readinessTitle,
+                  style: theme.textTheme.titleSmall,
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  hasData
+                      ? context.l10n.readinessHomeDetail(
+                          coverage: readiness.coveragePercent,
+                        )
+                      : context.l10n.readinessNoData(n: readinessMinSeen),
+                  style: theme.textTheme.bodySmall,
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 6),
+          Icon(
+            Icons.chevron_right_rounded,
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
         ],
       ),
     );

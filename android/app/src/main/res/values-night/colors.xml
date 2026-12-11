@@ -4,4 +4,7 @@
          (lib/theme/app_theme.dart), damit der Übergang in die Startanimation
          nahtlos ist. -->
     <color name="launch_background">#0F0F11</color>
+    <color name="widget_background">#1A1A1D</color>
+    <color name="widget_text">#F4F4F5</color>
+    <color name="widget_text_muted">#A1A1AA</color>
 </resources>
