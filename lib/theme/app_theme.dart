@@ -177,7 +177,7 @@ ThemeData buildTheme(Brightness brightness) {
       elevation: 0,
       scrolledUnderElevation: 0,
       centerTitle: false,
-      titleTextStyle: text.titleLarge,
+      titleTextStyle: text.titleLarge!.copyWith(fontFamily: _font),
       iconTheme: IconThemeData(color: onSurface),
     ),
     // Schwebende, rundliche Meldung. Hell: dunkle Fläche auf hellem Grund.
@@ -237,8 +237,8 @@ ThemeData buildTheme(Brightness brightness) {
       backgroundColor: surface,
       surfaceTintColor: Colors.transparent,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      titleTextStyle: text.titleLarge,
-      contentTextStyle: text.bodyMedium,
+      titleTextStyle: text.titleLarge!.copyWith(fontFamily: _font),
+      contentTextStyle: text.bodyMedium!.copyWith(fontFamily: _font),
     ),
     bottomSheetTheme: BottomSheetThemeData(
       backgroundColor: surface,
