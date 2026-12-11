@@ -560,7 +560,7 @@ class _LanguageDropdown extends StatelessWidget {
 }
 
 /// Eintrag der Sprachliste: abgerundet und mit Abstand zum Rand des Menüs,
-/// passend zu den Karten. Der gewählte Eintrag ist abgehakt.
+/// passend zu den Karten. Der gewählte Eintrag ist abgehakt und hinterlegt.
 class _LanguageMenuItem extends PopupMenuEntry<AppLanguage> {
   const _LanguageMenuItem({
     required this.value,
@@ -574,8 +574,11 @@ class _LanguageMenuItem extends PopupMenuEntry<AppLanguage> {
   @override
   double get height => 50;
 
+  // Das Menü hinterlegt den Eintrag, der den gewählten Wert vertritt, über
+  // die volle Breite und eckig. Die Markierung zeichnet der Eintrag deshalb
+  // selbst, abgerundet wie die Fläche beim Antippen.
   @override
-  bool represents(AppLanguage? value) => value == this.value;
+  bool represents(AppLanguage? value) => false;
 
   @override
   State<_LanguageMenuItem> createState() => _LanguageMenuItemState();
@@ -589,7 +592,9 @@ class _LanguageMenuItemState extends State<_LanguageMenuItem> {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
       child: Material(
-        color: Colors.transparent,
+        color: widget.selected
+            ? scheme.primary.withValues(alpha: 0.12)
+            : Colors.transparent,
         borderRadius: radius,
         child: InkWell(
           borderRadius: radius,
