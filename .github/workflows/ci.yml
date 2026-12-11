@@ -1,7 +1,8 @@
 name: CI
 
 # dev  = laufende Entwicklung: prüfen + Artefakte bauen
-# main = stabiler Release-Branch: zusätzlich GitHub-Release
+# main = stabiler Release-Branch: zusätzlich GitHub-Release und Web-App auf
+#        GitHub Pages
 on:
   push:
     branches: [main, dev]
@@ -116,6 +117,34 @@ jobs:
           name: web
           path: dist/
           if-no-files-found: error
+      # Auf GitHub Pages liegt die App unter /<Repository>/ statt unter /.
+      # Das ZIP oben bleibt bei /, damit es auf jedem Webserver läuft.
+      - name: Basis-Pfad für GitHub Pages setzen
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          sed -i 's|<base href="/">|<base href="/${{ github.event.repository.name }}/">|' build/web/index.html
+          grep -q '<base href="/${{ github.event.repository.name }}/">' build/web/index.html
+      - uses: actions/upload-pages-artifact@v5
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        with:
+          path: build/web
+
+  # Jeder Push auf main veröffentlicht die Web-App auf GitHub Pages.
+  pages:
+    name: GitHub Pages
+    needs: web
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5
 
   # Jeder Push auf main mit neuer Version in pubspec.yaml wird ein Release.
   release:

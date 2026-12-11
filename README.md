@@ -22,7 +22,11 @@ Lern-App zur Vorbereitung auf die Abschlussprüfung Fachinformatiker Anwendungse
 
 <img src="docs/diagramm-letzte-7-tage.png" alt="Diagramm der Lernzeit in den letzten 7 Tagen" width="320">
 
-## Starten
+## Im Browser nutzen
+
+Die Web-App läuft ohne Installation unter **https://ben-scr.github.io/FIAE-Trainer/**. Der Lernstand wird nur im jeweiligen Browser gespeichert.
+
+## Selbst bauen und starten
 
 Voraussetzung ist ein installiertes [Flutter SDK](https://docs.flutter.dev/get-started/install).
 
@@ -91,7 +95,7 @@ Quellen und Lizenzen der Schriften und Bilder stehen in [ASSETS.md](ASSETS.md).
 ## Branches & CI
 
 - `dev` – laufende Entwicklung. Jeder Push wird geprüft (Format, Analyse, Tests) und baut Android- und Web-Artefakte.
-- `main` – stabiler Release-Branch. Zusätzlich ein GitHub-Release `v<Version>` mit APK, AAB und Web-Paket.
+- `main` – stabiler Release-Branch. Zusätzlich ein GitHub-Release `v<Version>` mit APK, AAB und Web-Paket, und die Web-App wird auf GitHub Pages veröffentlicht.
 
 Neues Release: `version` in `pubspec.yaml` auf `dev` erhöhen, dann `dev` nach `main` mergen.
 
