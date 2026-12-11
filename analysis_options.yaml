@@ -13,7 +13,6 @@ analyzer:
   exclude:
     - build/**
     - android/**
-    - ios/**
     - web/**
     # Von `flutter gen-l10n` erzeugt.
     - lib/l10n/app_localizations*.dart

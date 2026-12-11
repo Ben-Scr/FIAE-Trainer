@@ -1,6 +1,6 @@
 # FIAE Trainer
 
-Lern-App zur Vorbereitung auf die Abschlussprüfung Fachinformatiker Anwendungsentwicklung. Gebaut mit Flutter, läuft auf Android, iOS und im Browser. Alle Daten bleiben lokal auf dem Gerät.
+Lern-App zur Vorbereitung auf die Abschlussprüfung Fachinformatiker Anwendungsentwicklung. Gebaut mit Flutter, läuft auf Android und im Browser. Alle Daten bleiben lokal auf dem Gerät.
 
 <p>
   <img src="docs/screenshots/home.png" alt="Startseite mit Tagesziel und Fächern" width="240">
@@ -12,12 +12,13 @@ Lern-App zur Vorbereitung auf die Abschlussprüfung Fachinformatiker Anwendungse
 
 - **Lernen mit Spaced Repetition:** Jede Frage wird nach FSRS 4.5 wieder vorgelegt, kurz bevor man sie vergisst.
 - **Vier Fächer:** AP1, Planung, Algorithmen und WiSo, gegliedert in Kategorien und Themen, mit Suche.
+- **Fünf Fragearten:** Einfach- und Mehrfachauswahl, Zahleneingabe, Reihenfolge und Zuordnung.
 - **Erklärungen:** Jede Frage erklärt die richtige Antwort, teils mit Hinweisen zu den falschen Antworten und einer Quelle.
 - **Testprüfung:** 5, 10 oder 20 Fragen auf Zeit, ohne Auflösung während der Prüfung, Note nach dem IHK-Schlüssel.
 - **Fehlerliste:** Falsch beantwortete Fragen gezielt wiederholen.
-- **Statistik und Streak:** Lernzeit, Trefferquote und Lerntage. Ein Tag zählt ab 5 Minuten Lernzeit.
+- **Statistik und Streak:** Lernzeit, Trefferquote und Lerntage. Ein Tag zählt ab 10 beantworteten Fragen.
 - **Töne:** Kurze Rückmeldung beim Auswählen, bei richtigen und falschen Antworten und am Ende einer Runde, abschaltbar.
-- **Einstellungen:** Prüfungstermin mit Countdown, neue Fragen pro Tag, tägliche Lern-Erinnerung, Töne, helles und dunkles Design.
+- **Einstellungen:** Prüfungstermin mit Countdown, neue Fragen pro Tag, tägliche Lern-Erinnerung, Töne, helles und dunkles Design, Sprache Deutsch oder Englisch (Oberfläche; die Fragen sind deutsch).
 
 <img src="docs/diagramm-letzte-7-tage.png" alt="Diagramm der Lernzeit in den letzten 7 Tagen" width="320">
 
@@ -73,9 +74,15 @@ Die Fragen stehen in `assets/questions/<fach>.json`, gegliedert nach Fach → Ka
 }
 ```
 
-- `type` ist `single` (genau eine Lösung) oder `multiple`.
-- `correct` enthält die Positionen der richtigen Antworten, gezählt ab 0.
-- `explanation` ist Pflicht, `hints` und `source` sind optional.
+- `explanation` ist bei jeder Frage Pflicht, `source` ist optional.
+- `type` legt die Frageart und die weiteren Felder fest:
+
+| `type` | Felder |
+|---|---|
+| `single`, `multiple` | `options` und `correct` mit den Positionen der richtigen Antworten, gezählt ab 0. `single` hat genau eine Lösung. Optional `hints` mit Hinweisen zu falschen Antworten. |
+| `number` | `answer` als Zahl, optional `tolerance` (erlaubte Abweichung) und `unit` (Einheit hinter dem Eingabefeld). |
+| `order` | `items`: mindestens drei Einträge in der richtigen Reihenfolge. Die App mischt sie. |
+| `match` | `pairs`: mindestens zwei Paare `["links", "rechts"]`, die zusammengehören. |
 
 ## Lizenzen
 

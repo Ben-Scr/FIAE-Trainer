@@ -90,8 +90,7 @@ flutter:
 flutter_launcher_icons:
   image_path: tool/icon/app_icon.png
   android: true
-  ios: true
-  remove_alpha_ios: true
+  ios: false
   adaptive_icon_background: tool/icon/adaptive_background.png
   adaptive_icon_foreground: tool/icon/adaptive_foreground.png
   adaptive_icon_monochrome: tool/icon/adaptive_monochrome.png
