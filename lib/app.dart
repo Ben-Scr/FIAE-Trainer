@@ -19,7 +19,6 @@ import 'screens/topics_screen.dart';
 import 'screens/welcome_screen.dart';
 import 'state/app_store.dart';
 import 'theme/app_theme.dart';
-import 'widgets/startup_animation.dart';
 
 /// [needsWelcome] meldet, ob die Ersteinrichtung noch aussteht. Solange das
 /// so ist, führt jeder Weg auf die Begrüßungsseite.
@@ -140,7 +139,6 @@ class _FiaeTrainerAppState extends ConsumerState<FiaeTrainerApp> {
       title: 'FIAE Trainer',
       debugShowCheckedModeBanner: false,
       routerConfig: _router,
-      builder: (context, child) => StartupAnimation(child: child!),
       theme: buildTheme(Brightness.light),
       darkTheme: buildTheme(Brightness.dark),
       themeMode: switch (mode) {

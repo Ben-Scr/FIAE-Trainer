@@ -15,7 +15,6 @@ import 'package:fiae_trainer/theme/app_theme.dart';
 import 'package:fiae_trainer/widgets/common.dart';
 import 'package:fiae_trainer/models/content.dart';
 import 'package:fiae_trainer/widgets/question_widgets.dart';
-import 'package:fiae_trainer/widgets/startup_animation.dart';
 import 'package:fiae_trainer/widgets/streak_celebration.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -190,50 +189,6 @@ void main() {
     expect(opacityOf('6'), 0);
     expect(opacityOf('7'), 1);
     expect(find.text('Eine ganze Woche am Stück!'), findsOneWidget);
-  });
-
-  group('Startanimation', () {
-    Widget app({bool reduceMotion = false}) => MaterialApp(
-      theme: buildTheme(Brightness.light),
-      builder: (context, child) => MediaQuery(
-        data: MediaQuery.of(context).copyWith(disableAnimations: reduceMotion),
-        child: StartupAnimation(child: child!),
-      ),
-      home: const Scaffold(body: Text('Inhalt')),
-    );
-
-    testWidgets('läuft einmal und gibt dann die App frei', (tester) async {
-      await tester.pumpWidget(app());
-      expect(find.text('FIAE Trainer'), findsOneWidget);
-      // Die App darunter ist von Anfang an aufgebaut.
-      expect(find.text('Inhalt'), findsOneWidget);
-
-      // Kurz vor dem Ende ist sie noch da, danach verschwindet sie von selbst.
-      await tester.pump();
-      await tester.pump(StartupAnimation.duration * 0.7);
-      expect(find.text('FIAE Trainer'), findsOneWidget);
-      await tester.pumpAndSettle();
-      expect(find.text('FIAE Trainer'), findsNothing);
-      expect(find.text('Inhalt'), findsOneWidget);
-    });
-
-    testWidgets('ein Tipp blendet sofort aus', (tester) async {
-      await tester.pumpWidget(app());
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 100));
-      await tester.tap(find.byType(StartupAnimation));
-      // Es bleibt nur das Ausblenden, ein Fünftel der Laufzeit.
-      await tester.pump();
-      await tester.pump(StartupAnimation.duration * 0.21);
-      await tester.pump();
-      expect(find.text('FIAE Trainer'), findsNothing);
-    });
-
-    testWidgets('entfällt, wenn Bewegung reduziert ist', (tester) async {
-      await tester.pumpWidget(app(reduceMotion: true));
-      expect(find.text('FIAE Trainer'), findsNothing);
-      expect(find.text('Inhalt'), findsOneWidget);
-    });
   });
 
   testWidgets('Fehlerliste ist vom Start aus erreichbar', (tester) async {
