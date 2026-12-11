@@ -52,7 +52,7 @@
   "questionsLeft": "{n, plural, =1{1 question} other{{n} questions}} to go",
   "thenDayCounts": "Then the day counts toward your streak.",
   "studyQuestions": "{n, plural, =1{Study 1 question} other{Study {n} questions}}",
-  "allReviewedPracticeTopic": "All reviewed. Practice a topic",
+  "allReviewedPracticeTopic": "Done for today. Practice a topic",
   "subjectPercentSemantic": "{name}, {percent} percent",
   "examPast": "Your exam date is in the past.",
   "examToday": "Your exam is today. Good luck!",

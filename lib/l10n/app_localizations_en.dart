@@ -257,7 +257,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get allReviewedPracticeTopic => 'All reviewed. Practice a topic';
+  String get allReviewedPracticeTopic => 'Done for today. Practice a topic';
 
   @override
   String subjectPercentSemantic({

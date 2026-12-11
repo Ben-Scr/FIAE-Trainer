@@ -203,7 +203,7 @@
       }
     }
   },
-  "allReviewedPracticeTopic": "Alles wiederholt. Thema üben",
+  "allReviewedPracticeTopic": "Für heute erledigt. Thema üben",
   "subjectPercentSemantic": "{name}, {percent} Prozent",
   "@subjectPercentSemantic": {
     "placeholders": {

@@ -421,7 +421,7 @@ abstract class AppLocalizations {
   /// No description provided for @allReviewedPracticeTopic.
   ///
   /// In de, this message translates to:
-  /// **'Alles wiederholt. Thema üben'**
+  /// **'Für heute erledigt. Thema üben'**
   String get allReviewedPracticeTopic;
 
   /// No description provided for @subjectPercentSemantic.
