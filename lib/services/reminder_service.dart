@@ -5,6 +5,7 @@ import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
 import '../l10n/app_localizations.dart';
+import '../logic/stats.dart';
 import '../models/app_data.dart';
 
 /// Ein geplanter Erinnerungstermin.
@@ -50,7 +51,9 @@ List<PlannedReminder> planReminders({
         streakAtRisk
             ? l10n.reminderStreakTitle(streak: streak)
             : l10n.reminderDefaultTitle,
-        streakAtRisk ? l10n.reminderStreakBody : l10n.reminderDefaultBody,
+        streakAtRisk
+            ? l10n.reminderStreakBody(n: streakGoalAnswers)
+            : l10n.reminderDefaultBody,
       ),
     );
   }

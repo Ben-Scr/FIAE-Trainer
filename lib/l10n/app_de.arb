@@ -135,19 +135,44 @@
     }
   },
   "streakStatusReached": "Heute zählt bereits. Morgen geht es weiter.",
-  "streakStatusAtRisk": "Noch {time} Minuten lernen, sonst endet die Streak heute.",
+  "streakStatusAtRisk": "Noch {n, plural, =1{1 Frage} other{{n} Fragen}} beantworten, sonst endet die Streak heute.",
   "@streakStatusAtRisk": {
     "placeholders": {
-      "time": {
+      "n": {
+        "type": "num"
+      }
+    }
+  },
+  "streakStatusStart": "Beantworte heute {n} Fragen, um eine Streak zu starten.",
+  "@streakStatusStart": {
+    "placeholders": {
+      "n": {
         "type": "Object"
       }
     }
   },
-  "streakStatusStart": "Lerne heute 5 Minuten, um eine Streak zu starten.",
   "streakInARow": "in Folge gelernt",
-  "studiedToday": "Heute gelernt",
+  "answeredToday": "Heute beantwortet",
+  "ofGoalQuestions": "{n} von {goal} Fragen",
+  "@ofGoalQuestions": {
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      },
+      "goal": {
+        "type": "Object"
+      }
+    }
+  },
   "longestStreakLabel": "Längste Streak",
-  "streakRule": "Ein Tag zählt, sobald du mindestens 5 Minuten gelernt hast.",
+  "streakRule": "Ein Tag zählt, sobald du mindestens {n} Fragen beantwortet hast.",
+  "@streakRule": {
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
   "dayGoalReached": "Ziel erreicht",
   "dayStarted": "angefangen",
   "dayNotStudied": "nicht gelernt",
@@ -161,11 +186,11 @@
       }
     }
   },
-  "minutesLeft": "Noch {time} Minuten",
-  "@minutesLeft": {
+  "questionsLeft": "Noch {n, plural, =1{1 Frage} other{{n} Fragen}}",
+  "@questionsLeft": {
     "placeholders": {
-      "time": {
-        "type": "Object"
+      "n": {
+        "type": "num"
       }
     }
   },
@@ -508,10 +533,13 @@
   "noMistakesLeft": "Es sind keine Fehler mehr offen.",
   "newQuestionsTomorrow": "Neue Fragen gibt es morgen wieder. Du kannst jederzeit ein Thema gezielt üben.",
   "toTopics": "Zu den Themen",
-  "studiedTodayOf": "Heute gelernt: {time} von 5:00 Minuten",
+  "studiedTodayOf": "Heute beantwortet: {n} von {goal} Fragen",
   "@studiedTodayOf": {
     "placeholders": {
-      "time": {
+      "n": {
+        "type": "Object"
+      },
+      "goal": {
         "type": "Object"
       }
     }
@@ -531,11 +559,11 @@
       }
     }
   },
-  "timeToGoal": "Noch {time} bis zum Tagesziel",
-  "@timeToGoal": {
+  "questionsToGoal": "Noch {n, plural, =1{1 Frage} other{{n} Fragen}} bis zum Tagesziel",
+  "@questionsToGoal": {
     "placeholders": {
-      "time": {
-        "type": "Object"
+      "n": {
+        "type": "num"
       }
     }
   },
@@ -569,7 +597,7 @@
       }
     }
   },
-  "under5Minutes": "Unter 5 Minuten",
+  "dailyGoalOpen": "Tagesziel offen",
   "numbersMinutesPerDay": "Zahlen: Minuten pro Tag",
   "notStudiedYet": "noch nicht gelernt",
   "percentCorrect": "{value} % richtig",
@@ -768,8 +796,15 @@
       }
     }
   },
-  "reminderDefaultTitle": "Zeit für 5 Minuten FIAE",
-  "reminderStreakBody": "Fünf Minuten lernen und die Serie läuft weiter.",
+  "reminderDefaultTitle": "Zeit für eine Runde FIAE",
+  "reminderStreakBody": "{n} Fragen beantworten und die Serie läuft weiter.",
+  "@reminderStreakBody": {
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
   "reminderDefaultBody": "Eine kurze Runde reicht, um dranzubleiben.",
   "reminderChannelDescription": "Tägliche Erinnerung an die Lernrunde"
 }

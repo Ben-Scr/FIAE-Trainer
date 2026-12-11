@@ -367,6 +367,481 @@
               }
             }
           ]
+        },
+        {
+          "id": "agil",
+          "title": "Kanban, XP und DevOps",
+          "notes": [
+            "Agiles Manifest: Individuen und Interaktionen, funktionierende Software, Zusammenarbeit mit dem Kunden und Reagieren auf Veränderung zählen mehr als Prozesse, Dokumentation, Vertragsverhandlung und Planbefolgung.",
+            "Kanban: Arbeit auf einem Board sichtbar machen, die Zahl paralleler Aufgaben je Spalte begrenzen (WIP-Limit), den Fluss messen und verbessern. Es gibt keine Sprints und keine vorgeschriebenen Rollen.",
+            "Pull-Prinzip: Eine neue Aufgabe wird erst gezogen, wenn in der nächsten Spalte Platz frei ist.",
+            "Extreme Programming (XP): Pair Programming, testgetriebene Entwicklung, Refactoring, kontinuierliche Integration, kleine Releases, gemeinsame Verantwortung für den Code.",
+            "DevOps verbindet Entwicklung (Development) und Betrieb (Operations): gemeinsame Verantwortung, Automatisierung von Build, Test und Auslieferung, schnelle Rückmeldung aus dem Betrieb.",
+            "Continuous Integration: häufig zusammenführen, automatisch bauen und testen. Continuous Delivery: jederzeit auslieferbar, Freigabe von Hand. Continuous Deployment: Auslieferung automatisch."
+          ],
+          "questions": [
+            {
+              "id": "pl-agil-001",
+              "type": "single",
+              "question": "Auf einem Kanban-Board hat die Spalte „In Arbeit“ ein WIP-Limit von 3. Was bedeutet das?",
+              "options": [
+                "In dieser Spalte dürfen höchstens 3 Aufgaben gleichzeitig liegen",
+                "Jede Aufgabe darf höchstens 3 Tage in dieser Spalte bleiben",
+                "An jeder Aufgabe müssen 3 Personen arbeiten",
+                "Pro Woche dürfen höchstens 3 Aufgaben fertig werden"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "WIP steht für Work in Progress, also angefangene Arbeit. Das Limit begrenzt, wie viele Aufgaben gleichzeitig in einer Spalte liegen dürfen. Ist die Spalte voll, wird erst etwas fertiggestellt, bevor Neues begonnen wird. Das verhindert viele halbfertige Aufgaben und macht Engpässe sichtbar.",
+              "hints": {
+                "1": "Das WIP-Limit begrenzt die Anzahl der Aufgaben, nicht ihre Verweildauer.",
+                "3": "Das Limit bremst nicht den Durchsatz, sondern die Menge der gleichzeitig begonnenen Arbeit."
+              }
+            },
+            {
+              "id": "pl-agil-002",
+              "type": "single",
+              "question": "Was unterscheidet Kanban von Scrum?",
+              "options": [
+                "Kanban kennt keine Sprints fester Länge, die Arbeit fließt kontinuierlich",
+                "Kanban schreibt die Rollen Product Owner und Scrum Master vor",
+                "In Kanban wird die Arbeit nicht sichtbar gemacht",
+                "Kanban ist nur für Hardwareprojekte geeignet"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Scrum arbeitet in Sprints fester Länge mit festen Rollen und Ereignissen. Kanban gibt weder Sprints noch Rollen vor: Aufgaben werden laufend nachgezogen, sobald Kapazität frei ist. Gesteuert wird über WIP-Limits und die Durchlaufzeit.",
+              "hints": {
+                "1": "Diese Rollen gehören zu Scrum. Kanban schreibt keine Rollen vor.",
+                "2": "Das Sichtbarmachen der Arbeit auf dem Board ist gerade der Kern von Kanban."
+              }
+            },
+            {
+              "id": "pl-agil-003",
+              "type": "multiple",
+              "question": "Welche zwei Aussagen entsprechen den Werten des Agilen Manifests?",
+              "options": [
+                "Funktionierende Software ist wichtiger als umfassende Dokumentation",
+                "Reagieren auf Veränderung ist wichtiger als das Befolgen eines Plans",
+                "Prozesse und Werkzeuge sind wichtiger als Individuen und Interaktionen",
+                "Vertragsverhandlung ist wichtiger als die Zusammenarbeit mit dem Kunden",
+                "Dokumentation ist überflüssig"
+              ],
+              "correct": [
+                0,
+                1
+              ],
+              "explanation": "Das Agile Manifest nennt vier Wertepaare: Individuen und Interaktionen vor Prozessen und Werkzeugen, funktionierende Software vor umfassender Dokumentation, Zusammenarbeit mit dem Kunden vor Vertragsverhandlung, Reagieren auf Veränderung vor dem Befolgen eines Plans. Die rechte Seite bleibt wichtig, die linke wird aber höher gewichtet.",
+              "hints": {
+                "2": "Hier ist das Wertepaar vertauscht: Individuen und Interaktionen stehen vor Prozessen und Werkzeugen.",
+                "3": "Auch dieses Paar ist vertauscht: Die Zusammenarbeit mit dem Kunden steht vorn.",
+                "4": "Das Manifest wertet Dokumentation nicht ab, es gewichtet lauffähige Software nur höher."
+              }
+            },
+            {
+              "id": "pl-agil-004",
+              "type": "single",
+              "question": "Was ist Pair Programming?",
+              "options": [
+                "Zwei Entwickler arbeiten gemeinsam an einem Rechner: einer schreibt den Code, der andere prüft mit und denkt voraus",
+                "Zwei Teams entwickeln dieselbe Funktion und die bessere Lösung wird übernommen",
+                "Jede Klasse wird doppelt programmiert, um Ausfälle zu vermeiden",
+                "Ein Entwickler schreibt den Code, ein zweiter testet ihn eine Woche später"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Beim Pair Programming, einer Praktik aus Extreme Programming, sitzen zwei Entwickler an einer Aufgabe. Der „Driver“ tippt, der „Navigator“ prüft laufend mit und behält den Überblick. Die Rollen wechseln regelmäßig. So entsteht ein fortlaufendes Review, und das Wissen verteilt sich im Team.",
+              "hints": {
+                "3": "Das wäre ein nachgelagerter Test. Beim Pair Programming findet die Prüfung gleichzeitig mit dem Schreiben statt."
+              }
+            },
+            {
+              "id": "pl-agil-005",
+              "type": "match",
+              "question": "Welche Beschreibung gehört zu welchem Begriff?",
+              "pairs": [
+                [
+                  "Continuous Integration",
+                  "Änderungen werden häufig zusammengeführt und dabei automatisch gebaut und getestet"
+                ],
+                [
+                  "Continuous Delivery",
+                  "Jeder geprüfte Stand ist auslieferbar, die Freigabe für die Produktion erfolgt von Hand"
+                ],
+                [
+                  "Continuous Deployment",
+                  "Jede erfolgreich getestete Änderung geht ohne manuellen Schritt in die Produktion"
+                ],
+                [
+                  "DevOps",
+                  "Entwicklung und Betrieb arbeiten eng zusammen und verantworten die Software gemeinsam"
+                ]
+              ],
+              "explanation": "Die drei „Continuous“-Begriffe bauen aufeinander auf: Integration prüft jede Änderung automatisch, Delivery hält die Software jederzeit auslieferbar, Deployment liefert sogar automatisch aus. DevOps ist die Arbeitsweise dahinter: Entwicklung und Betrieb ziehen an einem Strang und automatisieren den Weg in die Produktion."
+            },
+            {
+              "id": "pl-agil-006",
+              "type": "order",
+              "question": "Eine Aufgabe wandert über ein typisches Kanban-Board. Bringe die Spalten in die richtige Reihenfolge, von der ersten (oben) bis zur letzten (unten).",
+              "items": [
+                "Backlog",
+                "In Arbeit",
+                "Im Test",
+                "Erledigt"
+              ],
+              "explanation": "Das Board bildet den Arbeitsfluss von links nach rechts ab: Aus dem Backlog wird eine Aufgabe gezogen, bearbeitet, getestet und ist dann erledigt. Gezogen wird nach dem Pull-Prinzip, also erst, wenn die nächste Spalte ihr WIP-Limit nicht überschreitet."
+            },
+            {
+              "id": "pl-agil-007",
+              "type": "number",
+              "question": "Ein Kanban-Team schließt im Durchschnitt 4 Aufgaben pro Woche ab. Im Backlog liegen 26 etwa gleich große Aufgaben. Wie viele Wochen dauert es voraussichtlich, bis alle erledigt sind?",
+              "answer": 6.5,
+              "unit": "Wochen",
+              "explanation": "Der Durchsatz beträgt 4 Aufgaben pro Woche. Für 26 Aufgaben ergibt das 26 / 4 = 6,5 Wochen. Kanban plant mit solchen Messwerten (Durchsatz und Durchlaufzeit) statt mit Sprints."
+            },
+            {
+              "id": "pl-agil-008",
+              "type": "single",
+              "question": "Welches Ziel verfolgt DevOps?",
+              "options": [
+                "Software schneller und zuverlässiger ausliefern, indem Entwicklung und Betrieb zusammenarbeiten und Abläufe automatisieren",
+                "Den Betrieb vollständig an einen externen Dienstleister auslagern",
+                "Entwicklung und Betrieb organisatorisch strikt voneinander trennen",
+                "Auf automatisierte Tests verzichten, um schneller auszuliefern"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Klassisch übergibt die Entwicklung fertige Software „über den Zaun“ an den Betrieb. DevOps hebt diese Trennung auf: Ein Team verantwortet Bau, Test, Auslieferung und Betrieb gemeinsam und automatisiert den Weg dorthin, etwa mit einer CI/CD-Pipeline. Das verkürzt die Zeit bis zur Auslieferung und senkt die Fehlerquote.",
+              "hints": {
+                "2": "Genau diese Trennung will DevOps überwinden.",
+                "3": "Automatisierte Tests sind eine Voraussetzung für häufige und trotzdem sichere Auslieferungen."
+              }
+            }
+          ]
+        },
+        {
+          "id": "projektplanung",
+          "title": "Projektplanung und Aufwand",
+          "notes": [
+            "Der Projektstrukturplan (PSP) gliedert das Projekt hierarchisch in Teilaufgaben und Arbeitspakete. Er zeigt, was zu tun ist, aber keine Reihenfolge und keine Termine.",
+            "Netzplan, Vorwärtsrechnung: FAZ = größter FEZ der Vorgänger, FEZ = FAZ + Dauer. Rückwärtsrechnung: SEZ = kleinster SAZ der Nachfolger, SAZ = SEZ − Dauer.",
+            "Gesamtpuffer = SAZ − FAZ (oder SEZ − FEZ). Der kritische Pfad besteht aus den Vorgängen ohne Puffer und bestimmt die Projektdauer.",
+            "Das Gantt-Diagramm zeigt die Vorgänge als Balken auf einer Zeitachse und macht Dauer und Überschneidungen sichtbar.",
+            "Aufwand (Personentage) = Dauer × Zahl der Personen × Verfügbarkeit. Dreipunktschätzung (PERT): (optimistisch + 4 × wahrscheinlich + pessimistisch) / 6.",
+            "Risikowert = Eintrittswahrscheinlichkeit × Schadenshöhe. Risiken kann man vermeiden, vermindern, übertragen (z. B. versichern) oder akzeptieren."
+          ],
+          "questions": [
+            {
+              "id": "pl-pp-001",
+              "type": "single",
+              "question": "Was stellt ein Projektstrukturplan (PSP) dar?",
+              "options": [
+                "Die hierarchische Gliederung des Projekts in Teilaufgaben und Arbeitspakete",
+                "Die zeitliche Reihenfolge der Vorgänge mit Anfangs- und Endterminen",
+                "Die Kosten des Projekts je Monat",
+                "Die Aufbauorganisation des Unternehmens"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Der Projektstrukturplan zerlegt das Gesamtprojekt Stufe für Stufe in Teilaufgaben und schließlich in Arbeitspakete. Er beantwortet die Frage, was alles zu tun ist. Reihenfolge und Termine kommen erst danach im Ablauf- und Terminplan (Netzplan, Gantt-Diagramm) hinzu.",
+              "hints": {
+                "1": "Das leisten Netzplan und Gantt-Diagramm. Der PSP enthält noch keine Termine.",
+                "3": "Das wäre ein Organigramm. Der PSP gliedert die Arbeit, nicht das Unternehmen."
+              }
+            },
+            {
+              "id": "pl-pp-002",
+              "type": "number",
+              "question": "Ein Projekt besteht aus vier Vorgängen: A dauert 3 Tage. B (5 Tage) und C (2 Tage) können beide erst nach A beginnen. D (4 Tage) kann erst beginnen, wenn B und C abgeschlossen sind. Wie viele Tage dauert das Projekt mindestens?",
+              "answer": 12,
+              "unit": "Tage",
+              "explanation": "Es gibt zwei Wege durch den Netzplan: A–B–D mit 3 + 5 + 4 = 12 Tagen und A–C–D mit 3 + 2 + 4 = 9 Tagen. Der längste Weg bestimmt die Projektdauer, also 12 Tage. A–B–D ist damit der kritische Pfad."
+            },
+            {
+              "id": "pl-pp-003",
+              "type": "number",
+              "question": "Ein Projekt besteht aus vier Vorgängen: A dauert 3 Tage. B (5 Tage) und C (2 Tage) können beide erst nach A beginnen. D (4 Tage) kann erst beginnen, wenn B und C abgeschlossen sind. Wie groß ist der Gesamtpuffer von Vorgang C?",
+              "answer": 3,
+              "unit": "Tage",
+              "explanation": "Vorwärtsrechnung: A endet nach Tag 3, C kann also frühestens von 3 bis 5 laufen (FEZ = 5). B endet nach Tag 8, deshalb beginnt D frühestens bei 8. C muss also spätestens bei 8 fertig sein (SEZ = 8). Gesamtpuffer = SEZ − FEZ = 8 − 5 = 3 Tage. Um so viel darf sich C verzögern, ohne das Projektende zu verschieben."
+            },
+            {
+              "id": "pl-pp-004",
+              "type": "single",
+              "question": "Was ist der kritische Pfad in einem Netzplan?",
+              "options": [
+                "Die Folge von Vorgängen ohne Puffer, die die Gesamtdauer des Projekts bestimmt",
+                "Der Weg mit den meisten Vorgängen",
+                "Der Weg mit den höchsten Kosten",
+                "Die Folge der Vorgänge mit dem größten Puffer"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Auf dem kritischen Pfad haben alle Vorgänge den Gesamtpuffer 0. Er ist der längste Weg durch den Netzplan. Verzögert sich dort ein Vorgang, verschiebt sich das Projektende um dieselbe Zeit. Deshalb werden diese Vorgänge besonders überwacht.",
+              "hints": {
+                "1": "Es kommt auf die Dauer an, nicht auf die Zahl der Vorgänge.",
+                "3": "Es ist umgekehrt: Kritisch sind die Vorgänge ohne Puffer."
+              }
+            },
+            {
+              "id": "pl-pp-005",
+              "type": "match",
+              "question": "Wie werden die vier Zeitpunkte eines Vorgangs im Netzplan berechnet?",
+              "pairs": [
+                [
+                  "FAZ – frühester Anfangszeitpunkt",
+                  "Größter FEZ aller Vorgänger"
+                ],
+                [
+                  "FEZ – frühester Endzeitpunkt",
+                  "FAZ + Dauer"
+                ],
+                [
+                  "SEZ – spätester Endzeitpunkt",
+                  "Kleinster SAZ aller Nachfolger"
+                ],
+                [
+                  "SAZ – spätester Anfangszeitpunkt",
+                  "SEZ − Dauer"
+                ]
+              ],
+              "explanation": "Die Vorwärtsrechnung läuft vom Start zum Ende und liefert FAZ und FEZ: Ein Vorgang kann erst beginnen, wenn alle Vorgänger fertig sind. Die Rückwärtsrechnung läuft vom Ende zurück und liefert SEZ und SAZ: Ein Vorgang muss fertig sein, bevor der früheste seiner Nachfolger spätestens beginnen muss."
+            },
+            {
+              "id": "pl-pp-006",
+              "type": "number",
+              "question": "Für ein Softwareprojekt wird ein Aufwand von 120 Personentagen geschätzt. Vier Entwickler arbeiten daran, jeder steht dem Projekt aber nur zu 75 % seiner Arbeitszeit zur Verfügung. Wie viele Arbeitstage dauert das Projekt?",
+              "answer": 40,
+              "unit": "Arbeitstage",
+              "explanation": "Vier Entwickler mit je 75 % Verfügbarkeit leisten pro Arbeitstag 4 × 0,75 = 3 Personentage. Für 120 Personentage werden 120 / 3 = 40 Arbeitstage benötigt. In der Praxis lässt sich Aufwand allerdings nicht beliebig auf mehr Personen verteilen, weil der Abstimmungsaufwand steigt."
+            },
+            {
+              "id": "pl-pp-007",
+              "type": "single",
+              "question": "Was zeigt ein Gantt-Diagramm?",
+              "options": [
+                "Die Vorgänge als Balken auf einer Zeitachse, mit Beginn, Dauer und Ende",
+                "Die Klassen eines Systems und ihre Beziehungen",
+                "Die Zerlegung des Projekts in Arbeitspakete ohne Zeitbezug",
+                "Die Zuständigkeiten nach dem Schema verantwortlich, mitwirkend, informiert"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Im Gantt-Diagramm (Balkenplan) steht jeder Vorgang in einer eigenen Zeile, die Länge des Balkens entspricht der Dauer. So sieht man auf einen Blick, was wann läuft, was sich überschneidet und wo Meilensteine liegen. Abhängigkeiten und Puffer lassen sich im Netzplan genauer berechnen.",
+              "hints": {
+                "2": "Das ist der Projektstrukturplan. Er hat keinen Zeitbezug.",
+                "3": "Das beschreibt eine Verantwortlichkeitsmatrix (z. B. RACI)."
+              }
+            },
+            {
+              "id": "pl-pp-008",
+              "type": "number",
+              "question": "In der Risikoanalyse wird der Ausfall eines Schlüsselentwicklers mit einer Eintrittswahrscheinlichkeit von 20 % und einem Schaden von 15.000 € bewertet. Wie hoch ist der Risikowert?",
+              "answer": 3000,
+              "unit": "€",
+              "explanation": "Der Risikowert ist das Produkt aus Eintrittswahrscheinlichkeit und Schadenshöhe: 0,20 × 15.000 € = 3.000 €. Mit dieser Kennzahl lassen sich Risiken vergleichen und nach Dringlichkeit ordnen. Gegenmaßnahmen lohnen sich vor allem dort, wo der Risikowert hoch ist."
+            },
+            {
+              "id": "pl-pp-009",
+              "type": "number",
+              "question": "Für ein Arbeitspaket schätzt das Team: optimistisch 4 Tage, wahrscheinlich 6 Tage, pessimistisch 14 Tage. Welcher Aufwand ergibt sich mit der Dreipunktschätzung (PERT)?",
+              "answer": 7,
+              "unit": "Tage",
+              "explanation": "Die Dreipunktschätzung gewichtet den wahrscheinlichen Wert vierfach: (4 + 4 × 6 + 14) / 6 = 42 / 6 = 7 Tage. Der Wert liegt über der wahrscheinlichsten Schätzung, weil der pessimistische Fall hier deutlich stärker abweicht als der optimistische."
+            },
+            {
+              "id": "pl-pp-010",
+              "type": "order",
+              "question": "In welcher Reihenfolge entsteht ein Terminplan? Ordne vom ersten (oben) bis zum letzten Schritt (unten).",
+              "items": [
+                "Projekt im Projektstrukturplan in Arbeitspakete zerlegen",
+                "Aufwand und Dauer je Arbeitspaket schätzen",
+                "Abhängigkeiten festlegen und Netzplan berechnen",
+                "Termine und Personal im Gantt-Diagramm einplanen"
+              ],
+              "explanation": "Erst muss klar sein, was zu tun ist (Projektstrukturplan). Dann wird jedes Arbeitspaket geschätzt. Mit Dauern und Abhängigkeiten lässt sich der Netzplan berechnen, der die Projektdauer und den kritischen Pfad liefert. Daraus entsteht der Terminplan mit konkreten Kalenderdaten und Zuständigkeiten."
+            }
+          ]
+        },
+        {
+          "id": "abschlussprojekt",
+          "title": "Betriebliche Projektarbeit",
+          "notes": [
+            "Die betriebliche Projektarbeit der Anwendungsentwickler dauert höchstens 80 Stunden und zählt 50 % der Abschlussnote.",
+            "Vor Beginn muss der Projektantrag vom Prüfungsausschuss genehmigt sein. Er enthält Thema, Ausgangslage, Ziel, Zeitplanung und Umfeld.",
+            "Abgegeben wird eine Dokumentation. Danach folgen Präsentation und Fachgespräch, zusammen höchstens 30 Minuten, davon höchstens 15 Minuten Präsentation.",
+            "In die Dokumentation gehören unter anderem Ist-Analyse, Soll-Konzept, Wirtschaftlichkeitsbetrachtung, Umsetzung, Tests und ein Soll-Ist-Vergleich der Zeitplanung.",
+            "Amortisationsdauer = Projektkosten ÷ Einsparung je Zeitraum.",
+            "Bestanden ist, wer insgesamt und in Teil 2 mindestens „ausreichend“ hat, in mindestens drei Bereichen von Teil 2 mindestens „ausreichend“ und in keinem Bereich von Teil 2 „ungenügend“."
+          ],
+          "questions": [
+            {
+              "id": "pl-proj-001",
+              "type": "number",
+              "question": "Wie viele Stunden darf die betriebliche Projektarbeit der Fachinformatiker für Anwendungsentwicklung höchstens dauern (einschließlich Dokumentation)?",
+              "answer": 80,
+              "unit": "Stunden",
+              "explanation": "Für die Fachrichtung Anwendungsentwicklung sind höchstens 80 Stunden vorgesehen. In den anderen Fachrichtungen sind es 40 Stunden.",
+              "source": "FIAusbV"
+            },
+            {
+              "id": "pl-proj-002",
+              "type": "number",
+              "question": "Mit wie viel Prozent geht der Prüfungsbereich „Planen und Umsetzen eines Softwareprojektes“ (Projektarbeit mit Präsentation und Fachgespräch) in das Gesamtergebnis ein?",
+              "answer": 50,
+              "unit": "%",
+              "explanation": "Die Projektarbeit ist der größte Einzelposten: 50 %. Teil 1 zählt 20 %, die drei schriftlichen Bereiche von Teil 2 zählen je 10 %.",
+              "source": "FIAusbV"
+            },
+            {
+              "id": "pl-proj-003",
+              "type": "single",
+              "question": "Was muss vorliegen, bevor du mit der betrieblichen Projektarbeit beginnen darfst?",
+              "options": [
+                "Die fertige Projektdokumentation",
+                "Der vom Prüfungsausschuss genehmigte Projektantrag",
+                "Das Ergebnis der schriftlichen Prüfung",
+                "Eine Freigabe durch die Berufsschule"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Der Prüfungsausschuss prüft anhand des Projektantrags, ob Thema und Umfang für die Prüfung geeignet sind. Erst nach der Genehmigung darf das Projekt durchgeführt werden, sonst wird es nicht anerkannt."
+            },
+            {
+              "id": "pl-proj-004",
+              "type": "single",
+              "question": "Wie lange dauern Präsentation und Fachgespräch zusammen höchstens?",
+              "options": [
+                "15 Minuten",
+                "30 Minuten",
+                "45 Minuten",
+                "60 Minuten"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Präsentation und Fachgespräch dauern zusammen höchstens 30 Minuten. Die Präsentation soll davon höchstens 15 Minuten einnehmen, im Anschluss stellt der Prüfungsausschuss Fragen zum Projekt.",
+              "source": "FIAusbV"
+            },
+            {
+              "id": "pl-proj-005",
+              "type": "order",
+              "question": "Bringe die Schritte der betrieblichen Projektarbeit in die richtige Reihenfolge.",
+              "items": [
+                "Projektantrag einreichen",
+                "Genehmigung durch den Prüfungsausschuss",
+                "Projekt durchführen",
+                "Dokumentation abgeben",
+                "Präsentation und Fachgespräch"
+              ],
+              "explanation": "Ohne genehmigten Antrag gibt es kein Projekt. Nach der Durchführung wird die Dokumentation fristgerecht eingereicht, damit der Prüfungsausschuss sie vor dem Termin lesen kann. Den Abschluss bilden Präsentation und Fachgespräch."
+            },
+            {
+              "id": "pl-proj-006",
+              "type": "multiple",
+              "question": "Welche zwei Angaben gehören in den Projektantrag?",
+              "options": [
+                "Beschreibung von Ausgangslage und Projektziel",
+                "Zeitplanung der Projektphasen",
+                "Der vollständige Quellcode",
+                "Der Soll-Ist-Vergleich der benötigten Zeit"
+              ],
+              "correct": [
+                0,
+                1
+              ],
+              "explanation": "Der Antrag beschreibt, was gemacht werden soll und wie die Zeit auf die Phasen verteilt wird. Quellcode und Soll-Ist-Vergleich entstehen erst während und nach der Durchführung und gehören in die Dokumentation."
+            },
+            {
+              "id": "pl-proj-007",
+              "type": "single",
+              "question": "Wozu dient der Soll-Ist-Vergleich am Ende der Projektdokumentation?",
+              "options": [
+                "Er stellt geplante und tatsächlich benötigte Zeiten gegenüber und begründet Abweichungen.",
+                "Er vergleicht das eigene Projekt mit den Projekten anderer Prüflinge.",
+                "Er ersetzt die Testdokumentation.",
+                "Er listet die Unterschiede zwischen Lastenheft und Pflichtenheft auf."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Im Soll-Ist-Vergleich wird die Zeitplanung aus dem Antrag den tatsächlichen Zeiten gegenübergestellt. Abweichungen sind normal, müssen aber nachvollziehbar begründet werden – das zeigt, dass das Projekt reflektiert wurde."
+            },
+            {
+              "id": "pl-proj-008",
+              "type": "number",
+              "question": "Für ein Projekt werden 80 Stunden zu einem internen Stundensatz von 40 € angesetzt, dazu kommen 400 € Sachkosten. Wie hoch sind die Projektkosten in Euro?",
+              "answer": 3600,
+              "unit": "€",
+              "explanation": "Personalkosten: 80 h × 40 € = 3.200 €. Mit den Sachkosten: 3.200 € + 400 € = 3.600 €."
+            },
+            {
+              "id": "pl-proj-009",
+              "type": "number",
+              "question": "Ein Projekt kostet 6.000 €. Die neue Software spart dem Betrieb jeden Monat 250 € ein. Nach wie vielen Monaten hat sich das Projekt amortisiert?",
+              "answer": 24,
+              "unit": "Monate",
+              "explanation": "Amortisationsdauer = Kosten ÷ Einsparung je Monat = 6.000 € ÷ 250 € = 24 Monate. Ab dann bringt die Software einen wirtschaftlichen Vorteil."
+            },
+            {
+              "id": "pl-proj-010",
+              "type": "single",
+              "question": "Ein Prüfling hat insgesamt und in Teil 2 mindestens „ausreichend“ erreicht. Welches Einzelergebnis führt trotzdem zum Nichtbestehen?",
+              "options": [
+                "„Mangelhaft“ in genau einem Prüfungsbereich von Teil 2",
+                "„Ungenügend“ in einem Prüfungsbereich von Teil 2",
+                "„Mangelhaft“ in Teil 1",
+                "„Ausreichend“ in der Projektarbeit"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Ein „ungenügend“ in einem Prüfungsbereich von Teil 2 ist ein Sperrfach. Ein einzelnes „mangelhaft“ lässt sich dagegen ausgleichen, solange mindestens drei Bereiche von Teil 2 „ausreichend“ sind. Teil 1 hat keine eigene Bestehensgrenze.",
+              "hints": {
+                "2": "Teil 1 fließt mit 20 % ein, muss für sich genommen aber nicht bestanden sein."
+              },
+              "source": "FIAusbV"
+            },
+            {
+              "id": "pl-proj-011",
+              "type": "single",
+              "question": "Wann kann ein Prüfling eine mündliche Ergänzungsprüfung beantragen?",
+              "options": [
+                "Immer, um die Note in der Projektarbeit zu verbessern.",
+                "Wenn ein schriftlicher Bereich von Teil 2 schlechter als „ausreichend“ ist und die Ergänzungsprüfung für das Bestehen den Ausschlag geben kann.",
+                "Wenn Teil 1 schlechter als „ausreichend“ bewertet wurde.",
+                "Wenn die Präsentation länger als 15 Minuten gedauert hat."
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Die Ergänzungsprüfung gibt es nur in einem der schriftlichen Bereiche von Teil 2 und nur, wenn sie über das Bestehen entscheiden kann. Sie dauert etwa 15 Minuten, das bisherige Ergebnis und das der Ergänzungsprüfung werden im Verhältnis 2 : 1 gewichtet.",
+              "source": "FIAusbV"
+            },
+            {
+              "id": "pl-proj-012",
+              "type": "single",
+              "question": "In der Projektdokumentation werden ein Diagramm aus einem Fachbuch und Code aus einer Open-Source-Bibliothek verwendet. Was ist richtig?",
+              "options": [
+                "Fremde Inhalte müssen als solche gekennzeichnet und mit Quelle angegeben werden.",
+                "Fremde Inhalte sind in der Projektarbeit grundsätzlich verboten.",
+                "Eine Quellenangabe ist nur bei wörtlichen Textzitaten nötig.",
+                "Code aus Bibliotheken zählt automatisch als Eigenleistung."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Der Prüfling versichert, die Arbeit selbstständig angefertigt zu haben. Fremde Texte, Abbildungen und Code dürfen genutzt werden, müssen aber erkennbar und mit Quelle ausgewiesen sein. Sonst gilt das als Täuschungsversuch."
+            }
+          ]
         }
       ]
     },
@@ -560,6 +1035,162 @@
               "hints": {
                 "1": "Ein Klassendiagramm ist Teil des Entwurfs und entsteht erst beim Auftragnehmer.",
                 "3": "Wie und womit umgesetzt wird, legt der Auftragnehmer im Pflichtenheft dar."
+              }
+            }
+          ]
+        },
+        {
+          "id": "userstories",
+          "title": "User Stories und Anforderungsermittlung",
+          "notes": [
+            "Stakeholder sind alle, die vom Projekt betroffen sind oder Einfluss darauf haben: Auftraggeber, Anwender, Betrieb, Datenschutzbeauftragte, Betriebsrat und andere.",
+            "Erhebungstechniken: Interview (wenige Personen, tiefes Wissen), Fragebogen (viele Personen), Beobachtung (tatsächliche Abläufe), Workshop (gemeinsame Abstimmung), Dokumentenanalyse (vorhandene Unterlagen).",
+            "Ein Epic ist eine große Anforderung, die in mehrere User Stories zerlegt wird.",
+            "INVEST beschreibt gute User Stories: Independent (unabhängig), Negotiable (verhandelbar), Valuable (nützlich), Estimable (schätzbar), Small (klein), Testable (prüfbar).",
+            "Akzeptanzkriterien gelten für eine einzelne Story, die Definition of Done für alle. Häufiges Format: Angenommen … (Ausgangslage), wenn … (Aktion), dann … (Ergebnis).",
+            "SMART-Ziele sind spezifisch, messbar, akzeptiert (attraktiv), realistisch und terminiert."
+          ],
+          "questions": [
+            {
+              "id": "pl-us-001",
+              "type": "single",
+              "question": "Wer zählt in einem Softwareprojekt zu den Stakeholdern?",
+              "options": [
+                "Alle Personen und Gruppen, die vom Projekt betroffen sind oder darauf Einfluss haben",
+                "Nur die Anteilseigner des Unternehmens",
+                "Nur das Entwicklungsteam",
+                "Nur der Auftraggeber, der das Projekt bezahlt"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Stakeholder sind alle Interessengruppen eines Projekts: Auftraggeber, spätere Anwender, Administratoren, Fachabteilungen, der Datenschutzbeauftragte oder der Betriebsrat. Wer eine Gruppe bei der Anforderungsermittlung übersieht, erfährt ihre Anforderungen oft erst kurz vor der Einführung.",
+              "hints": {
+                "1": "Das sind die Shareholder. Stakeholder ist der weitere Begriff."
+              }
+            },
+            {
+              "id": "pl-us-002",
+              "type": "single",
+              "question": "Ein Unternehmen möchte die Wünsche von 800 Außendienstmitarbeitern an eine neue App erfassen. Die Mitarbeiter sind über ganz Deutschland verteilt. Welche Erhebungstechnik eignet sich am besten?",
+              "options": [
+                "Fragebogen",
+                "Einzelinterviews mit allen Mitarbeitern",
+                "Beobachtung am Arbeitsplatz",
+                "Dokumentenanalyse"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Ein Fragebogen erreicht viele Personen an verschiedenen Orten mit geringem Aufwand und lässt sich gut auswerten. Rückfragen sind dabei allerdings kaum möglich. Deshalb wird er oft mit einigen Interviews oder einem Workshop mit ausgewählten Anwendern ergänzt.",
+              "hints": {
+                "1": "Interviews liefern tiefes Wissen, sind bei 800 Personen aber viel zu aufwendig.",
+                "2": "Die Beobachtung zeigt tatsächliche Abläufe, ist bei verteilten Außendienstlern aber kaum durchführbar.",
+                "3": "Vorhandene Unterlagen zeigen den Ist-Zustand, aber nicht die Wünsche der Anwender."
+              }
+            },
+            {
+              "id": "pl-us-003",
+              "type": "single",
+              "question": "Was ist ein Epic?",
+              "options": [
+                "Eine große Anforderung, die in mehrere User Stories zerlegt wird",
+                "Ein Fehler, der die Auslieferung verhindert",
+                "Die Liste aller Aufgaben eines Sprints",
+                "Ein technisches Arbeitspaket ohne Nutzen für den Anwender"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Ein Epic beschreibt ein großes Vorhaben, etwa „Kunden können online bezahlen“. Es passt nicht in einen Sprint und lässt sich schlecht schätzen. Deshalb wird es in kleinere User Stories zerlegt, zum Beispiel je Zahlungsart eine.",
+              "hints": {
+                "2": "Das ist das Sprint Backlog."
+              }
+            },
+            {
+              "id": "pl-us-004",
+              "type": "single",
+              "question": "Eine User Story lautet: „Als Geschäftsführer möchte ich ein komplett neues Warenwirtschaftssystem, damit alles besser läuft.“ Gegen welches INVEST-Kriterium verstößt sie am deutlichsten?",
+              "options": [
+                "Small – die Story ist zu groß für einen Sprint",
+                "Valuable – die Story hat keinen Nutzen",
+                "Negotiable – die Story ist verhandelbar",
+                "Independent – die Story hängt von einer anderen ab"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Ein ganzes Warenwirtschaftssystem ist kein Eintrag für einen Sprint, sondern ein Epic. Die Story ist zu groß und dadurch auch kaum schätzbar und prüfbar. Sie muss in kleine Stories mit klaren Akzeptanzkriterien zerlegt werden.",
+              "hints": {
+                "2": "Verhandelbar zu sein ist erwünscht und kein Verstoß."
+              }
+            },
+            {
+              "id": "pl-us-005",
+              "type": "order",
+              "question": "Akzeptanzkriterien werden oft nach dem Schema „Angenommen – Wenn – Dann“ (Given – When – Then) geschrieben. Bringe die Teile in die richtige Reihenfolge.",
+              "items": [
+                "Ausgangssituation: Der Kunde ist angemeldet und hat Artikel im Warenkorb",
+                "Aktion: Er klickt auf „Zahlungspflichtig bestellen“",
+                "Erwartetes Ergebnis: Die Bestellung ist gespeichert und eine Bestätigung wird angezeigt"
+              ],
+              "explanation": "Das Schema beschreibt ein überprüfbares Beispiel: erst die Ausgangslage (angenommen), dann die auslösende Aktion (wenn), dann das erwartete Ergebnis (dann). Solche Kriterien lassen sich direkt in Testfälle übersetzen, auch in automatisierte."
+            },
+            {
+              "id": "pl-us-006",
+              "type": "single",
+              "question": "Wie unterscheiden sich Akzeptanzkriterien und die Definition of Done?",
+              "options": [
+                "Akzeptanzkriterien gelten für eine einzelne Story, die Definition of Done gilt für alle Einträge",
+                "Akzeptanzkriterien legt der Scrum Master fest, die Definition of Done der Kunde",
+                "Akzeptanzkriterien betreffen nur die Dokumentation, die Definition of Done nur die Tests",
+                "Es gibt keinen Unterschied, beide Begriffe meinen dasselbe"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Akzeptanzkriterien beschreiben, was genau diese eine Story fachlich leisten muss. Die Definition of Done ist eine gemeinsame Checkliste für alle Einträge, zum Beispiel: Code geprüft, Tests grün, Dokumentation aktualisiert. Fertig ist eine Story erst, wenn beides erfüllt ist."
+            },
+            {
+              "id": "pl-us-007",
+              "type": "match",
+              "question": "Ziele sollen SMART formuliert sein. Welche Beschreibung gehört zu welchem Buchstaben?",
+              "pairs": [
+                [
+                  "S – spezifisch",
+                  "Das Ziel ist konkret und eindeutig beschrieben"
+                ],
+                [
+                  "M – messbar",
+                  "Es gibt eine Kennzahl, an der sich die Erreichung prüfen lässt"
+                ],
+                [
+                  "R – realistisch",
+                  "Das Ziel ist mit den vorhandenen Mitteln erreichbar"
+                ],
+                [
+                  "T – terminiert",
+                  "Es steht fest, bis wann das Ziel erreicht sein soll"
+                ]
+              ],
+              "explanation": "SMART steht für spezifisch, messbar, akzeptiert (oder attraktiv), realistisch und terminiert. Ein Beispiel: „Bis zum 30. Juni sinkt die durchschnittliche Bearbeitungszeit einer Bestellung von 10 auf 6 Minuten.“ Ein Ziel wie „Die Bearbeitung soll schneller werden“ erfüllt keines der Kriterien."
+            },
+            {
+              "id": "pl-us-008",
+              "type": "single",
+              "question": "Wozu dient Planning Poker?",
+              "options": [
+                "Das Team schätzt gemeinsam den Aufwand von Backlog-Einträgen, ohne sich gegenseitig zu beeinflussen",
+                "Der Product Owner legt die Reihenfolge der Einträge im Backlog fest",
+                "Das Team verteilt die Aufgaben per Los auf die Entwickler",
+                "Der Kunde nimmt die fertigen Funktionen ab"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Beim Planning Poker legt jedes Teammitglied verdeckt eine Karte mit seiner Schätzung, meist in Story Points. Alle decken gleichzeitig auf. Weichen die Werte stark ab, erklären die Personen mit dem höchsten und dem niedrigsten Wert ihre Sicht, dann wird erneut geschätzt. So kommt unterschiedliches Wissen zur Sprache, und niemand orientiert sich nur an der ersten genannten Zahl.",
+              "hints": {
+                "1": "Die Reihenfolge bestimmt der Product Owner, dafür braucht es kein Planning Poker."
               }
             }
           ]
@@ -959,6 +1590,408 @@
               "explanation": "Redundanz ist die Ursache, die Anomalien sind die Folgen: Weil dieselbe Information mehrfach und zusammen mit fremden Daten gespeichert ist, lassen sich Datensätze nicht unabhängig voneinander anlegen, ändern oder löschen. Die Normalisierung trennt die Daten in eigene Tabellen und beseitigt damit alle drei Probleme."
             }
           ]
+        },
+        {
+          "id": "verhalten",
+          "title": "Verhaltensdiagramme und Ablaufpläne",
+          "notes": [
+            "Aktivitätsdiagramm: gefüllter Kreis = Startknoten, Kreis mit gefülltem Kern = Endknoten, abgerundetes Rechteck = Aktion, Raute = Verzweigung oder Zusammenführung, dicker Balken = Aufteilung in parallele Abläufe und deren Zusammenführung.",
+            "Schwimmbahnen (Partitionen) ordnen die Aktionen im Aktivitätsdiagramm den Verantwortlichen zu.",
+            "Sequenzdiagramm: Lebenslinien verlaufen senkrecht, die Zeit läuft von oben nach unten. Durchgezogener Pfeil = Aufruf, gestrichelter Pfeil = Antwort. Der schmale Balken zeigt, wann ein Objekt aktiv ist.",
+            "Kombinierte Fragmente im Sequenzdiagramm: alt (Alternative), opt (optional), loop (Wiederholung), par (parallel).",
+            "Zustandsdiagramm: Zustände als abgerundete Rechtecke, Übergänge als Pfeile mit der Beschriftung Ereignis [Bedingung] / Aktion.",
+            "Programmablaufplan (DIN 66001): abgerundetes Symbol = Start/Ende, Rechteck = Anweisung, Raute = Verzweigung, Parallelogramm = Ein-/Ausgabe. Das Struktogramm (Nassi-Shneiderman, DIN 66261) kommt ohne Pfeile und Sprünge aus."
+          ],
+          "questions": [
+            {
+              "id": "pl-vd-001",
+              "type": "match",
+              "question": "Welches Symbol im UML-Aktivitätsdiagramm hat welche Bedeutung?",
+              "pairs": [
+                [
+                  "Gefüllter schwarzer Kreis",
+                  "Startknoten"
+                ],
+                [
+                  "Kreis mit gefülltem Kern",
+                  "Endknoten der Aktivität"
+                ],
+                [
+                  "Abgerundetes Rechteck",
+                  "Aktion"
+                ],
+                [
+                  "Dicker schwarzer Balken",
+                  "Aufteilung in parallele Abläufe oder deren Zusammenführung"
+                ]
+              ],
+              "explanation": "Eine Aktivität beginnt am gefüllten Kreis und endet am „Bullauge“. Dazwischen stehen die Aktionen als abgerundete Rechtecke. Am Balken teilt sich der Ablauf in parallele Zweige (Fork), die an einem zweiten Balken wieder zusammenlaufen (Join). Erst wenn alle Zweige angekommen sind, geht es weiter."
+            },
+            {
+              "id": "pl-vd-002",
+              "type": "single",
+              "question": "Wozu dienen Schwimmbahnen (Swimlanes) in einem Aktivitätsdiagramm?",
+              "options": [
+                "Sie ordnen die Aktionen den Verantwortlichen zu, etwa Kunde, Vertrieb und Lager",
+                "Sie zeigen, wie lange eine Aktion dauert",
+                "Sie kennzeichnen Aktionen, die parallel ablaufen",
+                "Sie trennen den fehlerfreien Ablauf von der Fehlerbehandlung"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Schwimmbahnen, in der UML Aktivitätsbereiche oder Partitionen genannt, teilen das Diagramm in Spalten oder Zeilen. Jede Bahn steht für eine Rolle, eine Abteilung oder ein System. So ist sofort sichtbar, wer welche Aktion ausführt und wo die Verantwortung wechselt.",
+              "hints": {
+                "2": "Parallele Abläufe werden mit dem dicken Balken dargestellt, nicht mit Schwimmbahnen."
+              }
+            },
+            {
+              "id": "pl-vd-003",
+              "type": "single",
+              "question": "Was bedeutet ein gestrichelter Pfeil in einem UML-Sequenzdiagramm?",
+              "options": [
+                "Die Antwort (Rückgabe) auf einen vorherigen Aufruf",
+                "Einen Aufruf, der nur unter einer Bedingung stattfindet",
+                "Das Löschen eines Objekts",
+                "Eine Vererbungsbeziehung zwischen zwei Klassen"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Aufrufe werden als durchgezogene Pfeile gezeichnet, die Antwort darauf als gestrichelter Pfeil zurück zum Aufrufer. An der Antwort kann der Rückgabewert stehen. Bedingte Aufrufe stellt man mit einem Fragment wie opt oder alt dar.",
+              "hints": {
+                "1": "Bedingungen werden über die Fragmente opt und alt modelliert.",
+                "3": "Vererbung gehört ins Klassendiagramm, nicht ins Sequenzdiagramm."
+              }
+            },
+            {
+              "id": "pl-vd-004",
+              "type": "match",
+              "question": "Kombinierte Fragmente fassen im Sequenzdiagramm mehrere Nachrichten zusammen. Welches Schlüsselwort bedeutet was?",
+              "pairs": [
+                [
+                  "alt",
+                  "Alternative: Je nach Bedingung wird einer von mehreren Abläufen ausgeführt"
+                ],
+                [
+                  "opt",
+                  "Optional: Der Ablauf findet nur statt, wenn die Bedingung erfüllt ist"
+                ],
+                [
+                  "loop",
+                  "Wiederholung: Der Ablauf wird mehrfach durchlaufen"
+                ],
+                [
+                  "par",
+                  "Parallel: Die Abläufe finden gleichzeitig statt"
+                ]
+              ],
+              "explanation": "Die Fragmente bilden die Kontrollstrukturen der Programmierung im Sequenzdiagramm ab: alt entspricht einem if mit else, opt einem if ohne else, loop einer Schleife. par zeigt Abläufe, die nebenläufig stattfinden. Das Schlüsselwort steht oben links im Rahmen, die Bedingung in eckigen Klammern."
+            },
+            {
+              "id": "pl-vd-005",
+              "type": "single",
+              "question": "Was zeigt der schmale senkrechte Balken auf einer Lebenslinie im Sequenzdiagramm?",
+              "options": [
+                "Den Zeitraum, in dem das Objekt aktiv ist und einen Aufruf bearbeitet",
+                "Die Anzahl der Attribute des Objekts",
+                "Dass das Objekt gelöscht wurde",
+                "Dass das Objekt eine abstrakte Klasse ist"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Die gestrichelte senkrechte Linie unter einem Objekt ist seine Lebenslinie, die Zeit läuft von oben nach unten. Der schmale Balken darauf heißt Aktivierungsbalken (Ausführungsspezifikation). Er beginnt mit dem eingehenden Aufruf und endet mit der Antwort. Gelöscht wird ein Objekt mit einem Kreuz am Ende der Lebenslinie.",
+              "hints": {
+                "2": "Das Ende eines Objekts wird mit einem Kreuz auf der Lebenslinie dargestellt."
+              }
+            },
+            {
+              "id": "pl-vd-006",
+              "type": "single",
+              "question": "In einem Zustandsdiagramm steht an einem Übergang: „zahlungEingegangen [betrag >= summe] / rechnungSenden“. Was bedeutet die Angabe in eckigen Klammern?",
+              "options": [
+                "Eine Bedingung, die erfüllt sein muss, damit der Übergang stattfindet",
+                "Das Ereignis, das den Übergang auslöst",
+                "Die Aktion, die beim Übergang ausgeführt wird",
+                "Den Namen des Zielzustands"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Die Beschriftung eines Übergangs folgt dem Muster Ereignis [Bedingung] / Aktion. Das Ereignis zahlungEingegangen löst den Übergang aus, aber nur, wenn die Bedingung (Wächter, englisch Guard) betrag >= summe erfüllt ist. Dabei wird die Aktion rechnungSenden ausgeführt.",
+              "hints": {
+                "1": "Das Ereignis steht vor der eckigen Klammer.",
+                "2": "Die Aktion steht hinter dem Schrägstrich."
+              }
+            },
+            {
+              "id": "pl-vd-007",
+              "type": "number",
+              "question": "Eine Bestellung kennt die Zustände „neu“, „bezahlt“, „versendet“, „zugestellt“ und „storniert“. Sie durchläuft neu → bezahlt → versendet → zugestellt. Storniert werden kann sie nur, solange sie neu oder bezahlt ist. Wie viele Übergänge zwischen diesen Zuständen enthält das Zustandsdiagramm (ohne den Übergang vom Startknoten)?",
+              "answer": 5,
+              "explanation": "Der normale Ablauf hat drei Übergänge: neu → bezahlt, bezahlt → versendet, versendet → zugestellt. Dazu kommen zwei Übergänge für die Stornierung: neu → storniert und bezahlt → storniert. Zusammen sind das 5. Das Diagramm zeigt damit auch, was nicht erlaubt ist: Eine versendete Bestellung lässt sich nicht mehr stornieren."
+            },
+            {
+              "id": "pl-vd-008",
+              "type": "match",
+              "question": "Welches Symbol im Programmablaufplan (PAP) nach DIN 66001 steht wofür?",
+              "pairs": [
+                [
+                  "Rechteck mit abgerundeten Ecken",
+                  "Start oder Ende"
+                ],
+                [
+                  "Rechteck",
+                  "Anweisung (Verarbeitung)"
+                ],
+                [
+                  "Raute",
+                  "Verzweigung"
+                ],
+                [
+                  "Parallelogramm",
+                  "Eingabe oder Ausgabe"
+                ]
+              ],
+              "explanation": "Im Programmablaufplan verbinden Pfeile die Symbole in der Reihenfolge der Ausführung. Aus einer Raute führen mindestens zwei beschriftete Pfeile heraus, zum Beispiel „ja“ und „nein“. Eine Schleife entsteht, indem ein Pfeil zu einer früheren Stelle zurückführt."
+            },
+            {
+              "id": "pl-vd-009",
+              "type": "single",
+              "question": "Worin unterscheidet sich ein Struktogramm (Nassi-Shneiderman-Diagramm) von einem Programmablaufplan?",
+              "options": [
+                "Es besteht aus ineinander geschachtelten Blöcken ohne Pfeile und lässt deshalb keine beliebigen Sprünge zu",
+                "Es kann keine Schleifen darstellen",
+                "Es zeigt die Klassen eines Programms statt des Ablaufs",
+                "Es ist an eine bestimmte Programmiersprache gebunden"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Das Struktogramm setzt einen Algorithmus aus Blöcken für Anweisung, Verzweigung und Schleife zusammen, die nur ineinander geschachtelt werden. Sprünge kreuz und quer sind so gar nicht darstellbar, das Ergebnis ist immer strukturiert. Im Programmablaufplan kann ein Pfeil dagegen an jede Stelle führen. Beide sind unabhängig von der Programmiersprache.",
+              "hints": {
+                "1": "Für kopf- und fußgesteuerte Schleifen gibt es eigene Blöcke.",
+                "3": "Wie der Programmablaufplan ist auch das Struktogramm sprachunabhängig."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oberflaeche",
+      "title": "Benutzeroberflächen",
+      "icon": "devices",
+      "topics": [
+        {
+          "id": "ux",
+          "title": "UI/UX und Ergonomie",
+          "notes": [
+            "Usability (Gebrauchstauglichkeit): Nutzer erreichen ihre Ziele effektiv, effizient und zufriedenstellend. User Experience (UX) umfasst das gesamte Erlebnis vor, während und nach der Nutzung.",
+            "Interaktionsprinzipien nach ISO 9241-110: Aufgabenangemessenheit, Selbstbeschreibungsfähigkeit, Erwartungskonformität, Erlernbarkeit, Steuerbarkeit, Robustheit gegen Benutzungsfehler (früher Fehlertoleranz), Benutzerbindung.",
+            "Entwurfsstufen: Wireframe (grobes Layout ohne Gestaltung), Mockup (statisches Bild mit Farben und Schriften), Prototyp (bedienbar, zum Testen mit Nutzern).",
+            "Responsive Design: Das Layout passt sich an Bildschirmgröße und Ausrichtung an. Mobile First beginnt den Entwurf beim kleinsten Bildschirm.",
+            "Barrierefreiheit nach WCAG: wahrnehmbar, bedienbar, verständlich, robust. Beispiele: Alternativtexte für Bilder, Bedienung per Tastatur, ausreichender Kontrast, Information nie nur über Farbe.",
+            "Die BITV 2.0 verpflichtet öffentliche Stellen des Bundes zu barrierefreien Websites und Apps. Ein Styleguide sichert das einheitliche Erscheinungsbild (Corporate Design)."
+          ],
+          "questions": [
+            {
+              "id": "pl-ux-001",
+              "type": "multiple",
+              "question": "Welche zwei der folgenden Begriffe sind Interaktionsprinzipien nach ISO 9241-110?",
+              "options": [
+                "Erwartungskonformität",
+                "Steuerbarkeit",
+                "Übertragbarkeit",
+                "Skalierbarkeit",
+                "Wartbarkeit"
+              ],
+              "correct": [
+                0,
+                1
+              ],
+              "explanation": "Die ISO 9241-110 nennt sieben Prinzipien für die Gestaltung von Dialogen: Aufgabenangemessenheit, Selbstbeschreibungsfähigkeit, Erwartungskonformität, Erlernbarkeit, Steuerbarkeit, Robustheit gegen Benutzungsfehler und Benutzerbindung. Sie beschreiben, wie sich eine Oberfläche aus Sicht des Benutzers verhalten soll.",
+              "hints": {
+                "2": "Übertragbarkeit ist ein Qualitätsmerkmal der ISO 25010 und betrifft die Plattform, nicht den Dialog.",
+                "3": "Skalierbarkeit ist eine Eigenschaft der Architektur.",
+                "4": "Wartbarkeit ist ein Qualitätsmerkmal der ISO 25010 aus Sicht der Entwickler."
+              },
+              "source": "DIN EN ISO 9241-110"
+            },
+            {
+              "id": "pl-ux-002",
+              "type": "match",
+              "question": "Welches Beispiel gehört zu welchem Interaktionsprinzip der ISO 9241-110?",
+              "pairs": [
+                [
+                  "Selbstbeschreibungsfähigkeit",
+                  "Pflichtfelder sind gekennzeichnet, eine Fortschrittsanzeige zeigt Schritt 2 von 4"
+                ],
+                [
+                  "Erwartungskonformität",
+                  "„Speichern“ steht in allen Dialogen an derselben Stelle und heißt überall gleich"
+                ],
+                [
+                  "Steuerbarkeit",
+                  "Der Benutzer kann einen Vorgang unterbrechen und später fortsetzen"
+                ],
+                [
+                  "Robustheit gegen Benutzungsfehler",
+                  "Vor dem Löschen wird nachgefragt, und die Aktion lässt sich rückgängig machen"
+                ]
+              ],
+              "explanation": "Selbstbeschreibungsfähig ist ein Dialog, wenn jederzeit klar ist, wo man sich befindet und was als Nächstes möglich ist. Erwartungskonform ist er, wenn er sich einheitlich und wie gewohnt verhält. Steuerbar ist er, wenn der Benutzer Ablauf und Tempo bestimmt. Robust gegen Benutzungsfehler ist er, wenn Fehler vermieden oder mit wenig Aufwand korrigiert werden können."
+            },
+            {
+              "id": "pl-ux-003",
+              "type": "order",
+              "question": "In welcher Reihenfolge entsteht der Entwurf einer Benutzeroberfläche üblicherweise? Ordne vom ersten (oben) bis zum letzten Schritt (unten).",
+              "items": [
+                "Wireframe: grobe Anordnung der Elemente ohne Gestaltung",
+                "Mockup: statische Ansicht mit Farben, Schriften und Bildern",
+                "Klickbarer Prototyp: Abläufe lassen sich ausprobieren",
+                "Umsetzung der Oberfläche im Code"
+              ],
+              "explanation": "Der Entwurf wird schrittweise genauer: Das Wireframe klärt Aufbau und Inhalte, das Mockup das Aussehen, der Prototyp die Bedienung. Jede Stufe lässt sich mit dem Kunden oder mit Testnutzern besprechen. Änderungen sind in den frühen Stufen noch billig, im fertigen Code sind sie teuer."
+            },
+            {
+              "id": "pl-ux-004",
+              "type": "single",
+              "question": "Wie unterscheiden sich Usability und User Experience (UX)?",
+              "options": [
+                "Usability beschreibt, wie gut sich ein Produkt bedienen lässt; UX umfasst das gesamte Erlebnis vor, während und nach der Nutzung",
+                "Usability betrifft nur das Aussehen, UX nur die Technik",
+                "Usability gilt für Websites, UX nur für mobile Apps",
+                "Beide Begriffe bedeuten genau dasselbe"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Usability (Gebrauchstauglichkeit) heißt: Nutzer erreichen ihre Ziele effektiv, effizient und zufriedenstellend. User Experience ist weiter gefasst und schließt Erwartungen, Gefühle und den Gesamteindruck ein. Eine App kann sich gut bedienen lassen und trotzdem ein schlechtes Erlebnis hinterlassen, etwa durch aufdringliche Werbung.",
+              "source": "DIN EN ISO 9241-11 und 9241-210"
+            },
+            {
+              "id": "pl-ux-005",
+              "type": "single",
+              "question": "Was bedeutet Responsive Design?",
+              "options": [
+                "Das Layout passt sich automatisch an Bildschirmgröße und Ausrichtung des Geräts an",
+                "Die Anwendung antwortet in weniger als einer Sekunde",
+                "Für jedes Gerät wird eine eigene Website unter einer eigenen Adresse entwickelt",
+                "Die Oberfläche reagiert auf Spracheingaben"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Beim Responsive Design gibt es eine einzige Oberfläche, die sich über flexible Raster und Umbruchpunkte (Breakpoints) anpasst: Auf dem Smartphone stehen die Inhalte untereinander, auf dem Desktop nebeneinander. Im Web wird das mit CSS Media Queries umgesetzt.",
+              "hints": {
+                "1": "Das betrifft die Antwortzeit (Leistungseffizienz), nicht das Layout.",
+                "2": "Getrennte Websites je Gerät will Responsive Design gerade vermeiden."
+              }
+            },
+            {
+              "id": "pl-ux-006",
+              "type": "multiple",
+              "question": "Welche zwei Maßnahmen verbessern die Barrierefreiheit einer Webanwendung?",
+              "options": [
+                "Bilder erhalten einen Alternativtext",
+                "Alle Funktionen sind auch per Tastatur bedienbar",
+                "Fehlerhafte Eingabefelder werden ausschließlich durch rote Farbe markiert",
+                "Überschriften werden als Bilddateien eingebunden, damit die Schrift überall gleich aussieht",
+                "Die Anmeldung wird nur über ein Bildrätsel (CAPTCHA) abgesichert"
+              ],
+              "correct": [
+                0,
+                1
+              ],
+              "explanation": "Alternativtexte machen Bilder für Screenreader zugänglich, die Tastaturbedienung hilft Menschen, die keine Maus nutzen können. Beides sind Grundforderungen der WCAG. Barrierefreiheit nützt auch allen anderen, zum Beispiel bei grellem Sonnenlicht oder mit einem gebrochenen Arm.",
+              "hints": {
+                "2": "Information darf nie nur über Farbe vermittelt werden. Menschen mit Rot-Grün-Schwäche erkennen den Fehler sonst nicht.",
+                "3": "Text in Bildern kann ein Screenreader nicht vorlesen, und er lässt sich nicht sauber vergrößern.",
+                "4": "Ein reines Bildrätsel schließt blinde Nutzer aus."
+              }
+            },
+            {
+              "id": "pl-ux-007",
+              "type": "match",
+              "question": "Die WCAG ordnen ihre Anforderungen vier Prinzipien zu. Welches Beispiel gehört zu welchem Prinzip?",
+              "pairs": [
+                [
+                  "Wahrnehmbar",
+                  "Videos haben Untertitel, Text hebt sich mit ausreichendem Kontrast vom Hintergrund ab"
+                ],
+                [
+                  "Bedienbar",
+                  "Alle Funktionen sind per Tastatur erreichbar, der Fokus ist sichtbar"
+                ],
+                [
+                  "Verständlich",
+                  "Fehlermeldungen erklären in einfacher Sprache, was zu korrigieren ist"
+                ],
+                [
+                  "Robust",
+                  "Sauberes HTML sorgt dafür, dass Screenreader und andere Hilfsmittel die Seite auswerten können"
+                ]
+              ],
+              "explanation": "Die Web Content Accessibility Guidelines (WCAG) des W3C sind der internationale Standard für barrierefreie Webinhalte. Inhalte müssen wahrnehmbar, bedienbar, verständlich und robust sein. Auf den WCAG beruhen auch die europäische Norm EN 301 549 und die deutsche BITV 2.0."
+            },
+            {
+              "id": "pl-ux-008",
+              "type": "single",
+              "question": "Wozu dient ein Styleguide bei der Entwicklung von Benutzeroberflächen?",
+              "options": [
+                "Er legt Farben, Schriften, Abstände und Bedienelemente fest, damit alle Oberflächen einheitlich aussehen",
+                "Er beschreibt die Tabellen der Datenbank",
+                "Er enthält die Testfälle für die Abnahme",
+                "Er regelt, in welcher Reihenfolge die Anforderungen umgesetzt werden"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Ein Styleguide setzt das Corporate Design des Unternehmens für die Software um: Logo, Farben, Schriften, Aussehen von Schaltflächen und Formularen. Einheitliche Oberflächen stärken die Wiedererkennung und sind erwartungskonform, weil gleiche Elemente überall gleich aussehen und funktionieren."
+            },
+            {
+              "id": "pl-ux-009",
+              "type": "single",
+              "question": "Wie läuft ein Usability-Test ab?",
+              "options": [
+                "Testpersonen aus der Zielgruppe lösen typische Aufgaben mit der Anwendung und werden dabei beobachtet",
+                "Die Entwickler prüfen mit Unit-Tests, ob alle Methoden richtig rechnen",
+                "Der Auftraggeber liest das Pflichtenheft und unterschreibt es",
+                "Ein Lasttest misst die Antwortzeiten bei 1.000 gleichzeitigen Nutzern"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Beim Usability-Test bearbeiten echte Nutzer realistische Aufgaben, oft mit einem Prototyp. Beobachtet wird, wo sie zögern, sich verklicken oder abbrechen. Schon wenige Testpersonen decken die meisten großen Bedienprobleme auf. Entwickler selbst eignen sich nicht als Testpersonen, weil sie die Anwendung bereits kennen.",
+              "hints": {
+                "1": "Unit-Tests prüfen die Korrektheit des Codes, nicht die Bedienbarkeit.",
+                "3": "Ein Lasttest prüft die Leistungseffizienz."
+              }
+            },
+            {
+              "id": "pl-ux-010",
+              "type": "single",
+              "question": "Welche Vorschrift verpflichtet die öffentlichen Stellen des Bundes, ihre Websites und Apps barrierefrei zu gestalten?",
+              "options": [
+                "BITV 2.0 (Barrierefreie-Informationstechnik-Verordnung)",
+                "DSGVO (Datenschutz-Grundverordnung)",
+                "ISO/IEC 25010",
+                "DIN 66001"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Die BITV 2.0 konkretisiert das Behindertengleichstellungsgesetz für die Informationstechnik des Bundes und verweist auf die europäische Norm EN 301 549, die wiederum auf den WCAG beruht. Für bestimmte private Angebote wie Onlineshops gilt zusätzlich das Barrierefreiheitsstärkungsgesetz.",
+              "hints": {
+                "1": "Die DSGVO regelt den Schutz personenbezogener Daten.",
+                "2": "Die ISO 25010 beschreibt Qualitätsmerkmale von Software, sie ist keine Rechtsvorschrift.",
+                "3": "Die DIN 66001 legt die Symbole des Programmablaufplans fest."
+              },
+              "source": "BITV 2.0, § 12a BGG"
+            }
+          ]
         }
       ]
     },
@@ -1149,7 +2182,9 @@
             "GET liest, POST legt an, PUT ersetzt, PATCH ändert teilweise, DELETE löscht.",
             "REST ist zustandslos: Jede Anfrage enthält alles, was der Server zur Bearbeitung braucht.",
             "Statuscodes: 2xx Erfolg (200 OK, 201 Created), 4xx Fehler des Clients (400, 401, 404), 5xx Fehler des Servers (500).",
-            "JSON ist kompakt und besteht aus Objekten { } und Arrays [ ]. XML ist ausführlicher, nutzt Tags und lässt sich gegen ein Schema (XSD) validieren."
+            "JSON ist kompakt und besteht aus Objekten { } und Arrays [ ]. XML ist ausführlicher, nutzt Tags und lässt sich gegen ein Schema (XSD) validieren.",
+            "401 Unauthorized: nicht angemeldet. 403 Forbidden: angemeldet, aber ohne Berechtigung. Idempotent sind GET, PUT und DELETE, nicht aber POST.",
+            "SOAP ist ein XML-basiertes Protokoll mit formaler Schnittstellenbeschreibung (WSDL). Zugriff auf APIs wird oft über Tokens geregelt (z. B. OAuth 2.0)."
           ],
           "questions": [
             {
@@ -1221,6 +2256,899 @@
                 "1": "Tags sind das Kennzeichen von XML. JSON kommt mit Klammern, Doppelpunkten und Kommas aus.",
                 "3": "XML-Elemente können weitere Elemente enthalten, das Dokument bildet einen Baum."
               }
+            },
+            {
+              "id": "pl-api-005",
+              "type": "match",
+              "question": "Welche Bedeutung hat welcher HTTP-Statuscode?",
+              "pairs": [
+                [
+                  "200",
+                  "Die Anfrage war erfolgreich"
+                ],
+                [
+                  "401",
+                  "Der Client hat sich nicht oder nicht gültig angemeldet"
+                ],
+                [
+                  "403",
+                  "Der Client ist angemeldet, darf die Ressource aber nicht nutzen"
+                ],
+                [
+                  "404",
+                  "Die angefragte Ressource wurde nicht gefunden"
+                ],
+                [
+                  "500",
+                  "Auf dem Server ist ein unerwarteter Fehler aufgetreten"
+                ]
+              ],
+              "explanation": "Die erste Ziffer gibt die Klasse an: 2xx bedeutet Erfolg, 4xx einen Fehler des Clients, 5xx einen Fehler des Servers. Wichtig ist der Unterschied zwischen 401 und 403: Bei 401 fehlt die gültige Anmeldung, bei 403 ist bekannt, wer anfragt, aber die Berechtigung fehlt."
+            },
+            {
+              "id": "pl-api-006",
+              "type": "single",
+              "question": "Eine Operation heißt idempotent, wenn mehrfaches Ausführen derselben Anfrage zum selben Zustand führt wie einmaliges Ausführen. Welche HTTP-Methode ist nicht idempotent?",
+              "options": [
+                "POST",
+                "GET",
+                "PUT",
+                "DELETE"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Jedes POST /kunden legt einen weiteren Kunden an, zwei gleiche Anfragen erzeugen also zwei Datensätze. GET ändert nichts, PUT ersetzt die Ressource jedes Mal durch denselben Inhalt, und nach DELETE ist die Ressource gelöscht, egal wie oft man es sendet. Wichtig ist das bei Wiederholungen nach einem Verbindungsabbruch.",
+              "hints": {
+                "2": "PUT ersetzt die Ressource vollständig. Zweimal dasselbe PUT ergibt denselben Zustand.",
+                "3": "Nach dem ersten DELETE ist die Ressource weg. Weitere Aufrufe ändern den Zustand nicht mehr."
+              }
+            },
+            {
+              "id": "pl-api-007",
+              "type": "single",
+              "question": "Was kennzeichnet SOAP im Vergleich zu REST?",
+              "options": [
+                "SOAP ist ein Protokoll mit XML-Nachrichten und einer formalen Schnittstellenbeschreibung in WSDL",
+                "SOAP überträgt die Daten grundsätzlich als JSON",
+                "SOAP kann nur innerhalb eines lokalen Netzes verwendet werden",
+                "SOAP adressiert Ressourcen über URLs und nutzt die HTTP-Methoden als Aktionen"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "SOAP verpackt jede Nachricht in einen XML-Umschlag (Envelope) mit Kopf und Rumpf. Die WSDL-Datei beschreibt maschinenlesbar, welche Operationen und Datentypen ein Dienst anbietet. REST ist dagegen ein Architekturstil, der direkt auf HTTP aufsetzt und meist JSON verwendet. SOAP findet sich vor allem in älteren Unternehmensanwendungen.",
+              "hints": {
+                "3": "Das beschreibt REST."
+              }
+            },
+            {
+              "id": "pl-api-008",
+              "type": "single",
+              "question": "Die Adresse einer REST-Schnittstelle lautet /api/v1/kunden. Für eine inkompatible Änderung wird zusätzlich /api/v2/kunden eingeführt. Welchen Zweck hat diese Versionierung?",
+              "options": [
+                "Bestehende Clients funktionieren mit v1 weiter und können später auf v2 umstellen",
+                "Version 2 ist automatisch schneller als Version 1",
+                "Die Daten werden auf zwei Datenbanken verteilt",
+                "Die Anfragen an Version 2 werden stärker verschlüsselt"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Eine veröffentlichte Schnittstelle ist ein Vertrag mit allen Clients. Werden Felder umbenannt oder entfernt, funktionieren bestehende Clients nicht mehr. Mit einer neuen Version bleibt die alte für eine Übergangszeit erhalten, und jeder Client kann zu einem passenden Zeitpunkt umstellen."
+            },
+            {
+              "id": "pl-api-009",
+              "type": "single",
+              "question": "Ein Client sendet bei jeder Anfrage an eine REST-Schnittstelle den Header „Authorization: Bearer <Token>“ mit. Welche Aussage trifft zu?",
+              "options": [
+                "Das Token weist den Client bei jeder Anfrage aus, der Server muss dafür keine Sitzung speichern",
+                "Das Token ist das Passwort des Benutzers im Klartext",
+                "Mit dem Token ist eine Verschlüsselung per HTTPS überflüssig",
+                "Das Token wird nur bei der ersten Anfrage benötigt"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Nach der Anmeldung stellt ein Autorisierungsserver ein zeitlich begrenztes Zugriffstoken aus, zum Beispiel nach OAuth 2.0. Der Client schickt es bei jeder Anfrage mit. Das passt zur Zustandslosigkeit von REST: Der Server prüft das Token und braucht keine Sitzung. Weil jeder, der das Token besitzt, es benutzen kann, muss die Übertragung per HTTPS geschützt sein.",
+              "hints": {
+                "1": "Das Token wird gerade verwendet, damit das Passwort nicht ständig übertragen werden muss.",
+                "2": "Im Gegenteil: Ohne HTTPS könnte das Token mitgelesen und missbraucht werden."
+              }
+            }
+          ]
+        },
+        {
+          "id": "verteilt",
+          "title": "Verteilte Systeme und Cloud",
+          "notes": [
+            "Vertikale Skalierung (Scale-up): ein Server bekommt mehr Leistung. Horizontale Skalierung (Scale-out): weitere Server kommen hinzu, ein Load Balancer verteilt die Anfragen.",
+            "Drei-Schichten-Architektur im Betrieb (3-Tier): Client, Anwendungsserver, Datenbankserver. Ein Thin Client zeigt nur an, ein Fat Client enthält selbst Verarbeitungslogik.",
+            "Virtuelle Maschinen bringen ein eigenes Betriebssystem mit. Container teilen sich den Kernel des Hosts, starten schneller und brauchen weniger Ressourcen.",
+            "Servicemodelle: IaaS (Infrastruktur), PaaS (Plattform zum Entwickeln und Betreiben), SaaS (fertige Anwendung). Bereitstellung: Public, Private, Hybrid Cloud. On-Premises heißt Betrieb im eigenen Haus.",
+            "Eine Message Queue entkoppelt Sender und Empfänger: Nachrichten werden zwischengespeichert und asynchron verarbeitet.",
+            "Verfügbarkeit: Hintereinander geschaltete Komponenten multiplizieren ihre Verfügbarkeiten. Redundante Komponenten fallen nur gemeinsam aus: 1 − Produkt der Ausfallwahrscheinlichkeiten."
+          ],
+          "questions": [
+            {
+              "id": "pl-vs-001",
+              "type": "single",
+              "question": "Ein Webshop ist in der Vorweihnachtszeit überlastet. Der Betreiber stellt drei weitere, gleichartige Server daneben. Wie heißt diese Maßnahme?",
+              "options": [
+                "Horizontale Skalierung (Scale-out)",
+                "Vertikale Skalierung (Scale-up)",
+                "Virtualisierung",
+                "Normalisierung"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Bei der horizontalen Skalierung wird die Last auf mehrere Server verteilt. Sie lässt sich fast beliebig fortsetzen und erhöht zugleich die Ausfallsicherheit. Voraussetzung ist, dass die Anwendung keinen Zustand auf dem einzelnen Server hält. Vertikal skaliert man, indem man einen Server mit mehr CPU-Kernen oder Arbeitsspeicher ausstattet.",
+              "hints": {
+                "1": "Vertikal wäre es, den vorhandenen Server aufzurüsten. Das stößt irgendwann an technische Grenzen."
+              }
+            },
+            {
+              "id": "pl-vs-002",
+              "type": "single",
+              "question": "Welche Aufgabe hat ein Load Balancer?",
+              "options": [
+                "Er verteilt eingehende Anfragen auf mehrere Server und lässt ausgefallene Server aus",
+                "Er speichert häufig abgefragte Daten im Arbeitsspeicher",
+                "Er verschlüsselt die Datenbank",
+                "Er übersetzt Domainnamen in IP-Adressen"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Der Load Balancer (Lastverteiler) steht vor einer Gruppe gleichartiger Server und verteilt die Anfragen, zum Beispiel reihum (Round Robin) oder an den Server mit den wenigsten Verbindungen. Über regelmäßige Prüfungen (Health Checks) erkennt er ausgefallene Server und schickt ihnen keine Anfragen mehr.",
+              "hints": {
+                "1": "Das ist die Aufgabe eines Caches.",
+                "3": "Das ist die Aufgabe des DNS."
+              }
+            },
+            {
+              "id": "pl-vs-003",
+              "type": "match",
+              "question": "Welches Beispiel gehört zu welchem Cloud-Servicemodell?",
+              "pairs": [
+                [
+                  "IaaS – Infrastructure as a Service",
+                  "Gemietete virtuelle Server, auf denen das Team Betriebssystem und Software selbst einrichtet"
+                ],
+                [
+                  "PaaS – Platform as a Service",
+                  "Eine Laufzeitumgebung mit Datenbank, auf die das Team nur seinen Code hochlädt"
+                ],
+                [
+                  "SaaS – Software as a Service",
+                  "Ein fertiges CRM-System, das die Anwender im Browser nutzen"
+                ]
+              ],
+              "explanation": "Von IaaS über PaaS zu SaaS übernimmt der Anbieter immer mehr: Bei IaaS stellt er nur Rechenleistung, Speicher und Netz bereit. Bei PaaS kümmert er sich zusätzlich um Betriebssystem, Laufzeitumgebung und Datenbank. Bei SaaS betreibt er die komplette Anwendung, der Kunde nutzt sie nur."
+            },
+            {
+              "id": "pl-vs-004",
+              "type": "single",
+              "question": "Worin unterscheiden sich Container (z. B. Docker) von virtuellen Maschinen?",
+              "options": [
+                "Container teilen sich den Betriebssystemkern des Hosts und starten deshalb schneller und mit weniger Ressourcen",
+                "Container enthalten jeweils ein vollständiges eigenes Betriebssystem mit eigenem Kernel",
+                "Container laufen nur auf dem Rechner, auf dem sie erstellt wurden",
+                "Container benötigen zwingend einen eigenen physischen Server"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Eine virtuelle Maschine bildet einen ganzen Rechner nach und bringt ein eigenes Betriebssystem mit. Ein Container enthält nur die Anwendung mit ihren Bibliotheken und nutzt den Kernel des Hosts mit. Er ist dadurch klein, startet in Sekunden und läuft überall gleich, wo eine Container-Laufzeit vorhanden ist.",
+              "hints": {
+                "1": "Das beschreibt die virtuelle Maschine.",
+                "2": "Im Gegenteil: Ein Container-Image läuft auf jedem Host mit passender Laufzeit gleich."
+              }
+            },
+            {
+              "id": "pl-vs-005",
+              "type": "single",
+              "question": "Ein Shop legt Bestellungen in eine Message Queue. Ein eigener Dienst holt sie dort ab und erzeugt die Rechnungen. Welchen Vorteil hat das?",
+              "options": [
+                "Der Shop muss nicht auf den Rechnungsdienst warten, und Bestellungen gehen nicht verloren, wenn dieser kurz ausfällt",
+                "Shop und Rechnungsdienst müssen in derselben Programmiersprache geschrieben sein",
+                "Die Rechnung liegt garantiert vor, bevor der Kunde die Bestellbestätigung sieht",
+                "Es wird keine Datenbank mehr benötigt"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Die Warteschlange entkoppelt Sender und Empfänger: Der Shop legt die Nachricht ab und arbeitet sofort weiter (asynchrone Kommunikation). Ist der Rechnungsdienst überlastet oder nicht erreichbar, bleiben die Nachrichten in der Queue und werden später abgearbeitet. Die Sprache der Dienste spielt keine Rolle, nur das Nachrichtenformat.",
+              "hints": {
+                "2": "Gerade das ist nicht garantiert: Die Verarbeitung erfolgt zeitversetzt."
+              }
+            },
+            {
+              "id": "pl-vs-006",
+              "type": "match",
+              "question": "Welche Beschreibung gehört zu welchem Bereitstellungsmodell?",
+              "pairs": [
+                [
+                  "Public Cloud",
+                  "Dienste eines Anbieters, die viele Kunden über das Internet gemeinsam nutzen"
+                ],
+                [
+                  "Private Cloud",
+                  "Cloud-Umgebung, die ausschließlich für ein Unternehmen betrieben wird"
+                ],
+                [
+                  "Hybrid Cloud",
+                  "Verbindung aus eigener und öffentlicher Cloud, etwa für Lastspitzen"
+                ],
+                [
+                  "On-Premises",
+                  "Klassischer Betrieb auf eigenen Servern im eigenen Haus"
+                ]
+              ],
+              "explanation": "Die Public Cloud ist schnell verfügbar und wird nach Verbrauch bezahlt, die Daten liegen aber beim Anbieter. Die Private Cloud gibt mehr Kontrolle, was bei sensiblen Daten wichtig sein kann. Die Hybrid Cloud verbindet beides. On-Premises bedeutet, dass das Unternehmen Hardware und Betrieb vollständig selbst verantwortet."
+            },
+            {
+              "id": "pl-vs-007",
+              "type": "number",
+              "question": "Eine Anfrage durchläuft nacheinander einen Webserver und einen Datenbankserver. Jeder der beiden hat eine Verfügbarkeit von 99 %. Fällt einer aus, ist die Anwendung nicht erreichbar. Wie hoch ist die Verfügbarkeit der Anwendung in Prozent?",
+              "answer": 98.01,
+              "unit": "%",
+              "tolerance": 0.01,
+              "explanation": "Sind Komponenten hintereinander geschaltet, müssen alle gleichzeitig funktionieren. Die Verfügbarkeiten werden multipliziert: 0,99 × 0,99 = 0,9801, also 98,01 %. Jede weitere Komponente in der Kette senkt die Gesamtverfügbarkeit."
+            },
+            {
+              "id": "pl-vs-008",
+              "type": "number",
+              "question": "Zwei gleichartige Server arbeiten redundant hinter einem Load Balancer. Jeder Server hat eine Verfügbarkeit von 90 %, die Ausfälle sind voneinander unabhängig. Die Anwendung ist erreichbar, solange mindestens ein Server läuft. Wie hoch ist ihre Verfügbarkeit in Prozent (der Load Balancer selbst wird nicht betrachtet)?",
+              "answer": 99,
+              "unit": "%",
+              "tolerance": 0.01,
+              "explanation": "Die Anwendung fällt nur aus, wenn beide Server gleichzeitig ausfallen. Die Wahrscheinlichkeit dafür beträgt 0,1 × 0,1 = 0,01. Die Verfügbarkeit ist also 1 − 0,01 = 0,99 oder 99 %. Redundanz erhöht die Verfügbarkeit deutlich, obwohl jeder einzelne Server nur 90 % erreicht."
+            },
+            {
+              "id": "pl-vs-009",
+              "type": "single",
+              "question": "Was kennzeichnet einen Fat Client (Rich Client) im Vergleich zu einem Thin Client?",
+              "options": [
+                "Er führt einen großen Teil der Verarbeitungslogik selbst aus und muss auf jedem Arbeitsplatz installiert und aktualisiert werden",
+                "Er zeigt nur die Oberfläche an, die gesamte Verarbeitung läuft auf dem Server",
+                "Er benötigt grundsätzlich keine Netzwerkverbindung",
+                "Er kann nur im Browser ausgeführt werden"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Ein Fat Client ist eine installierte Anwendung, die Logik und oft auch Daten lokal verarbeitet. Das entlastet den Server und erlaubt teils die Arbeit ohne Verbindung, macht aber Verteilung und Updates aufwendig. Ein Thin Client, etwa eine einfache Browseroberfläche, überlässt die Verarbeitung dem Server und ist zentral wartbar.",
+              "hints": {
+                "1": "Das beschreibt den Thin Client."
+              }
+            }
+          ]
+        },
+        {
+          "id": "ki",
+          "title": "KI und cyber-physische Systeme",
+          "notes": [
+            "Ein cyber-physisches System (CPS) verbindet Software mit der realen Welt: Sensoren erfassen Messwerte, ein Controller verarbeitet sie, Aktoren wirken auf die Umgebung, alles ist vernetzt.",
+            "Steuerung: Ablauf ohne Rückmeldung. Regelung: Der Istwert wird laufend gemessen und mit dem Sollwert verglichen (geschlossener Regelkreis).",
+            "MQTT ist ein leichtgewichtiges Publish/Subscribe-Protokoll für IoT: Geräte senden an einen Broker, der die Nachrichten an Abonnenten eines Topics verteilt.",
+            "Maschinelles Lernen: überwacht (mit gelabelten Beispielen), unüberwacht (Muster ohne Labels finden), bestärkend (Lernen durch Belohnung).",
+            "Klassifikation sagt eine Kategorie voraus, Regression einen Zahlenwert.",
+            "Ein Modell wird mit Trainingsdaten gelernt und mit getrennten Testdaten geprüft. Overfitting: Das Modell hat die Trainingsdaten auswendig gelernt und versagt bei neuen Daten.",
+            "KI-Ergebnisse können falsch oder verzerrt (Bias) sein und müssen geprüft werden. Personenbezogene Trainingsdaten unterliegen der DSGVO."
+          ],
+          "questions": [
+            {
+              "id": "pl-ki-001",
+              "type": "single",
+              "question": "Was kennzeichnet ein cyber-physisches System (CPS)?",
+              "options": [
+                "Software, die ausschließlich in einer virtuellen Maschine läuft.",
+                "Ein Verbund aus Software und mechanischen oder elektronischen Teilen, der über Sensoren und Aktoren mit der realen Welt gekoppelt und vernetzt ist.",
+                "Ein Rechenzentrum mit physischer Zutrittskontrolle.",
+                "Ein System, das Daten ausschließlich auf physischen Datenträgern statt in der Cloud speichert."
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "In einem CPS greifen Informationstechnik und physische Prozesse ineinander: Sensoren liefern Daten aus der Umgebung, Software wertet sie aus, Aktoren greifen in den Prozess ein. Beispiele sind vernetzte Fertigungsanlagen oder ein Smart Home."
+            },
+            {
+              "id": "pl-ki-002",
+              "type": "match",
+              "question": "Ordne den Bestandteilen eines cyber-physischen Systems ihre Aufgabe zu.",
+              "pairs": [
+                [
+                  "Sensor",
+                  "erfasst eine physikalische Größe wie Temperatur"
+                ],
+                [
+                  "Aktor",
+                  "setzt ein Signal in eine Wirkung um, z. B. öffnet ein Ventil"
+                ],
+                [
+                  "Mikrocontroller",
+                  "verarbeitet die Messwerte und steuert das Gerät"
+                ],
+                [
+                  "Gateway",
+                  "verbindet die Geräte vor Ort mit dem Netz oder der Cloud"
+                ]
+              ],
+              "explanation": "Der Weg der Daten: Der Sensor misst, der Mikrocontroller entscheidet, der Aktor handelt. Das Gateway übersetzt zwischen den Protokollen der Feldgeräte und dem IP-Netz."
+            },
+            {
+              "id": "pl-ki-003",
+              "type": "single",
+              "question": "Eine Heizung misst laufend die Raumtemperatur und passt die Heizleistung an, bis 21 °C erreicht sind. Wie nennt man dieses Prinzip?",
+              "options": [
+                "Steuerung",
+                "Regelung",
+                "Virtualisierung",
+                "Polling"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Bei einer Regelung wird der Istwert gemessen und mit dem Sollwert verglichen, die Abweichung wirkt auf den Prozess zurück (geschlossener Regelkreis). Eine Steuerung arbeitet dagegen ohne diese Rückmeldung.",
+              "hints": {
+                "0": "Eine Steuerung würde zum Beispiel einfach jeden Morgen zwei Stunden heizen, ohne die erreichte Temperatur zu prüfen."
+              }
+            },
+            {
+              "id": "pl-ki-004",
+              "type": "single",
+              "question": "Welches Kommunikationsmuster nutzt das IoT-Protokoll MQTT?",
+              "options": [
+                "Request/Response direkt zwischen zwei Geräten",
+                "Publish/Subscribe über einen zentralen Broker",
+                "Dateiübertragung per FTP",
+                "Remote Procedure Call mit XML"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Bei MQTT veröffentlicht ein Gerät Nachrichten unter einem Topic an den Broker. Der Broker leitet sie an alle weiter, die dieses Topic abonniert haben. Sender und Empfänger müssen sich nicht kennen, und das Protokoll kommt mit wenig Bandbreite aus."
+            },
+            {
+              "id": "pl-ki-005",
+              "type": "match",
+              "question": "Ordne den Lernverfahren des maschinellen Lernens ihr Merkmal zu.",
+              "pairs": [
+                [
+                  "Überwachtes Lernen",
+                  "lernt aus Beispielen mit bekannter richtiger Antwort"
+                ],
+                [
+                  "Unüberwachtes Lernen",
+                  "sucht selbstständig Muster oder Gruppen in den Daten"
+                ],
+                [
+                  "Bestärkendes Lernen",
+                  "lernt durch Belohnung und Bestrafung für Aktionen"
+                ]
+              ],
+              "explanation": "Überwachtes Lernen braucht gelabelte Daten (z. B. Mails mit der Markierung Spam oder kein Spam). Unüberwachtes Lernen bildet etwa Kundengruppen ohne Vorgabe. Bestärkendes Lernen probiert Aktionen aus und optimiert die erhaltene Belohnung."
+            },
+            {
+              "id": "pl-ki-006",
+              "type": "single",
+              "question": "Warum trennt man beim maschinellen Lernen Trainingsdaten und Testdaten?",
+              "options": [
+                "Weil das Training mit weniger Daten genauer wird.",
+                "Um zu prüfen, ob das Modell auch bei Daten funktioniert, die es noch nie gesehen hat.",
+                "Weil Testdaten nicht personenbezogen sein dürfen.",
+                "Damit das Modell doppelt so schnell trainiert."
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Ein Modell soll verallgemeinern, nicht auswendig lernen. Das lässt sich nur mit Daten beurteilen, die nicht im Training vorkamen. Ein gutes Ergebnis auf den Trainingsdaten allein sagt darüber nichts aus."
+            },
+            {
+              "id": "pl-ki-007",
+              "type": "single",
+              "question": "Ein Modell erreicht auf den Trainingsdaten 99 % Genauigkeit, auf neuen Daten aber nur 60 %. Wie nennt man dieses Problem?",
+              "options": [
+                "Overfitting (Überanpassung)",
+                "Underfitting (Unteranpassung)",
+                "Deadlock",
+                "Bias-Korrektur"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Beim Overfitting hat sich das Modell zu stark an die Trainingsdaten angepasst und auch deren Zufälligkeiten gelernt. Auf unbekannten Daten ist es deshalb deutlich schlechter. Abhilfe schaffen mehr Daten oder ein einfacheres Modell.",
+              "hints": {
+                "1": "Bei Underfitting wäre das Modell schon auf den Trainingsdaten schlecht."
+              }
+            },
+            {
+              "id": "pl-ki-008",
+              "type": "multiple",
+              "question": "Welche zwei Aufgaben sind Klassifikationsaufgaben?",
+              "options": [
+                "Erkennen, ob eine E-Mail Spam ist",
+                "Erkennen, ob ein Foto ein defektes oder ein fehlerfreies Bauteil zeigt",
+                "Vorhersagen, wie viele Tickets morgen eingehen",
+                "Schätzen, wie viele Stunden ein Projekt dauern wird"
+              ],
+              "correct": [
+                0,
+                1
+              ],
+              "explanation": "Eine Klassifikation ordnet eine Eingabe einer von mehreren Kategorien zu (Spam oder kein Spam, defekt oder in Ordnung). Die anderen beiden Aufgaben sagen einen Zahlenwert voraus, das ist Regression."
+            },
+            {
+              "id": "pl-ki-009",
+              "type": "single",
+              "question": "Ein KI-System zur Vorauswahl von Bewerbungen wurde mit den Einstellungen der letzten zehn Jahre trainiert und bewertet nun bestimmte Gruppen systematisch schlechter. Wie nennt man die Ursache?",
+              "options": [
+                "Overfitting",
+                "Bias (Verzerrung) in den Trainingsdaten",
+                "Latenz",
+                "Halluzination"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Ein Modell übernimmt die Muster seiner Trainingsdaten – auch Benachteiligungen, die in früheren Entscheidungen stecken. Deshalb müssen Trainingsdaten auf Ausgewogenheit geprüft und Ergebnisse kontrolliert werden."
+            },
+            {
+              "id": "pl-ki-010",
+              "type": "number",
+              "question": "Ein Klassifikationsmodell wird mit 200 Testfällen geprüft und ordnet 170 davon richtig zu. Wie hoch ist die Genauigkeit (Accuracy) in Prozent?",
+              "answer": 85,
+              "unit": "%",
+              "explanation": "Genauigkeit = richtige Vorhersagen ÷ alle Vorhersagen = 170 ÷ 200 = 0,85, also 85 %."
+            },
+            {
+              "id": "pl-ki-011",
+              "type": "single",
+              "question": "Was versteht man unter Predictive Maintenance?",
+              "options": [
+                "Wartung in festen Zeitabständen nach Herstellervorgabe",
+                "Reparatur erst nach dem Ausfall einer Maschine",
+                "Vorausschauende Wartung: Sensordaten werden ausgewertet, um einen drohenden Ausfall vorherzusagen",
+                "Fernwartung über eine VPN-Verbindung"
+              ],
+              "correct": [
+                2
+              ],
+              "explanation": "Sensoren messen zum Beispiel Vibration und Temperatur. Ein Modell erkennt Abweichungen, die auf Verschleiß hindeuten, sodass gewartet wird, bevor die Maschine ausfällt – aber auch nicht früher als nötig."
+            },
+            {
+              "id": "pl-ki-012",
+              "type": "single",
+              "question": "Eine Produktionsanlage muss auf Sensordaten innerhalb weniger Millisekunden reagieren. Warum bietet sich Edge Computing an?",
+              "options": [
+                "Weil die Daten direkt vor Ort verarbeitet werden und der Weg in die Cloud entfällt, was die Latenz senkt.",
+                "Weil Edge-Geräte unbegrenzte Rechenleistung haben.",
+                "Weil dann keine Sensoren mehr nötig sind.",
+                "Weil die Daten in der Cloud nicht gespeichert werden dürfen."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Beim Edge Computing rechnen Geräte nahe an der Datenquelle. Das spart die Laufzeit zum Rechenzentrum, funktioniert auch bei Verbindungsausfall und reduziert die übertragene Datenmenge. Die Cloud eignet sich weiter für Langzeitauswertungen."
+            },
+            {
+              "id": "pl-ki-013",
+              "type": "single",
+              "question": "Ein Sprachmodell nennt in einer Antwort eine Bibliotheksfunktion, die es gar nicht gibt. Welche Konsequenz ist für den Einsatz im Projekt richtig?",
+              "options": [
+                "Generierte Ergebnisse müssen fachlich geprüft und getestet werden, bevor man sie übernimmt.",
+                "Sprachmodelle dürfen in der Softwareentwicklung grundsätzlich nicht verwendet werden.",
+                "Die Antwort ist richtig, sobald sie bei einer zweiten Anfrage gleich ausfällt.",
+                "Der Fehler lässt sich durch eine schnellere Internetverbindung vermeiden."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Sprachmodelle erzeugen wahrscheinliche Texte, keine geprüften Fakten. Solche plausibel klingenden, aber falschen Ausgaben nennt man Halluzinationen. Die Verantwortung für das Ergebnis bleibt beim Menschen – also prüfen, testen und Quellen nachsehen."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sicherheit",
+      "title": "Sicherheit & Betrieb",
+      "icon": "shield",
+      "topics": [
+        {
+          "id": "appsec",
+          "title": "Sichere Software",
+          "notes": [
+            "SQL-Injection: Eingaben werden als Teil des SQL-Befehls ausgeführt. Schutz: parametrisierte Abfragen (Prepared Statements), nie Eingaben in den SQL-Text einfügen.",
+            "Cross-Site Scripting (XSS): Fremder Skriptcode wird im Browser anderer Nutzer ausgeführt. Schutz: Ausgaben kontextgerecht maskieren. CSRF: Eine fremde Seite löst im Namen des angemeldeten Nutzers Aktionen aus. Schutz: Anti-CSRF-Token.",
+            "Eingaben immer auf dem Server prüfen, am besten gegen eine Liste erlaubter Werte (Whitelist). Die Prüfung im Browser dient nur dem Komfort.",
+            "Passwörter nie im Klartext speichern, sondern als Hash mit individuellem Salt und einem bewusst langsamen Verfahren wie bcrypt oder Argon2.",
+            "Authentisierung: Nutzer weist sich aus. Authentifizierung: System prüft den Nachweis. Autorisierung: System gewährt Rechte. Rechte werden über Rollen und nach dem Prinzip der geringsten Rechte vergeben.",
+            "Art. 25 DSGVO: Privacy by Design (Datenschutz schon im Entwurf) und Privacy by Default (datenschutzfreundliche Voreinstellungen). Die OWASP Top 10 listen die häufigsten Sicherheitsrisiken von Webanwendungen."
+          ],
+          "questions": [
+            {
+              "id": "pl-sec-001",
+              "type": "single",
+              "question": "Wie wird eine Anwendung zuverlässig gegen SQL-Injection geschützt?",
+              "options": [
+                "Durch parametrisierte Abfragen (Prepared Statements)",
+                "Durch eine Längenprüfung der Eingabefelder per JavaScript im Browser",
+                "Durch ein besonders langes Passwort des Datenbankbenutzers",
+                "Durch das Umbenennen der Tabellen in schwer zu erratende Namen"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Bei einer SQL-Injection schleust ein Angreifer über ein Eingabefeld SQL-Code ein, zum Beispiel ' OR '1'='1. Bei einem Prepared Statement steht der SQL-Befehl mit Platzhaltern fest, die Eingaben werden getrennt übergeben und immer nur als Daten behandelt, nie als Befehl.",
+              "hints": {
+                "1": "Prüfungen im Browser lassen sich umgehen, indem man die Anfrage direkt an den Server schickt.",
+                "3": "Verschleierung ist kein Schutz: Die Abfrage bleibt angreifbar."
+              }
+            },
+            {
+              "id": "pl-sec-002",
+              "type": "single",
+              "question": "Was passiert bei einem Cross-Site-Scripting-Angriff (XSS)?",
+              "options": [
+                "Ein Angreifer bringt Skriptcode in eine Webseite ein, der dann im Browser anderer Nutzer ausgeführt wird",
+                "Ein Angreifer überlastet den Server mit sehr vielen Anfragen",
+                "Ein Angreifer probiert automatisiert sehr viele Passwörter aus",
+                "Ein Angreifer liest den unverschlüsselten Datenverkehr im WLAN mit"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Gibt eine Anwendung Benutzereingaben ungeprüft wieder aus, etwa in einem Kommentarfeld, kann ein Angreifer dort JavaScript hinterlegen. Bei jedem Besucher läuft das Skript im Browser mit dessen Rechten und kann zum Beispiel das Sitzungscookie stehlen. Schutz bietet das Maskieren (Escaping) aller Ausgaben, ergänzt durch eine Content Security Policy.",
+              "hints": {
+                "1": "Das ist ein Denial-of-Service-Angriff.",
+                "2": "Das ist ein Brute-Force-Angriff."
+              }
+            },
+            {
+              "id": "pl-sec-003",
+              "type": "single",
+              "question": "Wie sollte eine Anwendung die Passwörter ihrer Benutzer speichern?",
+              "options": [
+                "Als Hash mit individuellem Salt, berechnet mit einem bewusst langsamen Verfahren wie bcrypt oder Argon2",
+                "Im Klartext, damit der Support vergessene Passwörter mitteilen kann",
+                "Mit AES verschlüsselt, wobei der Schlüssel im Quellcode steht",
+                "Als einfacher MD5-Hash ohne Salt"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Ein Hash lässt sich nicht zurückrechnen. Beim Anmelden wird das eingegebene Passwort erneut gehasht und mit dem gespeicherten Wert verglichen. Langsame Verfahren wie bcrypt oder Argon2 bremsen das massenhafte Durchprobieren, falls die Datenbank gestohlen wird.",
+              "hints": {
+                "1": "Im Klartext sind nach einem Datendiebstahl sofort alle Konten offen. Vergessene Passwörter werden zurückgesetzt, nicht mitgeteilt.",
+                "2": "Wer die Datenbank stiehlt, findet meist auch den Schlüssel und kann alles entschlüsseln.",
+                "3": "MD5 ist sehr schnell berechenbar und gilt als unsicher. Ohne Salt helfen Angreifern zudem vorberechnete Tabellen."
+              }
+            },
+            {
+              "id": "pl-sec-004",
+              "type": "single",
+              "question": "Welchen Zweck hat das Salt beim Hashen von Passwörtern?",
+              "options": [
+                "Gleiche Passwörter ergeben unterschiedliche Hashwerte, vorberechnete Tabellen (Rainbow Tables) werden nutzlos",
+                "Der Hash lässt sich mit dem Salt wieder in das Passwort zurückrechnen",
+                "Das Salt ersetzt das Passwort bei der Anmeldung",
+                "Das Salt macht die Übertragung per HTTPS überflüssig"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Das Salt ist ein zufälliger Wert, der für jeden Benutzer neu erzeugt und zusammen mit dem Passwort gehasht wird. Es wird im Klartext neben dem Hash gespeichert. Zwei Benutzer mit demselben Passwort haben dadurch verschiedene Hashwerte, und ein Angreifer muss jedes Konto einzeln angreifen.",
+              "hints": {
+                "1": "Ein Hash ist eine Einwegfunktion. Auch mit Salt lässt er sich nicht zurückrechnen."
+              }
+            },
+            {
+              "id": "pl-sec-005",
+              "type": "match",
+              "question": "Welche Beschreibung gehört zu welchem Begriff?",
+              "pairs": [
+                [
+                  "Authentisierung",
+                  "Der Benutzer weist seine Identität nach, zum Beispiel mit Benutzername und Passwort"
+                ],
+                [
+                  "Authentifizierung",
+                  "Das System prüft, ob der vorgelegte Nachweis stimmt"
+                ],
+                [
+                  "Autorisierung",
+                  "Das System legt fest, worauf der angemeldete Benutzer zugreifen darf"
+                ]
+              ],
+              "explanation": "Die drei Schritte folgen aufeinander: Erst legt der Benutzer einen Nachweis vor (Authentisierung), dann prüft das System diesen Nachweis (Authentifizierung), danach erhält der Benutzer die Rechte, die ihm zustehen (Autorisierung). Im Englischen heißen die ersten beiden Schritte zusammen Authentication, der dritte Authorization."
+            },
+            {
+              "id": "pl-sec-006",
+              "type": "single",
+              "question": "Eine Anwendung vergibt Rechte nach dem Prinzip der geringsten Rechte (Least Privilege). Was bedeutet das?",
+              "options": [
+                "Jeder Benutzer und jeder Dienst erhält nur die Rechte, die er für seine Aufgabe braucht",
+                "Alle Benutzer erhalten zunächst Administratorrechte, die später eingeschränkt werden",
+                "Rechte werden nur an Führungskräfte vergeben",
+                "Benutzer dürfen ihre Rechte selbst festlegen"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Je weniger Rechte ein Konto hat, desto geringer ist der Schaden bei einem Fehler oder einem gekaperten Zugang. In der Praxis werden Rechte an Rollen gebunden (rollenbasierte Zugriffskontrolle, RBAC), etwa „Sachbearbeiter“ oder „Administrator“, und die Benutzer den Rollen zugeordnet. Das gilt auch für technische Konten: Die Anwendung selbst sollte nicht als Datenbankadministrator arbeiten."
+            },
+            {
+              "id": "pl-sec-007",
+              "type": "single",
+              "question": "Wie schützt sich eine Webanwendung gegen Cross-Site Request Forgery (CSRF)?",
+              "options": [
+                "Jedes Formular enthält ein zufälliges, geheimes Token, das der Server bei der Anfrage prüft",
+                "Alle Passwörter werden gehasht gespeichert",
+                "Die Datenbank wird täglich gesichert",
+                "Alle Bilder erhalten einen Alternativtext"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Bei CSRF bringt eine fremde Seite den Browser eines angemeldeten Nutzers dazu, unbemerkt eine Anfrage an die Anwendung zu senden, etwa eine Überweisung. Der Browser schickt das Sitzungscookie automatisch mit. Das Anti-CSRF-Token kennt die fremde Seite dagegen nicht, der Server lehnt die Anfrage deshalb ab. Zusätzlich hilft das Cookie-Attribut SameSite.",
+              "hints": {
+                "1": "Das schützt gespeicherte Passwörter, verhindert aber keine untergeschobenen Anfragen."
+              }
+            },
+            {
+              "id": "pl-sec-008",
+              "type": "multiple",
+              "question": "Welche zwei Aussagen zur Prüfung von Benutzereingaben treffen zu?",
+              "options": [
+                "Eingaben müssen immer auf dem Server geprüft werden, auch wenn der Browser sie schon geprüft hat",
+                "Eine Liste erlaubter Werte (Whitelist) ist sicherer als eine Liste verbotener Werte (Blacklist)",
+                "Die Prüfung per JavaScript im Browser reicht aus, weil ungültige Formulare nicht abgeschickt werden",
+                "Daten aus Auswahllisten und versteckten Feldern müssen nicht geprüft werden",
+                "Eingaben angemeldeter Benutzer gelten als vertrauenswürdig"
+              ],
+              "correct": [
+                0,
+                1
+              ],
+              "explanation": "Alles, was vom Client kommt, kann manipuliert sein: Ein Angreifer schickt seine Anfrage einfach am Formular vorbei. Deshalb prüft der Server jede Eingabe auf Typ, Länge, Format und Wertebereich. Eine Whitelist lässt nur Bekanntes zu, während eine Blacklist immer eine Variante übersehen kann.",
+              "hints": {
+                "2": "Die Prüfung im Browser verbessert nur die Bedienung. Sie lässt sich abschalten oder umgehen.",
+                "3": "Auch diese Werte stehen in der Anfrage und lassen sich beliebig verändern.",
+                "4": "Auch ein angemeldeter Benutzer kann angreifen, oder sein Konto wurde übernommen."
+              }
+            },
+            {
+              "id": "pl-sec-009",
+              "type": "single",
+              "question": "Welches Beispiel setzt Privacy by Default (datenschutzfreundliche Voreinstellungen) um?",
+              "options": [
+                "Das Kästchen „Newsletter abonnieren“ ist bei der Registrierung nicht vorangekreuzt",
+                "Das neue Profil eines Nutzers ist zunächst für alle öffentlich sichtbar",
+                "Bei der Registrierung ist das Geburtsdatum Pflichtfeld, obwohl es nicht benötigt wird",
+                "Die Standortfreigabe ist nach der Installation eingeschaltet"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Privacy by Default verlangt, dass ohne Zutun des Nutzers nur die Daten verarbeitet werden, die für den jeweiligen Zweck erforderlich sind. Wer mehr preisgeben möchte, muss das selbst aktiv einschalten. Privacy by Design geht noch einen Schritt früher: Der Datenschutz wird schon beim Entwurf der Software berücksichtigt, etwa durch Datensparsamkeit und Pseudonymisierung.",
+              "hints": {
+                "1": "Datenschutzfreundlich wäre ein zunächst privates Profil.",
+                "2": "Das verstößt gegen die Datenminimierung."
+              },
+              "source": "Art. 25 DSGVO"
+            },
+            {
+              "id": "pl-sec-010",
+              "type": "number",
+              "question": "Eine App sichert den Zugang mit einer PIN aus genau 4 Ziffern (0 bis 9). Wie viele verschiedene PINs sind möglich?",
+              "answer": 10000,
+              "explanation": "Für jede der 4 Stellen gibt es 10 Möglichkeiten: 10⁴ = 10.000 Kombinationen. Ein Programm probiert die in Sekundenbruchteilen durch. Deshalb braucht eine kurze PIN immer eine zusätzliche Sperre, etwa nach drei Fehlversuchen. Mit jeder weiteren Stelle verzehnfacht sich die Zahl der Möglichkeiten."
+            }
+          ]
+        },
+        {
+          "id": "versionierung",
+          "title": "Versionsverwaltung und Deployment",
+          "notes": [
+            "Git ist ein verteiltes Versionsverwaltungssystem: Jeder Klon enthält die gesamte Historie. Bei zentralen Systemen wie Subversion liegt sie nur auf dem Server.",
+            "commit schreibt Änderungen lokal fest, push überträgt sie zum entfernten Repository, pull holt fremde Änderungen und führt sie zusammen, clone legt eine vollständige Kopie an.",
+            "Ein Branch ist eine eigene Entwicklungslinie. Beim Merge werden Linien zusammengeführt; ein Konflikt entsteht, wenn dieselbe Stelle unterschiedlich geändert wurde.",
+            "Ein Pull Request (Merge Request) bittet darum, einen Branch zu übernehmen, und ist der Ort für Code-Review und automatische Prüfungen.",
+            "Semantische Versionierung MAJOR.MINOR.PATCH: inkompatible Änderung erhöht MAJOR, neue abwärtskompatible Funktion MINOR, Fehlerbehebung PATCH.",
+            "Pipeline: Commit, Build, automatische Tests, Staging, Produktion. Staging ist der Produktion möglichst ähnlich. Ein Rollback stellt die vorherige Version wieder her."
+          ],
+          "questions": [
+            {
+              "id": "pl-git-001",
+              "type": "match",
+              "question": "Was bewirkt welcher Git-Befehl?",
+              "pairs": [
+                [
+                  "git commit",
+                  "Schreibt die vorgemerkten Änderungen im lokalen Repository fest"
+                ],
+                [
+                  "git push",
+                  "Überträgt lokale Commits in das entfernte Repository"
+                ],
+                [
+                  "git pull",
+                  "Holt Änderungen aus dem entfernten Repository und führt sie mit dem lokalen Stand zusammen"
+                ],
+                [
+                  "git clone",
+                  "Legt eine vollständige lokale Kopie eines Repositories an"
+                ]
+              ],
+              "explanation": "Git arbeitet zuerst lokal: Ein Commit ist ein Schnappschuss im eigenen Repository und braucht keine Netzwerkverbindung. Erst push macht die Commits für das Team sichtbar. Mit pull holt man sich die Arbeit der anderen. clone steht am Anfang und kopiert das Repository samt Historie."
+            },
+            {
+              "id": "pl-git-002",
+              "type": "single",
+              "question": "Wann entsteht beim Zusammenführen zweier Branches ein Merge-Konflikt?",
+              "options": [
+                "Wenn in beiden Branches dieselbe Stelle einer Datei unterschiedlich geändert wurde",
+                "Immer, wenn in beiden Branches Commits vorhanden sind",
+                "Wenn in einem Branch eine neue Datei angelegt wurde",
+                "Wenn zwei Entwickler denselben Benutzernamen verwenden"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Änderungen an verschiedenen Dateien oder an verschiedenen Stellen einer Datei führt Git selbstständig zusammen. Nur wenn dieselben Zeilen unterschiedlich geändert wurden, kann Git nicht entscheiden, welche Fassung gelten soll. Es markiert die Stelle, und ein Entwickler löst den Konflikt von Hand.",
+              "hints": {
+                "1": "Meist gelingt das Zusammenführen automatisch, auch wenn beide Seiten Commits haben."
+              }
+            },
+            {
+              "id": "pl-git-003",
+              "type": "single",
+              "question": "Wozu dient ein Pull Request (Merge Request)?",
+              "options": [
+                "Die Änderungen eines Branches werden zur Prüfung vorgelegt, bevor sie in den Hauptzweig übernommen werden",
+                "Er lädt den neuesten Stand des Repositories auf den eigenen Rechner",
+                "Er löscht einen Branch, der nicht mehr gebraucht wird",
+                "Er macht den letzten Commit rückgängig"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Mit einem Pull Request bittet ein Entwickler darum, seinen Branch zu übernehmen. Kollegen sehen die Änderungen, kommentieren sie und geben sie frei (Code-Review). Meist laufen dabei automatisch Build und Tests. Erst danach wird zusammengeführt, sodass der Hauptzweig stabil bleibt.",
+              "hints": {
+                "1": "Das erledigt der Befehl git pull. Trotz des ähnlichen Namens ist ein Pull Request etwas anderes."
+              }
+            },
+            {
+              "id": "pl-git-004",
+              "type": "match",
+              "question": "Bei der semantischen Versionierung hat eine Version die Form MAJOR.MINOR.PATCH. Welche Änderung erhöht welche Stelle?",
+              "pairs": [
+                [
+                  "MAJOR",
+                  "Eine Änderung, die nicht abwärtskompatibel ist"
+                ],
+                [
+                  "MINOR",
+                  "Eine neue Funktion, die abwärtskompatibel ist"
+                ],
+                [
+                  "PATCH",
+                  "Eine abwärtskompatible Fehlerbehebung"
+                ]
+              ],
+              "explanation": "Die Versionsnummer sagt den Nutzern einer Bibliothek oder Schnittstelle, was sie bei einem Update erwartet: Ein neuer PATCH oder MINOR lässt sich gefahrlos einspielen, bei einem neuen MAJOR muss der eigene Code möglicherweise angepasst werden. Wird eine Stelle erhöht, fallen die Stellen rechts davon auf 0 zurück."
+            },
+            {
+              "id": "pl-git-005",
+              "type": "single",
+              "question": "Eine Bibliothek liegt in Version 2.4.1 vor. Nun kommt eine neue Funktion hinzu, bestehende Aufrufe funktionieren unverändert weiter. Welche Versionsnummer erhält die neue Version nach semantischer Versionierung?",
+              "options": [
+                "2.5.0",
+                "2.4.2",
+                "3.0.0",
+                "2.5.1"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Eine neue, abwärtskompatible Funktion erhöht die mittlere Stelle (MINOR) von 4 auf 5. Die PATCH-Stelle rechts davon wird auf 0 zurückgesetzt. So ergibt sich 2.5.0.",
+              "hints": {
+                "1": "2.4.2 wäre eine reine Fehlerbehebung.",
+                "2": "3.0.0 wäre nötig, wenn bestehende Aufrufe nicht mehr funktionieren würden.",
+                "3": "Beim Erhöhen von MINOR wird PATCH auf 0 zurückgesetzt."
+              }
+            },
+            {
+              "id": "pl-git-006",
+              "type": "order",
+              "question": "Bringe die Stufen einer typischen CI/CD-Pipeline in die richtige Reihenfolge, von der ersten (oben) bis zur letzten (unten).",
+              "items": [
+                "Entwickler überträgt seine Änderung ins Repository",
+                "Die Anwendung wird automatisch gebaut",
+                "Automatische Tests laufen",
+                "Auslieferung in die Staging-Umgebung",
+                "Auslieferung in die Produktion"
+              ],
+              "explanation": "Jede Änderung im Repository stößt die Pipeline an. Schlägt eine Stufe fehl, bricht die Pipeline ab, und der Entwickler bekommt sofort Rückmeldung. So gelangt nur in die Produktion, was gebaut, getestet und auf einer produktionsnahen Umgebung geprüft wurde."
+            },
+            {
+              "id": "pl-git-007",
+              "type": "match",
+              "question": "Welche Beschreibung gehört zu welcher Umgebung?",
+              "pairs": [
+                [
+                  "Entwicklungsumgebung",
+                  "Hier schreiben und probieren die Entwickler ihren Code aus"
+                ],
+                [
+                  "Testumgebung",
+                  "Hier laufen Integrations- und Systemtests mit Testdaten"
+                ],
+                [
+                  "Staging-Umgebung",
+                  "Sie gleicht der Produktion so weit wie möglich und dient der letzten Prüfung und Abnahme"
+                ],
+                [
+                  "Produktivumgebung",
+                  "Hier arbeiten die Anwender mit echten Daten"
+                ]
+              ],
+              "explanation": "Getrennte Umgebungen verhindern, dass unfertiger Code oder Testdaten den laufenden Betrieb stören. Eine Version wandert von Stufe zu Stufe. Je ähnlicher Staging und Produktion sind, desto weniger Überraschungen gibt es bei der Auslieferung. Echte personenbezogene Daten gehören nicht in Test- oder Entwicklungsumgebungen."
+            },
+            {
+              "id": "pl-git-008",
+              "type": "single",
+              "question": "Nach einer Auslieferung treten in der Produktion schwere Fehler auf. Was ist ein Rollback?",
+              "options": [
+                "Die Rückkehr zur vorherigen, funktionierenden Version",
+                "Die sofortige Korrektur des Fehlers direkt auf dem Produktivserver",
+                "Das Löschen der Produktivdatenbank",
+                "Das Wiederholen der fehlgeschlagenen Auslieferung"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Ein Rollback stellt den letzten stabilen Stand wieder her, damit die Anwender weiterarbeiten können. Die Fehlersuche folgt danach in Ruhe. Damit das schnell geht, werden ältere Versionen aufbewahrt und der Rollback wird vorab geplant, einschließlich der Frage, wie Änderungen an der Datenbank zurückgenommen werden.",
+              "hints": {
+                "1": "Korrekturen direkt in der Produktion umgehen Tests und Versionsverwaltung und sind fehleranfällig."
+              }
+            },
+            {
+              "id": "pl-git-009",
+              "type": "single",
+              "question": "Was unterscheidet ein verteiltes Versionsverwaltungssystem wie Git von einem zentralen wie Subversion?",
+              "options": [
+                "Jeder Entwickler hat das vollständige Repository mit der gesamten Historie lokal und kann ohne Verbindung committen",
+                "Es gibt bei Git kein gemeinsames Repository auf einem Server",
+                "Git speichert nur den aktuellen Stand, keine älteren Versionen",
+                "In Git kann immer nur eine Person gleichzeitig an einer Datei arbeiten"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Bei einem zentralen System liegt die Historie nur auf dem Server, jeder Commit braucht eine Verbindung dorthin. Bei Git ist jeder Klon ein vollständiges Repository: Commits, Branches und der Blick in die Historie funktionieren lokal. Ein gemeinsames Repository auf einem Server gibt es trotzdem meist, es dient dem Austausch im Team.",
+              "hints": {
+                "1": "Üblich ist auch bei Git ein gemeinsames Repository, etwa auf GitLab oder GitHub. Es ist nur nicht technisch zwingend.",
+                "3": "Dateien werden in Git nicht gesperrt. Parallele Änderungen werden beim Merge zusammengeführt."
+              }
+            },
+            {
+              "id": "pl-git-010",
+              "type": "single",
+              "question": "Was gehört nicht in ein Git-Repository?",
+              "options": [
+                "Passwörter und API-Schlüssel",
+                "Der Quellcode der Anwendung",
+                "Die Unit-Tests",
+                "Die Konfiguration der Build-Pipeline"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Zugangsdaten bleiben in der Historie erhalten, auch wenn die Datei später gelöscht wird, und sind für jeden lesbar, der Zugriff auf das Repository hat. Sie werden deshalb außerhalb verwaltet, etwa über Umgebungsvariablen oder einen Secret-Speicher, und entsprechende Dateien über .gitignore ausgeschlossen. Quellcode, Tests und Pipeline-Konfiguration gehören dagegen gemeinsam versioniert."
             }
           ]
         }
@@ -1398,7 +3326,8 @@
             "Benutzbarkeit: erlernbar, bedienbar, barrierefrei. Sicherheit: Vertraulichkeit, Integrität, Nachweisbarkeit.",
             "Wartbarkeit: modular, analysierbar, änderbar, testbar. Übertragbarkeit: anpassbar, installierbar, austauschbar.",
             "Kompatibilität: Die Software arbeitet mit anderen Systemen zusammen (Interoperabilität) und stört sie nicht.",
-            "Ein Qualitätsmerkmal wird erst durch ein messbares Kriterium überprüfbar, z. B. „Verfügbarkeit mindestens 99,5 %“."
+            "Ein Qualitätsmerkmal wird erst durch ein messbares Kriterium überprüfbar, z. B. „Verfügbarkeit mindestens 99,5 %“.",
+            "Verfügbarkeit = MTBF / (MTBF + MTTR). MTBF ist die mittlere Betriebsdauer zwischen zwei Ausfällen, MTTR die mittlere Dauer der Wiederherstellung."
           ],
           "questions": [
             {
@@ -1479,6 +3408,260 @@
                 "2": "Wartbarkeit beschreibt, wie leicht sich die Software selbst ändern und testen lässt."
               },
               "source": "ISO/IEC 25010:2011"
+            },
+            {
+              "id": "pl-iso-005",
+              "type": "single",
+              "question": "Im Pflichtenheft steht: „Die Anwendung lässt sich ohne Änderung am Quellcode unter Windows, Linux und macOS installieren.“ Welches Qualitätsmerkmal nach ISO 25010 wird damit beschrieben?",
+              "options": [
+                "Übertragbarkeit",
+                "Wartbarkeit",
+                "Zuverlässigkeit",
+                "Leistungseffizienz"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Übertragbarkeit (Portabilität) beschreibt, wie leicht sich eine Software in eine andere Umgebung bringen lässt. Teilmerkmale sind Anpassbarkeit, Installierbarkeit und Austauschbarkeit. Wartbarkeit betrifft dagegen den Aufwand, die Software zu ändern.",
+              "hints": {
+                "1": "Wartbarkeit beschreibt, wie leicht sich der Code analysieren, ändern und testen lässt."
+              }
+            },
+            {
+              "id": "pl-iso-006",
+              "type": "single",
+              "question": "Nach einem Stromausfall startet eine Kassensoftware neu und stellt den zuletzt begonnenen Bon vollständig wieder her. Welchem Qualitätsmerkmal nach ISO 25010 ist das zugeordnet?",
+              "options": [
+                "Zuverlässigkeit",
+                "Benutzbarkeit",
+                "Kompatibilität",
+                "Funktionale Eignung"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Wiederherstellbarkeit ist ein Teilmerkmal der Zuverlässigkeit: Nach einer Störung nimmt das System den Betrieb wieder auf und stellt die betroffenen Daten wieder her. Weitere Teilmerkmale sind Reife, Verfügbarkeit und Fehlertoleranz.",
+              "hints": {
+                "1": "Benutzbarkeit betrifft die Bedienung, etwa Erlernbarkeit und Schutz vor Fehlbedienung."
+              }
+            },
+            {
+              "id": "pl-iso-007",
+              "type": "number",
+              "question": "Gefordert ist: „Die Suche antwortet in mindestens 95 % der Fälle innerhalb von 2 Sekunden.“ Im Lasttest bleiben 388 von 400 Anfragen unter 2 Sekunden. Wie viel Prozent der Anfragen erfüllen die Vorgabe?",
+              "answer": 97,
+              "unit": "%",
+              "explanation": "388 / 400 = 0,97, also 97 %. Das liegt über den geforderten 95 %, die Anforderung an die Leistungseffizienz ist damit erfüllt. Das Beispiel zeigt, warum Qualitätsanforderungen messbar formuliert sein müssen: Nur dann lässt sich im Test eindeutig entscheiden."
+            },
+            {
+              "id": "pl-iso-008",
+              "type": "number",
+              "question": "Ein Server läuft im Mittel 198 Stunden störungsfrei (MTBF). Die Wiederherstellung nach einem Ausfall dauert im Mittel 2 Stunden (MTTR). Wie hoch ist die Verfügbarkeit in Prozent?",
+              "answer": 99,
+              "unit": "%",
+              "tolerance": 0.01,
+              "explanation": "Verfügbarkeit = MTBF / (MTBF + MTTR) = 198 / (198 + 2) = 198 / 200 = 0,99, also 99 %. Die Verfügbarkeit steigt, wenn Ausfälle seltener werden (höhere MTBF) oder schneller behoben sind (niedrigere MTTR)."
+            },
+            {
+              "id": "pl-iso-009",
+              "type": "multiple",
+              "question": "Welche zwei der folgenden Teilmerkmale gehören nach ISO 25010 zum Qualitätsmerkmal Sicherheit?",
+              "options": [
+                "Vertraulichkeit",
+                "Integrität",
+                "Fehlertoleranz",
+                "Installierbarkeit",
+                "Erlernbarkeit"
+              ],
+              "correct": [
+                0,
+                1
+              ],
+              "explanation": "Zur Sicherheit zählen nach ISO 25010 Vertraulichkeit, Integrität, Nachweisbarkeit, Zurechenbarkeit und Authentizität. Es geht darum, Daten vor unbefugtem Zugriff und unbemerkter Veränderung zu schützen und Handlungen nachvollziehen zu können.",
+              "hints": {
+                "2": "Fehlertoleranz gehört zur Zuverlässigkeit.",
+                "3": "Installierbarkeit gehört zur Übertragbarkeit.",
+                "4": "Erlernbarkeit gehört zur Benutzbarkeit."
+              }
+            }
+          ]
+        },
+        {
+          "id": "doku",
+          "title": "Dokumentation und Qualitätssicherung",
+          "notes": [
+            "Code-Review (Vier-Augen-Prinzip): Ein zweiter Entwickler prüft die Änderung vor der Übernahme. Das findet Fehler früh und verteilt Wissen.",
+            "Statische Codeanalyse (Linter) prüft den Quelltext automatisch, ohne ihn auszuführen: Verstöße gegen Programmierrichtlinien, unbenutzte Variablen, typische Fehlermuster.",
+            "Clean Code: sprechende Namen, kleine Funktionen mit einer Aufgabe, keine Wiederholungen (DRY – Don’t Repeat Yourself), so einfach wie möglich (KISS).",
+            "Refactoring verbessert die innere Struktur des Codes, ohne sein Verhalten nach außen zu ändern. Automatische Tests sichern das ab.",
+            "Dokumentation je Zielgruppe: Benutzerhandbuch für Anwender, Entwickler- und Schnittstellendokumentation für Entwickler, Installations- und Betriebshandbuch für Administratoren.",
+            "Ein Testprotokoll hält je Testfall Eingaben, erwartetes und tatsächliches Ergebnis, Tester und Datum fest. Mit der Abnahme bestätigt der Auftraggeber das Werk; damit beginnt die Gewährleistungsfrist."
+          ],
+          "questions": [
+            {
+              "id": "pl-doku-001",
+              "type": "single",
+              "question": "Welchen Hauptzweck hat ein Code-Review?",
+              "options": [
+                "Ein zweiter Entwickler prüft die Änderung, findet Fehler früh und das Wissen verteilt sich im Team",
+                "Der Code wird automatisch in Maschinensprache übersetzt",
+                "Der Kunde nimmt die Software rechtlich verbindlich ab",
+                "Die Arbeitsgeschwindigkeit der einzelnen Entwickler wird gemessen"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Beim Code-Review liest mindestens eine weitere Person die Änderung, bevor sie übernommen wird (Vier-Augen-Prinzip). Geprüft werden Korrektheit, Verständlichkeit, Tests und die Einhaltung der Richtlinien. Fehler werden so gefunden, bevor sie Kosten verursachen, und mehr als eine Person kennt danach den Code.",
+              "hints": {
+                "3": "Ein Review bewertet den Code, nicht die Person. Als Leistungskontrolle ist es nicht gedacht."
+              }
+            },
+            {
+              "id": "pl-doku-002",
+              "type": "single",
+              "question": "Was findet ein Werkzeug zur statischen Codeanalyse (Linter) typischerweise?",
+              "options": [
+                "Unbenutzte Variablen und Verstöße gegen die Programmierrichtlinien",
+                "Zu lange Antwortzeiten unter hoher Last",
+                "Fachliche Fehler in den Anforderungen des Kunden",
+                "Bedienprobleme der Anwender mit der Oberfläche"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Ein Linter untersucht den Quelltext, ohne ihn auszuführen. Er erkennt Formverstöße, unbenutzten oder unerreichbaren Code, mögliche Null-Zugriffe und andere typische Fehlermuster. Weil er automatisch läuft, wird er meist in die Pipeline eingebunden und prüft jede Änderung.",
+              "hints": {
+                "1": "Antwortzeiten zeigen sich erst, wenn das Programm läuft, also im Last- oder Performancetest.",
+                "3": "Bedienprobleme deckt ein Usability-Test mit echten Nutzern auf."
+              }
+            },
+            {
+              "id": "pl-doku-003",
+              "type": "match",
+              "question": "Welche Dokumentation richtet sich an welche Zielgruppe?",
+              "pairs": [
+                [
+                  "Benutzerhandbuch",
+                  "Anwender, die mit der Software arbeiten"
+                ],
+                [
+                  "Schnittstellendokumentation (API)",
+                  "Entwickler, die das System anbinden"
+                ],
+                [
+                  "Installations- und Betriebshandbuch",
+                  "Administratoren, die das System einrichten und betreiben"
+                ],
+                [
+                  "Pflichtenheft",
+                  "Auftraggeber und Projektteam als vereinbarte Grundlage der Umsetzung"
+                ]
+              ],
+              "explanation": "Gute Dokumentation richtet sich nach dem Leser: Anwender brauchen Schritt-für-Schritt-Anleitungen in ihrer Fachsprache, Entwickler brauchen Endpunkte, Parameter und Beispiele, Administratoren brauchen Systemvoraussetzungen, Konfiguration und Hinweise zur Datensicherung."
+            },
+            {
+              "id": "pl-doku-004",
+              "type": "single",
+              "question": "Was versteht man unter Refactoring?",
+              "options": [
+                "Die Struktur des Codes wird verbessert, ohne dass sich sein Verhalten nach außen ändert",
+                "Neue Funktionen werden zum Programm hinzugefügt",
+                "Das Programm wird in einer anderen Programmiersprache neu geschrieben",
+                "Fehler werden beseitigt, die der Kunde gemeldet hat"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Beim Refactoring wird Code lesbarer und wartbarer gemacht: lange Methoden aufteilen, doppelten Code zusammenführen, Namen verbessern. Das Verhalten bleibt gleich. Automatische Tests zeigen vorher und nachher, dass nichts kaputtgegangen ist.",
+              "hints": {
+                "1": "Neue Funktionen ändern das Verhalten. Das ist Weiterentwicklung, kein Refactoring.",
+                "3": "Eine Fehlerbehebung ändert das Verhalten ebenfalls, nämlich vom falschen zum richtigen."
+              }
+            },
+            {
+              "id": "pl-doku-005",
+              "type": "multiple",
+              "question": "Welche zwei Regeln gehören zu Clean Code?",
+              "options": [
+                "Variablen und Methoden erhalten sprechende Namen",
+                "Eine Funktion erfüllt genau eine Aufgabe und bleibt kurz",
+                "Bewährter Code wird kopiert und an jeder Stelle leicht angepasst",
+                "Möglichst viele globale Variablen sparen die Übergabe von Parametern",
+                "Abkürzungen wie x1 und tmp2 halten den Code kompakt"
+              ],
+              "correct": [
+                0,
+                1
+              ],
+              "explanation": "Code wird viel öfter gelesen als geschrieben. Sprechende Namen und kurze Funktionen mit nur einer Aufgabe machen ihn verständlich, prüfbar und leichter änderbar. Viele Kommentare werden dadurch überflüssig, weil der Code selbst sagt, was er tut.",
+              "hints": {
+                "2": "Kopierter Code verstößt gegen das DRY-Prinzip: Jede Korrektur muss dann an mehreren Stellen erfolgen.",
+                "3": "Globale Variablen erzeugen versteckte Abhängigkeiten und machen Fehler schwer auffindbar.",
+                "4": "Solche Namen sagen nichts über den Inhalt und zwingen den Leser zum Raten."
+              }
+            },
+            {
+              "id": "pl-doku-006",
+              "type": "single",
+              "question": "Was besagt das DRY-Prinzip (Don’t Repeat Yourself)?",
+              "options": [
+                "Jede Information und jede Logik soll nur an einer einzigen Stelle im System stehen",
+                "Jede Methode darf im Programm nur ein einziges Mal aufgerufen werden",
+                "Tests dürfen nicht wiederholt ausgeführt werden",
+                "Der Code soll ohne Kommentare auskommen"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Steht dieselbe Logik an mehreren Stellen, muss jede Änderung überall nachgezogen werden, und früher oder später wird eine Stelle vergessen. Deshalb wird Wiederholtes in eine Funktion, Klasse oder Konstante ausgelagert und von dort aus verwendet.",
+              "hints": {
+                "1": "Im Gegenteil: Ausgelagerte Logik wird gerade von vielen Stellen aus aufgerufen."
+              }
+            },
+            {
+              "id": "pl-doku-007",
+              "type": "multiple",
+              "question": "Welche zwei Angaben gehören zu jedem Testfall in ein Testprotokoll?",
+              "options": [
+                "Das erwartete Ergebnis",
+                "Das tatsächliche Ergebnis",
+                "Der Stundensatz des Testers",
+                "Der vollständige Quellcode der getesteten Klasse",
+                "Die Lizenzkosten der Entwicklungsumgebung"
+              ],
+              "correct": [
+                0,
+                1
+              ],
+              "explanation": "Ein Testprotokoll dokumentiert die Durchführung nachvollziehbar: Testfall, Eingaben, erwartetes Ergebnis, tatsächliches Ergebnis, Bewertung (bestanden oder nicht), Tester und Datum. Erst der Vergleich von Soll und Ist zeigt, ob der Test bestanden ist. Das Protokoll dient auch als Nachweis bei der Abnahme."
+            },
+            {
+              "id": "pl-doku-008",
+              "type": "single",
+              "question": "Der Auftraggeber erklärt die Abnahme einer individuell entwickelten Software. Welche Folge hat das bei einem Werkvertrag?",
+              "options": [
+                "Die Vergütung wird fällig, und die Verjährungsfrist für Mängelansprüche beginnt",
+                "Der Auftragnehmer haftet ab jetzt für keinerlei Mängel mehr",
+                "Das Lastenheft kann ab jetzt kostenlos erweitert werden",
+                "Das Urheberrecht an der Software geht automatisch auf den Auftraggeber über"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Mit der Abnahme erkennt der Auftraggeber das Werk als im Wesentlichen vertragsgemäß an. Der Werklohn wird fällig, die Gewährleistungsfrist beginnt, und für später entdeckte Mängel muss nun der Auftraggeber beweisen, dass sie schon bei der Abnahme vorlagen. Grundlage der Abnahmeprüfung ist das Pflichtenheft.",
+              "hints": {
+                "1": "Die Mängelrechte bleiben bestehen, es beginnt nur die Verjährungsfrist zu laufen.",
+                "3": "Das Urheberrecht bleibt beim Urheber. Der Auftraggeber erhält Nutzungsrechte nach Vertrag."
+              },
+              "source": "§§ 640, 641, 634a BGB"
+            },
+            {
+              "id": "pl-doku-009",
+              "type": "number",
+              "question": "Ein Modul hat 300 ausführbare Anweisungen. Die automatischen Tests durchlaufen 240 davon. Wie hoch ist die Anweisungsüberdeckung in Prozent?",
+              "answer": 80,
+              "unit": "%",
+              "explanation": "Die Anweisungsüberdeckung ist der Anteil der Anweisungen, die von den Tests mindestens einmal ausgeführt werden: 240 / 300 = 0,8, also 80 %. Die Kennzahl zeigt, welche Teile des Codes noch gar nicht getestet sind. Eine hohe Überdeckung allein beweist aber nicht, dass die Tests auch die richtigen Ergebnisse prüfen."
             }
           ]
         }

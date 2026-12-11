@@ -333,6 +333,336 @@
           ]
         },
         {
+          "id": "subnetting",
+          "title": "Subnetting",
+          "notes": [
+            "Ein Subnetz mit n Hostbits hat 2^n Adressen, davon 2^n − 2 nutzbar (ohne Netz- und Broadcastadresse).",
+            "Jedes zusätzliche Netzbit halbiert das Netz: Aus einem /24 werden zwei /25, vier /26, acht /27.",
+            "Blockgröße im betroffenen Oktett = 256 − Maskenwert. Bei /26 (Maske 192) sind das 64: Die Netze beginnen bei 0, 64, 128, 192.",
+            "Netzadresse = erste Adresse des Blocks, Broadcast = letzte Adresse, dazwischen liegen die Hosts.",
+            "Maskenwerte: /25 = 128, /26 = 192, /27 = 224, /28 = 240, /29 = 248, /30 = 252.",
+            "Hosts in verschiedenen Subnetzen erreichen sich nur über einen Router (Gateway)."
+          ],
+          "questions": [
+            {
+              "id": "ap1-sub-001",
+              "type": "number",
+              "question": "Das Netz 192.168.0.0/24 soll in vier gleich große Subnetze geteilt werden. Welche Präfixlänge haben die Subnetze?",
+              "answer": 26,
+              "explanation": "Für vier Subnetze werden 2 zusätzliche Netzbits gebraucht, denn 2² = 4. Aus /24 wird /26. Jedes Subnetz hat dann 64 Adressen, davon 62 nutzbar."
+            },
+            {
+              "id": "ap1-sub-002",
+              "type": "number",
+              "question": "In einem Subnetz sollen 50 Geräte eine Adresse bekommen. Welche größtmögliche Präfixlänge (also das kleinste passende Subnetz) reicht dafür aus?",
+              "answer": 26,
+              "explanation": "Mit 6 Hostbits gibt es 2⁶ − 2 = 62 nutzbare Adressen, das reicht für 50 Geräte. 5 Hostbits (/27) liefern nur 30. Also bleiben 32 − 6 = 26 Netzbits."
+            },
+            {
+              "id": "ap1-sub-003",
+              "type": "single",
+              "question": "Wie lautet die Netzadresse des Hosts 172.16.45.200/20?",
+              "options": [
+                "172.16.32.0",
+                "172.16.45.0",
+                "172.16.40.0",
+                "172.16.0.0"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Bei /20 liegen 4 Netzbits im dritten Oktett, die Maske ist 255.255.240.0 und die Blockgröße 256 − 240 = 16. Die Blöcke beginnen bei 0, 16, 32, 48. Die 45 liegt im Block ab 32, die Netzadresse ist 172.16.32.0.",
+              "hints": {
+                "1": "Das wäre die Netzadresse bei /24. Bei /20 gehören die letzten 4 Bit des dritten Oktetts schon zum Hostanteil."
+              }
+            },
+            {
+              "id": "ap1-sub-004",
+              "type": "single",
+              "question": "Welche Subnetzmaske entspricht der Präfixlänge /27?",
+              "options": [
+                "255.255.255.192",
+                "255.255.255.224",
+                "255.255.255.240",
+                "255.255.255.248"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Bei /27 sind im letzten Oktett die obersten 3 Bit gesetzt: 128 + 64 + 32 = 224. Die Maske lautet 255.255.255.224.",
+              "hints": {
+                "0": "192 = 128 + 64 sind nur 2 Bit, das ist /26.",
+                "2": "240 sind 4 Bit, das ist /28."
+              }
+            },
+            {
+              "id": "ap1-sub-005",
+              "type": "number",
+              "question": "Wie viele nutzbare Hostadressen hat das Netz 10.0.0.0/22?",
+              "answer": 1022,
+              "explanation": "Bei /22 bleiben 32 − 22 = 10 Hostbits, also 2¹⁰ = 1.024 Adressen. Abzüglich Netz- und Broadcastadresse sind 1.022 nutzbar."
+            },
+            {
+              "id": "ap1-sub-006",
+              "type": "single",
+              "question": "PC A hat die Adresse 192.168.5.120/25, PC B die Adresse 192.168.5.130/25. Beide hängen am selben Switch. Was gilt?",
+              "options": [
+                "Sie liegen im selben Subnetz und erreichen sich direkt.",
+                "Sie liegen in verschiedenen Subnetzen und brauchen einen Router, um sich zu erreichen.",
+                "Die Adresse 192.168.5.130 ist bei /25 ungültig.",
+                "Sie erreichen sich nur, wenn beide denselben DNS-Server nutzen."
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Ein /25 teilt das Netz in 0–127 und 128–255. Die 120 liegt im ersten, die 130 im zweiten Subnetz. Derselbe Switch ändert daran nichts: Zwischen zwei IP-Netzen vermittelt nur ein Router."
+            },
+            {
+              "id": "ap1-sub-007",
+              "type": "match",
+              "question": "Wie viele Adressen (einschließlich Netz- und Broadcastadresse) hat ein Subnetz mit dieser Präfixlänge?",
+              "pairs": [
+                [
+                  "/30",
+                  "4 Adressen"
+                ],
+                [
+                  "/29",
+                  "8 Adressen"
+                ],
+                [
+                  "/27",
+                  "32 Adressen"
+                ],
+                [
+                  "/25",
+                  "128 Adressen"
+                ]
+              ],
+              "explanation": "Die Zahl der Adressen ist 2 hoch Hostbits: /30 hat 2 Hostbits (4), /29 hat 3 (8), /27 hat 5 (32) und /25 hat 7 (128). Nutzbar sind jeweils zwei weniger."
+            },
+            {
+              "id": "ap1-sub-008",
+              "type": "single",
+              "question": "Zwei Router werden über eine Punkt-zu-Punkt-Strecke verbunden. Es werden genau zwei Hostadressen gebraucht. Welches klassische Subnetz verschwendet am wenigsten Adressen?",
+              "options": [
+                "/24",
+                "/28",
+                "/29",
+                "/30"
+              ],
+              "correct": [
+                3
+              ],
+              "explanation": "Ein /30 hat 4 Adressen: Netzadresse, zwei Hostadressen, Broadcast. Das passt genau für die beiden Router-Schnittstellen und ist deshalb das typische Transfernetz."
+            },
+            {
+              "id": "ap1-sub-009",
+              "type": "number",
+              "question": "Das Netz 192.168.20.0/24 wird vollständig in /27-Subnetze aufgeteilt. Wie viele Subnetze entstehen?",
+              "answer": 8,
+              "explanation": "Von /24 auf /27 kommen 3 Netzbits dazu, das ergibt 2³ = 8 Subnetze mit je 32 Adressen: 8 × 32 = 256."
+            },
+            {
+              "id": "ap1-sub-010",
+              "type": "single",
+              "question": "Wie lautet die erste nutzbare Hostadresse im Subnetz des Hosts 10.10.10.100/27?",
+              "options": [
+                "10.10.10.65",
+                "10.10.10.96",
+                "10.10.10.97",
+                "10.10.10.101"
+              ],
+              "correct": [
+                2
+              ],
+              "explanation": "Bei /27 ist die Blockgröße 32, die Netze beginnen bei 0, 32, 64, 96. Die 100 liegt im Block 96–127. Die 96 ist die Netzadresse, die erste Hostadresse also 10.10.10.97.",
+              "hints": {
+                "1": "Die 96 ist die Netzadresse selbst und darf keinem Host gegeben werden."
+              }
+            }
+          ]
+        },
+        {
+          "id": "ipv6",
+          "title": "IPv6",
+          "notes": [
+            "IPv6-Adressen haben 128 Bit, geschrieben als 8 Blöcke zu je 16 Bit in Hexadezimal, getrennt durch Doppelpunkte.",
+            "Kürzen: führende Nullen eines Blocks weglassen; eine einzige Folge von Nullblöcken darf durch :: ersetzt werden.",
+            "Üblich ist ein /64-Subnetz: 64 Bit Netzpräfix, 64 Bit Interface Identifier.",
+            "Adresstypen: Global Unicast 2000::/3, Link-Local fe80::/10, Unique Local fc00::/7, Multicast ff00::/8, Loopback ::1.",
+            "Es gibt keinen Broadcast mehr. NDP (Neighbor Discovery über ICMPv6) ersetzt ARP.",
+            "SLAAC: Der Host bildet seine Adresse selbst aus dem Präfix, das der Router bekannt gibt. Dual Stack: IPv4 und IPv6 laufen parallel."
+          ],
+          "questions": [
+            {
+              "id": "ap1-v6-001",
+              "type": "single",
+              "question": "Mit welchem Präfix beginnt eine Link-Local-Adresse in IPv6?",
+              "options": [
+                "fe80::/10",
+                "2000::/3",
+                "ff00::/8",
+                "fc00::/7"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Jede IPv6-Schnittstelle gibt sich automatisch eine Link-Local-Adresse aus fe80::/10. Sie gilt nur im eigenen Netzsegment und wird von Routern nicht weitergeleitet.",
+              "hints": {
+                "1": "2000::/3 ist der Bereich der weltweit gültigen Global-Unicast-Adressen.",
+                "2": "ff00::/8 sind Multicast-Adressen."
+              }
+            },
+            {
+              "id": "ap1-v6-002",
+              "type": "match",
+              "question": "Ordne jedem IPv6-Adresstyp seinen Bereich zu.",
+              "pairs": [
+                [
+                  "Loopback",
+                  "::1"
+                ],
+                [
+                  "Link-Local",
+                  "fe80::/10"
+                ],
+                [
+                  "Unique Local (privat)",
+                  "fc00::/7"
+                ],
+                [
+                  "Multicast",
+                  "ff00::/8"
+                ],
+                [
+                  "Global Unicast",
+                  "2000::/3"
+                ]
+              ],
+              "explanation": "::1 entspricht 127.0.0.1 in IPv4. Link-Local gilt nur im Segment, Unique Local entspricht den privaten IPv4-Bereichen, Multicast spricht Gruppen an, und Global-Unicast-Adressen sind im Internet routbar."
+            },
+            {
+              "id": "ap1-v6-003",
+              "type": "single",
+              "question": "Welche Adressart aus IPv4 gibt es in IPv6 nicht mehr?",
+              "options": [
+                "Unicast",
+                "Multicast",
+                "Broadcast",
+                "Loopback"
+              ],
+              "correct": [
+                2
+              ],
+              "explanation": "IPv6 kennt keinen Broadcast. Aufgaben wie „alle Geräte im Segment ansprechen“ übernimmt Multicast, zum Beispiel die Gruppe ff02::1 für alle Knoten."
+            },
+            {
+              "id": "ap1-v6-004",
+              "type": "single",
+              "question": "Was bedeutet SLAAC (Stateless Address Autoconfiguration)?",
+              "options": [
+                "Ein DHCPv6-Server weist jedem Host eine feste Adresse zu und führt darüber Buch.",
+                "Der Host bildet seine Adresse selbst aus dem vom Router bekannt gegebenen Präfix und einem eigenen Interface Identifier.",
+                "IPv6-Pakete werden in IPv4-Pakete verpackt und durch einen Tunnel geschickt.",
+                "Der Router übersetzt private in öffentliche Adressen."
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Bei SLAAC verteilt der Router per Router Advertisement nur das Netzpräfix. Den Hostteil ergänzt das Gerät selbst. Ein Server, der Adressen verwaltet, ist dafür nicht nötig – daher „stateless“.",
+              "hints": {
+                "0": "Das beschreibt zustandsbehaftetes DHCPv6, also gerade das Gegenstück."
+              }
+            },
+            {
+              "id": "ap1-v6-005",
+              "type": "number",
+              "question": "Wie viele Bit hat der Interface Identifier (Hostanteil) in einem üblichen /64-Subnetz?",
+              "answer": 64,
+              "unit": "Bit",
+              "explanation": "Eine IPv6-Adresse hat 128 Bit. Bei /64 gehören 64 Bit zum Netzpräfix, es bleiben 128 − 64 = 64 Bit für den Interface Identifier."
+            },
+            {
+              "id": "ap1-v6-006",
+              "type": "single",
+              "question": "Welches Protokoll übernimmt in IPv6 die Aufgabe von ARP, also die Zuordnung von IP-Adresse zu MAC-Adresse?",
+              "options": [
+                "NDP (Neighbor Discovery Protocol)",
+                "DHCPv6",
+                "DNS",
+                "NAT64"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "ARP arbeitet mit Broadcasts, die es in IPv6 nicht gibt. NDP nutzt stattdessen ICMPv6-Nachrichten über Multicast, um die MAC-Adresse eines Nachbarn zu ermitteln und Router zu finden."
+            },
+            {
+              "id": "ap1-v6-007",
+              "type": "single",
+              "question": "Was versteht man unter Dual Stack?",
+              "options": [
+                "Ein Gerät hat zwei Netzwerkkarten für Ausfallsicherheit.",
+                "Ein Gerät betreibt IPv4 und IPv6 gleichzeitig nebeneinander.",
+                "IPv6-Adressen werden in IPv4-Adressen übersetzt.",
+                "Zwei Router teilen sich eine virtuelle IP-Adresse."
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Beim Dual-Stack-Betrieb hat jede Schnittstelle sowohl eine IPv4- als auch eine IPv6-Adresse. So erreicht das Gerät Ziele in beiden Welten, ohne zu übersetzen oder zu tunneln."
+            },
+            {
+              "id": "ap1-v6-008",
+              "type": "single",
+              "question": "Wie lautet die ungekürzte Schreibweise der Adresse 2001:db8::1?",
+              "options": [
+                "2001:0db8:0000:0000:0000:0000:0000:0001",
+                "2001:db80:0000:0000:0000:0000:0000:0001",
+                "2001:0db8:0001:0000:0000:0000:0000:0000",
+                "2001:0db8:0000:0000:0000:0000:0001"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Jeder Block wird mit führenden Nullen auf vier Stellen aufgefüllt (db8 → 0db8, 1 → 0001). Das :: steht für so viele Nullblöcke, dass insgesamt acht Blöcke entstehen – hier fünf.",
+              "hints": {
+                "1": "Führende Nullen werden ergänzt, nicht angehängte: db8 ist 0db8, nicht db80.",
+                "3": "Das sind nur sieben Blöcke, eine IPv6-Adresse hat immer acht."
+              }
+            },
+            {
+              "id": "ap1-v6-009",
+              "type": "number",
+              "question": "Ein Provider teilt einem Kunden das Präfix 2001:db8:1200::/56 zu. Wie viele /64-Subnetze kann der Kunde daraus bilden?",
+              "answer": 256,
+              "explanation": "Zwischen /56 und /64 liegen 8 Bit, die der Kunde frei für Subnetze nutzen kann: 2⁸ = 256 Subnetze."
+            },
+            {
+              "id": "ap1-v6-010",
+              "type": "multiple",
+              "question": "Welche zwei Aussagen zu IPv6 treffen zu?",
+              "options": [
+                "Die Adresse wird in acht Blöcken zu je 16 Bit hexadezimal geschrieben.",
+                "Das Kürzel :: darf in einer Adresse nur einmal vorkommen.",
+                "Ohne NAT kann ein IPv6-Host das Internet nicht erreichen.",
+                "Eine IPv6-Adresse ist 64 Bit lang.",
+                "IPv6 nutzt Broadcasts zur Adressauflösung."
+              ],
+              "correct": [
+                0,
+                1
+              ],
+              "explanation": "8 × 16 Bit ergeben die 128 Bit der Adresse. Das :: darf nur einmal stehen, sonst wäre unklar, wie viele Nullblöcke an welcher Stelle fehlen.",
+              "hints": {
+                "2": "Der Adressraum ist so groß, dass jedes Gerät eine öffentliche Adresse bekommen kann. NAT ist nicht nötig.",
+                "3": "64 Bit ist nur der übliche Präfix- bzw. Hostanteil, die ganze Adresse hat 128 Bit."
+              }
+            }
+          ]
+        },
+        {
           "id": "dienste",
           "title": "Dienste und Ports",
           "notes": [
@@ -578,6 +908,255 @@
                 "0": "Auch ein langes Passwort teilen sich alle Nutzer. Einzelne Zugänge lassen sich damit nicht sperren.",
                 "2": "MAC-Adressen werden unverschlüsselt übertragen und lassen sich leicht fälschen. Eine Anmeldung je Benutzer ist das nicht.",
                 "3": "Eine versteckte SSID lässt sich mit einfachen Werkzeugen sichtbar machen und ersetzt keine Authentifizierung."
+              }
+            },
+            {
+              "id": "ap1-wlan-005",
+              "type": "single",
+              "question": "Ein Hersteller bewirbt einen Access Point mit „Wi-Fi 6“. Welcher IEEE-Standard steckt dahinter?",
+              "options": [
+                "IEEE 802.11g",
+                "IEEE 802.11n",
+                "IEEE 802.11ac",
+                "IEEE 802.11ax"
+              ],
+              "correct": [
+                3
+              ],
+              "explanation": "Die Wi-Fi Alliance nummeriert die WLAN-Generationen durch: Wi-Fi 4 ist 802.11n, Wi-Fi 5 ist 802.11ac und Wi-Fi 6 ist 802.11ax. Wi-Fi 6 arbeitet im 2,4- und im 5-GHz-Band und bedient viele Geräte gleichzeitig effizienter als seine Vorgänger.",
+              "hints": {
+                "1": "802.11n ist Wi-Fi 4.",
+                "2": "802.11ac ist Wi-Fi 5 und arbeitet nur im 5-GHz-Band."
+              }
+            },
+            {
+              "id": "ap1-wlan-006",
+              "type": "match",
+              "question": "Welche Beschreibung passt zu welchem WLAN-Begriff?",
+              "pairs": [
+                [
+                  "SSID",
+                  "Name des Funknetzes, den die Endgeräte in der Netzliste anzeigen"
+                ],
+                [
+                  "Access Point",
+                  "Verbindet WLAN-Geräte mit dem kabelgebundenen Netz"
+                ],
+                [
+                  "Repeater",
+                  "Empfängt ein vorhandenes Funksignal und sendet es erneut aus, um die Reichweite zu erhöhen"
+                ],
+                [
+                  "Mesh",
+                  "Mehrere Zugangspunkte bilden ein gemeinsames Funknetz und übergeben Endgeräte untereinander"
+                ]
+              ],
+              "explanation": "Die SSID ist nur der Name des Netzes. Der Access Point ist die Brücke zwischen Funk und Kabel. Ein Repeater verlängert ein bestehendes Funknetz, halbiert dabei aber oft die Datenrate. In einem Mesh stimmen sich mehrere Zugangspunkte ab, sodass ein Gerät beim Ortswechsel automatisch zum besten Zugangspunkt wechselt."
+            },
+            {
+              "id": "ap1-wlan-007",
+              "type": "multiple",
+              "question": "Ein Betrieb möchte Besuchern WLAN anbieten. Welche zwei Maßnahmen sind dafür sinnvoll?",
+              "options": [
+                "Ein eigenes Gäste-WLAN einrichten, das vom internen Netz getrennt ist",
+                "Das Gäste-WLAN mit WPA2 oder WPA3 und einem eigenen Passwort schützen",
+                "Den Gästen das Passwort des internen WLANs geben und die SSID verstecken",
+                "Das Gäste-WLAN mit WEP verschlüsseln, damit auch alte Geräte funktionieren",
+                "Allein einen MAC-Adressfilter als Zugangsschutz verwenden"
+              ],
+              "correct": [
+                0,
+                1
+              ],
+              "explanation": "Gäste sollen ins Internet, aber nicht auf Server, Drucker und Freigaben des Betriebs zugreifen können. Deshalb bekommt das Gäste-WLAN ein eigenes, getrenntes Netz (zum Beispiel ein eigenes VLAN) und ein eigenes Passwort mit aktueller Verschlüsselung.",
+              "hints": {
+                "2": "Mit dem internen Passwort wären die Besucher im Firmennetz. Eine versteckte SSID lässt sich mit einfachen Werkzeugen trotzdem finden.",
+                "3": "WEP lässt sich in wenigen Minuten knacken und darf nicht mehr verwendet werden.",
+                "4": "MAC-Adressen werden unverschlüsselt gesendet und lassen sich leicht fälschen."
+              }
+            },
+            {
+              "id": "ap1-wlan-008",
+              "type": "single",
+              "question": "Ein Access Point bietet für WPA2 die Verschlüsselungsverfahren TKIP und AES (CCMP) an. Welche Einstellung ist richtig?",
+              "options": [
+                "TKIP, weil es mit allen Geräten funktioniert",
+                "AES (CCMP), weil TKIP als unsicher gilt",
+                "Beide Verfahren sind gleich sicher, die Wahl ist egal",
+                "Keines von beiden, WPA2 verschlüsselt ohne weiteres Verfahren"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "TKIP wurde als Übergangslösung für alte WEP-Hardware entwickelt und hat bekannte Schwächen. WPA2 sollte deshalb ausschließlich mit AES im CCMP-Modus betrieben werden. WPA3 lässt TKIP gar nicht mehr zu.",
+              "hints": {
+                "0": "Kompatibilität mit sehr alten Geräten rechtfertigt kein unsicheres Verfahren. Außerdem begrenzt TKIP die Datenrate."
+              }
+            }
+          ]
+        },
+        {
+          "id": "netztechnik",
+          "title": "Netztechnik und Verkabelung",
+          "notes": [
+            "Topologien: Stern (alle Geräte an einem zentralen Switch, heute Standard), Bus, Ring, Baum und Masche (vermascht, sehr ausfallsicher).",
+            "Twisted-Pair-Kupferkabel (RJ45) reicht je Strecke bis 100 m. Cat 5e schafft 1 Gbit/s, Cat 6A 10 Gbit/s über die volle Länge.",
+            "Glasfaser (LWL) ist unempfindlich gegen elektromagnetische Störungen. Multimode für kürzere Strecken im Gebäude, Singlemode für viele Kilometer.",
+            "PoE (Power over Ethernet) versorgt Geräte wie Access Points, IP-Telefone und Kameras über das Netzwerkkabel mit Strom.",
+            "Ein VLAN teilt einen Switch logisch in getrennte Netze. Zwischen VLANs vermittelt ein Router oder Layer-3-Switch.",
+            "LAN: lokales Netz eines Gebäudes oder Geländes. WAN: Weitverkehrsnetz, das Standorte über große Entfernungen verbindet."
+          ],
+          "questions": [
+            {
+              "id": "ap1-nt-001",
+              "type": "single",
+              "question": "In einem Büro ist jeder PC über ein eigenes Kabel mit einem zentralen Switch verbunden. Welche Topologie ist das?",
+              "options": [
+                "Bus",
+                "Ring",
+                "Stern",
+                "Masche"
+              ],
+              "correct": [
+                2
+              ],
+              "explanation": "Bei der Sterntopologie hängen alle Geräte an einem zentralen Verteiler. Fällt ein Kabel oder ein Endgerät aus, sind die anderen nicht betroffen. Schwachstelle ist der zentrale Switch: Fällt er aus, steht das ganze Netz.",
+              "hints": {
+                "0": "Beim Bus hängen alle Geräte an einem gemeinsamen Kabel.",
+                "3": "In einer Masche sind die Knoten mehrfach untereinander verbunden, wie die Router im Internet."
+              }
+            },
+            {
+              "id": "ap1-nt-002",
+              "type": "match",
+              "question": "Welche Eigenschaft passt zu welchem Übertragungsmedium?",
+              "pairs": [
+                [
+                  "Twisted-Pair-Kupferkabel",
+                  "RJ45-Stecker, höchstens 100 m je Strecke"
+                ],
+                [
+                  "Multimode-Glasfaser",
+                  "Lichtwellenleiter für Strecken von einigen hundert Metern im Gebäude oder auf dem Gelände"
+                ],
+                [
+                  "Singlemode-Glasfaser",
+                  "Lichtwellenleiter für Entfernungen von vielen Kilometern"
+                ],
+                [
+                  "WLAN",
+                  "Übertragung per Funk, Datenrate abhängig von Entfernung und Hindernissen"
+                ]
+              ],
+              "explanation": "Kupferkabel sind günstig und für die Verkabelung bis zum Arbeitsplatz üblich. Multimode-Fasern haben einen dickeren Kern und sind mit günstigerer Technik nutzbar, reichen aber nicht so weit. Singlemode-Fasern führen nur einen Lichtstrahl und überbrücken sehr große Entfernungen."
+            },
+            {
+              "id": "ap1-nt-003",
+              "type": "number",
+              "question": "Wie viele Meter darf eine Twisted-Pair-Strecke (Ethernet über Kupfer, z. B. Cat 6A) vom Switch bis zum Endgerät höchstens lang sein?",
+              "answer": 100,
+              "unit": "m",
+              "explanation": "Die strukturierte Verkabelung sieht für Kupferstrecken höchstens 100 m vor: 90 m fest verlegtes Kabel plus zusammen 10 m Patchkabel. Für längere Strecken braucht man einen weiteren Switch oder Glasfaser."
+            },
+            {
+              "id": "ap1-nt-004",
+              "type": "single",
+              "question": "An der Decke einer Lagerhalle soll ein Access Point montiert werden. Dort gibt es einen Netzwerkanschluss, aber keine Steckdose. Welche Technik löst das Problem?",
+              "options": [
+                "PoE (Power over Ethernet)",
+                "VLAN",
+                "NAT",
+                "DHCP"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Bei Power over Ethernet liefert der Switch (oder ein PoE-Injektor) den Strom über das Netzwerkkabel mit. Der Access Point braucht dann kein eigenes Netzteil und keine Steckdose.",
+              "hints": {
+                "1": "Ein VLAN trennt Netze logisch, liefert aber keinen Strom."
+              }
+            },
+            {
+              "id": "ap1-nt-005",
+              "type": "single",
+              "question": "Wozu werden VLANs eingesetzt?",
+              "options": [
+                "Um die Reichweite eines WLANs zu erhöhen",
+                "Um ein physisches Netz logisch in mehrere getrennte Netze aufzuteilen",
+                "Um private in öffentliche IP-Adressen zu übersetzen",
+                "Um Daten auf dem Weg durch das Internet zu verschlüsseln"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Ein VLAN (Virtual LAN) fasst Ports eines Switches zu einem eigenen logischen Netz zusammen. So lassen sich zum Beispiel Verwaltung, Produktion und Gäste trennen, obwohl alle an denselben Switches hängen. Jedes VLAN bildet eine eigene Broadcast-Domäne.",
+              "hints": {
+                "2": "Das ist NAT.",
+                "3": "Das leistet ein VPN."
+              }
+            },
+            {
+              "id": "ap1-nt-006",
+              "type": "multiple",
+              "question": "Welche zwei Vorteile hat Glasfaser gegenüber Kupferkabel?",
+              "options": [
+                "Sie ist unempfindlich gegen elektromagnetische Störungen.",
+                "Sie überbrückt deutlich größere Entfernungen.",
+                "Sie kann Endgeräte per PoE mit Strom versorgen.",
+                "Sie lässt sich ohne Spezialwerkzeug selbst konfektionieren.",
+                "Sie ist in Anschaffung und Verlegung günstiger."
+              ],
+              "correct": [
+                0,
+                1
+              ],
+              "explanation": "Glasfaser überträgt Licht statt elektrischer Signale. Störungen durch Motoren, Stromleitungen oder Blitzschlag wirken sich deshalb nicht aus, und die Dämpfung ist so gering, dass Strecken von vielen Kilometern möglich sind.",
+              "hints": {
+                "2": "Über Glas fließt kein Strom. PoE funktioniert nur mit Kupferkabel.",
+                "3": "Das Spleißen und Konfektionieren von Glasfasern braucht Spezialwerkzeug und Übung.",
+                "4": "Aktive Komponenten und Verlegung sind bei Glasfaser in der Regel teurer."
+              }
+            },
+            {
+              "id": "ap1-nt-007",
+              "type": "match",
+              "question": "Welche Beschreibung passt zu welcher Netzart?",
+              "pairs": [
+                [
+                  "PAN",
+                  "Verbindet Geräte im unmittelbaren Umfeld einer Person, z. B. Headset per Bluetooth"
+                ],
+                [
+                  "LAN",
+                  "Lokales Netz innerhalb eines Gebäudes oder Firmengeländes"
+                ],
+                [
+                  "MAN",
+                  "Netz, das sich über ein Stadtgebiet erstreckt"
+                ],
+                [
+                  "WAN",
+                  "Weitverkehrsnetz, das Standorte über Länder und Kontinente verbindet"
+                ]
+              ],
+              "explanation": "Die Netzarten unterscheiden sich nach ihrer räumlichen Ausdehnung: Personal, Local, Metropolitan und Wide Area Network. Das Internet ist das größte WAN."
+            },
+            {
+              "id": "ap1-nt-008",
+              "type": "single",
+              "question": "Die Abteilungen Vertrieb (VLAN 10) und Buchhaltung (VLAN 20) hängen am selben Switch und sollen gezielt Daten austauschen können. Was ist dafür nötig?",
+              "options": [
+                "Ein Router oder Layer-3-Switch, der zwischen den VLANs vermittelt",
+                "Ein Hub, der beide VLANs zusammenschaltet",
+                "Ein längeres Patchkabel zwischen den Abteilungen",
+                "Nichts, VLANs am selben Switch können immer direkt kommunizieren"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Jedes VLAN ist ein eigenes Netz mit eigenem IP-Adressbereich. Datenverkehr zwischen zwei Netzen muss geroutet werden, also über Schicht 3 laufen. Das übernimmt ein Router oder ein Layer-3-Switch, auf dem sich zusätzlich Regeln festlegen lassen, wer mit wem sprechen darf.",
+              "hints": {
+                "3": "Gerade das verhindern VLANs: Auf Schicht 2 sind sie voneinander getrennt."
               }
             }
           ]
@@ -933,6 +1512,352 @@
                 "3": "Die Aufsichtsbehörde muss eine Auftragsverarbeitung nicht genehmigen."
               },
               "source": "Art. 28 DSGVO"
+            }
+          ]
+        },
+        {
+          "id": "krypto",
+          "title": "Verschlüsselung und Zertifikate",
+          "notes": [
+            "Hybride Verschlüsselung: Ein asymmetrisches Verfahren tauscht den Sitzungsschlüssel sicher aus, die eigentlichen Daten werden schnell symmetrisch verschlüsselt. So arbeitet TLS.",
+            "Eine Hashfunktion (z. B. SHA-256) bildet beliebige Daten auf einen Wert fester Länge ab und lässt sich nicht umkehren. Kleinste Änderungen ergeben einen völlig anderen Hash.",
+            "Ein Zertifikat bindet einen öffentlichen Schlüssel an einen Inhaber. Eine Zertifizierungsstelle (CA) bestätigt das mit ihrer Signatur.",
+            "TLS sichert Verbindungen ab, zum Beispiel HTTPS: Der Server weist sich mit seinem Zertifikat aus, danach wird verschlüsselt übertragen.",
+            "Ein VPN baut einen verschlüsselten Tunnel durch ein unsicheres Netz auf, etwa vom Homeoffice ins Firmennetz.",
+            "Symmetrisch brauchen n Teilnehmer n × (n − 1) ÷ 2 Schlüssel, asymmetrisch genügt ein Schlüsselpaar je Teilnehmer."
+          ],
+          "questions": [
+            {
+              "id": "ap1-kry-001",
+              "type": "single",
+              "question": "Wie arbeitet ein hybrides Verschlüsselungsverfahren?",
+              "options": [
+                "Die Daten werden zweimal hintereinander mit demselben Schlüssel verschlüsselt.",
+                "Ein symmetrischer Sitzungsschlüssel wird asymmetrisch verschlüsselt ausgetauscht, die Daten werden damit symmetrisch verschlüsselt.",
+                "Die Daten werden asymmetrisch verschlüsselt, der öffentliche Schlüssel wird symmetrisch geschützt.",
+                "Die Daten werden erst gehasht und dann komprimiert."
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Asymmetrische Verfahren lösen das Problem des Schlüsselaustauschs, sind aber langsam. Symmetrische Verfahren sind schnell, brauchen aber einen gemeinsamen geheimen Schlüssel. Hybride Verfahren verbinden beides: Der Sitzungsschlüssel reist asymmetrisch geschützt, die großen Datenmengen werden symmetrisch verschlüsselt.",
+              "hints": {
+                "2": "Der öffentliche Schlüssel muss nicht geschützt werden, er darf jedem bekannt sein."
+              }
+            },
+            {
+              "id": "ap1-kry-002",
+              "type": "match",
+              "question": "Ordne jedem Verfahren seine Art zu.",
+              "pairs": [
+                [
+                  "AES",
+                  "Symmetrische Verschlüsselung"
+                ],
+                [
+                  "RSA",
+                  "Asymmetrische Verschlüsselung"
+                ],
+                [
+                  "SHA-256",
+                  "Hashfunktion"
+                ],
+                [
+                  "TLS",
+                  "Protokoll für verschlüsselte Verbindungen"
+                ]
+              ],
+              "explanation": "AES verschlüsselt mit einem gemeinsamen Schlüssel, RSA mit einem Schlüsselpaar. SHA-256 berechnet einen Prüfwert von 256 Bit und verschlüsselt nichts. TLS ist kein einzelner Algorithmus, sondern ein Protokoll, das solche Verfahren kombiniert, zum Beispiel für HTTPS."
+            },
+            {
+              "id": "ap1-kry-003",
+              "type": "single",
+              "question": "Was bestätigt das Zertifikat eines Webservers?",
+              "options": [
+                "Dass der öffentliche Schlüssel tatsächlich zum genannten Inhaber (der Domain) gehört",
+                "Dass der Server frei von Schadsoftware ist",
+                "Dass alle Inhalte der Webseite richtig sind",
+                "Dass der private Schlüssel des Servers bei der Zertifizierungsstelle hinterlegt ist"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Ein Zertifikat enthält den öffentlichen Schlüssel, den Namen des Inhabers, die Gültigkeitsdauer und die digitale Signatur einer Zertifizierungsstelle (CA). Der Browser vertraut der CA und kann so prüfen, dass er wirklich mit dem richtigen Server spricht.",
+              "hints": {
+                "1": "Ein Zertifikat sagt nichts über den Zustand des Servers aus. Auch Betrüger können für ihre eigene Domain ein gültiges Zertifikat bekommen.",
+                "3": "Der private Schlüssel bleibt immer beim Inhaber und wird nie herausgegeben."
+              }
+            },
+            {
+              "id": "ap1-kry-004",
+              "type": "multiple",
+              "question": "Welche zwei Eigenschaften hat eine kryptografische Hashfunktion wie SHA-256?",
+              "options": [
+                "Der Hashwert hat immer dieselbe Länge, egal wie groß die Eingabe ist.",
+                "Aus dem Hashwert lässt sich die Eingabe praktisch nicht zurückberechnen.",
+                "Mit dem passenden Schlüssel lässt sich der Hashwert wieder entschlüsseln.",
+                "Ähnliche Eingaben ergeben ähnliche Hashwerte.",
+                "Dieselbe Eingabe ergibt bei jedem Aufruf einen anderen Hashwert."
+              ],
+              "correct": [
+                0,
+                1
+              ],
+              "explanation": "Eine Hashfunktion ist eine Einwegfunktion: Sie berechnet aus beliebig langen Daten einen Wert fester Länge (bei SHA-256 sind es 256 Bit). Dieselbe Eingabe liefert immer denselben Hash, eine Rückrechnung ist praktisch unmöglich.",
+              "hints": {
+                "2": "Ein Hash ist keine Verschlüsselung. Es gibt keinen Schlüssel und kein Entschlüsseln.",
+                "3": "Schon ein geändertes Bit führt zu einem völlig anderen Hashwert (Lawineneffekt).",
+                "4": "Dann ließe sich mit dem Hash nichts vergleichen oder prüfen."
+              }
+            },
+            {
+              "id": "ap1-kry-005",
+              "type": "single",
+              "question": "Auf der Downloadseite eines Installationsprogramms steht neben der Datei ein SHA-256-Wert. Wozu dient er?",
+              "options": [
+                "Zum Entschlüsseln der Datei nach dem Download",
+                "Zum Prüfen, ob die heruntergeladene Datei unverändert ist",
+                "Zum Freischalten der Lizenz",
+                "Zum Komprimieren der Datei"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Nach dem Download berechnet man selbst den Hashwert der Datei und vergleicht ihn mit dem veröffentlichten Wert. Stimmen beide überein, wurde die Datei weder bei der Übertragung beschädigt noch manipuliert. Der Hash sichert also die Integrität."
+            },
+            {
+              "id": "ap1-kry-006",
+              "type": "single",
+              "question": "Eine Außendienstmitarbeiterin soll aus dem Hotel-WLAN sicher auf die Dateiserver der Firma zugreifen. Welche Technik ist dafür vorgesehen?",
+              "options": [
+                "VPN",
+                "VLAN",
+                "NAT",
+                "PoE"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Ein VPN (Virtual Private Network) baut einen verschlüsselten Tunnel vom Notebook durch das öffentliche Netz bis zum VPN-Gateway der Firma auf. Niemand im Hotel-WLAN kann mitlesen, und das Notebook verhält sich, als wäre es im Firmennetz.",
+              "hints": {
+                "1": "Ein VLAN trennt Netze innerhalb der eigenen Switches, verschlüsselt aber nichts und reicht nicht bis ins Hotel."
+              }
+            },
+            {
+              "id": "ap1-kry-007",
+              "type": "number",
+              "question": "10 Personen wollen untereinander symmetrisch verschlüsselt kommunizieren. Jedes Paar soll einen eigenen geheimen Schlüssel bekommen. Wie viele Schlüssel werden insgesamt benötigt?",
+              "answer": 45,
+              "explanation": "Jede der 10 Personen braucht mit jeder der 9 anderen einen Schlüssel, jedes Paar zählt aber nur einmal: 10 × 9 ÷ 2 = 45. Asymmetrisch wären nur 10 Schlüsselpaare nötig. Deshalb ist der Schlüsselaustausch der große Nachteil symmetrischer Verfahren."
+            },
+            {
+              "id": "ap1-kry-008",
+              "type": "order",
+              "question": "Ein Browser ruft eine Webseite über HTTPS auf. Ordne den vereinfachten Ablauf vom Beginn (oben) bis zum Ende (unten).",
+              "items": [
+                "Der Browser baut die Verbindung auf und nennt die unterstützten Verfahren",
+                "Der Server sendet sein Zertifikat",
+                "Der Browser prüft das Zertifikat",
+                "Browser und Server vereinbaren einen Sitzungsschlüssel",
+                "Die Daten werden symmetrisch verschlüsselt übertragen"
+              ],
+              "explanation": "Beim TLS-Handshake weist sich zuerst der Server mit seinem Zertifikat aus. Erst wenn der Browser es geprüft hat, wird der Sitzungsschlüssel ausgehandelt. Mit ihm läuft die eigentliche Übertragung symmetrisch und damit schnell. Das ist ein hybrides Verfahren."
+            }
+          ]
+        },
+        {
+          "id": "bedrohungen",
+          "title": "Angriffe und Schutzmaßnahmen",
+          "notes": [
+            "Malware: Ein Virus hängt sich an Dateien, ein Wurm verbreitet sich selbstständig im Netz, ein Trojaner tarnt sich als nützliches Programm, Ransomware verschlüsselt Daten und fordert Lösegeld.",
+            "Social Engineering greift den Menschen an: Täter geben sich als Kollege, Support oder Chef aus, um an Zugangsdaten oder Zahlungen zu kommen.",
+            "Authentifizierungsfaktoren: Wissen (Passwort), Besitz (Token, Smartphone), Biometrie (Fingerabdruck). Zwei-Faktor-Authentifizierung kombiniert zwei verschiedene Arten.",
+            "Sichere Passwörter sind lang und für jeden Dienst verschieden. Ein Passwortmanager hilft dabei.",
+            "Eine Firewall filtert den Datenverkehr nach Regeln. In der DMZ stehen Server, die aus dem Internet erreichbar sein müssen, getrennt vom internen Netz.",
+            "Härtung: alles abschalten, was nicht gebraucht wird, Standardpasswörter ändern, Updates einspielen, Rechte auf das Nötige beschränken.",
+            "Der IT-Grundschutz des BSI beschreibt Standard-Sicherheitsmaßnahmen für typische IT-Systeme."
+          ],
+          "questions": [
+            {
+              "id": "ap1-bed-001",
+              "type": "match",
+              "question": "Welche Beschreibung passt zu welcher Art von Schadsoftware?",
+              "pairs": [
+                [
+                  "Virus",
+                  "Hängt sich an Dateien oder Programme und wird aktiv, wenn diese geöffnet werden"
+                ],
+                [
+                  "Wurm",
+                  "Verbreitet sich selbstständig über das Netzwerk auf weitere Rechner"
+                ],
+                [
+                  "Trojaner",
+                  "Gibt sich als nützliches Programm aus und führt im Hintergrund Schadfunktionen aus"
+                ],
+                [
+                  "Ransomware",
+                  "Verschlüsselt die Daten des Opfers und fordert Lösegeld"
+                ],
+                [
+                  "Spyware",
+                  "Zeichnet heimlich Eingaben oder Nutzungsverhalten auf und sendet sie an Dritte"
+                ]
+              ],
+              "explanation": "Die Arten unterscheiden sich nach Verbreitungsweg und Schadfunktion. Ein Virus braucht eine Wirtsdatei und die Mithilfe des Nutzers, ein Wurm nutzt Sicherheitslücken und verbreitet sich ohne Zutun. In der Praxis kombiniert Schadsoftware oft mehrere Eigenschaften."
+            },
+            {
+              "id": "ap1-bed-002",
+              "type": "single",
+              "question": "Ein Anrufer gibt sich als Mitarbeiter des IT-Supports aus und bittet eine Kollegin „wegen einer dringenden Störung“ um ihr Passwort. Um welche Art von Angriff handelt es sich?",
+              "options": [
+                "Social Engineering",
+                "Brute-Force-Angriff",
+                "Denial of Service",
+                "Man-in-the-Middle-Angriff"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Beim Social Engineering wird nicht die Technik, sondern der Mensch angegriffen. Der Täter nutzt Hilfsbereitschaft, Autorität und Zeitdruck aus. Passwörter werden niemals weitergegeben, auch nicht an die echte IT-Abteilung.",
+              "hints": {
+                "1": "Bei Brute Force probiert ein Programm massenhaft Passwörter durch.",
+                "3": "Dabei schaltet sich der Angreifer technisch in eine Verbindung ein und liest mit."
+              }
+            },
+            {
+              "id": "ap1-bed-003",
+              "type": "single",
+              "question": "Welche Anmeldung ist eine echte Zwei-Faktor-Authentifizierung?",
+              "options": [
+                "Passwort und zusätzlich eine Sicherheitsfrage",
+                "Passwort und zusätzlich ein Einmalcode aus einer Authenticator-App auf dem Smartphone",
+                "Zwei verschiedene Passwörter nacheinander",
+                "Benutzername und Passwort"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Zwei-Faktor-Authentifizierung verlangt zwei Faktoren aus verschiedenen Kategorien. Das Passwort ist Wissen, das Smartphone mit der App ist Besitz. Wer nur das Passwort erbeutet, kommt ohne das Gerät nicht hinein.",
+              "hints": {
+                "0": "Passwort und Sicherheitsfrage sind beides Wissen, also nur ein Faktor in doppelter Ausführung.",
+                "2": "Auch zwei Passwörter sind zweimal derselbe Faktor Wissen.",
+                "3": "Der Benutzername ist kein geheimer Faktor."
+              }
+            },
+            {
+              "id": "ap1-bed-004",
+              "type": "multiple",
+              "question": "Welche zwei Empfehlungen für den Umgang mit Passwörtern sind richtig?",
+              "options": [
+                "Lange Passwörter oder Passphrasen verwenden",
+                "Für jeden Dienst ein eigenes Passwort nutzen und einen Passwortmanager einsetzen",
+                "Ein sicheres Passwort für alle Dienste verwenden, damit man es nicht vergisst",
+                "Das Passwort auf einem Zettel unter der Tastatur aufbewahren",
+                "Namen und Geburtsdaten verwenden, weil sie leicht zu merken sind"
+              ],
+              "correct": [
+                0,
+                1
+              ],
+              "explanation": "Die Länge trägt am meisten zur Sicherheit eines Passworts bei. Wird ein Dienst gehackt, probieren Angreifer die erbeuteten Zugangsdaten bei anderen Diensten aus. Deshalb braucht jeder Dienst ein eigenes Passwort, und ein Passwortmanager macht das praktikabel.",
+              "hints": {
+                "2": "Wird dieser eine Dienst gehackt, sind alle anderen Konten ebenfalls offen.",
+                "4": "Solche Angaben lassen sich leicht herausfinden und stehen in jeder Wörterliste für Angriffe."
+              }
+            },
+            {
+              "id": "ap1-bed-005",
+              "type": "single",
+              "question": "Ein Unternehmen betreibt einen eigenen Webserver, der aus dem Internet erreichbar sein muss. In welchem Netzbereich wird er platziert?",
+              "options": [
+                "Im internen LAN neben den Arbeitsplatzrechnern",
+                "In einer DMZ (demilitarisierten Zone)",
+                "Im Gäste-WLAN",
+                "Direkt am Internetanschluss ohne Firewall"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Die DMZ ist ein eigenes Netz zwischen Internet und internem Netz, das durch Firewall-Regeln von beiden getrennt ist. Wird der Webserver gekapert, steht der Angreifer nur in der DMZ und kommt nicht ohne Weiteres an die internen Systeme.",
+              "hints": {
+                "0": "Dann müsste die Firewall Verbindungen aus dem Internet ins interne Netz zulassen. Ein gekaperter Server hätte direkten Zugriff auf alle Arbeitsplätze."
+              }
+            },
+            {
+              "id": "ap1-bed-006",
+              "type": "single",
+              "question": "Bei einem DDoS-Angriff überfluten tausende ferngesteuerte Rechner einen Webshop mit Anfragen. Welches Schutzziel wird damit angegriffen?",
+              "options": [
+                "Vertraulichkeit",
+                "Integrität",
+                "Verfügbarkeit",
+                "Authentizität"
+              ],
+              "correct": [
+                2
+              ],
+              "explanation": "DDoS steht für Distributed Denial of Service. Der Server ist mit den vielen Anfragen so ausgelastet, dass echte Kunden ihn nicht mehr erreichen. Daten werden dabei weder gelesen noch verändert, der Dienst ist nur nicht mehr verfügbar."
+            },
+            {
+              "id": "ap1-bed-007",
+              "type": "single",
+              "question": "Auf einem Arbeitsplatzrechner erscheint plötzlich eine Lösegeldforderung, Dateien lassen sich nicht mehr öffnen. Was ist die richtige erste Maßnahme?",
+              "options": [
+                "Den Rechner sofort vom Netzwerk trennen und die IT-Abteilung informieren",
+                "Das Lösegeld zahlen, damit die Daten schnell wieder verfügbar sind",
+                "Den Rechner weiterbenutzen und abwarten, ob sich das Problem von selbst löst",
+                "Die verschlüsselten Dateien auf das Netzlaufwerk kopieren, um sie zu sichern"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Ransomware verschlüsselt auch erreichbare Netzlaufwerke und versucht, sich auf andere Rechner auszubreiten. Deshalb wird das Gerät zuerst vom Netz getrennt (Netzwerkkabel ziehen, WLAN aus) und der Vorfall gemeldet. Danach wird das System neu aufgesetzt und aus dem Backup wiederhergestellt.",
+              "hints": {
+                "1": "Eine Zahlung garantiert keine Entschlüsselung und finanziert weitere Angriffe.",
+                "3": "Damit würde die Schadsoftware möglicherweise weiterverbreitet. Das Netzlaufwerk ist außerdem selbst gefährdet."
+              }
+            },
+            {
+              "id": "ap1-bed-008",
+              "type": "match",
+              "question": "Welches Beispiel gehört zu welchem Authentifizierungsfaktor?",
+              "pairs": [
+                [
+                  "Wissen",
+                  "PIN"
+                ],
+                [
+                  "Besitz",
+                  "Chipkarte"
+                ],
+                [
+                  "Biometrie",
+                  "Fingerabdruck"
+                ]
+              ],
+              "explanation": "Authentifizieren kann man sich über etwas, das man weiß, etwas, das man hat, oder etwas, das man ist. Jeder Faktor hat eigene Schwächen: Wissen kann ausgespäht, Besitz gestohlen werden. Deshalb kombiniert man für wichtige Zugänge zwei verschiedene Faktoren."
+            },
+            {
+              "id": "ap1-bed-009",
+              "type": "multiple",
+              "question": "Ein neuer Server soll gehärtet werden. Welche zwei Maßnahmen gehören dazu?",
+              "options": [
+                "Nicht benötigte Dienste und Benutzerkonten deaktivieren",
+                "Voreingestellte Standardpasswörter ändern",
+                "Alle Ports in der Firewall öffnen, damit jede Anwendung funktioniert",
+                "Automatische Updates abschalten, damit sich nichts verändert",
+                "Allen Benutzern Administratorrechte geben, um Supportanfragen zu vermeiden"
+              ],
+              "correct": [
+                0,
+                1
+              ],
+              "explanation": "Härten heißt, die Angriffsfläche zu verkleinern: Was nicht läuft, kann nicht angegriffen werden. Standardpasswörter sind öffentlich bekannt und gehören zu den ersten Dingen, die Angreifer ausprobieren.",
+              "hints": {
+                "3": "Ohne Updates bleiben bekannte Sicherheitslücken offen.",
+                "4": "Das widerspricht dem Prinzip der minimalen Rechte: Jeder bekommt nur die Rechte, die er für seine Aufgabe braucht."
+              }
             }
           ]
         }
@@ -1314,6 +2239,755 @@
                 "3": "Freeware ist nur kostenlos. Der Quelltext bleibt dort verschlossen und darf nicht verändert werden.",
                 "4": "Open-Source-Lizenzen schließen Gewährleistung meist aus. Support gibt es über die Community oder gegen Bezahlung."
               }
+            },
+            {
+              "id": "ap1-sw-005",
+              "type": "single",
+              "question": "Eine CAD-Software ist auf 50 Rechnern installiert, es arbeiten aber nie mehr als 10 Personen gleichzeitig damit. Welches Lizenzmodell passt dazu am besten?",
+              "options": [
+                "Einzelplatzlizenz je Rechner",
+                "Concurrent-User-Lizenz für 10 gleichzeitige Nutzer",
+                "OEM-Lizenz",
+                "Freeware"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Bei einer Concurrent-User-Lizenz (Floating-Lizenz) zählt, wie viele Personen die Software gleichzeitig benutzen. Ein Lizenzserver vergibt die 10 Lizenzen an die jeweils aktiven Nutzer. Das ist deutlich günstiger als 50 Einzelplatzlizenzen.",
+              "hints": {
+                "0": "Dann müssten 50 Lizenzen gekauft werden, obwohl höchstens 10 gleichzeitig gebraucht werden.",
+                "2": "Eine OEM-Lizenz ist an ein bestimmtes Gerät gebunden, mit dem sie zusammen verkauft wurde."
+              }
+            },
+            {
+              "id": "ap1-sw-006",
+              "type": "match",
+              "question": "Welches Beispiel gehört zu welcher Art von Software?",
+              "pairs": [
+                [
+                  "Betriebssystem",
+                  "Linux"
+                ],
+                [
+                  "Anwendungssoftware",
+                  "Tabellenkalkulation"
+                ],
+                [
+                  "Treiber",
+                  "Programm, über das das Betriebssystem die Grafikkarte ansteuert"
+                ],
+                [
+                  "Firmware",
+                  "UEFI des Mainboards"
+                ]
+              ],
+              "explanation": "Das Betriebssystem verwaltet den Rechner, Anwendungssoftware erledigt die Aufgaben des Benutzers. Ein Treiber übersetzt zwischen Betriebssystem und einem bestimmten Gerät. Firmware ist fest im Gerät gespeicherte Software, die dessen Grundfunktionen steuert."
+            },
+            {
+              "id": "ap1-sw-007",
+              "type": "multiple",
+              "question": "Welche zwei Aufgaben übernimmt das Betriebssystem?",
+              "options": [
+                "Es teilt den laufenden Prozessen Rechenzeit zu.",
+                "Es verwaltet den Arbeitsspeicher und die Dateien.",
+                "Es übersetzt den Quelltext eines Programms in Maschinencode.",
+                "Es berechnet die Formeln in einer Tabelle.",
+                "Es stellt Webseiten dar."
+              ],
+              "correct": [
+                0,
+                1
+              ],
+              "explanation": "Das Betriebssystem verwaltet die Betriebsmittel des Rechners: Prozessor (Prozessverwaltung, Scheduling), Arbeitsspeicher, Datenträger und Geräte. Außerdem stellt es die Benutzerschnittstelle und die Rechteverwaltung bereit.",
+              "hints": {
+                "2": "Das ist die Aufgabe eines Compilers, also eines Entwicklungswerkzeugs.",
+                "3": "Das erledigt die Anwendungssoftware, hier die Tabellenkalkulation.",
+                "4": "Das ist Aufgabe des Browsers, also einer Anwendung."
+              }
+            },
+            {
+              "id": "ap1-sw-008",
+              "type": "single",
+              "question": "Unter Linux hat eine Datei die Rechte rwxr-x---. Was darf ein Benutzer, der nicht Eigentümer ist, aber zur Gruppe der Datei gehört?",
+              "options": [
+                "Lesen, schreiben und ausführen",
+                "Lesen und ausführen, aber nicht schreiben",
+                "Nur lesen",
+                "Gar nichts"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Die neun Zeichen stehen in Dreiergruppen für Eigentümer, Gruppe und alle anderen. r bedeutet lesen, w schreiben, x ausführen. Der Eigentümer hat rwx, die Gruppe r-x (lesen und ausführen), alle anderen haben --- und damit keinen Zugriff.",
+              "hints": {
+                "0": "Das gilt nur für den Eigentümer (erste Dreiergruppe).",
+                "3": "Keine Rechte haben nur die übrigen Benutzer (dritte Dreiergruppe)."
+              }
+            }
+          ]
+        },
+        {
+          "id": "cloud",
+          "title": "Virtualisierung und Cloud",
+          "notes": [
+            "Virtualisierung nutzt Hardware besser aus: Mehrere virtuelle Maschinen (VMs) teilen sich einen physischen Host.",
+            "Typ-1-Hypervisor (Bare Metal) läuft direkt auf der Hardware, Typ 2 (Hosted) als Programm auf einem Betriebssystem, z. B. VirtualBox.",
+            "Eine VM bringt ein eigenes Betriebssystem mit. Container teilen sich den Kernel des Hosts, starten schneller und brauchen weniger Ressourcen.",
+            "Ein Snapshot hält den Zustand einer VM zu einem Zeitpunkt fest, ersetzt aber kein Backup.",
+            "Bereitstellungsmodelle: Public Cloud (für alle Kunden des Anbieters), Private Cloud (nur für eine Organisation), Hybrid Cloud (Kombination).",
+            "Vorteile der Cloud: Skalierbarkeit, nutzungsabhängige Abrechnung, keine eigene Hardware. Nachteile: Abhängigkeit von Anbieter und Internetverbindung, Datenschutz muss geklärt werden."
+          ],
+          "questions": [
+            {
+              "id": "ap1-cl-001",
+              "type": "single",
+              "question": "Ein Entwickler installiert auf seinem Windows-Notebook VirtualBox und startet darin eine Linux-VM. Um welche Art von Virtualisierung handelt es sich?",
+              "options": [
+                "Typ-1-Hypervisor (Bare Metal)",
+                "Typ-2-Hypervisor (Hosted)",
+                "Container-Virtualisierung",
+                "Software as a Service"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "VirtualBox ist ein normales Programm, das auf dem vorhandenen Betriebssystem Windows läuft. Das ist ein Typ-2-Hypervisor. Er eignet sich gut zum Testen am Arbeitsplatz, ist aber weniger effizient als ein Typ-1-Hypervisor.",
+              "hints": {
+                "0": "Ein Typ-1-Hypervisor wie VMware ESXi oder Hyper-V Server wird direkt auf der Hardware installiert, ohne Betriebssystem darunter."
+              }
+            },
+            {
+              "id": "ap1-cl-002",
+              "type": "single",
+              "question": "Worin unterscheidet sich ein Container (z. B. Docker) von einer virtuellen Maschine?",
+              "options": [
+                "Ein Container enthält ein vollständiges eigenes Betriebssystem mit eigenem Kernel.",
+                "Container teilen sich den Kernel des Host-Betriebssystems und enthalten nur die Anwendung mit ihren Abhängigkeiten.",
+                "Ein Container braucht eigene physische Hardware.",
+                "Container können nur in der Public Cloud betrieben werden."
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Eine VM bildet einen kompletten Rechner mit eigenem Betriebssystem nach. Ein Container ist nur ein isolierter Prozess auf dem Host, der dessen Kernel mitbenutzt. Deshalb sind Container klein, starten in Sekunden und es passen viel mehr davon auf einen Server.",
+              "hints": {
+                "0": "Das beschreibt die virtuelle Maschine."
+              }
+            },
+            {
+              "id": "ap1-cl-003",
+              "type": "match",
+              "question": "Welche Beschreibung passt zu welchem Cloud-Bereitstellungsmodell?",
+              "pairs": [
+                [
+                  "Public Cloud",
+                  "Die Infrastruktur eines Anbieters wird über das Internet von vielen Kunden gemeinsam genutzt"
+                ],
+                [
+                  "Private Cloud",
+                  "Die Cloud-Umgebung steht ausschließlich einer Organisation zur Verfügung"
+                ],
+                [
+                  "Hybrid Cloud",
+                  "Eigene und öffentliche Cloud-Ressourcen werden kombiniert"
+                ]
+              ],
+              "explanation": "In der Public Cloud teilen sich viele Kunden die Rechenzentren des Anbieters. Eine Private Cloud gibt mehr Kontrolle über die Daten, kostet aber mehr. Die Hybrid Cloud verbindet beides: Sensible Daten bleiben intern, Lastspitzen werden in die Public Cloud ausgelagert."
+            },
+            {
+              "id": "ap1-cl-004",
+              "type": "multiple",
+              "question": "Welche zwei Vorteile bringt die Virtualisierung von Servern?",
+              "options": [
+                "Die Hardware wird besser ausgelastet, es werden weniger physische Server benötigt.",
+                "Neue Server lassen sich schnell bereitstellen und mit Snapshots sichern.",
+                "Fällt der Host aus, laufen alle seine virtuellen Maschinen ungestört weiter.",
+                "Für die Betriebssysteme in den VMs werden keine Lizenzen benötigt.",
+                "Jede VM ist schneller als ein gleich ausgestatteter physischer Server."
+              ],
+              "correct": [
+                0,
+                1
+              ],
+              "explanation": "Viele physische Server sind nur zu einem Bruchteil ausgelastet. Durch Virtualisierung laufen mehrere Systeme auf einem Host, das spart Hardware, Strom und Platz. Eine neue VM ist in Minuten aus einer Vorlage erstellt.",
+              "hints": {
+                "2": "Ohne zusätzliche Maßnahmen (Cluster, Hochverfügbarkeit) fallen mit dem Host alle VMs aus.",
+                "3": "Auch virtuelle Betriebssysteme müssen lizenziert werden.",
+                "4": "Die Virtualisierungsschicht kostet etwas Leistung."
+              }
+            },
+            {
+              "id": "ap1-cl-005",
+              "type": "multiple",
+              "question": "Ein Betrieb überlegt, seine Warenwirtschaft als Cloud-Dienst zu beziehen. Welche zwei Risiken muss er dabei bedenken?",
+              "options": [
+                "Ohne Internetverbindung kann nicht gearbeitet werden.",
+                "Der Betrieb wird vom Anbieter abhängig, ein späterer Wechsel kann aufwendig sein.",
+                "Der Betrieb muss mehr eigene Serverhardware anschaffen.",
+                "Die Software kann nur von einem einzigen Arbeitsplatz genutzt werden.",
+                "Updates müssen an jedem Arbeitsplatz von Hand installiert werden."
+              ],
+              "correct": [
+                0,
+                1
+              ],
+              "explanation": "Bei Cloud-Diensten liegen Anwendung und Daten beim Anbieter. Fällt die Leitung aus, steht der Betrieb. Außerdem bindet man sich an Formate, Preise und Bedingungen des Anbieters (Vendor Lock-in). Zusätzlich muss geklärt sein, wo die Daten liegen und ob der Datenschutz eingehalten wird.",
+              "hints": {
+                "2": "Im Gegenteil: Eigene Server entfallen.",
+                "4": "Updates spielt der Anbieter zentral ein."
+              }
+            },
+            {
+              "id": "ap1-cl-006",
+              "type": "number",
+              "question": "Ein Virtualisierungshost hat 64 GB Arbeitsspeicher, davon sind 8 GB für den Hypervisor reserviert. Jede VM bekommt fest 4 GB zugewiesen. Wie viele VMs können höchstens gleichzeitig laufen?",
+              "answer": 14,
+              "unit": "VMs",
+              "explanation": "Für die VMs stehen 64 GB − 8 GB = 56 GB zur Verfügung. 56 GB ÷ 4 GB = 14 virtuelle Maschinen."
+            },
+            {
+              "id": "ap1-cl-007",
+              "type": "single",
+              "question": "Ein Onlineshop braucht im Weihnachtsgeschäft für wenige Wochen die dreifache Serverleistung. Welche Eigenschaft von Cloud-Diensten ist hier der entscheidende Vorteil?",
+              "options": [
+                "Skalierbarkeit: Ressourcen lassen sich kurzfristig erhöhen und wieder verringern",
+                "Die Daten sind in der Cloud automatisch DSGVO-konform",
+                "Cloud-Server benötigen keine Wartung und keine Updates",
+                "Die Cloud funktioniert auch ohne Internetverbindung"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "In der Cloud lässt sich Leistung nach Bedarf hinzubuchen und wieder abgeben, bezahlt wird nur die tatsächliche Nutzung. Eigene Server müssten dagegen für die Spitzenlast gekauft werden und stünden den Rest des Jahres ungenutzt herum.",
+              "hints": {
+                "1": "Der Datenschutz muss immer geprüft und vertraglich geregelt werden, etwa durch einen Vertrag zur Auftragsverarbeitung."
+              }
+            },
+            {
+              "id": "ap1-cl-008",
+              "type": "single",
+              "question": "Vor einem größeren Update einer virtuellen Maschine erstellt die Administratorin einen Snapshot. Wozu dient er?",
+              "options": [
+                "Er hält den aktuellen Zustand der VM fest, sodass sie bei Problemen darauf zurückgesetzt werden kann.",
+                "Er ersetzt die regelmäßige Datensicherung der VM.",
+                "Er verdoppelt die Rechenleistung der VM während des Updates.",
+                "Er verschlüsselt die virtuelle Festplatte."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Ein Snapshot friert den Zustand der VM ein, alle späteren Änderungen werden getrennt gespeichert. Geht das Update schief, kehrt man in Sekunden zum alten Zustand zurück. Der Snapshot liegt aber auf demselben Speicher wie die VM.",
+              "hints": {
+                "1": "Fällt der Speicher aus, sind VM und Snapshot gemeinsam verloren. Ein Snapshot ist deshalb kein Backup."
+              }
+            }
+          ]
+        },
+        {
+          "id": "peripherie",
+          "title": "Schnittstellen und Peripherie",
+          "notes": [
+            "USB-C ist eine Steckerform. Je nach Ausstattung überträgt der Anschluss Daten, Bild (DisplayPort) und Strom (Power Delivery) über ein Kabel.",
+            "Bildschirmanschlüsse: HDMI und DisplayPort sind digital und übertragen auch Ton, VGA ist analog und veraltet.",
+            "Auflösungen: Full HD = 1920 × 1080, WQHD = 2560 × 1440, 4K UHD = 3840 × 2160 Pixel.",
+            "Laserdrucker: schnell und günstig je Seite bei viel Text. Tintenstrahldrucker: günstig in der Anschaffung, gut für Fotos, teurer je Seite.",
+            "USV-Arten: Offline (VFD) schaltet bei Stromausfall um, Line-Interactive (VI) gleicht zusätzlich Spannungsschwankungen aus, Online (VFI) versorgt dauerhaft über den Akku ohne Umschaltzeit.",
+            "RAID 10 spiegelt Plattenpaare (RAID 1) und verteilt die Daten darüber (RAID 0): Nutzbar ist die Hälfte der Gesamtkapazität."
+          ],
+          "questions": [
+            {
+              "id": "ap1-per-001",
+              "type": "single",
+              "question": "Ein Notebook soll mit nur einem Kabel an eine Dockingstation angeschlossen werden, die Monitor, Netzwerk und Tastatur anbindet und das Notebook zugleich lädt. Welcher Anschluss ist dafür geeignet?",
+              "options": [
+                "USB-C mit DisplayPort und Power Delivery (bzw. Thunderbolt)",
+                "HDMI",
+                "VGA",
+                "RJ45"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Ein voll ausgestatteter USB-C-Anschluss überträgt gleichzeitig Daten, Bildsignale und Strom. Wichtig ist der Blick ins Datenblatt: Die Steckerform USB-C allein garantiert weder die Bildausgabe noch das Laden.",
+              "hints": {
+                "1": "HDMI überträgt nur Bild und Ton, weder USB-Daten noch Ladestrom für das Notebook.",
+                "3": "RJ45 ist der Netzwerkanschluss."
+              }
+            },
+            {
+              "id": "ap1-per-002",
+              "type": "match",
+              "question": "Wofür wird welche Schnittstelle typischerweise verwendet?",
+              "pairs": [
+                [
+                  "HDMI",
+                  "Digitales Bild und Ton zu Monitor oder Beamer"
+                ],
+                [
+                  "VGA",
+                  "Analoges Bildsignal zu älteren Monitoren und Beamern"
+                ],
+                [
+                  "RJ45",
+                  "Kabelgebundener Netzwerkanschluss"
+                ],
+                [
+                  "SATA",
+                  "Interner Anschluss von Festplatten und SSDs"
+                ],
+                [
+                  "USB-A",
+                  "Anschluss von Maus, Tastatur und USB-Sticks"
+                ]
+              ],
+              "explanation": "Schnittstellen unterscheiden sich darin, was sie übertragen. Für aktuelle Monitore nutzt man HDMI oder DisplayPort. VGA findet man nur noch an alten Geräten. Schnelle SSDs werden heute statt über SATA oft über M.2 mit NVMe angebunden."
+            },
+            {
+              "id": "ap1-per-003",
+              "type": "single",
+              "question": "Eine Kanzlei druckt täglich mehrere hundert Seiten Text in Schwarz-Weiß. Welcher Druckertyp ist dafür am wirtschaftlichsten?",
+              "options": [
+                "Laserdrucker",
+                "Tintenstrahldrucker",
+                "Thermodrucker",
+                "3D-Drucker"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Laserdrucker sind schnell, liefern ein wischfestes, scharfes Schriftbild und haben bei hohem Druckaufkommen niedrige Kosten je Seite, weil eine Tonerkartusche für viele tausend Seiten reicht.",
+              "hints": {
+                "1": "Tintenstrahldrucker sind günstig in der Anschaffung, die Tinte ist je Seite aber deutlich teurer.",
+                "2": "Thermodrucker werden für Kassenbons und Etiketten eingesetzt."
+              }
+            },
+            {
+              "id": "ap1-per-004",
+              "type": "number",
+              "question": "Ein Laserdrucker kostet 200 €. Eine Tonerkartusche kostet 80 € und reicht für 4.000 Seiten, der mitgelieferte Toner wird nicht berücksichtigt. Wie hoch sind die Gesamtkosten für Drucker und Toner bei 20.000 gedruckten Seiten?",
+              "answer": 600,
+              "unit": "€",
+              "explanation": "Für 20.000 Seiten werden 20.000 ÷ 4.000 = 5 Kartuschen gebraucht. 5 × 80 € = 400 € Toner plus 200 € Anschaffung ergeben 600 €. Bei Druckern entscheiden oft die Verbrauchskosten, nicht der Kaufpreis."
+            },
+            {
+              "id": "ap1-per-005",
+              "type": "single",
+              "question": "Ein Monitor wird mit „4K UHD“ beworben. Welche Auflösung hat er?",
+              "options": [
+                "1920 × 1080 Pixel",
+                "2560 × 1440 Pixel",
+                "3840 × 2160 Pixel",
+                "7680 × 4320 Pixel"
+              ],
+              "correct": [
+                2
+              ],
+              "explanation": "4K UHD hat 3840 × 2160 Pixel und damit in Breite und Höhe jeweils doppelt so viele wie Full HD, insgesamt also viermal so viele Bildpunkte.",
+              "hints": {
+                "0": "Das ist Full HD.",
+                "1": "Das ist WQHD.",
+                "3": "Das ist 8K UHD."
+              }
+            },
+            {
+              "id": "ap1-per-006",
+              "type": "number",
+              "question": "Wie viele Millionen Pixel (Megapixel) hat ein Full-HD-Bild mit 1920 × 1080 Pixeln? Runde auf eine Nachkommastelle.",
+              "answer": 2.1,
+              "tolerance": 0.05,
+              "unit": "Megapixel",
+              "explanation": "1920 × 1080 = 2.073.600 Pixel, das sind rund 2,1 Millionen. Die Pixelzahl bestimmt zusammen mit der Farbtiefe, wie viel Speicher ein unkomprimiertes Bild braucht."
+            },
+            {
+              "id": "ap1-per-007",
+              "type": "single",
+              "question": "Für einen Datenbankserver wird eine USV gesucht, die bei einem Stromausfall ohne jede Umschaltzeit weiterversorgt und auch Spannungs- und Frequenzschwankungen ausgleicht. Welche Bauart erfüllt das?",
+              "options": [
+                "Offline-USV (VFD)",
+                "Line-Interactive-USV (VI)",
+                "Online-USV (VFI)",
+                "Eine Steckdosenleiste mit Überspannungsschutz"
+              ],
+              "correct": [
+                2
+              ],
+              "explanation": "Bei der Online-USV (Dauerwandler) läuft der Strom ständig über Gleichrichter, Akku und Wechselrichter. Die Verbraucher hängen also immer am Wechselrichter, bei einem Ausfall muss nichts umgeschaltet werden. Sie bietet den besten Schutz und ist für Server üblich.",
+              "hints": {
+                "0": "Die Offline-USV schaltet erst beim Ausfall auf den Akku um, das dauert einige Millisekunden.",
+                "1": "Sie regelt Spannungsschwankungen aus, hat beim Ausfall aber ebenfalls eine kurze Umschaltzeit."
+              }
+            },
+            {
+              "id": "ap1-per-008",
+              "type": "number",
+              "question": "Vier Festplatten mit je 2 TB werden als RAID 10 betrieben. Wie viele TB sind nutzbar?",
+              "answer": 4,
+              "unit": "TB",
+              "explanation": "RAID 10 bildet aus den vier Platten zwei gespiegelte Paare (RAID 1) und verteilt die Daten über beide Paare (RAID 0). Durch die Spiegelung ist die Hälfte der Gesamtkapazität nutzbar: 4 × 2 TB ÷ 2 = 4 TB."
+            },
+            {
+              "id": "ap1-per-009",
+              "type": "multiple",
+              "question": "Welche zwei der folgenden Geräte sind reine Eingabegeräte?",
+              "options": [
+                "Scanner",
+                "Tastatur",
+                "Monitor",
+                "Laserdrucker",
+                "Lautsprecher"
+              ],
+              "correct": [
+                0,
+                1
+              ],
+              "explanation": "Eingabegeräte bringen Daten in den Rechner: Die Tastatur liefert Zeichen, der Scanner ein Abbild der Vorlage. Monitor, Drucker und Lautsprecher geben Daten aus. Ein Touchscreen oder ein Multifunktionsgerät wäre beides zugleich."
+            }
+          ]
+        },
+        {
+          "id": "arbeitsplatz",
+          "title": "Ergonomie und Green IT",
+          "notes": [
+            "Bildschirmarbeitsplatz: oberste Bildschirmzeile höchstens auf Augenhöhe, Sehabstand etwa 50 bis 80 cm, Blickrichtung parallel zum Fenster.",
+            "Stuhl und Tisch müssen sich an die Person anpassen lassen: Ober- und Unterarme sowie Ober- und Unterschenkel bilden etwa einen rechten Winkel.",
+            "Green IT: Energieverbrauch und Umweltbelastung über die ganze Lebensdauer senken, also bei Herstellung, Betrieb und Entsorgung.",
+            "Wirkungsgrad = abgegebene Leistung ÷ aufgenommene Leistung. Ein Netzteil mit 80 % Wirkungsgrad nimmt für 300 W Abgabe 375 W auf.",
+            "Altgeräte gehören nicht in den Hausmüll (Elektro- und Elektronikgerätegesetz). Vor der Abgabe müssen die Datenträger sicher gelöscht oder zerstört werden.",
+            "Barrierefreiheit: IT soll auch für Menschen mit Einschränkungen nutzbar sein, etwa durch Alternativtexte, Tastaturbedienung und ausreichenden Kontrast."
+          ],
+          "questions": [
+            {
+              "id": "ap1-erg-001",
+              "type": "single",
+              "question": "Wie soll ein Monitor am Bildschirmarbeitsplatz in der Höhe eingestellt sein?",
+              "options": [
+                "Die oberste Bildschirmzeile liegt höchstens auf Augenhöhe.",
+                "Die Bildschirmmitte liegt deutlich über Augenhöhe.",
+                "Die Unterkante des Bildschirms liegt auf Augenhöhe.",
+                "Die Höhe ist egal, solange der Bildschirm groß genug ist."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Der Blick soll leicht nach unten auf den Bildschirm fallen. So bleibt der Nacken entspannt und die Augen trocknen weniger aus. Steht der Monitor zu hoch, legt man den Kopf in den Nacken und verspannt."
+            },
+            {
+              "id": "ap1-erg-002",
+              "type": "multiple",
+              "question": "Welche zwei Punkte gehören zu einem ergonomisch eingerichteten Bildschirmarbeitsplatz?",
+              "options": [
+                "Der Monitor steht so, dass die Blickrichtung parallel zur Fensterfront verläuft.",
+                "Stuhl und Tisch lassen sich in der Höhe verstellen.",
+                "Der Monitor steht direkt vor dem Fenster, damit er gut beleuchtet ist.",
+                "Der Sehabstand zum Monitor beträgt etwa 20 cm.",
+                "Der Bildschirm hat eine stark spiegelnde Oberfläche."
+              ],
+              "correct": [
+                0,
+                1
+              ],
+              "explanation": "Steht der Monitor im rechten Winkel zum Fenster, gibt es weder Blendung durch das Fenster dahinter noch Spiegelungen vom Fenster im Rücken. Verstellbare Möbel erlauben eine Haltung, bei der Arme und Beine etwa rechte Winkel bilden.",
+              "hints": {
+                "2": "Der helle Hintergrund blendet, die Augen müssen ständig zwischen hell und dunkel wechseln.",
+                "3": "Empfohlen sind je nach Bildschirmgröße etwa 50 bis 80 cm."
+              }
+            },
+            {
+              "id": "ap1-erg-003",
+              "type": "number",
+              "question": "Ein alter PC nimmt im Betrieb 120 W auf, ein neuer Mini-PC nur 45 W. Beide laufen an 250 Tagen im Jahr jeweils 8 Stunden. Der Strompreis beträgt 0,40 € je kWh. Wie viel Euro Stromkosten spart der neue PC pro Jahr?",
+              "answer": 60,
+              "unit": "€",
+              "explanation": "Der Unterschied beträgt 120 W − 45 W = 75 W. Betriebszeit: 250 × 8 h = 2.000 h. Eingesparte Energie: 75 W × 2.000 h = 150.000 Wh = 150 kWh. Ersparnis: 150 kWh × 0,40 € = 60 €."
+            },
+            {
+              "id": "ap1-erg-004",
+              "type": "single",
+              "question": "Welches Zeichen kennzeichnet in Deutschland besonders umweltfreundliche Produkte, zum Beispiel energiesparende und schadstoffarme Drucker?",
+              "options": [
+                "Blauer Engel",
+                "CE-Kennzeichnung",
+                "GS-Zeichen",
+                "WEEE-Symbol (durchgestrichene Mülltonne)"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Der Blaue Engel ist das Umweltzeichen der Bundesregierung. Er wird an Produkte vergeben, die umweltfreundlicher sind als vergleichbare, etwa durch geringen Energieverbrauch, niedrige Emissionen und Langlebigkeit.",
+              "hints": {
+                "1": "Mit dem CE-Zeichen erklärt der Hersteller nur, dass das Produkt die EU-Vorschriften einhält.",
+                "2": "GS steht für „Geprüfte Sicherheit“ und sagt nichts über die Umweltfreundlichkeit.",
+                "3": "Das Symbol bedeutet lediglich, dass das Gerät nicht in den Hausmüll darf."
+              }
+            },
+            {
+              "id": "ap1-erg-005",
+              "type": "single",
+              "question": "Ein Betrieb mustert 20 alte Arbeitsplatz-PCs aus. Wie geht er richtig vor?",
+              "options": [
+                "Die Datenträger sicher löschen oder zerstören und die Geräte bei einer Sammelstelle oder einem zertifizierten Entsorger abgeben",
+                "Die Geräte über den Restmüll entsorgen",
+                "Die Geräte ungelöscht an Mitarbeiter verschenken",
+                "Die Festplatten schnellformatieren und die Geräte in den Sperrmüll geben"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Elektroaltgeräte enthalten Schadstoffe und wertvolle Rohstoffe und müssen nach dem Elektro- und Elektronikgerätegesetz getrennt entsorgt werden. Vorher müssen alle Daten unwiederbringlich gelöscht werden, sonst drohen Datenschutzverstöße.",
+              "hints": {
+                "2": "Auf den Festplatten liegen noch Firmen- und personenbezogene Daten.",
+                "3": "Eine Schnellformatierung löscht nur das Inhaltsverzeichnis, die Daten lassen sich wiederherstellen."
+              },
+              "source": "ElektroG"
+            },
+            {
+              "id": "ap1-erg-006",
+              "type": "single",
+              "question": "Ein blinder Kollege lässt sich Webseiten von einem Screenreader vorlesen. Welche Maßnahme macht die Seiten im Intranet für ihn besser nutzbar?",
+              "options": [
+                "Bilder und Schaltflächen mit Alternativtexten versehen",
+                "Texte als Bild einbinden, damit die Schriftart erhalten bleibt",
+                "Die Bedienung ausschließlich mit der Maus ermöglichen",
+                "Wichtige Hinweise nur durch rote Farbe kennzeichnen"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Ein Screenreader kann nur vorlesen, was als Text vorhanden ist. Alternativtexte beschreiben, was auf einem Bild zu sehen ist oder was eine Schaltfläche tut. Zur Barrierefreiheit gehören außerdem die vollständige Bedienbarkeit per Tastatur und ausreichende Kontraste.",
+              "hints": {
+                "1": "Text in Bildern kann der Screenreader nicht lesen.",
+                "3": "Farbe allein ist weder für blinde noch für farbfehlsichtige Menschen erkennbar."
+              }
+            },
+            {
+              "id": "ap1-erg-007",
+              "type": "match",
+              "question": "Welche Beschreibung passt zu welchem Betriebszustand eines PCs?",
+              "pairs": [
+                [
+                  "Energiesparmodus (Standby)",
+                  "Der Zustand bleibt im Arbeitsspeicher, der Rechner braucht weiter etwas Strom und ist in Sekunden wieder bereit"
+                ],
+                [
+                  "Ruhezustand (Hibernate)",
+                  "Der Inhalt des Arbeitsspeichers wird auf den Datenträger geschrieben, danach braucht der Rechner keinen Strom"
+                ],
+                [
+                  "Herunterfahren",
+                  "Alle Programme werden beendet, beim nächsten Start beginnt eine neue Sitzung"
+                ]
+              ],
+              "explanation": "Im Standby muss der Arbeitsspeicher weiter versorgt werden, fällt der Strom aus, ist die Sitzung verloren. Im Ruhezustand liegt das Abbild auf SSD oder Festplatte, der Rechner ist stromlos und setzt später an derselben Stelle fort."
+            },
+            {
+              "id": "ap1-erg-008",
+              "type": "number",
+              "question": "Die Komponenten eines PCs benötigen zusammen 300 W. Das Netzteil hat einen Wirkungsgrad von 80 %. Wie viel Watt nimmt der PC aus dem Stromnetz auf?",
+              "answer": 375,
+              "unit": "W",
+              "explanation": "Der Wirkungsgrad ist abgegebene durch aufgenommene Leistung. Aufgenommene Leistung = 300 W ÷ 0,8 = 375 W. Die Differenz von 75 W wird im Netzteil zu Wärme. Ein effizienteres Netzteil spart also Strom und Kühlung."
+            }
+          ]
+        },
+        {
+          "id": "englisch",
+          "title": "Englische Fachtexte",
+          "notes": [
+            "In der Prüfung kommen englische Auszüge aus Handbüchern, Datenblättern und Fehlermeldungen vor. Gefragt ist, den Inhalt richtig zu verstehen.",
+            "Hardware: power supply unit (Netzteil), heat sink (Kühlkörper), storage device (Speichermedium), power cord (Netzkabel), expansion slot (Erweiterungssteckplatz).",
+            "Verben: to enable/disable (aktivieren/deaktivieren), to assign (zuweisen), to retrieve (abrufen), to encrypt (verschlüsseln), to resolve (beheben).",
+            "Achtung bei Verneinungen und Einschränkungen: must not (darf nicht), only (nur), up to (bis zu), unless (es sei denn), void (ungültig).",
+            "Häufige Meldungen: access denied (Zugriff verweigert), insufficient (unzureichend), deprecated (veraltet), timeout (Zeitüberschreitung)."
+          ],
+          "questions": [
+            {
+              "id": "ap1-en-001",
+              "type": "match",
+              "question": "Ordne den englischen Hardware-Begriffen die deutsche Bedeutung zu.",
+              "pairs": [
+                [
+                  "power supply unit",
+                  "Netzteil"
+                ],
+                [
+                  "heat sink",
+                  "Kühlkörper"
+                ],
+                [
+                  "storage device",
+                  "Speichermedium"
+                ],
+                [
+                  "power cord",
+                  "Netzkabel"
+                ],
+                [
+                  "expansion slot",
+                  "Erweiterungssteckplatz"
+                ]
+              ],
+              "explanation": "Diese Begriffe stehen in fast jedem englischen Datenblatt. „Supply“ heißt Versorgung, „heat sink“ wörtlich Wärmesenke, „cord“ ist das Kabel zur Steckdose und „slot“ der Steckplatz auf dem Mainboard."
+            },
+            {
+              "id": "ap1-en-002",
+              "type": "single",
+              "question": "Im Handbuch steht: „Do not expose the device to moisture.“ Was ist gemeint?",
+              "options": [
+                "Das Gerät darf nicht fallen gelassen werden.",
+                "Das Gerät darf keiner Feuchtigkeit ausgesetzt werden.",
+                "Das Gerät darf nicht im Dauerbetrieb laufen.",
+                "Das Gerät darf nicht geöffnet werden."
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "„To expose“ heißt aussetzen, „moisture“ ist Feuchtigkeit. Der Satz warnt also davor, das Gerät in feuchter Umgebung zu betreiben oder zu lagern."
+            },
+            {
+              "id": "ap1-en-003",
+              "type": "single",
+              "question": "In den Garantiebedingungen heißt es: „The warranty is void if the seal is broken.“ Was folgt daraus?",
+              "options": [
+                "Die Garantie verlängert sich, wenn das Siegel unbeschädigt ist.",
+                "Die Garantie erlischt, wenn das Siegel beschädigt wurde.",
+                "Die Garantie gilt nur für das Siegel.",
+                "Das Siegel muss vor der Inbetriebnahme entfernt werden."
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "„Void“ bedeutet ungültig oder nichtig, „seal“ ist das Siegel. Wer das Gehäuse öffnet und dabei das Siegel bricht, verliert die Garantie."
+            },
+            {
+              "id": "ap1-en-004",
+              "type": "single",
+              "question": "Beim Öffnen einer Freigabe erscheint: „Access denied: insufficient permissions.“ Was ist die Ursache?",
+              "options": [
+                "Die Netzwerkverbindung ist unterbrochen.",
+                "Das Passwort ist abgelaufen.",
+                "Dem Benutzer fehlen die nötigen Berechtigungen.",
+                "Der Datenträger ist voll."
+              ],
+              "correct": [
+                2
+              ],
+              "explanation": "„Access denied“ heißt Zugriff verweigert, „insufficient permissions“ unzureichende Berechtigungen. Das Konto ist angemeldet, darf aber auf diese Ressource nicht zugreifen."
+            },
+            {
+              "id": "ap1-en-005",
+              "type": "single",
+              "question": "Die Anleitung zum BIOS-Update warnt: „The update must not be interrupted. Make sure the device remains connected to the power supply.“ Was ist zu tun?",
+              "options": [
+                "Das Gerät während des Updates vom Strom trennen.",
+                "Das Update darf nicht unterbrochen werden, das Gerät muss am Strom bleiben.",
+                "Das Update muss nach der Hälfte neu gestartet werden.",
+                "Das Update ist nur im Akkubetrieb zulässig."
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "„Must not“ heißt „darf nicht“ – nicht „muss nicht“. Das Update darf also nicht unterbrochen werden, und das Gerät soll an der Stromversorgung angeschlossen bleiben.",
+              "hints": {
+                "0": "„Remains connected“ bedeutet verbunden bleiben, also gerade nicht trennen."
+              }
+            },
+            {
+              "id": "ap1-en-006",
+              "type": "match",
+              "question": "Ordne den englischen Verben die deutsche Bedeutung zu.",
+              "pairs": [
+                [
+                  "to retrieve",
+                  "abrufen"
+                ],
+                [
+                  "to disable",
+                  "deaktivieren"
+                ],
+                [
+                  "to assign",
+                  "zuweisen"
+                ],
+                [
+                  "to encrypt",
+                  "verschlüsseln"
+                ],
+                [
+                  "to resolve",
+                  "beheben"
+                ]
+              ],
+              "explanation": "Typische Sätze: „retrieve data“ (Daten abrufen), „disable the firewall“ (deaktivieren), „assign an IP address“ (zuweisen), „encrypt the drive“ (verschlüsseln), „resolve an issue“ (ein Problem beheben)."
+            },
+            {
+              "id": "ap1-en-007",
+              "type": "single",
+              "question": "In der Dokumentation einer Bibliothek steht bei einer Funktion der Hinweis „deprecated“. Was bedeutet das?",
+              "options": [
+                "Die Funktion ist veraltet und soll nicht mehr verwendet werden, weil sie künftig entfallen kann.",
+                "Die Funktion ist neu und noch nicht ausreichend getestet.",
+                "Die Funktion ist nur in der kostenpflichtigen Version enthalten.",
+                "Die Funktion wurde aus Sicherheitsgründen verschlüsselt."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "„Deprecated“ kennzeichnet Funktionen, die noch vorhanden, aber überholt sind. Sie funktionieren meist noch, werden aber in einer späteren Version entfernt. Man sollte auf den genannten Ersatz umsteigen."
+            },
+            {
+              "id": "ap1-en-008",
+              "type": "order",
+              "question": "Bringe die Schritte der englischen Anleitung zum RAM-Einbau in die richtige Reihenfolge.",
+              "items": [
+                "Shut down the computer and unplug the power cord.",
+                "Open the case.",
+                "Insert the memory module into the slot until it clicks.",
+                "Close the case.",
+                "Reconnect the power cord and boot the computer."
+              ],
+              "explanation": "Zuerst herunterfahren und das Netzkabel ziehen („unplug“), dann das Gehäuse („case“) öffnen, das Speichermodul einsetzen, bis es einrastet, das Gehäuse schließen und zuletzt wieder anschließen und starten („boot“)."
+            },
+            {
+              "id": "ap1-en-009",
+              "type": "multiple",
+              "question": "Im Datenblatt eines Switches steht: „The switch provides 48 ports, of which 4 are SFP+ uplinks. PoE is available on ports 1–24 only.“ Welche zwei Aussagen stimmen?",
+              "options": [
+                "PoE gibt es nur an den Ports 1 bis 24.",
+                "Vier der 48 Ports sind SFP+-Uplinks.",
+                "Alle 48 Ports liefern PoE.",
+                "Zusätzlich zu den 48 Ports gibt es 4 weitere Uplinks."
+              ],
+              "correct": [
+                0,
+                1
+              ],
+              "explanation": "„Of which“ heißt „von denen“: Die 4 Uplinks sind in den 48 Ports enthalten. „Only“ schränkt ein: PoE steht ausschließlich an den Ports 1 bis 24 bereit.",
+              "hints": {
+                "3": "„Of which“ bedeutet, dass die Uplinks ein Teil der 48 Ports sind, nicht zusätzlich dazukommen."
+              }
+            },
+            {
+              "id": "ap1-en-010",
+              "type": "single",
+              "question": "Der Support schreibt: „Please submit a ticket if the issue persists.“ Was sollst du tun?",
+              "options": [
+                "Ein Ticket einreichen, falls das Problem weiterhin besteht.",
+                "Das Ticket schließen, weil das Problem gelöst ist.",
+                "Kein Ticket einreichen, solange das Problem besteht.",
+                "Das Problem persönlich beim Support abgeben."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "„To submit“ heißt einreichen, „to persist“ fortbestehen. Ein Ticket soll also nur dann eröffnet werden, wenn der Fehler nach den bisherigen Schritten immer noch auftritt."
+            },
+            {
+              "id": "ap1-en-011",
+              "type": "number",
+              "question": "Im Lizenzvertrag steht: „The license covers up to five devices per user.“ Das Unternehmen hat zwölf Benutzer. Auf wie vielen Geräten darf die Software höchstens installiert werden?",
+              "answer": 60,
+              "unit": "Geräte",
+              "explanation": "„Up to five devices per user“ heißt bis zu fünf Geräte je Benutzer. Bei zwölf Benutzern sind das 12 × 5 = 60 Geräte."
             }
           ]
         }
@@ -1575,6 +3249,864 @@
                 "3": "Die Provision entsteht nur, wenn ein Gerät verkauft wird, sie hängt also von der Menge ab.",
                 "4": "Der Wareneinsatz steigt mit jedem verkauften Gerät und ist deshalb variabel."
               }
+            }
+          ]
+        },
+        {
+          "id": "kunden",
+          "title": "Kundenberatung und Kommunikation",
+          "notes": [
+            "Bedarfsanalyse: erst mit offenen Fragen herausfinden, was der Kunde braucht, dann eine Lösung vorschlagen.",
+            "Offene Fragen (W-Fragen) holen Informationen ein, geschlossene Fragen (ja/nein) sichern Entscheidungen ab.",
+            "Aktives Zuhören: ausreden lassen, nachfragen und das Verstandene mit eigenen Worten zusammenfassen.",
+            "Vier Seiten einer Nachricht (Schulz von Thun): Sachinhalt, Selbstoffenbarung, Beziehung, Appell.",
+            "Ein Service Level Agreement (SLA) legt messbare Leistungen fest, etwa Verfügbarkeit, Reaktions- und Wiederherstellungszeit.",
+            "Zur Übergabe gehören Funktionsprüfung, Einweisung der Benutzer, Dokumentation und ein unterschriebenes Abnahmeprotokoll."
+          ],
+          "questions": [
+            {
+              "id": "ap1-kd-001",
+              "type": "match",
+              "question": "Eine Kundin sagt am Telefon: „Der Drucker druckt schon wieder nicht!“ Ordne nach dem Vier-Seiten-Modell jeder Seite der Nachricht die passende Deutung zu.",
+              "pairs": [
+                [
+                  "Sachinhalt",
+                  "Der Drucker funktioniert nicht."
+                ],
+                [
+                  "Selbstoffenbarung",
+                  "Ich bin genervt und kann nicht weiterarbeiten."
+                ],
+                [
+                  "Beziehung",
+                  "Ihr habt das Problem beim letzten Mal nicht richtig gelöst."
+                ],
+                [
+                  "Appell",
+                  "Bringen Sie den Drucker schnell in Ordnung!"
+                ]
+              ],
+              "explanation": "Nach Schulz von Thun hat jede Nachricht vier Seiten. Der Sachinhalt nennt die Fakten, die Selbstoffenbarung verrät etwas über die Sprecherin, die Beziehungsseite zeigt, wie sie zum Empfänger steht, und der Appell sagt, was sie erreichen will. Missverständnisse entstehen, wenn Sender und Empfänger verschiedene Seiten betonen."
+            },
+            {
+              "id": "ap1-kd-002",
+              "type": "single",
+              "question": "Welche Frage ist eine offene Frage und eignet sich für die Bedarfsanalyse?",
+              "options": [
+                "„Wofür möchten Sie das Notebook hauptsächlich einsetzen?“",
+                "„Möchten Sie ein Notebook mit 16 GB Arbeitsspeicher?“",
+                "„Reicht Ihnen ein 15-Zoll-Display?“",
+                "„Sollen wir das Gerät liefern?“"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Offene Fragen beginnen meist mit einem Fragewort und lassen sich nicht mit Ja oder Nein beantworten. Der Kunde erzählt dadurch von seinen Anforderungen. Geschlossene Fragen passen später, um Details festzulegen und zum Abschluss zu kommen.",
+              "hints": {
+                "1": "Das ist eine geschlossene Frage. Viele Kunden können mit der technischen Angabe außerdem nichts anfangen."
+              }
+            },
+            {
+              "id": "ap1-kd-003",
+              "type": "single",
+              "question": "Was kennzeichnet aktives Zuhören im Kundengespräch?",
+              "options": [
+                "Man lässt den Kunden ausreden, fragt nach und fasst das Verstandene in eigenen Worten zusammen.",
+                "Man unterbricht den Kunden, sobald man die Lösung kennt.",
+                "Man schreibt während des Gesprächs bereits das Angebot.",
+                "Man hört schweigend zu und stellt keine Rückfragen."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Beim aktiven Zuhören zeigt man dem Gesprächspartner, dass man ihn verstanden hat, zum Beispiel mit „Wenn ich Sie richtig verstehe, brauchen Sie …“. So werden Missverständnisse früh erkannt und der Kunde fühlt sich ernst genommen.",
+              "hints": {
+                "3": "Ohne Rückfragen und Zusammenfassung bleibt unklar, ob man den Kunden richtig verstanden hat."
+              }
+            },
+            {
+              "id": "ap1-kd-004",
+              "type": "order",
+              "question": "Ordne die Phasen eines Beratungsgesprächs vom Beginn (oben) bis zum Ende (unten).",
+              "items": [
+                "Begrüßung und Kontaktaufbau",
+                "Bedarf des Kunden ermitteln",
+                "Passende Lösung vorstellen",
+                "Einwände und offene Fragen klären",
+                "Abschluss und weiteres Vorgehen vereinbaren"
+              ],
+              "explanation": "Erst wenn der Bedarf klar ist, lässt sich eine passende Lösung vorstellen. Wer gleich mit Produkten beginnt, berät am Kunden vorbei. Am Ende steht eine klare Vereinbarung: Angebot, Termin oder Auftrag."
+            },
+            {
+              "id": "ap1-kd-005",
+              "type": "single",
+              "question": "Was wird in einem Service Level Agreement (SLA) festgelegt?",
+              "options": [
+                "Messbare Leistungszusagen eines Dienstleisters, z. B. Verfügbarkeit und Reaktionszeit",
+                "Die technischen Anforderungen des Auftraggebers an ein neues System",
+                "Die Reihenfolge der Arbeitspakete im Projekt",
+                "Die Zugriffsrechte der Benutzer auf die Dateiserver"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Ein SLA ist eine Vereinbarung zwischen Dienstleister und Kunde über die Qualität eines Dienstes. Typische Kennzahlen sind Verfügbarkeit in Prozent, Reaktionszeit bei Störungen und Wiederherstellungszeit. Oft sind auch Folgen bei Nichteinhaltung geregelt.",
+              "hints": {
+                "1": "Das steht im Lastenheft."
+              }
+            },
+            {
+              "id": "ap1-kd-006",
+              "type": "number",
+              "question": "Ein Hoster sichert in seinem SLA eine Verfügbarkeit von 99 % pro Monat zu. Wie viele Stunden darf der Dienst in einem Monat mit 30 Tagen höchstens ausfallen?",
+              "answer": 7.2,
+              "unit": "Stunden",
+              "explanation": "Ein Monat mit 30 Tagen hat 30 × 24 h = 720 h. Erlaubt ist 1 % Ausfall: 720 h × 0,01 = 7,2 h. Bei 99,9 % wären es nur noch 0,72 h, also rund 43 Minuten."
+            },
+            {
+              "id": "ap1-kd-007",
+              "type": "multiple",
+              "question": "Ein neu eingerichteter Arbeitsplatz wird an den Kunden übergeben. Welche zwei Punkte gehören zu einer ordentlichen Übergabe?",
+              "options": [
+                "Die Benutzer in die Bedienung einweisen",
+                "Die Abnahme in einem Protokoll festhalten und unterschreiben lassen",
+                "Die Administratorpasswörter per unverschlüsselter E-Mail an alle Mitarbeiter schicken",
+                "Die Dokumentation erst auf ausdrückliche Nachfrage herausgeben",
+                "Auf einen Funktionstest verzichten, um dem Kunden Zeit zu sparen"
+              ],
+              "correct": [
+                0,
+                1
+              ],
+              "explanation": "Bei der Übergabe wird gemeinsam geprüft, ob alles wie vereinbart funktioniert. Die Benutzer werden eingewiesen und erhalten die Dokumentation. Das unterschriebene Abnahmeprotokoll belegt, dass die Leistung erbracht wurde, und hält offene Punkte fest.",
+              "hints": {
+                "2": "Passwörter werden nur an die zuständigen Personen und auf sicherem Weg übergeben."
+              }
+            },
+            {
+              "id": "ap1-kd-008",
+              "type": "single",
+              "question": "Ein Kunde ruft verärgert an, weil sein neuer Rechner zum zweiten Mal ausgefallen ist. Wie reagierst du richtig?",
+              "options": [
+                "Ruhig zuhören, Verständnis zeigen, das Problem aufnehmen und einen konkreten Lösungsweg mit Termin zusagen",
+                "Erklären, dass der Fehler nur beim Kunden liegen kann",
+                "Das Gespräch beenden, bis sich der Kunde beruhigt hat",
+                "Sofort ein neues Gerät versprechen, ohne die Ursache zu kennen"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Bei einer Reklamation will der Kunde zuerst ernst genommen werden. Wer zuhört und Verständnis zeigt, nimmt Druck aus dem Gespräch. Danach wird das Problem sachlich erfasst und eine verbindliche, einhaltbare Zusage gemacht.",
+              "hints": {
+                "3": "Zusagen, die man möglicherweise nicht halten kann, verschlimmern die Lage später."
+              }
+            },
+            {
+              "id": "ap1-kd-009",
+              "type": "match",
+              "question": "Welche Aufgabe gehört zu welcher Stufe im IT-Support?",
+              "pairs": [
+                [
+                  "First-Level-Support",
+                  "Nimmt alle Anfragen entgegen, erfasst sie als Ticket und löst Standardfälle"
+                ],
+                [
+                  "Second-Level-Support",
+                  "Fachleute bearbeiten Probleme, die tiefere Kenntnisse erfordern"
+                ],
+                [
+                  "Third-Level-Support",
+                  "Hersteller oder Entwickler beheben Fehler im Produkt selbst"
+                ]
+              ],
+              "explanation": "Der Support ist gestuft, damit einfache Anfragen schnell gelöst werden und Spezialisten sich um die schwierigen Fälle kümmern können. Kann eine Stufe ein Ticket nicht lösen, gibt sie es mit allen Informationen an die nächste weiter (Eskalation)."
+            }
+          ]
+        },
+        {
+          "id": "beschaffung",
+          "title": "Beschaffung und Lizenzen",
+          "notes": [
+            "Beschaffungsablauf: Bedarf ermitteln, Angebote einholen, vergleichen, bestellen, Wareneingang prüfen, Rechnung prüfen und bezahlen.",
+            "Eine Anfrage ist unverbindlich. Ein Angebot bindet den Anbieter, solange es nicht als freibleibend gekennzeichnet ist.",
+            "Kauf: Eigentum, hohe Anfangsausgabe. Leasing: feste Raten über eine feste Laufzeit, der Leasinggeber bleibt Eigentümer. Miete: flexibel kündbar.",
+            "Total Cost of Ownership (TCO): alle Kosten über die gesamte Nutzungsdauer, also Anschaffung, Betrieb, Wartung, Schulung und Entsorgung.",
+            "Angebotsvergleich: quantitativ (Preis, Rabatt, Bezugskosten) und qualitativ (Lieferzeit, Service, Zuverlässigkeit).",
+            "Lizenzen: OEM ist an die mitgelieferte Hardware gebunden. Copyleft (z. B. GPL) verlangt die Weitergabe unter derselben Lizenz, freizügige Lizenzen (z. B. MIT) nicht."
+          ],
+          "questions": [
+            {
+              "id": "ap1-be-001",
+              "type": "match",
+              "question": "Welche Beschreibung passt zu welcher Finanzierungsart für IT-Geräte?",
+              "pairs": [
+                [
+                  "Kauf",
+                  "Das Unternehmen wird Eigentümer und zahlt den vollen Preis sofort"
+                ],
+                [
+                  "Leasing",
+                  "Nutzung gegen feste Raten über eine fest vereinbarte Laufzeit, Eigentümer bleibt der Leasinggeber"
+                ],
+                [
+                  "Miete",
+                  "Nutzung gegen laufendes Entgelt, kurzfristig kündbar"
+                ],
+                [
+                  "Pay-per-Use",
+                  "Bezahlt wird nur die tatsächliche Nutzung, z. B. je gedruckter Seite"
+                ]
+              ],
+              "explanation": "Kauf bindet sofort Kapital, dafür gehört das Gerät dem Unternehmen. Leasing verteilt die Kosten und schont die Liquidität, ist in der Summe aber meist teurer und während der Laufzeit nicht kündbar. Miete und Pay-per-Use sind am flexibelsten."
+            },
+            {
+              "id": "ap1-be-002",
+              "type": "number",
+              "question": "Ein Notebook kostet beim Kauf 1.200 €. Alternativ kann es für 36 Monate zu 40 € pro Monat geleast werden. Wie viel Euro kostet das Leasing über die gesamte Laufzeit mehr als der Kauf?",
+              "answer": 240,
+              "unit": "€",
+              "explanation": "Leasing: 36 × 40 € = 1.440 €. Mehrkosten gegenüber dem Kauf: 1.440 € − 1.200 € = 240 €. Dafür muss das Unternehmen den Kaufpreis nicht auf einmal aufbringen."
+            },
+            {
+              "id": "ap1-be-003",
+              "type": "single",
+              "question": "Was kennzeichnet eine OEM-Lizenz für ein Betriebssystem?",
+              "options": [
+                "Sie wird zusammen mit einem Gerät verkauft und ist in der Regel an diese Hardware gebunden.",
+                "Sie erlaubt die Installation auf beliebig vielen Geräten.",
+                "Sie gibt dem Käufer Zugriff auf den Quelltext.",
+                "Sie gilt nur für eine begrenzte Testphase."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "OEM steht für Original Equipment Manufacturer. Der Gerätehersteller liefert die Software vorinstalliert und günstiger mit. Im Gegenzug ist die Lizenz üblicherweise an das Gerät gekoppelt, den Support leistet der Gerätehersteller.",
+              "hints": {
+                "1": "Das wäre eine Standort- oder Unternehmenslizenz.",
+                "3": "Das beschreibt Shareware bzw. eine Testversion."
+              }
+            },
+            {
+              "id": "ap1-be-004",
+              "type": "single",
+              "question": "Ein Unternehmen verändert ein Open-Source-Programm, das unter der GPL steht, und will die veränderte Version an Kunden weitergeben. Was verlangt die Lizenz?",
+              "options": [
+                "Die veränderte Version muss ebenfalls unter der GPL stehen, der Quelltext muss mitgegeben oder angeboten werden.",
+                "Die Weitergabe ist verboten.",
+                "Der Quelltext darf geheim bleiben, solange der ursprüngliche Autor genannt wird.",
+                "Es müssen Lizenzgebühren an den ursprünglichen Autor gezahlt werden."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Die GPL ist eine Copyleft-Lizenz: Wer das Programm verändert und weitergibt, muss das Ergebnis unter dieselbe Lizenz stellen und den Quelltext offenlegen. So bleibt die Software dauerhaft frei.",
+              "hints": {
+                "2": "Das erlauben freizügige Lizenzen wie MIT oder BSD, nicht aber die GPL."
+              }
+            },
+            {
+              "id": "ap1-be-005",
+              "type": "order",
+              "question": "Ordne die Schritte einer Beschaffung vom Beginn (oben) bis zum Ende (unten).",
+              "items": [
+                "Bedarf ermitteln",
+                "Angebote einholen",
+                "Angebote vergleichen",
+                "Bestellung auslösen",
+                "Wareneingang prüfen",
+                "Rechnung prüfen und bezahlen"
+              ],
+              "explanation": "Am Anfang steht die Frage, was in welcher Menge und Qualität gebraucht wird. Erst dann lohnen sich Anfragen bei Lieferanten. Nach der Lieferung wird die Ware mit Bestellung und Lieferschein verglichen, bevor die Rechnung bezahlt wird."
+            },
+            {
+              "id": "ap1-be-006",
+              "type": "multiple",
+              "question": "Welche zwei Kriterien gehören zum qualitativen Angebotsvergleich?",
+              "options": [
+                "Lieferzeit und Zuverlässigkeit des Lieferanten",
+                "Umfang von Service und Garantie",
+                "Listenpreis",
+                "Höhe des Rabatts",
+                "Bezugskosten"
+              ],
+              "correct": [
+                0,
+                1
+              ],
+              "explanation": "Der quantitative Vergleich rechnet in Euro: Listenpreis, Nachlässe und Bezugskosten ergeben den Bezugspreis. Der qualitative Vergleich bewertet, was sich nicht direkt in Geld ausdrücken lässt, etwa Lieferzeit, Service, Garantie und Zuverlässigkeit. Dafür eignet sich die Nutzwertanalyse."
+            },
+            {
+              "id": "ap1-be-007",
+              "type": "single",
+              "question": "Ein Betrieb schickt einem Händler eine Anfrage über 10 Monitore. Welche rechtliche Wirkung hat diese Anfrage?",
+              "options": [
+                "Keine: Die Anfrage ist unverbindlich und verpflichtet nicht zum Kauf.",
+                "Der Betrieb muss die Monitore abnehmen, wenn der Händler liefern kann.",
+                "Der Händler ist verpflichtet, ein Angebot abzugeben.",
+                "Mit der Anfrage ist bereits ein Kaufvertrag zustande gekommen."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Mit einer Anfrage will der Betrieb nur Preise und Bedingungen erfahren. Sie bindet keine Seite. Verbindlich wird erst das Angebot des Händlers, und ein Vertrag entsteht, wenn der Betrieb rechtzeitig und ohne Änderungen bestellt."
+            },
+            {
+              "id": "ap1-be-008",
+              "type": "single",
+              "question": "Was berücksichtigt die Betrachtung der Total Cost of Ownership (TCO) bei der Auswahl eines Servers?",
+              "options": [
+                "Alle Kosten über die gesamte Nutzungsdauer, also Anschaffung, Betrieb, Wartung und Entsorgung",
+                "Nur den Anschaffungspreis einschließlich Rabatt und Skonto",
+                "Nur die laufenden Stromkosten",
+                "Den Wiederverkaufswert nach Ende der Nutzung"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Der Kaufpreis ist oft nur ein kleiner Teil der Gesamtkosten. Strom, Kühlung, Lizenzen, Wartungsverträge, Administration und Schulung kommen über die Jahre hinzu. Ein günstiges Gerät kann deshalb über die Nutzungsdauer das teurere sein.",
+              "hints": {
+                "1": "Das ist der Bareinkaufspreis aus dem Angebotsvergleich, die Folgekosten fehlen."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "entwicklung",
+      "title": "Software & Daten",
+      "icon": "code",
+      "topics": [
+        {
+          "id": "programmieren",
+          "title": "Programmiergrundlagen",
+          "notes": [
+            "Eine Variable ist ein benannter Speicherplatz. Ihr Datentyp legt fest, welche Werte sie aufnehmen kann.",
+            "Datentypen: Ganzzahl (Integer), Gleitkommazahl (Float, Double), Wahrheitswert (Boolean), Zeichen (Char), Zeichenkette (String).",
+            "Ein Compiler übersetzt den gesamten Quelltext vorab in Maschinencode. Ein Interpreter führt den Quelltext Anweisung für Anweisung aus.",
+            "Kontrollstrukturen: Sequenz, Verzweigung (wenn … dann … sonst) und Schleife (solange, für).",
+            "Schreibtischtest: Das Programm wird von Hand durchgespielt, die Werte der Variablen werden Schritt für Schritt in einer Tabelle notiert.",
+            "Versionsverwaltung (z. B. Git) speichert jeden Stand des Quelltexts, macht Änderungen nachvollziehbar und ermöglicht paralleles Arbeiten."
+          ],
+          "questions": [
+            {
+              "id": "ap1-prg-001",
+              "type": "match",
+              "question": "Welcher Wert passt zu welchem Datentyp?",
+              "pairs": [
+                [
+                  "Integer",
+                  "42"
+                ],
+                [
+                  "Float",
+                  "3,14"
+                ],
+                [
+                  "Boolean",
+                  "true"
+                ],
+                [
+                  "String",
+                  "\"Hallo Welt\""
+                ],
+                [
+                  "Char",
+                  "'A'"
+                ]
+              ],
+              "explanation": "Integer speichert ganze Zahlen, Float Zahlen mit Nachkommastellen. Boolean kennt nur wahr und falsch. Ein Char ist ein einzelnes Zeichen, ein String eine Folge von Zeichen. Der Datentyp bestimmt, wie viel Speicher belegt wird und welche Operationen möglich sind."
+            },
+            {
+              "id": "ap1-prg-002",
+              "type": "single",
+              "question": "Worin unterscheiden sich Compiler und Interpreter?",
+              "options": [
+                "Der Compiler übersetzt das ganze Programm vor der Ausführung in Maschinencode, der Interpreter übersetzt und führt es Anweisung für Anweisung aus.",
+                "Der Compiler führt das Programm Zeile für Zeile aus, der Interpreter erzeugt eine ausführbare Datei.",
+                "Der Compiler prüft nur die Rechtschreibung, der Interpreter übersetzt.",
+                "Es gibt keinen Unterschied, beide Begriffe bedeuten dasselbe."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Ein kompiliertes Programm liegt als fertiger Maschinencode vor und läuft schnell, muss aber für jede Plattform eigens übersetzt werden. Ein interpretiertes Programm läuft überall, wo der Interpreter vorhanden ist, ist dafür aber langsamer. Fehler zeigen sich dort erst, wenn die betroffene Zeile ausgeführt wird.",
+              "hints": {
+                "1": "Hier sind die beiden Begriffe vertauscht."
+              }
+            },
+            {
+              "id": "ap1-prg-003",
+              "type": "number",
+              "question": "Welchen Wert gibt dieser Pseudocode aus?\n\nsumme = 0\nfür i von 1 bis 5\n    wenn i mod 2 = 1 dann\n        summe = summe + i\nausgabe summe",
+              "answer": 9,
+              "explanation": "i mod 2 = 1 trifft auf die ungeraden Zahlen zu. Die Schleife läuft von 1 bis 5, addiert werden also 1, 3 und 5. summe = 1 + 3 + 5 = 9."
+            },
+            {
+              "id": "ap1-prg-004",
+              "type": "number",
+              "question": "Wie oft wird der Schleifenrumpf dieses Pseudocodes ausgeführt?\n\nx = 1\nsolange x < 50\n    x = x * 2",
+              "answer": 6,
+              "unit": "mal",
+              "explanation": "x nimmt nacheinander die Werte 2, 4, 8, 16, 32 und 64 an. Vor dem sechsten Durchlauf ist x = 32 und damit noch kleiner als 50. Danach ist x = 64, die Bedingung ist falsch und die Schleife endet. Der Rumpf läuft also 6-mal."
+            },
+            {
+              "id": "ap1-prg-005",
+              "type": "single",
+              "question": "In einem Programm soll die Postleitzahl 01067 gespeichert werden. Welcher Datentyp ist geeignet und warum?",
+              "options": [
+                "String, weil die führende Null erhalten bleiben muss und mit der Postleitzahl nicht gerechnet wird",
+                "Integer, weil die Postleitzahl nur aus Ziffern besteht",
+                "Float, weil die Postleitzahl sehr groß werden kann",
+                "Boolean, weil eine Postleitzahl entweder gültig oder ungültig ist"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Als Ganzzahl gespeichert würde aus 01067 die Zahl 1067, die führende Null ginge verloren. Postleitzahlen, Telefon- und Artikelnummern sind Kennzeichen und keine Rechengrößen. Sie werden deshalb als Zeichenkette gespeichert.",
+              "hints": {
+                "1": "Als Zahl würde 01067 zu 1067."
+              }
+            },
+            {
+              "id": "ap1-prg-006",
+              "type": "single",
+              "question": "Was bewirkt in der Versionsverwaltung Git der Befehl „commit“?",
+              "options": [
+                "Er speichert die vorgemerkten Änderungen als neuen Stand im lokalen Repository.",
+                "Er überträgt die Änderungen auf den entfernten Server.",
+                "Er lädt die Änderungen der Kollegen herunter.",
+                "Er löscht alle nicht gespeicherten Änderungen."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Ein Commit ist ein festgehaltener Zwischenstand mit Autor, Zeitpunkt und einer Beschreibung der Änderung. Er liegt zunächst nur im lokalen Repository. Erst „push“ überträgt ihn auf den Server, „pull“ holt die Stände der anderen.",
+              "hints": {
+                "1": "Das macht „push“.",
+                "2": "Das macht „pull“ bzw. „fetch“."
+              }
+            },
+            {
+              "id": "ap1-prg-007",
+              "type": "multiple",
+              "question": "Welche zwei Vorteile bietet eine Versionsverwaltung?",
+              "options": [
+                "Jede Änderung ist nachvollziehbar und lässt sich rückgängig machen.",
+                "Mehrere Personen können gleichzeitig am selben Projekt arbeiten.",
+                "Das Programm läuft dadurch schneller.",
+                "Fehler im Quelltext werden automatisch behoben.",
+                "Tests sind nicht mehr nötig."
+              ],
+              "correct": [
+                0,
+                1
+              ],
+              "explanation": "Die Versionsverwaltung speichert, wer wann was geändert hat. Ältere Stände lassen sich jederzeit wiederherstellen. Über Zweige (Branches) arbeiten mehrere Entwickler parallel, ihre Änderungen werden später zusammengeführt."
+            },
+            {
+              "id": "ap1-prg-008",
+              "type": "match",
+              "question": "Welche Beschreibung passt zu welchem Grundbegriff der Programmierung?",
+              "pairs": [
+                [
+                  "Variable",
+                  "Benannter Speicherplatz, dessen Wert sich ändern kann"
+                ],
+                [
+                  "Konstante",
+                  "Benannter Wert, der nach der Festlegung nicht mehr geändert wird"
+                ],
+                [
+                  "Verzweigung",
+                  "Führt Anweisungen nur aus, wenn eine Bedingung erfüllt ist"
+                ],
+                [
+                  "Schleife",
+                  "Wiederholt Anweisungen, solange eine Bedingung erfüllt ist"
+                ],
+                [
+                  "Funktion",
+                  "Benannter Anweisungsblock, der sich mehrfach aufrufen lässt"
+                ]
+              ],
+              "explanation": "Aus diesen Bausteinen bestehen Programme in fast jeder Sprache. Verzweigung und Schleife steuern den Ablauf, Variablen und Konstanten halten die Daten, Funktionen gliedern das Programm in wiederverwendbare Teile."
+            },
+            {
+              "id": "ap1-prg-009",
+              "type": "single",
+              "question": "Gegeben sind a = 5 und b = 10. Welchen Wert hat der Ausdruck (a > 3) UND NICHT (b < 8)?",
+              "options": [
+                "wahr",
+                "falsch",
+                "5",
+                "Der Ausdruck ist ungültig"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "a > 3 ist wahr, denn 5 ist größer als 3. b < 8 ist falsch, denn 10 ist nicht kleiner als 8. NICHT falsch ergibt wahr. wahr UND wahr ergibt wahr.",
+              "hints": {
+                "1": "Das NICHT dreht den zweiten Teilausdruck von falsch auf wahr um."
+              }
+            }
+          ]
+        },
+        {
+          "id": "daten",
+          "title": "Datenbanken und Datenformate",
+          "notes": [
+            "Eine relationale Datenbank speichert Daten in Tabellen. Eine Zeile ist ein Datensatz, eine Spalte ein Attribut.",
+            "Der Primärschlüssel identifiziert jeden Datensatz eindeutig. Ein Fremdschlüssel verweist auf den Primärschlüssel einer anderen Tabelle.",
+            "SQL-Grundbefehle: SELECT liest, INSERT fügt ein, UPDATE ändert, DELETE löscht. Aufbau: SELECT Spalten FROM Tabelle WHERE Bedingung.",
+            "CSV: Werte durch Trennzeichen getrennt, eine Zeile je Datensatz. XML: Daten zwischen öffnenden und schließenden Tags. JSON: Schlüssel-Wert-Paare in geschweiften Klammern.",
+            "ASCII codiert 128 Zeichen mit 7 Bit, ohne Umlaute. UTF-8 kann alle Unicode-Zeichen darstellen und braucht 1 bis 4 Byte je Zeichen.",
+            "Bildformate: JPEG komprimiert verlustbehaftet (Fotos), PNG verlustfrei (Screenshots, Grafiken mit Transparenz)."
+          ],
+          "questions": [
+            {
+              "id": "ap1-dat-001",
+              "type": "single",
+              "question": "Welche Aufgabe hat der Primärschlüssel einer Tabelle?",
+              "options": [
+                "Er identifiziert jeden Datensatz eindeutig.",
+                "Er verschlüsselt die Tabelle.",
+                "Er sortiert die Datensätze nach dem Alphabet.",
+                "Er legt fest, welche Benutzer auf die Tabelle zugreifen dürfen."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Über den Primärschlüssel lässt sich jede Zeile zweifelsfrei ansprechen, zum Beispiel über eine Kundennummer. Sein Wert darf in der Tabelle nur einmal vorkommen und nicht leer sein.",
+              "hints": {
+                "1": "Mit Verschlüsselung hat der Begriff nichts zu tun, auch wenn das Wort ähnlich klingt."
+              }
+            },
+            {
+              "id": "ap1-dat-002",
+              "type": "single",
+              "question": "Die Tabelle Bestellung enthält die Spalte KundenNr, die auf die Tabelle Kunde verweist. Wie nennt man diese Spalte in der Tabelle Bestellung?",
+              "options": [
+                "Primärschlüssel",
+                "Fremdschlüssel",
+                "Index",
+                "Datentyp"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Ein Fremdschlüssel enthält den Primärschlüsselwert eines Datensatzes aus einer anderen Tabelle. So wird festgehalten, welche Bestellung zu welchem Kunden gehört, ohne die Kundendaten in jeder Bestellung zu wiederholen.",
+              "hints": {
+                "0": "Primärschlüssel ist KundenNr in der Tabelle Kunde. In der Tabelle Bestellung wäre es die Bestellnummer."
+              }
+            },
+            {
+              "id": "ap1-dat-003",
+              "type": "single",
+              "question": "Mit welcher SQL-Anweisung werden alle Kunden aus Nürnberg angezeigt?",
+              "options": [
+                "SELECT * FROM Kunde WHERE Ort = 'Nürnberg';",
+                "SELECT Kunde FROM Ort = 'Nürnberg';",
+                "GET * FROM Kunde IF Ort = 'Nürnberg';",
+                "SELECT * WHERE Ort = 'Nürnberg' FROM Kunde;"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Eine Abfrage hat immer denselben Aufbau: SELECT nennt die Spalten (der Stern steht für alle), FROM die Tabelle und WHERE die Bedingung. Texte stehen in einfachen Anführungszeichen.",
+              "hints": {
+                "3": "Die Reihenfolge ist fest: FROM steht vor WHERE."
+              }
+            },
+            {
+              "id": "ap1-dat-004",
+              "type": "match",
+              "question": "Welches Merkmal gehört zu welchem Datenformat?",
+              "pairs": [
+                [
+                  "CSV",
+                  "Eine Zeile je Datensatz, Werte durch Komma oder Semikolon getrennt"
+                ],
+                [
+                  "XML",
+                  "Daten stehen zwischen öffnenden und schließenden Tags"
+                ],
+                [
+                  "JSON",
+                  "Schlüssel-Wert-Paare in geschweiften Klammern, Listen in eckigen Klammern"
+                ],
+                [
+                  "PDF",
+                  "Dokument mit festem Layout, das überall gleich aussieht"
+                ]
+              ],
+              "explanation": "CSV ist das einfachste Format für Tabellen und wird von jeder Tabellenkalkulation gelesen. XML und JSON können auch verschachtelte Daten abbilden und dienen dem Austausch zwischen Programmen. PDF ist für Menschen gedacht und kein Austauschformat für Daten."
+            },
+            {
+              "id": "ap1-dat-005",
+              "type": "single",
+              "question": "Welche der folgenden Zeilen ist gültiges JSON?",
+              "options": [
+                "{\"name\": \"Anna\", \"alter\": 30}",
+                "{name: Anna, alter: 30}",
+                "<name>Anna</name><alter>30</alter>",
+                "name;alter\nAnna;30"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "In JSON stehen Schlüssel und Texte in doppelten Anführungszeichen, Zahlen ohne. Schlüssel und Wert trennt ein Doppelpunkt, die Paare trennt ein Komma, das Objekt steht in geschweiften Klammern.",
+              "hints": {
+                "1": "Hier fehlen die doppelten Anführungszeichen um Schlüssel und Text.",
+                "2": "Das ist XML.",
+                "3": "Das ist CSV mit Kopfzeile."
+              }
+            },
+            {
+              "id": "ap1-dat-006",
+              "type": "number",
+              "question": "Der ASCII-Code verwendet 7 Bit je Zeichen. Wie viele verschiedene Zeichen lassen sich damit codieren?",
+              "answer": 128,
+              "unit": "Zeichen",
+              "explanation": "Mit 7 Bit sind 2⁷ = 128 Kombinationen möglich. Das reicht für das lateinische Alphabet, Ziffern, Satz- und Steuerzeichen, aber nicht für Umlaute oder andere Schriften. Dafür gibt es Unicode mit der Codierung UTF-8."
+            },
+            {
+              "id": "ap1-dat-007",
+              "type": "single",
+              "question": "Nach dem Import einer Textdatei steht in der Anwendung „MÃ¼ller“ statt „Müller“. Was ist die wahrscheinlichste Ursache?",
+              "options": [
+                "Die Datei ist in UTF-8 gespeichert, wurde aber mit einer anderen Zeichencodierung eingelesen.",
+                "Die Datei ist mit einem Virus infiziert.",
+                "Der Datenträger ist defekt.",
+                "Die Schriftart enthält keine Umlaute."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "In UTF-8 belegt ein Umlaut zwei Byte. Liest ein Programm die Datei als ISO 8859-1 oder Windows-1252, deutet es jedes der beiden Bytes als eigenes Zeichen, und aus „ü“ wird „Ã¼“. Abhilfe schafft die richtige Codierung beim Import.",
+              "hints": {
+                "3": "Dann erschiene ein Platzhalter wie ein leeres Kästchen, nicht zwei andere Zeichen."
+              }
+            },
+            {
+              "id": "ap1-dat-008",
+              "type": "match",
+              "question": "Welche Aufgabe erfüllt welcher SQL-Befehl?",
+              "pairs": [
+                [
+                  "SELECT",
+                  "Datensätze abfragen"
+                ],
+                [
+                  "INSERT",
+                  "Neue Datensätze einfügen"
+                ],
+                [
+                  "UPDATE",
+                  "Vorhandene Datensätze ändern"
+                ],
+                [
+                  "DELETE",
+                  "Datensätze löschen"
+                ]
+              ],
+              "explanation": "Diese vier Befehle bilden die Datenmanipulationssprache von SQL. Bei UPDATE und DELETE ist die WHERE-Bedingung besonders wichtig: Ohne sie werden alle Zeilen der Tabelle geändert oder gelöscht."
+            },
+            {
+              "id": "ap1-dat-009",
+              "type": "single",
+              "question": "Für ein Benutzerhandbuch sollen Screenshots mit viel Text gespeichert werden. Welches Bildformat ist am besten geeignet?",
+              "options": [
+                "PNG, weil es verlustfrei komprimiert und Text scharf bleibt",
+                "JPEG, weil es am stärksten komprimiert",
+                "BMP, weil es keine Kompression verwendet",
+                "MP4, weil es moderne Kompression nutzt"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "PNG komprimiert verlustfrei und kommt mit großen einfarbigen Flächen und scharfen Kanten gut zurecht. Genau das haben Screenshots. JPEG ist für Fotos gedacht und erzeugt an Schriftkanten sichtbare Störungen.",
+              "hints": {
+                "1": "Die verlustbehaftete Kompression von JPEG macht Text unscharf und fleckig.",
+                "2": "Unkomprimierte Bilder sind unnötig groß.",
+                "3": "MP4 ist ein Videoformat."
+              }
+            }
+          ]
+        },
+        {
+          "id": "qm",
+          "title": "Qualitätsmanagement",
+          "notes": [
+            "PDCA-Zyklus: Plan (planen), Do (umsetzen), Check (prüfen), Act (verbessern). Der Kreis wird immer wieder durchlaufen.",
+            "KVP steht für kontinuierlichen Verbesserungsprozess: ständige Verbesserung in kleinen Schritten.",
+            "ISO 9001 legt Anforderungen an ein Qualitätsmanagementsystem fest. Ein Unternehmen kann sich danach zertifizieren lassen.",
+            "Ein Audit prüft systematisch und unabhängig, ob Abläufe den festgelegten Anforderungen entsprechen.",
+            "Blackbox-Test: geprüft wird das Verhalten von außen, ohne den Quelltext zu kennen. Whitebox-Test: Die Testfälle werden aus dem Quelltext abgeleitet.",
+            "Im Abnahmetest prüft der Kunde, ob die Anforderungen erfüllt sind. Dokumentation gibt es für Benutzer (Bedienung) und für Administratoren und Entwickler (Technik)."
+          ],
+          "questions": [
+            {
+              "id": "ap1-qm-001",
+              "type": "match",
+              "question": "Welche Tätigkeit gehört zu welcher Phase des PDCA-Zyklus?",
+              "pairs": [
+                [
+                  "Plan",
+                  "Ziele festlegen und Maßnahmen planen"
+                ],
+                [
+                  "Do",
+                  "Die geplanten Maßnahmen umsetzen"
+                ],
+                [
+                  "Check",
+                  "Ergebnisse messen und mit den Zielen vergleichen"
+                ],
+                [
+                  "Act",
+                  "Bewährtes zum Standard machen und Abweichungen korrigieren"
+                ]
+              ],
+              "explanation": "Der PDCA-Zyklus (Deming-Kreis) ist das Grundmodell der ständigen Verbesserung. Nach Act beginnt der Kreis mit neuen Zielen von vorn. So verbessert sich ein Prozess Schritt für Schritt."
+            },
+            {
+              "id": "ap1-qm-002",
+              "type": "single",
+              "question": "Was regelt die Norm ISO 9001?",
+              "options": [
+                "Anforderungen an ein Qualitätsmanagementsystem",
+                "Anforderungen an die Informationssicherheit",
+                "Die Ergonomie von Bildschirmarbeitsplätzen",
+                "Die Qualitätsmerkmale von Softwareprodukten"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "ISO 9001 beschreibt, wie ein Unternehmen seine Abläufe organisieren muss, um gleichbleibende Qualität zu liefern und sich ständig zu verbessern. Sie gilt branchenunabhängig. Eine Zertifizierung zeigt Kunden, dass diese Anforderungen erfüllt werden.",
+              "hints": {
+                "1": "Das ist ISO/IEC 27001.",
+                "3": "Das ist ISO/IEC 25010."
+              }
+            },
+            {
+              "id": "ap1-qm-003",
+              "type": "order",
+              "question": "Ein Kunde meldet eine Störung. Ordne die Schritte der Bearbeitung vom Beginn (oben) bis zum Ende (unten).",
+              "items": [
+                "Störung aufnehmen und als Ticket erfassen",
+                "Ursache eingrenzen und analysieren",
+                "Lösung umsetzen",
+                "Funktion prüfen und vom Kunden bestätigen lassen",
+                "Lösung dokumentieren und Ticket schließen"
+              ],
+              "explanation": "Ohne saubere Aufnahme fehlen später wichtige Angaben. Erst wenn die Ursache bekannt ist, wird gezielt behoben statt herumprobiert. Die Dokumentation am Schluss sorgt dafür, dass derselbe Fehler beim nächsten Mal schneller gelöst wird."
+            },
+            {
+              "id": "ap1-qm-004",
+              "type": "single",
+              "question": "Was kennzeichnet einen Blackbox-Test?",
+              "options": [
+                "Die Software wird gegen die Anforderungen geprüft, ohne dass der Tester den Quelltext kennt.",
+                "Die Testfälle werden aus dem Aufbau des Quelltexts abgeleitet.",
+                "Die Software wird ohne jede Vorbereitung zufällig ausprobiert.",
+                "Es wird nur geprüft, ob sich der Quelltext übersetzen lässt."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Beim Blackbox-Test zählt nur das Verhalten nach außen: Zu einer Eingabe wird die erwartete Ausgabe aus der Spezifikation abgeleitet und mit dem tatsächlichen Ergebnis verglichen. Wie das Programm intern arbeitet, spielt keine Rolle.",
+              "hints": {
+                "1": "Das ist der Whitebox-Test."
+              }
+            },
+            {
+              "id": "ap1-qm-005",
+              "type": "single",
+              "question": "Wer führt den Abnahmetest durch und was wird dabei geprüft?",
+              "options": [
+                "Der Auftraggeber prüft, ob das System die vereinbarten Anforderungen erfüllt.",
+                "Der Entwickler prüft, ob einzelne Funktionen fehlerfrei arbeiten.",
+                "Der Hersteller der Hardware prüft die Garantiebedingungen.",
+                "Der Datenschutzbeauftragte prüft die Lizenzbedingungen."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Der Abnahmetest ist die letzte Teststufe. Der Kunde prüft in seiner Umgebung, ob das Gelieferte dem entspricht, was im Lasten- und Pflichtenheft vereinbart wurde. Mit der Abnahme gilt die Leistung als erbracht.",
+              "hints": {
+                "1": "Das ist der Komponententest (Unit-Test) während der Entwicklung."
+              }
+            },
+            {
+              "id": "ap1-qm-006",
+              "type": "multiple",
+              "question": "Welche zwei Inhalte gehören in eine Benutzerdokumentation?",
+              "options": [
+                "Schritt-für-Schritt-Anleitungen zur Bedienung",
+                "Hinweise zu häufigen Fehlern und deren Behebung",
+                "Der kommentierte Quelltext",
+                "Das Datenbankschema mit allen Tabellen",
+                "Die Administratorpasswörter"
+              ],
+              "correct": [
+                0,
+                1
+              ],
+              "explanation": "Die Benutzerdokumentation richtet sich an die Anwender. Sie erklärt in verständlicher Sprache, wie man mit dem System arbeitet und was bei typischen Problemen zu tun ist. Technische Details stehen in der Entwickler- und Administrationsdokumentation.",
+              "hints": {
+                "4": "Passwörter gehören in einen Passwortmanager und in keine Dokumentation für Anwender."
+              }
+            },
+            {
+              "id": "ap1-qm-007",
+              "type": "single",
+              "question": "Was bedeutet KVP (kontinuierlicher Verbesserungsprozess)?",
+              "options": [
+                "Abläufe und Produkte werden ständig in kleinen Schritten verbessert, alle Mitarbeiter sind beteiligt.",
+                "Die Qualität wird einmal im Jahr durch eine große Umstellung verbessert.",
+                "Nur fertige Produkte werden am Ende kontrolliert.",
+                "Verbesserungen werden ausschließlich von der Geschäftsleitung vorgegeben."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "KVP, im Japanischen Kaizen, setzt auf viele kleine Verbesserungen statt auf seltene große Sprünge. Die Vorschläge kommen von den Mitarbeitern, die den Ablauf täglich erleben. Grundlage ist der immer wieder durchlaufene PDCA-Zyklus."
+            },
+            {
+              "id": "ap1-qm-008",
+              "type": "single",
+              "question": "Eine Anwendung stürzt auch bei unsinnigen Eingaben nicht ab, sondern zeigt eine verständliche Fehlermeldung. Zu welchem Qualitätsmerkmal von Software gehört das?",
+              "options": [
+                "Zuverlässigkeit",
+                "Effizienz",
+                "Übertragbarkeit",
+                "Wartbarkeit"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Zuverlässigkeit bedeutet, dass die Software ihre Leistung unter festgelegten Bedingungen dauerhaft erbringt. Dazu gehört die Fehlertoleranz: Fehlbedienung und unerwartete Eingaben dürfen nicht zum Absturz führen.",
+              "hints": {
+                "1": "Effizienz betrifft Antwortzeiten und Ressourcenverbrauch.",
+                "2": "Übertragbarkeit beschreibt, wie leicht sich die Software auf eine andere Umgebung bringen lässt.",
+                "3": "Wartbarkeit beschreibt, wie leicht sich die Software ändern und erweitern lässt."
+              }
+            },
+            {
+              "id": "ap1-qm-009",
+              "type": "single",
+              "question": "Was ist ein Audit im Qualitätsmanagement?",
+              "options": [
+                "Eine systematische, unabhängige Prüfung, ob Abläufe den festgelegten Anforderungen entsprechen",
+                "Eine Schulung neuer Mitarbeiter",
+                "Eine Werbemaßnahme für zertifizierte Unternehmen",
+                "Ein Test der Software durch die Endanwender"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Bei einem Audit vergleichen Auditoren die tatsächlichen Abläufe mit den Vorgaben, etwa der ISO 9001 oder den eigenen Prozessbeschreibungen. Interne Audits führt das Unternehmen selbst durch, für eine Zertifizierung kommt eine unabhängige Stelle."
             }
           ]
         }

@@ -19,8 +19,8 @@ Content loadTestContent() => parseContent([
     File('assets/questions/$name.json').readAsStringSync(),
 ]);
 
-DayActivity minutes(int m) => DayActivity(
-  byCategory: {'ap1/netzwerk': CategoryActivity(seconds: m * 60, answered: 1)},
+DayActivity answers(int n) => DayActivity(
+  byCategory: {'ap1/netzwerk': CategoryActivity(seconds: 420, answered: n)},
 );
 
 void main() {
@@ -129,33 +129,33 @@ void main() {
   });
 
   group('Streak', () {
-    test('ein Tag zählt erst ab fünf Minuten', () {
-      expect(currentStreak({'2026-12-10': minutes(4)}, now), 0);
-      expect(currentStreak({'2026-12-10': minutes(5)}, now), 1);
+    test('ein Tag zählt erst ab zehn beantworteten Fragen', () {
+      expect(currentStreak({'2026-12-10': answers(9)}, now), 0);
+      expect(currentStreak({'2026-12-10': answers(10)}, now), 1);
     });
 
     test('die Serie bleibt bestehen, solange heute noch offen ist', () {
       final days = {
-        '2026-12-08': minutes(6),
-        '2026-12-09': minutes(5),
-        '2026-12-10': minutes(2),
+        '2026-12-08': answers(12),
+        '2026-12-09': answers(10),
+        '2026-12-10': answers(4),
       };
       expect(currentStreak(days, now), 2);
     });
 
     test('ein verpasster Tag setzt die Serie zurück, der Rekord bleibt', () {
       final days = {
-        '2026-12-01': minutes(5),
-        '2026-12-02': minutes(5),
-        '2026-12-03': minutes(5),
-        '2026-12-08': minutes(9),
+        '2026-12-01': answers(10),
+        '2026-12-02': answers(10),
+        '2026-12-03': answers(10),
+        '2026-12-08': answers(18),
       };
       expect(currentStreak(days, now), 0);
       expect(longestStreak(days), 3);
     });
 
     test('die Serie läuft über den Monatswechsel', () {
-      final days = {'2026-11-30': minutes(5), '2026-12-01': minutes(5)};
+      final days = {'2026-11-30': answers(10), '2026-12-01': answers(10)};
       expect(longestStreak(days), 2);
     });
   });
@@ -165,7 +165,7 @@ void main() {
       final last = end ?? now;
       return {
         for (var i = 0; i < length; i++)
-          dayKey(DateTime(last.year, last.month, last.day - i)): minutes(5),
+          dayKey(DateTime(last.year, last.month, last.day - i)): answers(10),
       };
     }
 
@@ -283,7 +283,10 @@ void main() {
       );
       expect(exam, hasLength(8));
       expect(exam.map((q) => q.id).toSet(), hasLength(8));
-      expect(exam.map((q) => q.categoryId).toSet(), hasLength(4));
+      expect(
+        exam.map((q) => q.categoryId).toSet(),
+        hasLength(content.subject('ap1').categories.length),
+      );
     });
   });
 
@@ -369,7 +372,7 @@ void main() {
     const fsrs = Fsrs();
     final data = AppData(
       cards: {'ap1-osi-001': fsrs.review(null, Rating.good, now)},
-      days: {'2026-12-10': minutes(7)},
+      days: {'2026-12-10': answers(14)},
       exams: [
         ExamRecord(
           id: '1',

@@ -758,6 +758,509 @@
               "answer": 18,
               "unit": "s",
               "explanation": "Bei quadratischem Wachstum steigt der Aufwand mit dem Quadrat des Faktors, um den die Datenmenge wächst. Dreimal so viele Daten bedeuten also 3² = 9-mal so viel Arbeit: 2 s · 9 = 18 s. Bei einem O(n)-Verfahren wären es nur 6 Sekunden."
+            },
+            {
+              "id": "al-rek-005",
+              "type": "number",
+              "question": "Was liefert der Aufruf qs(4725)?\n\nfunktion qs(n)\n  wenn n < 10 dann\n    gib n zurück\n  sonst\n    gib n mod 10 + qs(n div 10) zurück\nende funktion",
+              "answer": 18,
+              "explanation": "Die Funktion berechnet die Quersumme: Sie nimmt die letzte Ziffer (n mod 10) und ruft sich mit dem Rest (n div 10) auf. qs(4725) = 5 + qs(472) = 5 + 2 + qs(47) = 5 + 2 + 7 + qs(4) = 5 + 2 + 7 + 4 = 18."
+            },
+            {
+              "id": "al-rek-006",
+              "type": "single",
+              "question": "Was passiert beim Aufruf summe(3)?\n\nfunktion summe(n)\n  gib n + summe(n - 1) zurück\nende funktion",
+              "options": [
+                "Die Funktion liefert 6.",
+                "Die Funktion liefert 3.",
+                "Die Funktion ruft sich immer weiter auf, bis der Aufrufstapel überläuft (Stack Overflow).",
+                "Der Compiler meldet einen Syntaxfehler."
+              ],
+              "correct": [
+                2
+              ],
+              "explanation": "Es fehlt der Basisfall. summe(3) ruft summe(2) auf, dann summe(1), summe(0), summe(−1) und so weiter. Jeder Aufruf belegt Platz auf dem Aufrufstapel, bis dieser voll ist. Mit „wenn n <= 0 dann gib 0 zurück“ würde die Funktion 6 liefern.",
+              "hints": {
+                "0": "Das wäre das Ergebnis mit einer Abbruchbedingung bei n = 0."
+              }
+            },
+            {
+              "id": "al-rek-007",
+              "type": "number",
+              "question": "Wie oft wird f insgesamt aufgerufen, wenn man f(4) ausführt (der erste Aufruf zählt mit)?\n\nfunktion f(n)\n  wenn n <= 1 dann\n    gib n zurück\n  sonst\n    gib f(n - 1) + f(n - 2) zurück\nende funktion",
+              "answer": 9,
+              "explanation": "f(1) und f(0) sind je ein Aufruf. f(2) braucht 1 + 1 + 1 = 3 Aufrufe, f(3) braucht 1 + 3 + 1 = 5, und f(4) braucht 1 + 5 + 3 = 9. Die Zahl der Aufrufe wächst rasant, weil dieselben Teilergebnisse immer wieder neu berechnet werden – eine Schleife wäre hier deutlich schneller."
+            },
+            {
+              "id": "al-rek-008",
+              "type": "match",
+              "question": "Welche Laufzeitklasse gehört zu welchem Vorgang bei n Datensätzen?",
+              "pairs": [
+                [
+                  "Zugriff auf ein Arrayelement über den Index",
+                  "O(1)"
+                ],
+                [
+                  "Binäre Suche in einer sortierten Liste",
+                  "O(log n)"
+                ],
+                [
+                  "Summe aller Elemente mit einer Schleife",
+                  "O(n)"
+                ],
+                [
+                  "Jedes Element mit jedem anderen vergleichen (zwei geschachtelte Schleifen)",
+                  "O(n²)"
+                ]
+              ],
+              "explanation": "Der Indexzugriff dauert immer gleich lang. Die binäre Suche halbiert den Suchbereich in jedem Schritt. Eine einfache Schleife fasst jedes Element einmal an. Zwei geschachtelte Schleifen über alle Elemente ergeben n · n Schritte."
+            }
+          ]
+        },
+        {
+          "id": "datentypen",
+          "title": "Datentypen und Operatoren",
+          "notes": [
+            "Elementare Datentypen: Ganzzahl (int), Gleitkommazahl (float, double), Wahrheitswert (boolean), Zeichen (char) und Zeichenkette (string).",
+            "Mit n Bit lassen sich 2ⁿ Werte darstellen. 8 Bit ohne Vorzeichen: 0 bis 255, mit Vorzeichen (Zweierkomplement): −128 bis 127.",
+            "Läuft ein Ganzzahltyp über, beginnt er wieder von vorn: Bei 8 Bit ohne Vorzeichen folgt auf 255 die 0.",
+            "Rangfolge: erst Punktrechnung (*, div, mod), dann Strichrechnung, dann Vergleiche, zuletzt NICHT, UND, ODER.",
+            "Kurzschlussauswertung: Steht bei UND die linke Seite auf falsch (bei ODER auf wahr), wird die rechte Seite nicht mehr ausgewertet.",
+            "Bitoperatoren arbeiten stellenweise: & (UND), | (ODER), ^ (XOR), << und >> (Schieben). Einmal links schieben verdoppelt den Wert.",
+            "Einfache Typen werden als Wert kopiert. Bei Arrays und Objekten wird in den meisten Sprachen nur die Referenz kopiert – beide Variablen zeigen auf dieselben Daten."
+          ],
+          "questions": [
+            {
+              "id": "al-typ-001",
+              "type": "single",
+              "question": "Ein Programm soll den Artikelpreis 19,99 € speichern. Welcher Datentyp passt?",
+              "options": [
+                "Ganzzahl (int)",
+                "Wahrheitswert (boolean)",
+                "Kommazahl (z. B. double oder decimal)",
+                "Zeichen (char)"
+              ],
+              "correct": [
+                2
+              ],
+              "explanation": "Der Preis hat Nachkommastellen und braucht deshalb einen Typ für Kommazahlen. Für Geldbeträge nimmt man am besten einen Dezimaltyp (decimal) oder rechnet in Cent, weil binäre Gleitkommazahlen Werte wie 0,1 nicht exakt darstellen.",
+              "hints": {
+                "0": "Eine Ganzzahl schneidet die Nachkommastellen ab. Sie passt nur, wenn der Preis in Cent gespeichert wird (1999).",
+                "3": "Ein char speichert genau ein Zeichen, etwa den Buchstaben A."
+              }
+            },
+            {
+              "id": "al-typ-002",
+              "type": "number",
+              "question": "Wie viele verschiedene Werte kann eine Ganzzahl-Variable mit 8 Bit annehmen?",
+              "answer": 256,
+              "explanation": "Jedes Bit verdoppelt die Zahl der Möglichkeiten: 2⁸ = 256 verschiedene Werte. Ohne Vorzeichen sind das die Zahlen 0 bis 255."
+            },
+            {
+              "id": "al-typ-003",
+              "type": "single",
+              "question": "Welchen Wertebereich hat eine vorzeichenbehaftete 8-Bit-Ganzzahl im Zweierkomplement?",
+              "options": [
+                "0 bis 255",
+                "−127 bis 127",
+                "−128 bis 127",
+                "−256 bis 255"
+              ],
+              "correct": [
+                2
+              ],
+              "explanation": "Von den 2⁸ = 256 Bitmustern stehen 128 für negative Zahlen (−128 bis −1) und 128 für die Null und die positiven Zahlen (0 bis 127). Weil die Null zu den nicht negativen Mustern zählt, reicht der positive Bereich nur bis 127.",
+              "hints": {
+                "0": "Das ist der Bereich ohne Vorzeichen.",
+                "1": "Im Zweierkomplement gibt es nur eine Null, deshalb bleibt ein Bitmuster für die −128 übrig."
+              }
+            },
+            {
+              "id": "al-typ-004",
+              "type": "number",
+              "question": "Welchen Wert hat ergebnis? Es gilt Punkt- vor Strichrechnung.\n\nergebnis := 10 + 6 div 4 * 3 - 5 mod 3",
+              "answer": 11,
+              "explanation": "Zuerst die Punktrechnung von links nach rechts: 6 div 4 = 1, dann 1 * 3 = 3. Außerdem 5 mod 3 = 2. Übrig bleibt 10 + 3 − 2 = 11."
+            },
+            {
+              "id": "al-typ-005",
+              "type": "single",
+              "question": "Die Sprache wertet UND mit Kurzschluss aus. Was passiert bei n = 0?\n\nwenn n != 0 UND 10 div n > 2 dann\n  ausgabe(\"groß\")\nsonst\n  ausgabe(\"klein\")\nende wenn",
+              "options": [
+                "Es wird „groß“ ausgegeben.",
+                "Es wird „klein“ ausgegeben.",
+                "Das Programm bricht mit einer Division durch null ab.",
+                "Es wird nichts ausgegeben."
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Die linke Seite n != 0 ist falsch. Damit steht das Ergebnis von UND schon fest, und die rechte Seite mit der Division wird gar nicht mehr ausgewertet. Die Bedingung ist falsch, also läuft der Sonst-Zweig.",
+              "hints": {
+                "2": "Dazu käme es nur ohne Kurzschlussauswertung oder wenn die beiden Teilbedingungen vertauscht wären."
+              }
+            },
+            {
+              "id": "al-typ-006",
+              "type": "number",
+              "question": "Bei der Umwandlung einer Kommazahl in eine Ganzzahl werden die Nachkommastellen abgeschnitten (wie in Java oder C#). Welchen Wert hat x?\n\nx := (int) 7.9 + (int) 2.5",
+              "answer": 9,
+              "explanation": "Abschneiden ist kein Runden: Aus 7.9 wird 7, aus 2.5 wird 2. Die Summe ist 7 + 2 = 9. Wer runden will, muss eine Rundungsfunktion aufrufen."
+            },
+            {
+              "id": "al-typ-007",
+              "type": "number",
+              "question": "Die Variable b ist eine 8-Bit-Ganzzahl ohne Vorzeichen (0 bis 255). Bei einem Überlauf zählt sie von vorn weiter. Welchen Wert hat b am Ende?\n\nb := 250\nb := b + 10",
+              "answer": 4,
+              "explanation": "250 + 10 = 260 passt nicht mehr in 8 Bit. Gespeichert wird der Rest der Division durch 256: 260 − 256 = 4. Solche Überläufe sind eine typische Fehlerquelle, weil das Programm ohne Meldung mit dem falschen Wert weiterrechnet."
+            },
+            {
+              "id": "al-typ-008",
+              "type": "match",
+              "question": "Welches Ergebnis hat welcher Bitoperator-Ausdruck? (6 = 110₂, 3 = 011₂)",
+              "pairs": [
+                [
+                  "6 & 3 (UND)",
+                  "2"
+                ],
+                [
+                  "6 | 3 (ODER)",
+                  "7"
+                ],
+                [
+                  "6 ^ 3 (XOR)",
+                  "5"
+                ],
+                [
+                  "6 << 1 (links schieben)",
+                  "12"
+                ]
+              ],
+              "explanation": "Stellenweise gerechnet: 110 UND 011 = 010 = 2. 110 ODER 011 = 111 = 7. 110 XOR 011 = 101 = 5, denn XOR liefert 1, wenn die Bits verschieden sind. Schieben um eine Stelle nach links hängt eine 0 an: 1100 = 12, der Wert verdoppelt sich."
+            },
+            {
+              "id": "al-typ-009",
+              "type": "single",
+              "question": "Arrays werden als Referenz zugewiesen, einfache Zahlen als Wert kopiert. Was wird ausgegeben?\n\nx := 5\ny := x\ny := 9\na := [1, 2, 3]\nb := a\nb[0] := 9\nausgabe(x, a[0])",
+              "options": [
+                "5 und 1",
+                "5 und 9",
+                "9 und 1",
+                "9 und 9"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "y ist eine eigene Kopie der Zahl, die Änderung an y lässt x bei 5. b dagegen ist nur ein zweiter Name für dasselbe Array: Die Zuweisung b[0] := 9 ändert die gemeinsamen Daten, also ist auch a[0] gleich 9.",
+              "hints": {
+                "0": "Das wäre richtig, wenn b := a das Array kopieren würde. Kopiert wird aber nur die Referenz."
+              }
+            },
+            {
+              "id": "al-typ-010",
+              "type": "multiple",
+              "question": "Welche zwei Ausdrücke sind wahr?",
+              "options": [
+                "7 mod 2 = 1",
+                "NICHT (7 > 2) ODER (2 > 7)",
+                "(7 > 2) XOR (2 < 7)",
+                "(7 div 2 = 3) UND (7 > 2)"
+              ],
+              "correct": [
+                0,
+                3
+              ],
+              "explanation": "7 mod 2 ist der Rest 1. 7 div 2 ist 3, und 7 > 2 stimmt ebenfalls, also ist das UND wahr.",
+              "hints": {
+                "1": "NICHT (7 > 2) ist falsch und 2 > 7 ist falsch. Ein ODER aus zwei falschen Teilen ist falsch.",
+                "2": "Beide Seiten sind wahr. XOR ist nur wahr, wenn genau eine Seite wahr ist."
+              }
+            }
+          ]
+        },
+        {
+          "id": "arrays",
+          "title": "Arrays und Zeichenketten",
+          "notes": [
+            "Ein Array mit n Elementen hat die Indizes 0 bis n − 1. Ein Zugriff außerhalb dieser Grenzen ist ein Laufzeitfehler.",
+            "Typischer Fehler ist der Off-by-one: Die Schleife läuft einmal zu oft oder zu selten, etwa bis n statt bis n − 1.",
+            "Standardmuster: Summe bilden, zählen, Maximum oder Minimum suchen – jeweils mit einer Schleife über alle Indizes.",
+            "Ein zweidimensionales Array ist eine Tabelle: m[zeile][spalte]. Verarbeitet wird es mit zwei geschachtelten Schleifen.",
+            "Eine Zeichenkette verhält sich wie ein Array aus Zeichen: text[0] ist das erste Zeichen, länge(text) liefert die Anzahl.",
+            "Der Operator + verkettet Zeichenketten: \"12\" + \"3\" ergibt \"123\", nicht 15."
+          ],
+          "questions": [
+            {
+              "id": "al-arr-001",
+              "type": "number",
+              "question": "Welchen Wert hat summe am Ende?\n\nwerte := [4, 7, 2, 9, 5]\nsumme := 0\ni := 0\nsolange i < 5\n  summe := summe + werte[i]\n  i := i + 2\nende solange",
+              "answer": 11,
+              "explanation": "i nimmt die Werte 0, 2 und 4 an, es wird also nur jedes zweite Element addiert: werte[0] + werte[2] + werte[4] = 4 + 2 + 5 = 11. Bei i = 6 ist die Bedingung falsch."
+            },
+            {
+              "id": "al-arr-002",
+              "type": "single",
+              "question": "Das Array hat 5 Elemente. Was passiert bei diesem Pseudocode?\n\nwerte := [3, 8, 1, 6, 2]\nfür i von 0 bis 5\n  ausgabe(werte[i])\nende für",
+              "options": [
+                "Alle fünf Werte werden ausgegeben, danach endet das Programm normal.",
+                "Nach den fünf Werten tritt ein Laufzeitfehler auf, weil der Index 5 nicht existiert.",
+                "Der Compiler meldet einen Syntaxfehler.",
+                "Es werden nur vier Werte ausgegeben."
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Fünf Elemente haben die Indizes 0 bis 4. Die Schleife läuft aber bis einschließlich 5 und greift im sechsten Durchlauf auf werte[5] zu. Das ist ein klassischer Off-by-one-Fehler. Richtig wäre „bis 4“ oder „bis länge(werte) − 1“.",
+              "hints": {
+                "2": "Der Code ist syntaktisch in Ordnung. Der Fehler zeigt sich erst bei der Ausführung."
+              }
+            },
+            {
+              "id": "al-arr-003",
+              "type": "number",
+              "question": "Welchen Wert hat x? Der erste Index wählt die Zeile, der zweite die Spalte, beide beginnen bei 0.\n\nm := [[1, 2, 3],\n      [4, 5, 6],\n      [7, 8, 9]]\nx := m[1][2] + m[2][0]",
+              "answer": 13,
+              "explanation": "m[1] ist die zweite Zeile [4, 5, 6], ihr Element mit Index 2 ist die 6. m[2] ist die dritte Zeile [7, 8, 9], ihr Element mit Index 0 ist die 7. Zusammen 6 + 7 = 13."
+            },
+            {
+              "id": "al-arr-004",
+              "type": "number",
+              "question": "Welchen Wert hat s am Ende?\n\nm := [[2, 4, 6],\n      [1, 3, 5],\n      [9, 8, 7]]\ns := 0\nfür i von 0 bis 2\n  s := s + m[i][2 - i]\nende für",
+              "answer": 18,
+              "explanation": "Die Schleife läuft über die Nebendiagonale von rechts oben nach links unten: m[0][2] = 6, m[1][1] = 3, m[2][0] = 9. Die Summe ist 6 + 3 + 9 = 18."
+            },
+            {
+              "id": "al-arr-005",
+              "type": "single",
+              "question": "Die Funktion teilstring(text, start, anzahl) liefert anzahl Zeichen ab dem Index start (Zählung ab 0). Was liefert der Aufruf?\n\nteilstring(\"Informatik\", 2, 5)",
+              "options": [
+                "\"nform\"",
+                "\"forma\"",
+                "\"format\"",
+                "\"for\""
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Die Zeichen von „Informatik“ haben die Indizes I = 0, n = 1, f = 2, o = 3, r = 4, m = 5, a = 6. Ab Index 2 fünf Zeichen: f, o, r, m, a.",
+              "hints": {
+                "0": "Das wäre der Start bei Index 1. Gezählt wird ab 0, Index 2 ist also das dritte Zeichen.",
+                "2": "Das sind sechs Zeichen. Der dritte Parameter ist die Anzahl, nicht der Endindex."
+              }
+            },
+            {
+              "id": "al-arr-006",
+              "type": "number",
+              "question": "Welchen Wert hat n am Ende?\n\ntext := \"Datenbankanwendung\"\nn := 0\nfür i von 0 bis länge(text) - 1\n  wenn text[i] = \"a\" dann\n    n := n + 1\n  ende wenn\nende für",
+              "answer": 3,
+              "explanation": "Die Schleife prüft jedes Zeichen und zählt die kleinen a: D-a-ten-b-a-nk-a-nwendung. Das a steht an den Indizes 1, 6 und 9, also ist n = 3."
+            },
+            {
+              "id": "al-arr-007",
+              "type": "order",
+              "question": "Der Pseudocode schiebt alle Elemente um eine Stelle nach links. Ordne die Zustände des Arrays vom Ausgangszustand (oben) bis zum Endzustand (unten).\n\na := [1, 2, 3, 4]\ntmp := a[0]\nfür i von 0 bis 2\n  a[i] := a[i + 1]\nende für\na[3] := tmp",
+              "items": [
+                "[1, 2, 3, 4]",
+                "[2, 2, 3, 4]",
+                "[2, 3, 3, 4]",
+                "[2, 3, 4, 4]",
+                "[2, 3, 4, 1]"
+              ],
+              "explanation": "Das erste Element wird in tmp gesichert. Dann überschreibt jeder Durchlauf ein Element mit seinem rechten Nachbarn: erst a[0] := 2, dann a[1] := 3, dann a[2] := 4. Zum Schluss kommt die gesicherte 1 ans Ende. Ohne tmp wäre sie verloren."
+            },
+            {
+              "id": "al-arr-008",
+              "type": "single",
+              "question": "Was wird ausgegeben?\n\ntext := \"LAGER\"\nneu := \"\"\nfür i von 0 bis länge(text) - 1\n  neu := text[i] + neu\nende für\nausgabe(neu)",
+              "options": [
+                "LAGER",
+                "REGAL",
+                "R",
+                "LAGERLAGER"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Jedes Zeichen wird vor die bisherige Zeichenkette gesetzt: „L“, „AL“, „GAL“, „EGAL“, „REGAL“. So dreht die Schleife die Zeichenkette um.",
+              "hints": {
+                "0": "Das käme bei neu := neu + text[i] heraus, wenn das Zeichen hinten angehängt würde."
+              }
+            },
+            {
+              "id": "al-arr-009",
+              "type": "multiple",
+              "question": "Welche zwei Aussagen treffen zu?",
+              "options": [
+                "Der letzte gültige Index eines Arrays mit 10 Elementen ist 9.",
+                "länge(\"Hallo Welt\") liefert 10.",
+                "\"12\" + \"3\" ergibt die Zahl 15.",
+                "Ein Array fester Größe wächst automatisch, wenn man hinter das letzte Element schreibt."
+              ],
+              "correct": [
+                0,
+                1
+              ],
+              "explanation": "Bei Zählung ab 0 endet ein Array mit 10 Elementen bei Index 9. „Hallo Welt“ hat 5 + 1 + 4 = 10 Zeichen, denn das Leerzeichen zählt mit.",
+              "hints": {
+                "2": "Zwischen Zeichenketten verkettet der Operator +. Das Ergebnis ist die Zeichenkette \"123\".",
+                "3": "Ein Zugriff hinter das Ende ist ein Laufzeitfehler. Dynamisch wachsen nur Listen."
+              }
+            }
+          ]
+        },
+        {
+          "id": "sortieren",
+          "title": "Sortierverfahren im Detail",
+          "notes": [
+            "Insertionsort nimmt das nächste Element und schiebt es im bereits sortierten linken Teil an die passende Stelle. Auf fast sortierten Daten ist er sehr schnell (bester Fall O(n)).",
+            "Selectionsort braucht immer gleich viele Vergleiche, egal wie die Daten vorliegen: O(n²).",
+            "Einfacher Bubblesort mit n Elementen: (n − 1) + (n − 2) + … + 1 = n · (n − 1) / 2 Vergleiche.",
+            "Teile und herrsche: Problem zerlegen, Teile lösen, Ergebnisse zusammensetzen. So arbeiten Quicksort und Mergesort.",
+            "Quicksort teilt anhand eines Pivotelements in kleinere und größere Elemente. Im Mittel O(n log n), bei ungünstigem Pivot O(n²).",
+            "Mergesort halbiert die Liste, sortiert die Hälften und mischt sie zusammen. Immer O(n log n), braucht aber zusätzlichen Speicher.",
+            "Ein Verfahren ist stabil, wenn Elemente mit gleichem Schlüssel ihre ursprüngliche Reihenfolge behalten."
+          ],
+          "questions": [
+            {
+              "id": "al-sort-001",
+              "type": "order",
+              "question": "Die Liste [5, 2, 4, 1] wird mit Insertionsort aufsteigend sortiert: Das jeweils nächste Element wird in den sortierten linken Teil eingefügt. Ordne die Zustände vom Ausgangszustand (oben) bis zum Ergebnis (unten).",
+              "items": [
+                "[5, 2, 4, 1]",
+                "[2, 5, 4, 1]",
+                "[2, 4, 5, 1]",
+                "[1, 2, 4, 5]"
+              ],
+              "explanation": "Am Anfang gilt nur die 5 als sortiert. Die 2 wird vor die 5 geschoben, die 4 zwischen 2 und 5 eingefügt, und die 1 wandert ganz nach vorn. Der sortierte Teil wächst mit jedem Schritt um ein Element."
+            },
+            {
+              "id": "al-sort-002",
+              "type": "single",
+              "question": "Was bedeutet es, wenn ein Sortierverfahren stabil ist?",
+              "options": [
+                "Es stürzt auch bei sehr großen Datenmengen nicht ab.",
+                "Elemente mit gleichem Sortierschlüssel behalten ihre ursprüngliche Reihenfolge.",
+                "Es braucht immer gleich lange, egal wie die Daten vorsortiert sind.",
+                "Es kommt ohne zusätzlichen Speicher aus."
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Stabilität ist wichtig, wenn nacheinander nach mehreren Kriterien sortiert wird: Eine nach Namen sortierte Kundenliste, die danach stabil nach Ort sortiert wird, bleibt innerhalb jedes Ortes nach Namen geordnet. Bubblesort, Insertionsort und Mergesort sind stabil.",
+              "hints": {
+                "3": "Das Arbeiten ohne Zusatzspeicher nennt man „in-place“."
+              }
+            },
+            {
+              "id": "al-sort-003",
+              "type": "single",
+              "question": "Quicksort teilt die Liste [6, 2, 9, 4, 7] mit dem ersten Element als Pivot. Welche Teillisten entstehen?",
+              "options": [
+                "Kleiner: [2, 4] – Pivot: 6 – größer: [9, 7]",
+                "Kleiner: [2] – Pivot: 6 – größer: [9, 4, 7]",
+                "Links: [6, 2] – rechts: [9, 4, 7]",
+                "Kleiner: [2, 4, 6] – Pivot: 7 – größer: [9]"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Das Pivot ist die 6. Alle kleineren Elemente (2 und 4) kommen in die linke Teilliste, alle größeren (9 und 7) in die rechte. Beide Teillisten werden anschließend auf dieselbe Weise weiter sortiert, das Pivot steht bereits an seiner endgültigen Stelle.",
+              "hints": {
+                "2": "Ein Halbieren nach Position ohne Vergleich mit einem Pivot ist der erste Schritt von Mergesort."
+              }
+            },
+            {
+              "id": "al-sort-004",
+              "type": "single",
+              "question": "Nach welchem Prinzip arbeiten Quicksort und Mergesort?",
+              "options": [
+                "Teile und herrsche (Divide and Conquer)",
+                "Rohe Gewalt (Brute Force): alle Reihenfolgen ausprobieren",
+                "FIFO: zuerst hinein, zuerst heraus",
+                "Tauschen benachbarter Elemente"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Beide zerlegen die Liste in Teile, sortieren diese rekursiv und setzen das Ergebnis zusammen. Dadurch entstehen nur etwa log₂ n Ebenen mit je n Schritten – daher die Laufzeit O(n log n).",
+              "hints": {
+                "3": "So arbeitet Bubblesort, das dafür O(n²) Vergleiche braucht."
+              }
+            },
+            {
+              "id": "al-sort-005",
+              "type": "number",
+              "question": "Ein einfacher Bubblesort ohne vorzeitigen Abbruch sortiert 6 Elemente. Im ersten Durchlauf vergleicht er 5 Nachbarpaare, in jedem weiteren eines weniger. Wie viele Vergleiche führt er insgesamt aus?",
+              "answer": 15,
+              "explanation": "5 + 4 + 3 + 2 + 1 = 15. Allgemein sind es n · (n − 1) / 2 Vergleiche, hier 6 · 5 / 2 = 15. Weil diese Formel mit n² wächst, hat Bubblesort die Laufzeit O(n²)."
+            },
+            {
+              "id": "al-sort-006",
+              "type": "single",
+              "question": "Eine Liste ist bereits aufsteigend sortiert. Welches dieser Verfahren erkennt das und kommt mit etwa n Vergleichen aus?",
+              "options": [
+                "Insertionsort",
+                "Selectionsort",
+                "Mergesort",
+                "Keines, jedes Sortierverfahren braucht mindestens n² Vergleiche."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Insertionsort vergleicht jedes Element nur mit seinem linken Nachbarn, stellt fest, dass es schon richtig steht, und geht weiter. Das sind n − 1 Vergleiche, also O(n) im besten Fall.",
+              "hints": {
+                "1": "Selectionsort sucht in jedem Durchlauf den ganzen Rest nach dem Minimum ab und braucht immer O(n²) Vergleiche.",
+                "2": "Mergesort teilt und mischt unabhängig von der Vorsortierung, es bleibt bei O(n log n)."
+              }
+            },
+            {
+              "id": "al-sort-007",
+              "type": "match",
+              "question": "Welche Arbeitsweise gehört zu welchem Sortierverfahren?",
+              "pairs": [
+                [
+                  "Quicksort",
+                  "Teilt die Liste anhand eines Pivotelements in kleinere und größere Elemente"
+                ],
+                [
+                  "Mergesort",
+                  "Halbiert die Liste und mischt die sortierten Hälften wieder zusammen"
+                ],
+                [
+                  "Insertionsort",
+                  "Fügt das nächste Element an der passenden Stelle in den sortierten Teil ein"
+                ],
+                [
+                  "Selectionsort",
+                  "Sucht das kleinste Element des Rests und tauscht es nach vorn"
+                ]
+              ],
+              "explanation": "Quicksort und Mergesort zerlegen das Problem (Teile und herrsche) und erreichen O(n log n). Insertionsort und Selectionsort bauen Schritt für Schritt einen sortierten Teil auf und brauchen im Allgemeinen O(n²)."
+            },
+            {
+              "id": "al-sort-008",
+              "type": "number",
+              "question": "Mergesort halbiert eine Liste mit 8 Elementen so lange, bis jede Teilliste nur noch ein Element enthält. Wie oft muss dafür halbiert werden (Anzahl der Ebenen)?",
+              "answer": 3,
+              "explanation": "8 → 4 → 2 → 1: nach drei Halbierungen sind die Teillisten einelementig, denn log₂ 8 = 3. Auf jeder Ebene werden beim Mischen alle n Elemente einmal angefasst, daher insgesamt O(n log n)."
+            },
+            {
+              "id": "al-sort-009",
+              "type": "single",
+              "question": "In welchem Fall fällt Quicksort auf die Laufzeit O(n²) zurück?",
+              "options": [
+                "Wenn das Pivot immer das kleinste oder größte Element des Teilbereichs ist",
+                "Wenn die Liste doppelte Werte enthält",
+                "Wenn die Anzahl der Elemente ungerade ist",
+                "Wenn das Pivot immer genau in der Mitte der Werte liegt"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Ist das Pivot stets ein Randwert, enthält eine Teilliste alle übrigen Elemente und die andere keines. Die Liste wird dann nicht halbiert, sondern nur um ein Element kürzer: n Ebenen mit je bis zu n Vergleichen. Das passiert etwa bei einer schon sortierten Liste, wenn immer das erste Element als Pivot dient.",
+              "hints": {
+                "3": "Das ist der beste Fall: Die Liste wird jedes Mal halbiert, die Laufzeit ist O(n log n)."
+              }
             }
           ]
         }
@@ -986,6 +1489,337 @@
                 ]
               ],
               "explanation": "Vererbung ist eine „ist ein“-Beziehung. Komposition und Aggregation sind „hat ein“-Beziehungen zwischen Ganzem und Teilen: Bei der Komposition hängt die Lebensdauer der Teile am Ganzen, bei der Aggregation nicht. Ein Interface gibt nur die Methoden vor, die Klasse liefert die Umsetzung."
+            }
+          ]
+        },
+        {
+          "id": "klassen",
+          "title": "Klassen, Interfaces und Referenzen",
+          "notes": [
+            "Beim Erzeugen eines Objekts einer Unterklasse läuft zuerst der Konstruktor der Oberklasse, dann der eigene.",
+            "Mit super ruft die Unterklasse die Version der Oberklasse auf, mit this bzw. dieses spricht ein Objekt sich selbst an.",
+            "Eine Objektvariable enthält eine Referenz. Die Zuweisung p2 := p1 erzeugt kein neues Objekt, beide Variablen zeigen auf dasselbe.",
+            "Abstrakte Klasse: darf Attribute und fertige Methoden enthalten, eine Klasse erbt nur von einer. Interface: nur Methodenvorgaben, eine Klasse kann mehrere implementieren (Java, C#).",
+            "Bei überladenen Methoden wählt der Compiler die Variante anhand von Anzahl und Typ der Argumente.",
+            "Generische Typen wie Liste<Kunde> legen den Elementtyp fest; falsche Typen fallen schon beim Übersetzen auf.",
+            "UML-Sichtbarkeiten: + public, − private, # protected, ~ package."
+          ],
+          "questions": [
+            {
+              "id": "al-kl-001",
+              "type": "single",
+              "question": "Was wird ausgegeben?\n\nklasse Gerät\n  konstruktor()\n    ausgabe(\"Gerät\")\nklasse Drucker erbt von Gerät\n  konstruktor()\n    ausgabe(\"Drucker\")\n\nd := neuer Drucker()",
+              "options": [
+                "Nur „Drucker“",
+                "Erst „Gerät“, dann „Drucker“",
+                "Erst „Drucker“, dann „Gerät“",
+                "Nur „Gerät“"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Ein Drucker ist ein Gerät. Bevor der Konstruktor der Unterklasse arbeitet, wird deshalb der Konstruktor der Oberklasse ausgeführt, damit der geerbte Teil des Objekts gültig initialisiert ist. Hat der Oberklassen-Konstruktor keine Parameter, geschieht das automatisch.",
+              "hints": {
+                "0": "Der Konstruktor der Oberklasse wird nicht übersprungen, auch wenn er nicht ausdrücklich aufgerufen wird."
+              }
+            },
+            {
+              "id": "al-kl-002",
+              "type": "single",
+              "question": "Die Klasse Drucker hat drei überladene Methoden. Welche wird durch drucke(\"5\") aufgerufen?\n\nmethode drucke(seiten: Ganzzahl)\nmethode drucke(text: Zeichenkette)\nmethode drucke(von: Ganzzahl, bis: Ganzzahl)",
+              "options": [
+                "drucke(seiten: Ganzzahl)",
+                "drucke(text: Zeichenkette)",
+                "drucke(von: Ganzzahl, bis: Ganzzahl)",
+                "Keine, der Aufruf ist mehrdeutig."
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Bei überladenen Methoden entscheidet der Compiler anhand von Anzahl und Datentyp der Argumente. \"5\" steht in Anführungszeichen und ist damit eine Zeichenkette, keine Zahl. Es passt also nur die Variante mit dem Zeichenketten-Parameter.",
+              "hints": {
+                "0": "Diese Variante würde durch drucke(5) ohne Anführungszeichen aufgerufen."
+              }
+            },
+            {
+              "id": "al-kl-003",
+              "type": "single",
+              "question": "Worin unterscheidet sich eine abstrakte Klasse von einem Interface (in Java oder C#)?",
+              "options": [
+                "Eine abstrakte Klasse kann Attribute und fertig implementierte Methoden enthalten; eine Klasse kann mehrere Interfaces implementieren, aber nur von einer Klasse erben.",
+                "Von einem Interface lassen sich Objekte erzeugen, von einer abstrakten Klasse nicht.",
+                "Ein Interface darf Attribute mit Zustand enthalten, eine abstrakte Klasse nicht.",
+                "Es gibt keinen Unterschied, beides sind Namen für dasselbe."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Die abstrakte Klasse liefert gemeinsamen Code und Zustand für verwandte Klassen („ist ein“). Das Interface beschreibt nur eine Fähigkeit („kann“) und lässt sich beliebig kombinieren, etwa Druckbar und Speicherbar.",
+              "hints": {
+                "1": "Weder von einem Interface noch von einer abstrakten Klasse lassen sich direkt Objekte erzeugen."
+              }
+            },
+            {
+              "id": "al-kl-004",
+              "type": "number",
+              "question": "Welchen Wert hat summe am Ende?\n\nklasse Punkt\n  x := 0\nende klasse\n\np1 := neuer Punkt()\np2 := neuer Punkt()\np3 := p1\np3.x := 5\np2.x := 2\nsumme := p1.x + p2.x + p3.x",
+              "answer": 12,
+              "explanation": "Es gibt nur zwei Objekte. p3 := p1 kopiert die Referenz, p1 und p3 zeigen auf dasselbe Objekt. Die Zuweisung p3.x := 5 ändert also auch p1.x. Damit gilt p1.x = 5, p2.x = 2, p3.x = 5 und summe = 12."
+            },
+            {
+              "id": "al-kl-005",
+              "type": "single",
+              "question": "Welchen Vorteil hat der generische Typ Liste<Kunde> gegenüber einer Liste, die beliebige Objekte aufnimmt?",
+              "options": [
+                "Die Liste braucht weniger Arbeitsspeicher.",
+                "Der Compiler stellt sicher, dass nur Kunde-Objekte in die Liste gelangen; Typfehler fallen schon beim Übersetzen auf.",
+                "Die Liste wird automatisch sortiert.",
+                "Die Liste kann nicht mehr verändert werden."
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Der Typparameter in spitzen Klammern legt den Elementtyp fest. Wer versehentlich einen Artikel einfügt, bekommt einen Compilerfehler statt eines Laufzeitfehlers. Außerdem entfällt beim Auslesen die Typumwandlung."
+            },
+            {
+              "id": "al-kl-006",
+              "type": "multiple",
+              "question": "Gegeben sind die abstrakte Klasse Form, die Klasse Kreis (erbt von Form und implementiert alle Methoden) und das Interface Zeichenbar. Welche zwei Anweisungen führen zu einem Fehler?",
+              "options": [
+                "f := neue Form()",
+                "Form f := neuer Kreis()",
+                "z := neues Zeichenbar()",
+                "Kreis k := neuer Kreis()"
+              ],
+              "correct": [
+                0,
+                2
+              ],
+              "explanation": "Von einer abstrakten Klasse und von einem Interface lassen sich keine Objekte erzeugen, weil ihnen Methodenrümpfe fehlen. Beide dienen nur als Typ für Variablen und als Vorlage für konkrete Klassen.",
+              "hints": {
+                "1": "Das ist erlaubt und üblich: Eine Variable vom Typ der Oberklasse nimmt ein Objekt der Unterklasse auf (Polymorphie)."
+              }
+            },
+            {
+              "id": "al-kl-007",
+              "type": "match",
+              "question": "Welches Zeichen steht im UML-Klassendiagramm für welche Sichtbarkeit?",
+              "pairs": [
+                [
+                  "+",
+                  "public: von überall zugreifbar"
+                ],
+                [
+                  "−",
+                  "private: nur innerhalb der eigenen Klasse"
+                ],
+                [
+                  "#",
+                  "protected: eigene Klasse und Unterklassen"
+                ],
+                [
+                  "~",
+                  "package: Klassen im selben Paket"
+                ]
+              ],
+              "explanation": "Die Zeichen stehen vor dem Attribut- oder Methodennamen, zum Beispiel „− saldo: double“ und „+ einzahlen(betrag: double)“. Attribute sind in der Regel private, die Methoden der Schnittstelle public – so wird die Kapselung umgesetzt."
+            },
+            {
+              "id": "al-kl-008",
+              "type": "number",
+              "question": "Welchen Wert liefert m.gehalt()?\n\nklasse Mitarbeiter\n  methode gehalt(): gib 3000 zurück\nklasse Leiter erbt von Mitarbeiter\n  methode gehalt(): gib super.gehalt() + 500 zurück\n\nMitarbeiter m := neuer Leiter()",
+              "answer": 3500,
+              "unit": "€",
+              "explanation": "Die Variable hat den Typ Mitarbeiter, das Objekt ist aber ein Leiter. Ausgeführt wird die überschriebene Methode von Leiter. Diese ruft mit super.gehalt() die Version der Oberklasse auf (3000) und addiert 500."
+            },
+            {
+              "id": "al-kl-009",
+              "type": "number",
+              "question": "Welchen Wert hat das Attribut alter des Objekts am Ende?\n\nklasse Person\n  privat alter := 0\n  methode setzeAlter(a)\n    wenn a >= 0 dann\n      alter := a\n    ende wenn\nende klasse\n\np := neue Person()\np.setzeAlter(30)\np.setzeAlter(-5)",
+              "answer": 30,
+              "explanation": "Der Setter prüft den neuen Wert, bevor er ihn übernimmt. 30 ist gültig und wird gespeichert. −5 besteht die Prüfung nicht, das Attribut bleibt unverändert bei 30. Genau dafür ist Kapselung da: Das Objekt kann nicht in einen ungültigen Zustand gebracht werden."
+            }
+          ]
+        },
+        {
+          "id": "muster",
+          "title": "Entwurfsmuster und Clean Code",
+          "notes": [
+            "Entwurfsmuster sind bewährte Lösungsschablonen für wiederkehrende Entwurfsprobleme.",
+            "Singleton: genau eine Instanz mit zentralem Zugriff. Factory: kapselt das Erzeugen von Objekten.",
+            "Observer: Beobachter melden sich bei einem Subjekt an und werden bei Änderungen benachrichtigt. Strategy: austauschbare Algorithmen hinter einer gemeinsamen Schnittstelle.",
+            "MVC trennt Model (Daten und Fachlogik), View (Darstellung) und Controller (Steuerung der Eingaben).",
+            "DRY (Don’t Repeat Yourself): keine Wiederholungen. KISS (Keep It Simple): die einfachste Lösung wählen.",
+            "SOLID: Single Responsibility, Open/Closed, Liskov-Substitution, Interface Segregation, Dependency Inversion.",
+            "Refactoring verbessert die innere Struktur des Codes, ohne sein Verhalten nach außen zu ändern. Tests sichern das ab."
+          ],
+          "questions": [
+            {
+              "id": "al-pat-001",
+              "type": "single",
+              "question": "Was stellt das Entwurfsmuster Singleton sicher?",
+              "options": [
+                "Von einer Klasse gibt es genau eine Instanz, auf die zentral zugegriffen wird.",
+                "Eine Klasse hat genau eine Methode.",
+                "Ein Objekt kann nach dem Erzeugen nicht mehr verändert werden.",
+                "Jede Klasse erbt von genau einer Oberklasse."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Der Konstruktor ist privat, und eine statische Methode liefert immer dieselbe Instanz. Typische Beispiele sind eine zentrale Konfiguration oder ein Logger. Der Nachteil: Ein Singleton ist ein globaler Zustand und erschwert das Testen.",
+              "hints": {
+                "2": "Das beschreibt ein unveränderliches Objekt (immutable)."
+              }
+            },
+            {
+              "id": "al-pat-002",
+              "type": "single",
+              "question": "Ein Temperatursensor liefert laufend Messwerte. Eine Anzeige, ein Diagramm und ein Alarm sollen bei jeder Änderung automatisch informiert werden, ohne dass der Sensor diese Klassen fest kennt. Welches Entwurfsmuster passt?",
+              "options": [
+                "Singleton",
+                "Observer (Beobachter)",
+                "Factory (Fabrik)",
+                "Strategy (Strategie)"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Beim Observer-Muster melden sich die Beobachter beim Subjekt (hier dem Sensor) an. Ändert sich der Zustand, ruft das Subjekt bei allen angemeldeten Beobachtern eine Benachrichtigungsmethode auf. Neue Beobachter lassen sich ergänzen, ohne den Sensor zu ändern.",
+              "hints": {
+                "3": "Strategy tauscht einen Algorithmus aus, es benachrichtigt niemanden."
+              }
+            },
+            {
+              "id": "al-pat-003",
+              "type": "match",
+              "question": "Welche Beschreibung gehört zu welchem Entwurfsmuster?",
+              "pairs": [
+                [
+                  "Singleton",
+                  "Stellt sicher, dass es von einer Klasse nur eine Instanz gibt"
+                ],
+                [
+                  "Observer",
+                  "Benachrichtigt angemeldete Objekte automatisch über Änderungen"
+                ],
+                [
+                  "Factory",
+                  "Lagert das Erzeugen von Objekten in eine eigene Methode oder Klasse aus"
+                ],
+                [
+                  "Strategy",
+                  "Macht Algorithmen hinter einer gemeinsamen Schnittstelle austauschbar"
+                ]
+              ],
+              "explanation": "Singleton und Factory regeln, wie Objekte entstehen (Erzeugungsmuster). Observer und Strategy regeln, wie Objekte zusammenarbeiten (Verhaltensmuster). Alle vier senken die Kopplung zwischen den Klassen."
+            },
+            {
+              "id": "al-pat-004",
+              "type": "match",
+              "question": "Welche Regel gehört zu welchem SOLID-Prinzip?",
+              "pairs": [
+                [
+                  "Single Responsibility",
+                  "Eine Klasse hat nur eine Aufgabe und damit nur einen Grund, sich zu ändern"
+                ],
+                [
+                  "Open/Closed",
+                  "Offen für Erweiterung, geschlossen für Änderung"
+                ],
+                [
+                  "Liskov-Substitution",
+                  "Ein Objekt der Unterklasse kann überall die Oberklasse ersetzen"
+                ],
+                [
+                  "Interface Segregation",
+                  "Lieber mehrere kleine Schnittstellen als eine große"
+                ],
+                [
+                  "Dependency Inversion",
+                  "Abhängig von Abstraktionen, nicht von konkreten Klassen"
+                ]
+              ],
+              "explanation": "Die fünf Prinzipien sollen Code wartbar und erweiterbar halten. Gemeinsamer Kern: kleine, klar abgegrenzte Bausteine, die über Schnittstellen zusammenarbeiten und sich einzeln austauschen und testen lassen."
+            },
+            {
+              "id": "al-pat-005",
+              "type": "single",
+              "question": "Die Berechnung der Mehrwertsteuer wurde per Kopieren und Einfügen an drei Stellen im Programm eingebaut. Gegen welches Prinzip verstößt das?",
+              "options": [
+                "KISS (Keep It Simple, Stupid)",
+                "DRY (Don’t Repeat Yourself)",
+                "YAGNI (You Aren’t Gonna Need It)",
+                "ACID"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "DRY verlangt, dass jedes Stück Wissen im Code nur an einer Stelle steht. Ändert sich der Steuersatz, müssen sonst alle Kopien gefunden und angepasst werden – wird eine vergessen, rechnet das Programm uneinheitlich. Die Lösung ist eine gemeinsame Funktion.",
+              "hints": {
+                "2": "YAGNI warnt davor, Funktionen auf Vorrat zu bauen, die noch niemand braucht."
+              }
+            },
+            {
+              "id": "al-pat-006",
+              "type": "single",
+              "question": "Was versteht man unter Refactoring?",
+              "options": [
+                "Die Struktur des Quellcodes verbessern, ohne das Verhalten nach außen zu ändern",
+                "Neue Funktionen nach Kundenwunsch einbauen",
+                "Fehler im laufenden Betrieb beheben",
+                "Das Programm in eine andere Programmiersprache übersetzen"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Beim Refactoring werden etwa lange Methoden aufgeteilt, Namen verbessert oder doppelter Code zusammengeführt. Das Programm tut danach genau dasselbe wie vorher, ist aber leichter zu verstehen und zu ändern. Automatisierte Tests weisen nach, dass nichts kaputtgegangen ist."
+            },
+            {
+              "id": "al-pat-007",
+              "type": "multiple",
+              "question": "Welche zwei Maßnahmen machen Quellcode im Sinne von Clean Code besser lesbar?",
+              "options": [
+                "Sprechende Namen wie berechneNettoPreis statt bnp",
+                "Kurze Funktionen, die genau eine Aufgabe erledigen",
+                "Zahlen wie 0.19 direkt im Code statt benannter Konstanten",
+                "Nicht mehr benötigten Code auskommentiert stehen lassen"
+              ],
+              "correct": [
+                0,
+                1
+              ],
+              "explanation": "Code wird viel öfter gelesen als geschrieben. Gute Namen erklären die Absicht, und kleine Funktionen lassen sich einzeln verstehen, testen und wiederverwenden.",
+              "hints": {
+                "2": "Solche „magischen Zahlen“ erklären sich nicht selbst. Eine Konstante wie MWST_SATZ ist verständlicher und nur an einer Stelle zu ändern.",
+                "3": "Toter Code verwirrt. Alte Stände bewahrt die Versionsverwaltung auf."
+              }
+            },
+            {
+              "id": "al-pat-008",
+              "type": "number",
+              "question": "Welchen Wert hat a.wert am Ende?\n\nklasse Zähler\n  statisch instanz := null\n  wert := 0\n  statisch methode hole()\n    wenn instanz = null dann\n      instanz := neuer Zähler()\n    ende wenn\n    gib instanz zurück\nende klasse\n\na := Zähler.hole()\nb := Zähler.hole()\na.wert := a.wert + 3\nb.wert := b.wert + 4",
+              "answer": 7,
+              "explanation": "Das ist ein Singleton. Nur der erste Aufruf von hole() erzeugt ein Objekt, der zweite liefert dasselbe zurück. a und b zeigen also auf ein und dasselbe Objekt, und beide Additionen wirken auf denselben Wert: 0 + 3 + 4 = 7."
+            },
+            {
+              "id": "al-pat-009",
+              "type": "single",
+              "question": "Welche Komponente nimmt im MVC-Muster die Eingaben des Benutzers entgegen und stößt die passende Verarbeitung an?",
+              "options": [
+                "Model",
+                "View",
+                "Controller",
+                "Datenbank"
+              ],
+              "correct": [
+                2
+              ],
+              "explanation": "Der Controller vermittelt: Er nimmt Eingaben entgegen, ruft die Fachlogik im Model auf und sorgt dafür, dass die View das Ergebnis zeigt. Durch die Trennung lässt sich etwa die Oberfläche austauschen, ohne die Fachlogik anzufassen.",
+              "hints": {
+                "0": "Das Model enthält Daten und Geschäftslogik und weiß nichts von der Oberfläche.",
+                "1": "Die View stellt nur dar."
+              }
             }
           ]
         }
@@ -1503,6 +2337,895 @@
               "hints": {
                 "2": "Bei einem einspaltigen Primärschlüssel kann kein Attribut nur von einem Teil des Schlüssels abhängen. Die 2. Normalform ist dann automatisch erfüllt.",
                 "3": "Gleiche Werte in mehreren Zeilen sind erlaubt. Die 1. Normalform verbietet nur mehrere Werte in einem einzelnen Feld."
+              }
+            },
+            {
+              "id": "al-nf-005",
+              "type": "single",
+              "question": "Die Tabelle kunde hat die Spalten kd_nr (Primärschlüssel), name und telefon. In telefon steht bei manchen Kunden „0911 123, 0171 456“. Welche Normalform ist verletzt?",
+              "options": [
+                "1. Normalform",
+                "2. Normalform",
+                "3. Normalform",
+                "Keine"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Die 1. Normalform verlangt atomare Werte: In jedem Feld steht genau ein Wert. Hier enthält ein Feld eine Liste von Telefonnummern. Die Lösung ist eine eigene Tabelle telefon mit kd_nr als Fremdschlüssel und einer Zeile je Nummer.",
+              "hints": {
+                "1": "Die 2. Normalform kann nur bei einem zusammengesetzten Primärschlüssel verletzt sein. Hier besteht der Schlüssel aus einer einzigen Spalte."
+              }
+            },
+            {
+              "id": "al-nf-006",
+              "type": "match",
+              "question": "In der Tabelle mitarbeiter(pers_nr, name, abt_nr, abt_name) stehen die Abteilungsdaten bei jedem Mitarbeiter. Welches Problem ist welche Anomalie?",
+              "pairs": [
+                [
+                  "Einfügeanomalie",
+                  "Eine neue Abteilung lässt sich nicht anlegen, solange sie keinen Mitarbeiter hat"
+                ],
+                [
+                  "Änderungsanomalie",
+                  "Wird eine Abteilung umbenannt, müssen viele Zeilen geändert werden – vergisst man eine, widersprechen sich die Daten"
+                ],
+                [
+                  "Löschanomalie",
+                  "Wird der letzte Mitarbeiter einer Abteilung gelöscht, geht auch die Abteilung verloren"
+                ]
+              ],
+              "explanation": "Alle drei Anomalien haben dieselbe Ursache: Die Abteilungsdaten sind redundant in der Mitarbeitertabelle gespeichert. Lagert man sie in eine eigene Tabelle abteilung aus, steht jeder Abteilungsname nur noch einmal in der Datenbank."
+            },
+            {
+              "id": "al-nf-007",
+              "type": "single",
+              "question": "In einer Tabelle gilt die funktionale Abhängigkeit artikel_nr → bezeichnung. Was bedeutet das?",
+              "options": [
+                "Zu jeder artikel_nr gehört genau eine Bezeichnung.",
+                "Zu jeder Bezeichnung gehört genau eine artikel_nr.",
+                "artikel_nr und bezeichnung bilden zusammen den Primärschlüssel.",
+                "Die Bezeichnung wird aus der artikel_nr berechnet."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Der Pfeil liest sich als „bestimmt“: Kennt man die artikel_nr, steht die Bezeichnung eindeutig fest. Umgekehrt gilt das nicht zwingend, denn zwei Artikel dürfen gleich heißen. Auf solchen Abhängigkeiten bauen die 2. und 3. Normalform auf.",
+              "hints": {
+                "1": "Die Abhängigkeit gilt nur in Pfeilrichtung."
+              }
+            },
+            {
+              "id": "al-nf-008",
+              "type": "number",
+              "question": "Die Tabelle rechnung(rech_nr, art_nr, datum, kd_nr, kd_name, art_bez, menge) hat den Primärschlüssel (rech_nr, art_nr). Es gilt: rech_nr bestimmt datum und kd_nr, kd_nr bestimmt kd_name, art_nr bestimmt art_bez. In wie viele Tabellen muss man sie zerlegen, um die 3. Normalform zu erreichen?",
+              "answer": 4,
+              "explanation": "Für die 2. Normalform wandern Attribute, die nur von einem Teil des Schlüssels abhängen, in eigene Tabellen: rechnung(rech_nr, datum, kd_nr, kd_name) und artikel(art_nr, art_bez); übrig bleibt position(rech_nr, art_nr, menge). Für die 3. Normalform wird die transitive Abhängigkeit kd_nr → kd_name ausgelagert: kunde(kd_nr, kd_name). Ergebnis: rechnung, kunde, artikel und position."
+            }
+          ]
+        },
+        {
+          "id": "joins",
+          "title": "Joins und Unterabfragen",
+          "notes": [
+            "INNER JOIN: nur Zeilen mit Partner in beiden Tabellen. Zeilen mit NULL im Fremdschlüssel fallen heraus.",
+            "LEFT JOIN behält alle Zeilen der linken Tabelle, RIGHT JOIN alle der rechten, FULL OUTER JOIN alle aus beiden. Fehlende Partner werden mit NULL aufgefüllt.",
+            "Ein Join ohne Bedingung (Kreuzprodukt) kombiniert jede Zeile mit jeder: Zeilenzahl = Zeilen links × Zeilen rechts.",
+            "Zeilen ohne Partner findet man mit LEFT JOIN … WHERE rechte_tabelle.id IS NULL.",
+            "Eine Unterabfrage (Subselect) steht in Klammern und wird zuerst ausgewertet; mit IN wird gegen eine Liste, mit EXISTS auf Vorhandensein geprüft.",
+            "COUNT(*) zählt Zeilen, COUNT(spalte) zählt nur Werte, die nicht NULL sind."
+          ],
+          "questions": [
+            {
+              "id": "al-join-001",
+              "type": "number",
+              "question": "abteilung: id | name\n1 | Entwicklung\n2 | Vertrieb\n3 | Support\n\nmitarbeiter: id | name | abt_id | gehalt\n1 | Aksoy | 1 | 4200\n2 | Berg | 1 | 3800\n3 | Celik | 2 | 3500\n4 | Dorn | NULL | 3000\n5 | Ernst | 2 | 4100\n\nWie viele Zeilen liefert diese Abfrage?\n\nSELECT m.name, a.name\nFROM mitarbeiter m\nINNER JOIN abteilung a ON m.abt_id = a.id;",
+              "answer": 4,
+              "explanation": "Der INNER JOIN liefert nur Mitarbeiter mit passender Abteilung: Aksoy, Berg, Celik und Ernst. Dorn hat keine Abteilung (NULL) und fällt weg, die Abteilung Support hat keinen Mitarbeiter und erscheint ebenfalls nicht."
+            },
+            {
+              "id": "al-join-002",
+              "type": "number",
+              "question": "abteilung: id | name\n1 | Entwicklung\n2 | Vertrieb\n3 | Support\n\nmitarbeiter: id | name | abt_id | gehalt\n1 | Aksoy | 1 | 4200\n2 | Berg | 1 | 3800\n3 | Celik | 2 | 3500\n4 | Dorn | NULL | 3000\n5 | Ernst | 2 | 4100\n\nWie viele Zeilen liefert diese Abfrage?\n\nSELECT m.name, a.name\nFROM mitarbeiter m\nRIGHT JOIN abteilung a ON m.abt_id = a.id;",
+              "answer": 5,
+              "explanation": "Der RIGHT JOIN behält alle Zeilen der rechten Tabelle abteilung. Entwicklung und Vertrieb haben je zwei Mitarbeiter, das sind 4 Zeilen. Support hat keinen Mitarbeiter und erscheint einmal mit NULL als Name: 4 + 1 = 5. Dorn fehlt, weil mitarbeiter die linke Tabelle ist."
+            },
+            {
+              "id": "al-join-003",
+              "type": "number",
+              "question": "abteilung: id | name\n1 | Entwicklung\n2 | Vertrieb\n3 | Support\n\nmitarbeiter: id | name | abt_id | gehalt\n1 | Aksoy | 1 | 4200\n2 | Berg | 1 | 3800\n3 | Celik | 2 | 3500\n4 | Dorn | NULL | 3000\n5 | Ernst | 2 | 4100\n\nWie viele Zeilen liefert diese Abfrage?\n\nSELECT m.name, a.name\nFROM mitarbeiter m\nFULL OUTER JOIN abteilung a ON m.abt_id = a.id;",
+              "answer": 6,
+              "explanation": "Der FULL OUTER JOIN behält die Zeilen beider Tabellen: die 4 Treffer des INNER JOIN, dazu Dorn ohne Abteilung und Support ohne Mitarbeiter, jeweils mit NULL aufgefüllt. 4 + 1 + 1 = 6."
+            },
+            {
+              "id": "al-join-004",
+              "type": "single",
+              "question": "Welche Abfrage liefert alle Abteilungen, denen kein Mitarbeiter zugeordnet ist?",
+              "options": [
+                "SELECT a.name FROM abteilung a\nLEFT JOIN mitarbeiter m ON m.abt_id = a.id\nWHERE m.id IS NULL;",
+                "SELECT a.name FROM abteilung a\nLEFT JOIN mitarbeiter m ON m.abt_id = a.id\nWHERE m.id = NULL;",
+                "SELECT a.name FROM abteilung a\nINNER JOIN mitarbeiter m ON m.abt_id = a.id\nWHERE m.id IS NULL;",
+                "SELECT a.name FROM abteilung a\nWHERE a.id IS NULL;"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Der LEFT JOIN behält alle Abteilungen. Wo kein Mitarbeiter passt, sind die Spalten von mitarbeiter mit NULL gefüllt. Genau diese Zeilen filtert WHERE m.id IS NULL heraus.",
+              "hints": {
+                "1": "Ein Vergleich mit = NULL ist nie wahr. Auf NULL wird mit IS NULL geprüft.",
+                "2": "Der INNER JOIN liefert nur Abteilungen mit Mitarbeitern. Dort ist m.id nie NULL, das Ergebnis ist leer."
+              }
+            },
+            {
+              "id": "al-join-005",
+              "type": "number",
+              "question": "abteilung: id | name\n1 | Entwicklung\n2 | Vertrieb\n3 | Support\n\nmitarbeiter: id | name | abt_id | gehalt\n1 | Aksoy | 1 | 4200\n2 | Berg | 1 | 3800\n3 | Celik | 2 | 3500\n4 | Dorn | NULL | 3000\n5 | Ernst | 2 | 4100\n\nWelche Zahl liefert diese Abfrage?\n\nSELECT COUNT(*)\nFROM mitarbeiter\nWHERE gehalt > (SELECT AVG(gehalt) FROM mitarbeiter);",
+              "answer": 3,
+              "explanation": "Zuerst wird die Unterabfrage berechnet: (4200 + 3800 + 3500 + 3000 + 4100) / 5 = 18 600 / 5 = 3720. Darüber liegen Aksoy (4200), Berg (3800) und Ernst (4100), also 3 Zeilen."
+            },
+            {
+              "id": "al-join-006",
+              "type": "single",
+              "question": "abteilung: id | name\n1 | Entwicklung\n2 | Vertrieb\n3 | Support\n\nmitarbeiter: id | name | abt_id | gehalt\n1 | Aksoy | 1 | 4200\n2 | Berg | 1 | 3800\n3 | Celik | 2 | 3500\n4 | Dorn | NULL | 3000\n5 | Ernst | 2 | 4100\n\nWelche Namen liefert diese Abfrage?\n\nSELECT name\nFROM mitarbeiter\nWHERE abt_id IN (SELECT id FROM abteilung WHERE name = 'Vertrieb');",
+              "options": [
+                "Aksoy und Berg",
+                "Celik und Ernst",
+                "Nur Dorn",
+                "Alle fünf Mitarbeiter"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Die Unterabfrage liefert die id der Abteilung Vertrieb, also 2. Die äußere Abfrage sucht alle Mitarbeiter, deren abt_id in dieser Liste steht: Celik und Ernst. Dasselbe Ergebnis ließe sich mit einem INNER JOIN und WHERE a.name = 'Vertrieb' erreichen."
+            },
+            {
+              "id": "al-join-007",
+              "type": "number",
+              "question": "abteilung: id | name\n1 | Entwicklung\n2 | Vertrieb\n3 | Support\n\nmitarbeiter: id | name | abt_id | gehalt\n1 | Aksoy | 1 | 4200\n2 | Berg | 1 | 3800\n3 | Celik | 2 | 3500\n4 | Dorn | NULL | 3000\n5 | Ernst | 2 | 4100\n\nWie viele Zeilen liefert diese Abfrage ohne Join-Bedingung?\n\nSELECT *\nFROM mitarbeiter, abteilung;",
+              "answer": 15,
+              "explanation": "Ohne Bedingung entsteht das Kreuzprodukt: Jede der 5 Mitarbeiterzeilen wird mit jeder der 3 Abteilungszeilen kombiniert, 5 × 3 = 15. Das ist fast immer ein Fehler – es fehlt die Bedingung, die die zusammengehörigen Zeilen verknüpft."
+            },
+            {
+              "id": "al-join-008",
+              "type": "number",
+              "question": "abteilung: id | name\n1 | Entwicklung\n2 | Vertrieb\n3 | Support\n\nmitarbeiter: id | name | abt_id | gehalt\n1 | Aksoy | 1 | 4200\n2 | Berg | 1 | 3800\n3 | Celik | 2 | 3500\n4 | Dorn | NULL | 3000\n5 | Ernst | 2 | 4100\n\nWelchen Durchschnitt zeigt die Ergebniszeile für die Abteilung Entwicklung?\n\nSELECT a.name, AVG(m.gehalt)\nFROM abteilung a\nINNER JOIN mitarbeiter m ON m.abt_id = a.id\nGROUP BY a.name;",
+              "answer": 4000,
+              "unit": "€",
+              "explanation": "Der Join ordnet der Entwicklung die Mitarbeiter Aksoy (4200) und Berg (3800) zu. GROUP BY fasst sie zu einer Zeile zusammen, AVG bildet den Mittelwert: (4200 + 3800) / 2 = 4000."
+            },
+            {
+              "id": "al-join-009",
+              "type": "single",
+              "question": "abteilung: id | name\n1 | Entwicklung\n2 | Vertrieb\n3 | Support\n\nmitarbeiter: id | name | abt_id | gehalt\n1 | Aksoy | 1 | 4200\n2 | Berg | 1 | 3800\n3 | Celik | 2 | 3500\n4 | Dorn | NULL | 3000\n5 | Ernst | 2 | 4100\n\nWelche Ergebniszeile liefert diese Abfrage für die Abteilung Support?\n\nSELECT a.name, COUNT(m.id)\nFROM abteilung a\nLEFT JOIN mitarbeiter m ON m.abt_id = a.id\nGROUP BY a.name;",
+              "options": [
+                "Support | 0",
+                "Support | 1",
+                "Support | NULL",
+                "Support erscheint nicht im Ergebnis."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Durch den LEFT JOIN bleibt Support mit einer Zeile erhalten, in der m.id NULL ist. COUNT(m.id) zählt nur Werte, die nicht NULL sind, und liefert deshalb 0.",
+              "hints": {
+                "1": "Das käme bei COUNT(*) heraus, weil dann die aufgefüllte Zeile mitgezählt wird.",
+                "3": "So wäre es bei einem INNER JOIN."
+              }
+            },
+            {
+              "id": "al-join-010",
+              "type": "single",
+              "question": "abteilung: id | name\n1 | Entwicklung\n2 | Vertrieb\n3 | Support\n\nmitarbeiter: id | name | abt_id | gehalt\n1 | Aksoy | 1 | 4200\n2 | Berg | 1 | 3800\n3 | Celik | 2 | 3500\n4 | Dorn | NULL | 3000\n5 | Ernst | 2 | 4100\n\nWas liefert diese Abfrage?\n\nSELECT a.name\nFROM abteilung a\nWHERE NOT EXISTS (\n  SELECT * FROM mitarbeiter m WHERE m.abt_id = a.id\n);",
+              "options": [
+                "Entwicklung und Vertrieb",
+                "Support",
+                "Dorn",
+                "Keine Zeile"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "EXISTS prüft für jede Abteilung, ob die Unterabfrage mindestens eine Zeile findet. NOT EXISTS kehrt das um: Übrig bleiben Abteilungen ohne Mitarbeiter. Für Entwicklung und Vertrieb gibt es Mitarbeiter, für Support nicht.",
+              "hints": {
+                "0": "Das wäre das Ergebnis ohne das NOT."
+              }
+            }
+          ]
+        },
+        {
+          "id": "ddl",
+          "title": "Tabellen, Constraints und Rechte",
+          "notes": [
+            "CREATE TABLE legt eine Tabelle an, ALTER TABLE ändert ihre Struktur, DROP TABLE löscht sie samt Inhalt.",
+            "DELETE löscht Zeilen (DML), die Tabelle bleibt bestehen. DROP entfernt die ganze Tabelle (DDL).",
+            "Constraints: PRIMARY KEY, FOREIGN KEY, NOT NULL, UNIQUE, CHECK und DEFAULT sichern die Datenqualität direkt in der Datenbank.",
+            "Fremdschlüssel: Ohne weitere Angabe wird das Löschen einer referenzierten Zeile abgelehnt. ON DELETE CASCADE löscht die abhängigen Zeilen mit.",
+            "Datentypen: INTEGER, DECIMAL(stellen, nachkomma) für Geld, VARCHAR(n) für Text, DATE, BOOLEAN.",
+            "Ein Index beschleunigt die Suche, kostet aber Speicher und bremst Schreibzugriffe. Eine View ist eine gespeicherte Abfrage, die sich wie eine Tabelle abfragen lässt.",
+            "GRANT vergibt Rechte, REVOKE entzieht sie. Grundsatz: nur so viele Rechte wie nötig."
+          ],
+          "questions": [
+            {
+              "id": "al-ddl-001",
+              "type": "single",
+              "question": "Die bestehende Tabelle kunde soll eine zusätzliche Spalte email erhalten. Welcher Befehl ist richtig?",
+              "options": [
+                "ALTER TABLE kunde ADD email VARCHAR(100);",
+                "UPDATE kunde ADD email VARCHAR(100);",
+                "INSERT INTO kunde (email) VALUES (VARCHAR(100));",
+                "CREATE COLUMN email IN kunde;"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Die Struktur einer vorhandenen Tabelle ändert man mit ALTER TABLE, einem DDL-Befehl. ADD fügt eine Spalte hinzu. Die vorhandenen Zeilen erhalten in der neuen Spalte zunächst NULL (oder den DEFAULT-Wert).",
+              "hints": {
+                "1": "UPDATE ändert den Inhalt vorhandener Zeilen, nicht die Struktur der Tabelle.",
+                "2": "INSERT fügt eine neue Zeile ein, keine Spalte."
+              }
+            },
+            {
+              "id": "al-ddl-002",
+              "type": "single",
+              "question": "Worin unterscheiden sich DELETE FROM kunde; und DROP TABLE kunde;?",
+              "options": [
+                "DELETE löscht alle Zeilen, die leere Tabelle bleibt bestehen. DROP entfernt die Tabelle samt Struktur.",
+                "DROP löscht alle Zeilen, die leere Tabelle bleibt bestehen. DELETE entfernt die Tabelle samt Struktur.",
+                "Beide Befehle bewirken genau dasselbe.",
+                "DELETE löscht nur die erste Zeile, DROP alle Zeilen."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "DELETE gehört zur DML und arbeitet auf den Daten: Ohne WHERE werden alle Zeilen gelöscht, Spalten und Constraints bleiben. DROP gehört zur DDL und entfernt das ganze Objekt – danach gibt es die Tabelle nicht mehr."
+            },
+            {
+              "id": "al-ddl-003",
+              "type": "match",
+              "question": "Was stellt welcher Constraint sicher?",
+              "pairs": [
+                [
+                  "NOT NULL",
+                  "Die Spalte muss in jeder Zeile einen Wert haben"
+                ],
+                [
+                  "UNIQUE",
+                  "Kein Wert darf in der Spalte doppelt vorkommen"
+                ],
+                [
+                  "CHECK",
+                  "Der Wert muss eine Bedingung erfüllen, z. B. preis > 0"
+                ],
+                [
+                  "FOREIGN KEY",
+                  "Der Wert muss als Schlüssel in einer anderen Tabelle existieren"
+                ],
+                [
+                  "DEFAULT",
+                  "Fehlt beim Einfügen ein Wert, wird ein Vorgabewert eingetragen"
+                ]
+              ],
+              "explanation": "Constraints prüft die Datenbank bei jedem INSERT und UPDATE selbst. So bleiben die Daten auch dann sauber, wenn ein Programm fehlerhafte Werte schickt. Ein PRIMARY KEY verbindet NOT NULL und UNIQUE."
+            },
+            {
+              "id": "al-ddl-004",
+              "type": "number",
+              "question": "In bestellung ist der Fremdschlüssel so definiert:\n\nFOREIGN KEY (kunde_id) REFERENCES kunde(id) ON DELETE CASCADE\n\nKunde 1 hat 3 Bestellungen, Kunde 2 hat 2 Bestellungen. Wie viele Zeilen enthält bestellung nach diesem Befehl?\n\nDELETE FROM kunde WHERE id = 1;",
+              "answer": 2,
+              "explanation": "ON DELETE CASCADE löscht alle Zeilen mit, die auf die gelöschte Zeile verweisen. Mit Kunde 1 verschwinden also seine 3 Bestellungen. Von 5 Bestellungen bleiben die 2 von Kunde 2."
+            },
+            {
+              "id": "al-ddl-005",
+              "type": "single",
+              "question": "Die Tabelle bestellung verweist per Fremdschlüssel auf kunde, ohne ON-DELETE-Angabe. Kunde 7 hat noch Bestellungen. Was passiert bei DELETE FROM kunde WHERE id = 7;?",
+              "options": [
+                "Der Kunde wird gelöscht, seine Bestellungen bleiben mit kunde_id = 7 stehen.",
+                "Die Datenbank lehnt das Löschen mit einer Fehlermeldung ab.",
+                "Der Kunde und seine Bestellungen werden gelöscht.",
+                "Die Bestellungen werden automatisch dem Kunden 8 zugeordnet."
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Die referenzielle Integrität verbietet Verweise ins Leere. Ohne besondere Angabe gilt deshalb: Solange noch Bestellungen auf den Kunden zeigen, darf er nicht gelöscht werden. Erst müssen die Bestellungen entfernt oder umgehängt werden.",
+              "hints": {
+                "0": "Genau solche verwaisten Zeilen verhindert der Fremdschlüssel.",
+                "2": "Das geschieht nur, wenn der Fremdschlüssel mit ON DELETE CASCADE angelegt wurde."
+              }
+            },
+            {
+              "id": "al-ddl-006",
+              "type": "multiple",
+              "question": "Welche zwei Aussagen über einen Index treffen zu?",
+              "options": [
+                "Er beschleunigt die Suche nach Werten in der indizierten Spalte.",
+                "Er verlangsamt INSERT, UPDATE und DELETE etwas, weil er mitgepflegt werden muss.",
+                "Er verhindert, dass in der Spalte NULL steht.",
+                "Er verkleinert den Speicherbedarf der Tabelle."
+              ],
+              "correct": [
+                0,
+                1
+              ],
+              "explanation": "Ein Index ist eine sortierte Suchstruktur, ähnlich dem Stichwortverzeichnis eines Buches. Die Datenbank muss nicht mehr jede Zeile lesen. Dafür muss der Index bei jeder Änderung aktualisiert werden.",
+              "hints": {
+                "2": "Das leistet der Constraint NOT NULL.",
+                "3": "Im Gegenteil: Der Index belegt zusätzlichen Speicher."
+              }
+            },
+            {
+              "id": "al-ddl-007",
+              "type": "single",
+              "question": "Was ist eine View (Sicht)?",
+              "options": [
+                "Eine gespeicherte Abfrage, die sich wie eine Tabelle abfragen lässt, aber keine eigenen Daten enthält",
+                "Eine Sicherungskopie einer Tabelle",
+                "Eine Tabelle, die nur im Arbeitsspeicher liegt",
+                "Die grafische Oberfläche des Datenbankservers"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "CREATE VIEW speichert nur die SELECT-Anweisung. Bei jedem Zugriff wird sie auf den aktuellen Daten ausgeführt. Views vereinfachen komplizierte Abfragen und dienen dem Zugriffsschutz: Man gibt nur die Sicht frei, die zum Beispiel die Gehaltsspalte nicht enthält.",
+              "hints": {
+                "1": "Eine Kopie wäre nach der nächsten Änderung veraltet. Eine View zeigt immer den aktuellen Stand."
+              }
+            },
+            {
+              "id": "al-ddl-008",
+              "type": "single",
+              "question": "Was darf der Benutzer lager nach diesen beiden Befehlen mit der Tabelle artikel tun?\n\nGRANT SELECT, INSERT ON artikel TO lager;\nREVOKE INSERT ON artikel FROM lager;",
+              "options": [
+                "Lesen und einfügen",
+                "Nur lesen",
+                "Nur einfügen",
+                "Nichts mehr"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "GRANT vergibt die Rechte zum Lesen (SELECT) und Einfügen (INSERT). REVOKE entzieht danach nur das INSERT-Recht. Übrig bleibt das Leserecht. Beide Befehle gehören zur DCL."
+            },
+            {
+              "id": "al-ddl-009",
+              "type": "match",
+              "question": "Welcher SQL-Datentyp passt am besten zu welcher Spalte?",
+              "pairs": [
+                [
+                  "Geburtsdatum",
+                  "DATE"
+                ],
+                [
+                  "Preis in Euro",
+                  "DECIMAL(8,2)"
+                ],
+                [
+                  "Nachname",
+                  "VARCHAR(50)"
+                ],
+                [
+                  "Lagerbestand in Stück",
+                  "INTEGER"
+                ],
+                [
+                  "Newsletter abonniert (ja/nein)",
+                  "BOOLEAN"
+                ]
+              ],
+              "explanation": "Der Datentyp legt fest, welche Werte zulässig sind und wie gerechnet und sortiert wird. DECIMAL(8,2) speichert Geldbeträge exakt mit zwei Nachkommastellen. VARCHAR(50) nimmt Text variabler Länge bis 50 Zeichen auf."
+            },
+            {
+              "id": "al-ddl-010",
+              "type": "number",
+              "question": "Wie viele Zeilen enthält die Tabelle, nachdem alle fünf INSERT-Befehle einzeln ausgeführt wurden?\n\nCREATE TABLE artikel (\n  id INTEGER PRIMARY KEY,\n  name VARCHAR(50) NOT NULL,\n  preis DECIMAL(8,2) CHECK (preis > 0)\n);\nINSERT INTO artikel VALUES (1, 'Maus', 19.90);\nINSERT INTO artikel VALUES (2, NULL, 5.00);\nINSERT INTO artikel VALUES (1, 'Tastatur', 30.00);\nINSERT INTO artikel VALUES (3, 'Kabel', 0);\nINSERT INTO artikel VALUES (4, 'Hub', 12.50);",
+              "answer": 2,
+              "explanation": "Nur Maus und Hub werden gespeichert. Der zweite Befehl verletzt NOT NULL (kein Name), der dritte den Primärschlüssel (id 1 gibt es schon), der vierte die CHECK-Bedingung (0 ist nicht größer als 0). Jeder abgelehnte Befehl endet mit einer Fehlermeldung, die übrigen laufen normal."
+            }
+          ]
+        },
+        {
+          "id": "nosql",
+          "title": "NoSQL und Datenformate",
+          "notes": [
+            "NoSQL-Datenbanken verzichten auf das starre Tabellenschema und lassen sich gut auf viele Server verteilen (horizontale Skalierung).",
+            "Vier Typen: Key-Value-Store (z. B. Redis), Dokumentendatenbank (z. B. MongoDB), spaltenorientierte Datenbank (z. B. Cassandra), Graphdatenbank (z. B. Neo4j).",
+            "CAP-Theorem: Ein verteiltes System kann bei einer Netzwerktrennung nicht zugleich Konsistenz und Verfügbarkeit garantieren.",
+            "BASE statt ACID: Die Daten sind grundsätzlich verfügbar und werden erst nach einer gewissen Zeit überall konsistent (Eventual Consistency).",
+            "JSON: Objekte in { } mit \"schlüssel\": wert, Arrays in [ ]. Zeichenketten und Schlüssel in doppelten Anführungszeichen, keine Kommentare, kein Komma nach dem letzten Eintrag.",
+            "XML ist wohlgeformt, wenn es genau ein Wurzelelement gibt, jedes Element geschlossen wird und die Elemente korrekt verschachtelt sind. Gültig ist es, wenn es zusätzlich einem Schema (XSD, DTD) entspricht."
+          ],
+          "questions": [
+            {
+              "id": "al-nosql-001",
+              "type": "match",
+              "question": "Welche Beschreibung gehört zu welchem Typ von NoSQL-Datenbank?",
+              "pairs": [
+                [
+                  "Key-Value-Store",
+                  "Speichert zu jedem Schlüssel genau einen Wert, sehr schnell, z. B. für Sitzungsdaten"
+                ],
+                [
+                  "Dokumentendatenbank",
+                  "Speichert Datensätze als JSON-ähnliche Dokumente mit flexibler Struktur"
+                ],
+                [
+                  "Graphdatenbank",
+                  "Speichert Knoten und ihre Beziehungen als Kanten"
+                ],
+                [
+                  "Spaltenorientierte Datenbank",
+                  "Legt die Werte spaltenweise ab, geeignet für Auswertungen über sehr große Datenmengen"
+                ]
+              ],
+              "explanation": "Jeder Typ ist für ein bestimmtes Zugriffsmuster gebaut. Deshalb wählt man die Datenbank nach der Aufgabe: Cache und Sitzungen im Key-Value-Store, Produktkataloge als Dokumente, stark vernetzte Daten im Graphen, Massendaten für Analysen spaltenorientiert."
+            },
+            {
+              "id": "al-nosql-002",
+              "type": "single",
+              "question": "Ein soziales Netzwerk soll Fragen wie „Welche Freunde meiner Freunde kenne ich noch nicht?“ schnell beantworten. Welcher Datenbanktyp eignet sich am besten?",
+              "options": [
+                "Key-Value-Store",
+                "Graphdatenbank",
+                "Spaltenorientierte Datenbank",
+                "CSV-Datei"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Hier stehen die Beziehungen zwischen den Datensätzen im Mittelpunkt. Eine Graphdatenbank speichert sie direkt als Kanten und kann ihnen über mehrere Stufen folgen. In einer relationalen Datenbank bräuchte man dafür mehrere aufwendige Joins einer Tabelle mit sich selbst.",
+              "hints": {
+                "0": "Ein Key-Value-Store findet nur Werte über ihren Schlüssel und kennt keine Beziehungen."
+              }
+            },
+            {
+              "id": "al-nosql-003",
+              "type": "single",
+              "question": "Viele NoSQL-Datenbanken arbeiten nach dem BASE-Prinzip mit „Eventual Consistency“. Was bedeutet das?",
+              "options": [
+                "Nach einer Änderung können verschiedene Server kurzzeitig unterschiedliche Stände liefern; nach einiger Zeit sind alle gleich.",
+                "Jede Transaktion wird ganz oder gar nicht ausgeführt.",
+                "Die Daten werden niemals konsistent.",
+                "Alle Lesezugriffe werden gesperrt, bis jeder Server die Änderung bestätigt hat."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "BASE tauscht die strenge Konsistenz von ACID gegen Verfügbarkeit und Geschwindigkeit. Eine Änderung wird nach und nach an alle Server verteilt. Für die Zahl der Likes unter einem Beitrag ist das unkritisch, für Kontostände wäre es nicht akzeptabel.",
+              "hints": {
+                "1": "Das ist die Atomarität aus ACID.",
+                "3": "Das wäre strenge Konsistenz auf Kosten der Verfügbarkeit."
+              }
+            },
+            {
+              "id": "al-nosql-004",
+              "type": "single",
+              "question": "Was besagt das CAP-Theorem für verteilte Datenbanken?",
+              "options": [
+                "Von Konsistenz, Verfügbarkeit und Partitionstoleranz lassen sich höchstens zwei gleichzeitig garantieren.",
+                "Jede Datenbank braucht mindestens drei Server.",
+                "Eine Tabelle muss mindestens in der dritten Normalform vorliegen.",
+                "Transaktionen müssen atomar, konsistent und dauerhaft sein."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "C steht für Consistency (alle Knoten liefern denselben Stand), A für Availability (jede Anfrage wird beantwortet), P für Partition Tolerance (das System arbeitet weiter, wenn die Verbindung zwischen Knoten ausfällt). Fällt das Netz zwischen den Knoten aus, muss sich das System entscheiden: Anfragen ablehnen oder möglicherweise veraltete Daten liefern."
+            },
+            {
+              "id": "al-nosql-005",
+              "type": "number",
+              "question": "Ein Programm liest dieses JSON-Dokument und berechnet den Gesamtbetrag als Summe aus menge × preis über alle Positionen. Welcher Betrag kommt heraus?\n\n{\n  \"kunde\": \"Meier\",\n  \"positionen\": [\n    {\"artikel\": \"Maus\", \"menge\": 2, \"preis\": 15},\n    {\"artikel\": \"Kabel\", \"menge\": 3, \"preis\": 4}\n  ]\n}",
+              "answer": 42,
+              "unit": "€",
+              "explanation": "Das Array positionen enthält zwei Objekte. Maus: 2 × 15 = 30. Kabel: 3 × 4 = 12. Zusammen 30 + 12 = 42."
+            },
+            {
+              "id": "al-nosql-006",
+              "type": "single",
+              "question": "Welches dieser Dokumente ist gültiges JSON?",
+              "options": [
+                "{\"name\": \"Meier\", \"aktiv\": true, \"tags\": [\"neu\", \"b2b\"]}",
+                "{'name': 'Meier', 'aktiv': true}",
+                "{name: \"Meier\", aktiv: true}",
+                "{\"name\": \"Meier\", \"aktiv\": true,}"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "In JSON stehen Schlüssel und Zeichenketten in doppelten Anführungszeichen. Wahrheitswerte (true, false), Zahlen und null stehen ohne Anführungszeichen, Arrays in eckigen Klammern.",
+              "hints": {
+                "1": "Einfache Anführungszeichen sind in JSON nicht erlaubt.",
+                "2": "Die Schlüssel müssen in doppelten Anführungszeichen stehen.",
+                "3": "Nach dem letzten Eintrag darf kein Komma stehen."
+              }
+            },
+            {
+              "id": "al-nosql-007",
+              "type": "single",
+              "question": "Welches dieser XML-Dokumente ist wohlgeformt?",
+              "options": [
+                "<kunde><name>Meier</name><ort>Fürth</ort></kunde>",
+                "<kunde><name>Meier</ort><ort>Fürth</name></kunde>",
+                "<kunde><name>Meier</name><ort>Fürth</kunde>",
+                "<name>Meier</name><ort>Fürth</ort>"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Wohlgeformt heißt: genau ein Wurzelelement, jedes geöffnete Element wird geschlossen, und die Elemente sind sauber ineinander verschachtelt.",
+              "hints": {
+                "1": "Die End-Tags sind vertauscht: <name> wird mit </ort> geschlossen.",
+                "2": "Das Element <ort> wird nicht geschlossen.",
+                "3": "Es gibt zwei Elemente auf oberster Ebene. Erlaubt ist nur ein Wurzelelement."
+              }
+            },
+            {
+              "id": "al-nosql-008",
+              "type": "multiple",
+              "question": "Welche zwei Aussagen über JSON und XML treffen zu?",
+              "options": [
+                "In JSON stehen Arrays in eckigen und Objekte in geschweiften Klammern.",
+                "XML-Elemente können im Start-Tag Attribute tragen, z. B. <preis waehrung=\"EUR\">.",
+                "JSON erlaubt Kommentare mit //.",
+                "Ein XML-Dokument darf mehrere Wurzelelemente haben."
+              ],
+              "correct": [
+                0,
+                1
+              ],
+              "explanation": "JSON kennt Objekte, Arrays, Zeichenketten, Zahlen, Wahrheitswerte und null und ist dadurch kompakt. XML zeichnet Daten mit Elementen und Attributen aus und lässt sich mit einem Schema (XSD) streng prüfen.",
+              "hints": {
+                "2": "JSON kennt keine Kommentare.",
+                "3": "Jedes XML-Dokument hat genau ein Wurzelelement, das alle anderen umschließt."
+              }
+            },
+            {
+              "id": "al-nosql-009",
+              "type": "single",
+              "question": "Was bedeutet es, dass eine Dokumentendatenbank schemafrei ist?",
+              "options": [
+                "Dokumente derselben Sammlung dürfen unterschiedliche Felder haben; die Struktur muss nicht vorab festgelegt werden.",
+                "Die Datenbank speichert keine Daten dauerhaft.",
+                "Es gibt keine Möglichkeit, nach Feldern zu suchen.",
+                "Alle Dokumente müssen exakt dieselben Felder in derselben Reihenfolge haben."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "In einer relationalen Tabelle legt CREATE TABLE die Spalten für alle Zeilen fest. In einer Dokumentendatenbank bringt jedes Dokument seine Struktur selbst mit. Das macht Änderungen einfach, verlagert aber die Verantwortung für einheitliche Daten in die Anwendung.",
+              "hints": {
+                "3": "Das wäre ein festes Schema wie in einer relationalen Tabelle."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qualitaet",
+      "title": "Testen & Sicherheit",
+      "icon": "verified",
+      "topics": [
+        {
+          "id": "tests",
+          "title": "Unit-Tests und Testdaten",
+          "notes": [
+            "Ein Unit-Test prüft eine einzelne Funktion oder Klasse automatisch gegen ein erwartetes Ergebnis. Aufbau: Arrange (vorbereiten), Act (ausführen), Assert (prüfen).",
+            "Äquivalenzklassen: Eingaben, die sich gleich verhalten sollten, bilden eine Klasse; aus jeder genügt ein Testwert. Ungültige Bereiche sind eigene Klassen.",
+            "Grenzwertanalyse: Fehler sitzen oft an den Rändern. Getestet wird direkt auf und direkt neben jeder Grenze.",
+            "Anweisungsüberdeckung: Jede Anweisung läuft mindestens einmal. Zweigüberdeckung: Jede Entscheidung ist mindestens einmal wahr und einmal falsch. Pfadüberdeckung: jede Kombination der Zweige.",
+            "Mock und Stub ersetzen im Test abhängige Teile wie Datenbank oder Webservice, damit der Test schnell und unabhängig läuft.",
+            "Testgetriebene Entwicklung (TDD): erst der fehlschlagende Test, dann der Code, dann aufräumen (Red, Green, Refactor).",
+            "Debugger: Haltepunkt (Breakpoint) setzen, Programm schrittweise ausführen, Variablen beobachten."
+          ],
+          "questions": [
+            {
+              "id": "al-test-001",
+              "type": "single",
+              "question": "Ein Eingabefeld akzeptiert ein Alter von 18 bis 65 Jahren (jeweils einschließlich). Welche Testwerte liefert die Grenzwertanalyse?",
+              "options": [
+                "17, 18, 65, 66",
+                "18, 40, 65",
+                "0, 40, 100",
+                "1, 2, 3, 4"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Die Grenzwertanalyse testet jede Grenze von beiden Seiten: 17 (knapp ungültig) und 18 (gerade gültig) an der unteren Grenze, 65 (gerade gültig) und 66 (knapp ungültig) an der oberen. So fallen Fehler wie > statt >= auf.",
+              "hints": {
+                "1": "Hier fehlen die ungültigen Nachbarwerte 17 und 66.",
+                "2": "Das sind Vertreter der drei Äquivalenzklassen, aber keine Grenzwerte."
+              }
+            },
+            {
+              "id": "al-test-002",
+              "type": "number",
+              "question": "Eine Funktion nimmt als Bestellmenge ganze Zahlen von 1 bis 100 an, alle anderen Zahlen lehnt sie ab. Wie viele Äquivalenzklassen ergeben sich für die Zahleneingabe mindestens?",
+              "answer": 3,
+              "explanation": "Es gibt eine gültige Klasse (1 bis 100) und zwei ungültige: Werte kleiner als 1 und Werte größer als 100. Aus jeder Klasse genügt ein Vertreter, zum Beispiel −5, 50 und 200."
+            },
+            {
+              "id": "al-test-003",
+              "type": "match",
+              "question": "Wie viele Testfälle braucht man für diese Funktion mindestens, um das jeweilige Überdeckungsmaß zu 100 % zu erreichen?\n\nfunktion rabatt(betrag, stammkunde)\n  r := 0\n  wenn betrag > 100 dann\n    r := 5\n  ende wenn\n  wenn stammkunde dann\n    r := r + 3\n  ende wenn\n  gib r zurück\nende funktion",
+              "pairs": [
+                [
+                  "Anweisungsüberdeckung",
+                  "1 Testfall"
+                ],
+                [
+                  "Zweigüberdeckung",
+                  "2 Testfälle"
+                ],
+                [
+                  "Pfadüberdeckung",
+                  "4 Testfälle"
+                ]
+              ],
+              "explanation": "Ein einziger Testfall wie rabatt(150, wahr) durchläuft alle Anweisungen. Für die Zweigüberdeckung muss jede Bedingung einmal wahr und einmal falsch sein, dafür reichen rabatt(150, wahr) und rabatt(50, falsch). Für alle Pfade braucht man jede Kombination der beiden Verzweigungen: 2 × 2 = 4."
+            },
+            {
+              "id": "al-test-004",
+              "type": "number",
+              "question": "Die Funktion hat zwei Verzweigungen und damit vier Zweige (jede Bedingung wahr oder falsch). Der einzige Testfall ist rabatt(150, falsch). Wie viel Prozent Zweigüberdeckung erreicht er?\n\nfunktion rabatt(betrag, stammkunde)\n  r := 0\n  wenn betrag > 100 dann\n    r := 5\n  ende wenn\n  wenn stammkunde dann\n    r := r + 3\n  ende wenn\n  gib r zurück\nende funktion",
+              "answer": 50,
+              "unit": "%",
+              "explanation": "Der Testfall durchläuft den Wahr-Zweig der ersten Bedingung (150 > 100) und den Falsch-Zweig der zweiten (kein Stammkunde). Das sind 2 von 4 Zweigen, also 50 %. Ein zweiter Testfall wie rabatt(50, wahr) deckt die beiden fehlenden Zweige ab."
+            },
+            {
+              "id": "al-test-005",
+              "type": "order",
+              "question": "Ein Unit-Test folgt dem Muster Arrange, Act, Assert. Ordne die Schritte vom ersten (oben) bis zum letzten (unten).",
+              "items": [
+                "Testdaten und Objekte vorbereiten (Arrange)",
+                "Die zu testende Methode aufrufen (Act)",
+                "Das Ergebnis mit dem erwarteten Wert vergleichen (Assert)"
+              ],
+              "explanation": "Zuerst wird die Ausgangslage hergestellt, dann genau die eine Aktion ausgeführt, die getestet werden soll, und am Ende geprüft, ob das Ergebnis stimmt. Der einheitliche Aufbau macht Tests leicht lesbar."
+            },
+            {
+              "id": "al-test-006",
+              "type": "single",
+              "question": "Die Klasse Rechnungsdienst lädt Kundendaten aus einer Datenbank. Wie testet man ihre Berechnungslogik als Unit-Test am besten?",
+              "options": [
+                "Mit einem Mock oder Stub, der die Datenbank ersetzt und festgelegte Testdaten liefert",
+                "Immer gegen die Produktivdatenbank, damit die Daten echt sind",
+                "Gar nicht, Klassen mit Datenbankzugriff lassen sich nicht testen",
+                "Indem man die Berechnung von Hand nachrechnet und auf Tests verzichtet"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Ein Unit-Test soll nur die eine Klasse prüfen, schnell laufen und immer dasselbe Ergebnis liefern. Ein Ersatzobjekt liefert dafür genau die Daten, die der Testfall braucht. Das Zusammenspiel mit der echten Datenbank prüft später der Integrationstest.",
+              "hints": {
+                "1": "Tests gegen die Produktivdatenbank sind langsam, hängen vom aktuellen Datenbestand ab und können echte Daten beschädigen."
+              }
+            },
+            {
+              "id": "al-test-007",
+              "type": "single",
+              "question": "Wozu dient ein Haltepunkt (Breakpoint) im Debugger?",
+              "options": [
+                "Er hält das Programm an einer bestimmten Zeile an, sodass man Variablenwerte ansehen und schrittweise weitergehen kann.",
+                "Er beendet das Programm, sobald ein Fehler auftritt.",
+                "Er markiert eine Zeile, die der Compiler überspringen soll.",
+                "Er misst die Laufzeit einer Funktion."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Am Haltepunkt pausiert die Ausführung. Man sieht den aktuellen Zustand aller Variablen und den Aufrufstapel und kann Zeile für Zeile weitergehen. So lässt sich die Stelle finden, an der der tatsächliche vom erwarteten Ablauf abweicht – vor allem bei logischen Fehlern."
+            },
+            {
+              "id": "al-test-008",
+              "type": "multiple",
+              "question": "Welche zwei Eigenschaften haben gute Unit-Tests?",
+              "options": [
+                "Sie laufen automatisch und liefern bei jedem Lauf dasselbe Ergebnis.",
+                "Sie sind voneinander unabhängig und in beliebiger Reihenfolge ausführbar.",
+                "Ein Test prüft möglichst viele Funktionen auf einmal.",
+                "Das Ergebnis wird nach jedem Lauf von Hand in der Konsole kontrolliert."
+              ],
+              "correct": [
+                0,
+                1
+              ],
+              "explanation": "Wiederholbare, unabhängige Tests kann man nach jeder Änderung auf Knopfdruck oder im Build laufen lassen. Schlägt einer fehl, zeigt er genau auf die betroffene Stelle.",
+              "hints": {
+                "2": "Ein Test soll genau ein Verhalten prüfen. Sonst ist bei einem Fehlschlag unklar, was kaputt ist.",
+                "3": "Der Test vergleicht selbst mit dem erwarteten Wert (Assert) und meldet nur bestanden oder fehlgeschlagen."
+              }
+            },
+            {
+              "id": "al-test-009",
+              "type": "order",
+              "question": "Ordne die Schritte eines Zyklus der testgetriebenen Entwicklung (TDD) vom ersten (oben) bis zum letzten (unten).",
+              "items": [
+                "Einen Test schreiben, der noch fehlschlägt (Red)",
+                "Gerade so viel Code schreiben, dass der Test besteht (Green)",
+                "Den Code aufräumen, die Tests bleiben grün (Refactor)"
+              ],
+              "explanation": "Bei TDD entsteht der Test vor dem Code. Der fehlschlagende Test beschreibt die Anforderung, der einfachste passende Code erfüllt sie, und das Refactoring verbessert die Struktur. Die vorhandenen Tests sichern dabei ab, dass nichts kaputtgeht."
+            }
+          ]
+        },
+        {
+          "id": "sicher",
+          "title": "Sichere Programmierung",
+          "notes": [
+            "Alle Eingaben von außen sind nicht vertrauenswürdig. Geprüft wird immer auf dem Server, am besten gegen eine Liste erlaubter Werte (Whitelist).",
+            "SQL-Injection: Eine Eingabe wird als Teil des SQL-Befehls ausgeführt. Schutz: Prepared Statements mit Platzhaltern statt zusammengesetzter Zeichenketten.",
+            "Cross-Site-Scripting (XSS): Eingeschleuster Skriptcode läuft im Browser anderer Nutzer. Schutz: Ausgaben maskieren (Escaping).",
+            "Passwörter nie im Klartext speichern, sondern als Hash mit Salt und einem bewusst langsamen Verfahren wie bcrypt oder Argon2.",
+            "Ein Hash ist eine Einwegfunktion fester Länge. Eine Verschlüsselung lässt sich mit dem Schlüssel wieder umkehren. Base64 ist nur eine Kodierung und schützt nichts.",
+            "Prüfziffern und Prüfsummen erkennen Tipp- und Übertragungsfehler, sie schützen nicht vor absichtlicher Manipulation."
+          ],
+          "questions": [
+            {
+              "id": "al-sec-001",
+              "type": "single",
+              "question": "Ein Programm baut die Abfrage per Verkettung zusammen. Ein Angreifer gibt als Name ein: ' OR '1'='1\nWas liefert die Abfrage?\n\nsql := \"SELECT * FROM benutzer WHERE name = '\" + eingabe + \"'\"",
+              "options": [
+                "Keine Zeile, weil es keinen Benutzer mit diesem Namen gibt",
+                "Alle Zeilen der Tabelle benutzer",
+                "Einen Syntaxfehler der Datenbank",
+                "Nur die erste Zeile der Tabelle"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Nach dem Einsetzen lautet der Befehl: SELECT * FROM benutzer WHERE name = '' OR '1'='1'. Die Bedingung '1'='1' ist immer wahr, und durch das OR gilt die ganze WHERE-Klausel für jede Zeile. Die Eingabe wurde nicht als Daten behandelt, sondern als Teil des Befehls – das ist eine SQL-Injection.",
+              "hints": {
+                "0": "So wäre es, wenn die Eingabe nur als Wert verglichen würde, etwa mit einem Prepared Statement."
+              }
+            },
+            {
+              "id": "al-sec-002",
+              "type": "single",
+              "question": "Welche Maßnahme schützt am zuverlässigsten vor SQL-Injection?",
+              "options": [
+                "Prepared Statements (parametrisierte Abfragen) verwenden",
+                "Die Eingabe im Browser mit JavaScript prüfen",
+                "Die Datenbank auf einen anderen Port legen",
+                "Die Tabellennamen geheim halten"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Beim Prepared Statement steht im SQL-Befehl nur ein Platzhalter. Die Datenbank bekommt Befehl und Eingabewert getrennt und behandelt den Wert immer als Daten, nie als SQL-Code. Sonderzeichen in der Eingabe können den Befehl deshalb nicht verändern.",
+              "hints": {
+                "1": "Prüfungen im Browser lassen sich umgehen, indem man die Anfrage direkt an den Server schickt.",
+                "3": "Geheimhaltung ersetzt keinen Schutz; Tabellennamen lassen sich oft erraten oder auslesen."
+              }
+            },
+            {
+              "id": "al-sec-003",
+              "type": "single",
+              "question": "Wie sollte eine Anwendung die Passwörter ihrer Benutzer speichern?",
+              "options": [
+                "Im Klartext, damit der Support sie bei Bedarf nennen kann",
+                "Als Hash mit individuellem Salt, berechnet mit einem langsamen Verfahren wie bcrypt oder Argon2",
+                "Base64-kodiert",
+                "Verschlüsselt, wobei der Schlüssel in derselben Tabelle liegt"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Ein Hash lässt sich nicht zurückrechnen. Beim Anmelden wird das eingegebene Passwort erneut gehasht und mit dem gespeicherten Wert verglichen. Wird die Datenbank gestohlen, kennt der Angreifer die Passwörter trotzdem nicht. Langsame Verfahren bremsen das massenhafte Durchprobieren.",
+              "hints": {
+                "2": "Base64 ist nur eine andere Schreibweise und lässt sich ohne Schlüssel zurückwandeln.",
+                "3": "Wer die Tabelle erbeutet, hat dann auch den Schlüssel und kann alles entschlüsseln."
+              }
+            },
+            {
+              "id": "al-sec-004",
+              "type": "single",
+              "question": "Wozu dient ein Salt beim Hashen von Passwörtern?",
+              "options": [
+                "Er sorgt dafür, dass gleiche Passwörter unterschiedliche Hashwerte ergeben, und macht vorberechnete Tabellen (Rainbow Tables) nutzlos.",
+                "Er macht den Hash wieder entschlüsselbar.",
+                "Er verkürzt den Hashwert, um Speicher zu sparen.",
+                "Er ersetzt das Passwort, sodass der Benutzer keines mehr braucht."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Der Salt ist ein zufälliger Wert, der für jeden Benutzer neu erzeugt und zusammen mit dem Passwort gehasht wird. Zwei Benutzer mit demselben Passwort haben dadurch verschiedene Hashes. Ein Angreifer muss jedes Passwort einzeln angreifen und kann keine fertigen Hash-Listen verwenden. Der Salt selbst darf im Klartext neben dem Hash stehen."
+            },
+            {
+              "id": "al-sec-005",
+              "type": "single",
+              "question": "Die Caesar-Verschlüsselung verschiebt jeden Buchstaben im Alphabet um eine feste Anzahl Stellen. Was ergibt „CODE“ bei einer Verschiebung um 3?",
+              "options": [
+                "FRGH",
+                "ZLAB",
+                "DPEF",
+                "FRGE"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Jeder Buchstabe rückt drei Stellen weiter: C → F, O → R, D → G, E → H. Entschlüsselt wird durch Verschieben in die Gegenrichtung. Das Verfahren ist unsicher, weil es nur 25 mögliche Schlüssel gibt, die sich schnell durchprobieren lassen.",
+              "hints": {
+                "1": "Das ist die Verschiebung um 3 in die falsche Richtung.",
+                "2": "Das ist eine Verschiebung um 1."
+              }
+            },
+            {
+              "id": "al-sec-006",
+              "type": "number",
+              "question": "Bei einer einfachen XOR-Verschlüsselung wird der Klartext bitweise mit dem Schlüssel verknüpft. Welchen Dezimalwert hat das Ergebnis?\n\nKlartext:   1011\nSchlüssel:  0110",
+              "answer": 13,
+              "explanation": "XOR liefert 1, wenn die beiden Bits verschieden sind: 1 XOR 0 = 1, 0 XOR 1 = 1, 1 XOR 1 = 0, 1 XOR 0 = 1. Das Ergebnis ist 1101₂ = 8 + 4 + 1 = 13. Wendet man denselben Schlüssel noch einmal an, erhält man wieder den Klartext 1011."
+            },
+            {
+              "id": "al-sec-007",
+              "type": "number",
+              "question": "Welche Prüfziffer berechnet der Pseudocode für die Nummer mit den Ziffern 4, 7, 1, 1?\n\nziffern := [4, 7, 1, 1]\nsumme := 0\nfür i von 0 bis 3\n  summe := summe + ziffern[i] * (i + 1)\nende für\nprüfziffer := summe mod 10",
+              "answer": 5,
+              "explanation": "Jede Ziffer wird mit ihrer Position gewichtet: 4 · 1 + 7 · 2 + 1 · 3 + 1 · 4 = 4 + 14 + 3 + 4 = 25. Der Rest bei Division durch 10 ist 5. Durch die Gewichtung fallen auch Zahlendreher auf, die eine einfache Quersumme nicht bemerken würde."
+            },
+            {
+              "id": "al-sec-008",
+              "type": "multiple",
+              "question": "Welche zwei Regeln gelten für den sicheren Umgang mit Benutzereingaben?",
+              "options": [
+                "Eingaben werden auf dem Server geprüft, auch wenn der Browser sie schon geprüft hat.",
+                "Erlaubte Werte werden festgelegt (Whitelist), alles andere wird abgelehnt.",
+                "Eine Prüfung im Browser genügt, weil sie sich nicht umgehen lässt.",
+                "Bei einem Fehler wird dem Benutzer die vollständige Datenbankfehlermeldung angezeigt."
+              ],
+              "correct": [
+                0,
+                1
+              ],
+              "explanation": "Der Server darf sich nie auf den Client verlassen. Eine Whitelist ist sicherer als eine Liste verbotener Zeichen, weil man bei Verboten leicht etwas übersieht.",
+              "hints": {
+                "2": "Prüfungen im Browser dienen nur dem Komfort. Ein Angreifer schickt seine Anfragen direkt an den Server.",
+                "3": "Ausführliche Fehlermeldungen verraten Tabellennamen und Aufbau. Der Benutzer bekommt eine allgemeine Meldung, die Einzelheiten gehören ins Log."
+              }
+            },
+            {
+              "id": "al-sec-009",
+              "type": "match",
+              "question": "Welche Eigenschaft gehört zu welchem Verfahren?",
+              "pairs": [
+                [
+                  "Hashfunktion",
+                  "Einwegfunktion: Aus dem Ergebnis lässt sich die Eingabe nicht zurückrechnen"
+                ],
+                [
+                  "Symmetrische Verschlüsselung",
+                  "Derselbe geheime Schlüssel verschlüsselt und entschlüsselt"
+                ],
+                [
+                  "Asymmetrische Verschlüsselung",
+                  "Öffentlicher Schlüssel verschlüsselt, privater Schlüssel entschlüsselt"
+                ],
+                [
+                  "Base64",
+                  "Reine Kodierung ohne Schlüssel, bietet keinen Schutz"
+                ]
+              ],
+              "explanation": "Hashes dienen zum Prüfen von Passwörtern und Integrität (z. B. SHA-256). Verschlüsselung schützt die Vertraulichkeit und ist mit dem passenden Schlüssel umkehrbar (z. B. AES symmetrisch, RSA asymmetrisch). Base64 wandelt nur Binärdaten in Text um."
+            },
+            {
+              "id": "al-sec-010",
+              "type": "single",
+              "question": "In einem Gästebuch gibt jemand als Kommentar <script>…</script> ein. Die Seite zeigt den Kommentar ungefiltert an, und das Skript läuft im Browser aller Besucher. Wie heißt dieser Angriff, und was schützt davor?",
+              "options": [
+                "Cross-Site-Scripting (XSS); Schutz durch Maskieren der Ausgabe, sodass < und > als Text erscheinen",
+                "SQL-Injection; Schutz durch Prepared Statements",
+                "Brute-Force-Angriff; Schutz durch längere Passwörter",
+                "Denial of Service; Schutz durch eine Firewall"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Bei XSS schleust der Angreifer Skriptcode in eine Webseite ein, der dann im Browser anderer Nutzer läuft und zum Beispiel deren Sitzung stiehlt. Wird die Ausgabe maskiert (aus < wird &lt;), zeigt der Browser den Text nur an, statt ihn auszuführen.",
+              "hints": {
+                "1": "SQL-Injection zielt auf die Datenbank auf dem Server, nicht auf den Browser anderer Nutzer."
               }
             }
           ]

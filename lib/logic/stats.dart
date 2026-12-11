@@ -6,8 +6,12 @@ import '../models/app_data.dart';
 import '../models/content.dart';
 import 'fsrs.dart';
 
-/// Ab so vielen Sekunden aktiver Lernzeit zählt ein Tag für die Streak.
-const int streakGoalSeconds = 5 * 60;
+/// Ab so vielen beantworteten Fragen zählt ein Tag für die Streak.
+const int streakGoalAnswers = 10;
+
+/// Ob die Aktivität eines Tages für die Streak reicht.
+bool dayGoalReached(DayActivity? day) =>
+    (day?.answered ?? 0) >= streakGoalAnswers;
 
 /// Pro Frage zählen höchstens so viele Sekunden als Lernzeit. Verhindert,
 /// dass eine offen liegen gelassene App Lernzeit sammelt.
@@ -17,7 +21,7 @@ const int maxSecondsPerQuestion = 60;
 const double secureStabilityDays = 21;
 
 bool _dayCounts(Map<String, DayActivity> days, DateTime day) =>
-    (days[dayKey(day)]?.seconds ?? 0) >= streakGoalSeconds;
+    dayGoalReached(days[dayKey(day)]);
 
 /// Aktuelle Streak. Ist das heutige Ziel noch offen, zählt die Serie bis
 /// gestern weiter, sie reißt erst, wenn ein ganzer Tag verpasst wurde.
@@ -37,7 +41,7 @@ int currentStreak(Map<String, DayActivity> days, DateTime now) {
 int longestStreak(Map<String, DayActivity> days) {
   final reached = [
     for (final e in days.entries)
-      if (e.value.seconds >= streakGoalSeconds) parseDayKey(e.key),
+      if (dayGoalReached(e.value)) parseDayKey(e.key),
   ]..sort();
   var best = 0;
   var run = 0;

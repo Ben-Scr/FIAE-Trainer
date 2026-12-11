@@ -325,14 +325,14 @@ abstract class AppLocalizations {
   /// No description provided for @streakStatusAtRisk.
   ///
   /// In de, this message translates to:
-  /// **'Noch {time} Minuten lernen, sonst endet die Streak heute.'**
-  String streakStatusAtRisk({required Object time});
+  /// **'Noch {n, plural, =1{1 Frage} other{{n} Fragen}} beantworten, sonst endet die Streak heute.'**
+  String streakStatusAtRisk({required num n});
 
   /// No description provided for @streakStatusStart.
   ///
   /// In de, this message translates to:
-  /// **'Lerne heute 5 Minuten, um eine Streak zu starten.'**
-  String get streakStatusStart;
+  /// **'Beantworte heute {n} Fragen, um eine Streak zu starten.'**
+  String streakStatusStart({required Object n});
 
   /// No description provided for @streakInARow.
   ///
@@ -340,11 +340,17 @@ abstract class AppLocalizations {
   /// **'in Folge gelernt'**
   String get streakInARow;
 
-  /// No description provided for @studiedToday.
+  /// No description provided for @answeredToday.
   ///
   /// In de, this message translates to:
-  /// **'Heute gelernt'**
-  String get studiedToday;
+  /// **'Heute beantwortet'**
+  String get answeredToday;
+
+  /// No description provided for @ofGoalQuestions.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {goal} Fragen'**
+  String ofGoalQuestions({required Object n, required Object goal});
 
   /// No description provided for @longestStreakLabel.
   ///
@@ -355,8 +361,8 @@ abstract class AppLocalizations {
   /// No description provided for @streakRule.
   ///
   /// In de, this message translates to:
-  /// **'Ein Tag zählt, sobald du mindestens 5 Minuten gelernt hast.'**
-  String get streakRule;
+  /// **'Ein Tag zählt, sobald du mindestens {n} Fragen beantwortet hast.'**
+  String streakRule({required Object n});
 
   /// No description provided for @dayGoalReached.
   ///
@@ -394,11 +400,11 @@ abstract class AppLocalizations {
   /// **'Deine Streak steht bei {n} Tagen.'**
   String streakStandsAt({required Object n});
 
-  /// No description provided for @minutesLeft.
+  /// No description provided for @questionsLeft.
   ///
   /// In de, this message translates to:
-  /// **'Noch {time} Minuten'**
-  String minutesLeft({required Object time});
+  /// **'Noch {n, plural, =1{1 Frage} other{{n} Fragen}}'**
+  String questionsLeft({required num n});
 
   /// No description provided for @thenDayCounts.
   ///
@@ -1307,8 +1313,8 @@ abstract class AppLocalizations {
   /// No description provided for @studiedTodayOf.
   ///
   /// In de, this message translates to:
-  /// **'Heute gelernt: {time} von 5:00 Minuten'**
-  String studiedTodayOf({required Object time});
+  /// **'Heute beantwortet: {n} von {goal} Fragen'**
+  String studiedTodayOf({required Object n, required Object goal});
 
   /// No description provided for @correctLower.
   ///
@@ -1340,11 +1346,11 @@ abstract class AppLocalizations {
   /// **'{title} · {duration} gelernt'**
   String sessionSummary({required Object title, required Object duration});
 
-  /// No description provided for @timeToGoal.
+  /// No description provided for @questionsToGoal.
   ///
   /// In de, this message translates to:
-  /// **'Noch {time} bis zum Tagesziel'**
-  String timeToGoal({required Object time});
+  /// **'Noch {n, plural, =1{1 Frage} other{{n} Fragen}} bis zum Tagesziel'**
+  String questionsToGoal({required num n});
 
   /// No description provided for @forReview.
   ///
@@ -1442,11 +1448,11 @@ abstract class AppLocalizations {
   /// **'{n} von 7 Tagen'**
   String reachedOf7({required Object n});
 
-  /// No description provided for @under5Minutes.
+  /// No description provided for @dailyGoalOpen.
   ///
   /// In de, this message translates to:
-  /// **'Unter 5 Minuten'**
-  String get under5Minutes;
+  /// **'Tagesziel offen'**
+  String get dailyGoalOpen;
 
   /// No description provided for @numbersMinutesPerDay.
   ///
@@ -1874,14 +1880,14 @@ abstract class AppLocalizations {
   /// No description provided for @reminderDefaultTitle.
   ///
   /// In de, this message translates to:
-  /// **'Zeit für 5 Minuten FIAE'**
+  /// **'Zeit für eine Runde FIAE'**
   String get reminderDefaultTitle;
 
   /// No description provided for @reminderStreakBody.
   ///
   /// In de, this message translates to:
-  /// **'Fünf Minuten lernen und die Serie läuft weiter.'**
-  String get reminderStreakBody;
+  /// **'{n} Fragen beantworten und die Serie läuft weiter.'**
+  String reminderStreakBody({required Object n});
 
   /// No description provided for @reminderDefaultBody.
   ///

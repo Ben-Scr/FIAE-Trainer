@@ -228,6 +228,175 @@
               "source": "§ 5 BBiG"
             }
           ]
+        },
+        {
+          "id": "dual",
+          "title": "Duales System und Weiterbildung",
+          "notes": [
+            "Der Bund regelt die betriebliche Ausbildung über die Ausbildungsordnung, die Länder regeln die Berufsschule über den Rahmenlehrplan der Kultusministerkonferenz.",
+            "Zuständige Stelle für die IT-Berufe ist die Industrie- und Handelskammer (IHK): Sie führt das Verzeichnis der Ausbildungsverhältnisse, überwacht und berät und nimmt die Prüfungen ab.",
+            "Ausbilden darf nur, wer persönlich und fachlich geeignet ist. Zur fachlichen Eignung gehören auch berufs- und arbeitspädagogische Kenntnisse (Ausbildereignung).",
+            "Gestreckte Abschlussprüfung: Teil 1 zählt bei den Fachinformatikern 20 %, Teil 2 zählt 80 %. Eine Zwischenprüfung gibt es nicht mehr.",
+            "Zulassung zur Abschlussprüfung: Ausbildungszeit zurückgelegt, Ausbildungsnachweise geführt, Vertrag im Verzeichnis der IHK eingetragen.",
+            "Fortbildung baut auf dem erlernten Beruf auf (Anpassung oder Aufstieg), Umschulung führt in einen anderen Beruf. Lebenslanges Lernen hält die Beschäftigungsfähigkeit."
+          ],
+          "questions": [
+            {
+              "id": "ws-du-001",
+              "type": "single",
+              "question": "Welche Stelle ist für die Berufsausbildung der Fachinformatiker „zuständige Stelle“ im Sinne des Berufsbildungsgesetzes?",
+              "options": [
+                "Die Industrie- und Handelskammer (IHK)",
+                "Die Berufsschule",
+                "Die Agentur für Arbeit",
+                "Das Kultusministerium des Landes"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Für die Berufe der gewerblichen Wirtschaft außerhalb des Handwerks, also auch für die IT-Berufe, ist die Industrie- und Handelskammer zuständig. Sie trägt die Verträge ein, überwacht die Ausbildung und nimmt die Prüfungen ab.",
+              "hints": {
+                "1": "Die Berufsschule ist der zweite Lernort, sie ist aber nicht die zuständige Stelle und nimmt auch die Abschlussprüfung nicht ab.",
+                "2": "Die Agentur für Arbeit berät und vermittelt, sie überwacht die Ausbildung nicht."
+              },
+              "source": "§ 71 Abs. 2 BBiG"
+            },
+            {
+              "id": "ws-du-002",
+              "type": "multiple",
+              "question": "Welche drei Aufgaben hat die IHK in der Berufsausbildung?",
+              "options": [
+                "Das Verzeichnis der Berufsausbildungsverhältnisse führen",
+                "Die Durchführung der Ausbildung überwachen und die Beteiligten beraten",
+                "Die Abschlussprüfungen abnehmen",
+                "Den Rahmenlehrplan für die Berufsschule erlassen",
+                "Die Ausbildungsvergütung an die Auszubildenden zahlen"
+              ],
+              "correct": [
+                0,
+                1,
+                2
+              ],
+              "explanation": "Die zuständige Stelle trägt jeden Ausbildungsvertrag in ihr Verzeichnis ein, überwacht die Ausbildung mit ihren Ausbildungsberatern und errichtet die Prüfungsausschüsse, die die Prüfungen abnehmen.",
+              "hints": {
+                "3": "Den Rahmenlehrplan beschließt die Kultusministerkonferenz der Länder.",
+                "4": "Die Vergütung zahlt der Ausbildungsbetrieb."
+              },
+              "source": "§ 34, § 39 und § 76 BBiG"
+            },
+            {
+              "id": "ws-du-003",
+              "type": "single",
+              "question": "Wer regelt im dualen System die Inhalte der beiden Lernorte?",
+              "options": [
+                "Der Bund die betriebliche Ausbildung, die Länder den Berufsschulunterricht",
+                "Die Länder die betriebliche Ausbildung, der Bund den Berufsschulunterricht",
+                "Die IHK beide Lernorte",
+                "Jeder Ausbildungsbetrieb legt beides selbst fest"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Die betriebliche Ausbildung regelt der Bund bundesweit einheitlich durch die Ausbildungsordnung. Schule ist Ländersache: Die Länder setzen den Rahmenlehrplan der Kultusministerkonferenz in ihre Lehrpläne um. Beide Pläne sind aufeinander abgestimmt.",
+              "hints": {
+                "2": "Die IHK überwacht und prüft, sie legt die Inhalte aber nicht fest."
+              },
+              "source": "§ 4 und § 5 BBiG"
+            },
+            {
+              "id": "ws-du-004",
+              "type": "number",
+              "question": "Die Abschlussprüfung der Fachinformatiker ist eine gestreckte Abschlussprüfung. Mit wie viel Prozent geht Teil 1 (Einrichten eines IT-gestützten Arbeitsplatzes) in das Gesamtergebnis ein?",
+              "answer": 20,
+              "unit": "%",
+              "explanation": "Teil 1 wird etwa zur Mitte der Ausbildung geschrieben und zählt 20 %. Teil 2 zählt 80 %: die betriebliche Projektarbeit 50 % und die drei schriftlichen Prüfungsbereiche je 10 %.",
+              "source": "Fachinformatikerausbildungsverordnung (FIAusbV)"
+            },
+            {
+              "id": "ws-du-005",
+              "type": "multiple",
+              "question": "Welche zwei Voraussetzungen nennt das Berufsbildungsgesetz für die Zulassung zur Abschlussprüfung?",
+              "options": [
+                "Die vorgeschriebenen Ausbildungsnachweise wurden geführt.",
+                "Das Ausbildungsverhältnis ist im Verzeichnis der zuständigen Stelle eingetragen.",
+                "Das letzte Berufsschulzeugnis hat mindestens den Schnitt „ausreichend“.",
+                "Der Betriebsrat hat der Anmeldung zugestimmt.",
+                "Der Ausbildungsbetrieb hat die Übernahme zugesagt."
+              ],
+              "correct": [
+                0,
+                1
+              ],
+              "explanation": "Zugelassen wird, wer die Ausbildungsdauer zurückgelegt hat, die Ausbildungsnachweise geführt hat und dessen Vertrag im Verzeichnis der Berufsausbildungsverhältnisse eingetragen ist. Bei der gestreckten Prüfung kommt die Teilnahme an Teil 1 hinzu.",
+              "hints": {
+                "2": "Die Berufsschulnoten sind für die Zulassung zur regulären Abschlussprüfung keine Voraussetzung. Sie spielen nur bei der vorzeitigen Zulassung eine Rolle."
+              },
+              "source": "§ 43 und § 44 BBiG"
+            },
+            {
+              "id": "ws-du-006",
+              "type": "single",
+              "question": "Eine Auszubildende mit Abitur möchte ihre Ausbildungsdauer von Beginn an von drei auf zweieinhalb Jahre verkürzen. Wie ist das möglich?",
+              "options": [
+                "Auf gemeinsamen Antrag von Auszubildender und Ausbildendem bei der IHK",
+                "Durch einseitige Erklärung der Auszubildenden gegenüber dem Betrieb",
+                "Durch Beschluss der Berufsschule",
+                "Gar nicht, die Ausbildungsdauer ist zwingend"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Die zuständige Stelle kürzt die Ausbildungsdauer, wenn Auszubildende und Ausbildende das gemeinsam beantragen und zu erwarten ist, dass das Ausbildungsziel in der kürzeren Zeit erreicht wird. Davon zu unterscheiden ist die vorzeitige Zulassung zur Abschlussprüfung wegen guter Leistungen (§ 45 BBiG).",
+              "hints": {
+                "1": "Die Vertragsdauer lässt sich nicht einseitig ändern, der Betrieb muss den Antrag mittragen."
+              },
+              "source": "§ 8 Abs. 1 BBiG"
+            },
+            {
+              "id": "ws-du-007",
+              "type": "match",
+              "question": "Ordne jeder Bildungsmaßnahme die passende Beschreibung zu.",
+              "pairs": [
+                [
+                  "Berufsausbildung",
+                  "Vermittelt in einem geordneten Ausbildungsgang erstmals die berufliche Handlungsfähigkeit"
+                ],
+                [
+                  "Anpassungsfortbildung",
+                  "Hält die Kenntnisse im erlernten Beruf auf dem aktuellen Stand"
+                ],
+                [
+                  "Aufstiegsfortbildung",
+                  "Qualifiziert für eine höhere Position, zum Beispiel als Meister oder IT-Professional"
+                ],
+                [
+                  "Umschulung",
+                  "Befähigt zu einer anderen beruflichen Tätigkeit als der bisherigen"
+                ]
+              ],
+              "explanation": "Die Fortbildung setzt auf dem erlernten Beruf auf: Sie erhält oder erweitert die Handlungsfähigkeit oder ermöglicht den Aufstieg. Die Umschulung führt dagegen in einen anderen Beruf, etwa wenn der alte Beruf aus gesundheitlichen Gründen nicht mehr ausgeübt werden kann.",
+              "source": "§ 1 BBiG"
+            },
+            {
+              "id": "ws-du-008",
+              "type": "single",
+              "question": "Wer darf nach dem Berufsbildungsgesetz Auszubildende ausbilden?",
+              "options": [
+                "Wer persönlich und fachlich geeignet ist",
+                "Jeder, der selbst eine Abschlussprüfung bestanden hat",
+                "Nur, wer ein Hochschulstudium abgeschlossen hat",
+                "Jeder Vorgesetzte mit mindestens fünf Jahren Betriebszugehörigkeit"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Ausbilder müssen persönlich geeignet sein (zum Beispiel keine einschlägigen Straftaten) und fachlich geeignet: Sie brauchen die beruflichen sowie die berufs- und arbeitspädagogischen Kenntnisse. Letztere werden in der Regel mit der Ausbildereignungsprüfung nachgewiesen.",
+              "hints": {
+                "1": "Der eigene Berufsabschluss allein genügt nicht, es fehlt der Nachweis der berufs- und arbeitspädagogischen Eignung."
+              },
+              "source": "§ 28 bis § 30 BBiG"
+            }
+          ]
         }
       ]
     },
@@ -755,6 +924,416 @@
                 "3": "Niemand kann zur Mitgliedschaft gezwungen werden, auch das Fernbleiben ist durch die Koalitionsfreiheit geschützt."
               },
               "source": "§ 5 TVG"
+            },
+            {
+              "id": "ws-tv-005",
+              "type": "single",
+              "question": "Was bedeutet Tarifautonomie?",
+              "options": [
+                "Gewerkschaften und Arbeitgeber handeln die Arbeitsbedingungen ohne staatliche Einmischung aus.",
+                "Der Staat legt die Löhne für jede Branche fest.",
+                "Jeder Arbeitnehmer verhandelt sein Entgelt allein mit dem Arbeitgeber.",
+                "Der Betriebsrat schließt die Tarifverträge für seinen Betrieb ab."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Die Tarifautonomie folgt aus der Koalitionsfreiheit des Grundgesetzes. Die Tarifvertragsparteien, also Gewerkschaften und Arbeitgeberverbände oder einzelne Arbeitgeber, regeln Entgelte und Arbeitsbedingungen in eigener Verantwortung. Der Staat setzt nur Mindeststandards wie den Mindestlohn.",
+              "hints": {
+                "3": "Der Betriebsrat schließt Betriebsvereinbarungen. Tarifverträge sind den Gewerkschaften vorbehalten."
+              },
+              "source": "Art. 9 Abs. 3 GG"
+            },
+            {
+              "id": "ws-tv-006",
+              "type": "number",
+              "question": "Wie viel Prozent der abstimmenden Gewerkschaftsmitglieder müssen in einer Urabstimmung in der Regel mindestens für einen unbefristeten Streik stimmen?",
+              "answer": 75,
+              "unit": "%",
+              "explanation": "Die Satzungen der Gewerkschaften verlangen für einen unbefristeten Streik üblicherweise mindestens 75 % Zustimmung in der Urabstimmung. Um den Streik nach einem Verhandlungsergebnis zu beenden, genügen in der Regel 25 % Zustimmung."
+            },
+            {
+              "id": "ws-tv-007",
+              "type": "single",
+              "question": "Die Tarifverhandlungen sind gescheitert. Die Tarifparteien rufen einen neutralen Dritten an, der einen Einigungsvorschlag ausarbeitet. Wie heißt dieses Verfahren?",
+              "options": [
+                "Schlichtung",
+                "Aussperrung",
+                "Urabstimmung",
+                "Allgemeinverbindlicherklärung"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "In der Schlichtung versucht eine neutrale Person, einen Kompromiss zu finden. Nehmen beide Seiten den Schlichterspruch an, kommt ein neuer Tarifvertrag zustande. Lehnt eine Seite ab, kann der Arbeitskampf mit Urabstimmung und Streik folgen.",
+              "hints": {
+                "1": "Die Aussperrung ist das Kampfmittel der Arbeitgeber: Sie lassen Beschäftigte nicht arbeiten und zahlen kein Entgelt.",
+                "2": "In der Urabstimmung entscheiden die Gewerkschaftsmitglieder über einen Streik."
+              }
+            },
+            {
+              "id": "ws-tv-008",
+              "type": "single",
+              "question": "Ein Entgelttarifvertrag ist ausgelaufen, ein neuer ist noch nicht abgeschlossen. Was gilt in der Zwischenzeit für die tarifgebundenen Arbeitsverhältnisse?",
+              "options": [
+                "Die bisherigen Regelungen gelten weiter, bis sie durch eine andere Abmachung ersetzt werden.",
+                "Es gelten sofort nur noch die gesetzlichen Mindestbedingungen.",
+                "Die Arbeitsverhältnisse ruhen bis zum neuen Abschluss.",
+                "Der Arbeitgeber darf die Entgelte einseitig neu festlegen."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Nach Ablauf eines Tarifvertrags wirken seine Normen nach, bis ein neuer Tarifvertrag oder eine andere Vereinbarung an ihre Stelle tritt. Die Friedenspflicht endet dagegen mit dem Ablauf, sodass ab dann gestreikt werden darf.",
+              "source": "§ 4 Abs. 5 TVG"
+            }
+          ]
+        },
+        {
+          "id": "vertrag",
+          "title": "Arbeitsvertrag und Kündigung",
+          "notes": [
+            "Ein Arbeitsvertrag ist auch mündlich wirksam. Der Arbeitgeber muss die wesentlichen Bedingungen aber nach dem Nachweisgesetz festhalten und aushändigen. Eine Befristung muss schriftlich vereinbart sein.",
+            "Hauptpflichten: Arbeitnehmer leisten die Arbeit, Arbeitgeber zahlen das Entgelt. Nebenpflichten: Treue- und Verschwiegenheitspflicht, Fürsorgepflicht, Zeugnis.",
+            "Befristung ohne Sachgrund: höchstens 2 Jahre, in dieser Zeit höchstens dreimal verlängerbar.",
+            "Probezeit: höchstens 6 Monate, Kündigungsfrist 2 Wochen. Fristen für die Kündigung durch den Arbeitgeber: nach 2 Jahren 1 Monat, nach 5 Jahren 2 Monate, nach 8 Jahren 3 Monate, jeweils zum Monatsende.",
+            "Außerordentliche (fristlose) Kündigung: nur aus wichtigem Grund und innerhalb von 2 Wochen nach Kenntnis. Vor einer verhaltensbedingten Kündigung steht in der Regel die Abmahnung.",
+            "Arbeitsgerichtsbarkeit: Arbeitsgericht, Landesarbeitsgericht, Bundesarbeitsgericht. Das Zeugnis muss wahr und wohlwollend sein."
+          ],
+          "questions": [
+            {
+              "id": "ws-av-001",
+              "type": "single",
+              "question": "Ein Systemhaus und eine Entwicklerin einigen sich mündlich auf ein unbefristetes Arbeitsverhältnis. Ist der Arbeitsvertrag wirksam?",
+              "options": [
+                "Ja, der Arbeitgeber muss die wesentlichen Vertragsbedingungen aber noch dokumentieren und aushändigen.",
+                "Nein, Arbeitsverträge müssen immer notariell beurkundet werden.",
+                "Nein, ohne schriftlichen Vertrag kommt kein Arbeitsverhältnis zustande.",
+                "Ja, aber nur für die Dauer der Probezeit."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Für den Abschluss eines Arbeitsvertrags gilt Formfreiheit, er kann also auch mündlich geschlossen werden. Das Nachweisgesetz verpflichtet den Arbeitgeber jedoch, die wesentlichen Bedingungen wie Tätigkeit, Entgelt, Arbeitszeit und Urlaub festzuhalten und der Arbeitnehmerin auszuhändigen.",
+              "hints": {
+                "2": "Die Schriftform ist nur für die Befristung und für die Kündigung vorgeschrieben, nicht für den Vertragsschluss selbst."
+              },
+              "source": "§ 2 NachwG"
+            },
+            {
+              "id": "ws-av-002",
+              "type": "multiple",
+              "question": "Welche drei der folgenden Pflichten treffen den Arbeitnehmer?",
+              "options": [
+                "Die vereinbarte Arbeit persönlich leisten",
+                "Weisungen des Arbeitgebers zu Inhalt, Ort und Zeit der Arbeit befolgen",
+                "Über Betriebs- und Geschäftsgeheimnisse schweigen",
+                "Die Fürsorgepflicht erfüllen",
+                "Ein Arbeitszeugnis ausstellen"
+              ],
+              "correct": [
+                0,
+                1,
+                2
+              ],
+              "explanation": "Die Hauptpflicht des Arbeitnehmers ist die Arbeitsleistung nach den Weisungen des Arbeitgebers. Dazu kommt die Treuepflicht: Verschwiegenheit, kein Wettbewerb gegen den eigenen Arbeitgeber, keine Annahme von Schmiergeld.",
+              "hints": {
+                "3": "Die Fürsorgepflicht trifft den Arbeitgeber: Er muss Leben, Gesundheit und Persönlichkeitsrechte der Beschäftigten schützen.",
+                "4": "Das Zeugnis ist eine Pflicht des Arbeitgebers."
+              },
+              "source": "§ 611a BGB, § 106 GewO"
+            },
+            {
+              "id": "ws-av-003",
+              "type": "number",
+              "question": "Wie viele Jahre darf ein Arbeitsvertrag ohne sachlichen Grund höchstens befristet werden?",
+              "answer": 2,
+              "unit": "Jahre",
+              "explanation": "Ohne Sachgrund ist eine Befristung bis zur Dauer von zwei Jahren zulässig. Innerhalb dieser Zeit darf der Vertrag höchstens dreimal verlängert werden. Mit Sachgrund, etwa einer Elternzeitvertretung, sind auch längere Befristungen möglich.",
+              "source": "§ 14 Abs. 2 TzBfG"
+            },
+            {
+              "id": "ws-av-004",
+              "type": "number",
+              "question": "Im Arbeitsvertrag eines Administrators ist eine Probezeit von sechs Monaten vereinbart. Mit welcher gesetzlichen Frist kann das Arbeitsverhältnis in dieser Zeit gekündigt werden?",
+              "answer": 2,
+              "unit": "Wochen",
+              "explanation": "Während einer vereinbarten Probezeit von höchstens sechs Monaten beträgt die Kündigungsfrist für beide Seiten zwei Wochen. Ein fester Endtermin wie der 15. oder das Monatsende muss dabei nicht eingehalten werden.",
+              "source": "§ 622 Abs. 3 BGB"
+            },
+            {
+              "id": "ws-av-005",
+              "type": "single",
+              "question": "Ein Arbeitgeber möchte einer Mitarbeiterin ordentlich kündigen, die seit sechs Jahren im Betrieb ist. Welche gesetzliche Kündigungsfrist muss er einhalten?",
+              "options": [
+                "4 Wochen zum 15. oder zum Monatsende",
+                "1 Monat zum Monatsende",
+                "2 Monate zum Monatsende",
+                "3 Monate zum Monatsende"
+              ],
+              "correct": [
+                2
+              ],
+              "explanation": "Die Frist für die Kündigung durch den Arbeitgeber wächst mit der Betriebszugehörigkeit: ab 2 Jahren 1 Monat, ab 5 Jahren 2 Monate, ab 8 Jahren 3 Monate, jeweils zum Ende eines Kalendermonats. Nach sechs Jahren gelten also zwei Monate.",
+              "hints": {
+                "0": "Das ist die Grundkündigungsfrist. Sie gilt für den Arbeitgeber nur in den ersten zwei Jahren und für die Kündigung durch die Arbeitnehmerin.",
+                "3": "Drei Monate gelten erst ab acht Jahren Betriebszugehörigkeit."
+              },
+              "source": "§ 622 Abs. 2 BGB"
+            },
+            {
+              "id": "ws-av-006",
+              "type": "single",
+              "question": "Welche Funktion hat eine Abmahnung?",
+              "options": [
+                "Sie rügt ein konkretes Fehlverhalten und droht für den Wiederholungsfall die Kündigung an.",
+                "Sie beendet das Arbeitsverhältnis mit einer verkürzten Frist.",
+                "Sie kürzt das Entgelt für den laufenden Monat.",
+                "Sie ersetzt die Anhörung des Betriebsrats vor einer Kündigung."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Die Abmahnung beanstandet ein bestimmtes Verhalten und warnt, dass im Wiederholungsfall die Kündigung droht. Eine verhaltensbedingte Kündigung ist in der Regel nur wirksam, wenn vorher wegen eines gleichartigen Verstoßes abgemahnt wurde.",
+              "hints": {
+                "3": "Der Betriebsrat muss vor jeder Kündigung angehört werden, daran ändert eine Abmahnung nichts."
+              }
+            },
+            {
+              "id": "ws-av-007",
+              "type": "match",
+              "question": "Welcher Kündigungsgrund nach dem Kündigungsschutzgesetz liegt jeweils vor?",
+              "pairs": [
+                [
+                  "Ein Außendienstmitarbeiter verliert dauerhaft seine Fahrerlaubnis",
+                  "Personenbedingte Kündigung"
+                ],
+                [
+                  "Eine Mitarbeiterin kommt trotz Abmahnung wiederholt zu spät",
+                  "Verhaltensbedingte Kündigung"
+                ],
+                [
+                  "Die Abteilung wird wegen Auftragsmangels geschlossen",
+                  "Betriebsbedingte Kündigung"
+                ]
+              ],
+              "explanation": "Personenbedingt heißt: Der Arbeitnehmer kann die Arbeit nicht mehr leisten, ohne dass ihm das vorzuwerfen ist. Verhaltensbedingt heißt: Er verletzt seine Pflichten, obwohl er anders könnte. Betriebsbedingt heißt: Der Arbeitsplatz fällt aus Gründen weg, die im Unternehmen liegen. Dann muss der Arbeitgeber eine Sozialauswahl treffen.",
+              "source": "§ 1 Abs. 2 und 3 KSchG"
+            },
+            {
+              "id": "ws-av-008",
+              "type": "single",
+              "question": "Unter welcher Voraussetzung ist eine außerordentliche (fristlose) Kündigung eines Arbeitsverhältnisses zulässig?",
+              "options": [
+                "Es liegt ein wichtiger Grund vor, der die Fortsetzung bis zum Ablauf der Kündigungsfrist unzumutbar macht.",
+                "Der Arbeitnehmer ist noch keine sechs Monate im Betrieb.",
+                "Der Betrieb hat höchstens zehn Beschäftigte.",
+                "Der Arbeitgeber zahlt eine Abfindung in Höhe eines Monatsgehalts."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Fristlos kann nur aus wichtigem Grund gekündigt werden, zum Beispiel bei Diebstahl, Arbeitszeitbetrug oder beharrlicher Arbeitsverweigerung. Die Kündigung muss innerhalb von zwei Wochen erklärt werden, nachdem der Kündigende von den Tatsachen erfahren hat. Das Recht steht beiden Seiten zu.",
+              "hints": {
+                "1": "In den ersten sechs Monaten gilt zwar noch kein allgemeiner Kündigungsschutz, die Kündigungsfrist ist aber trotzdem einzuhalten."
+              },
+              "source": "§ 626 BGB"
+            },
+            {
+              "id": "ws-av-009",
+              "type": "order",
+              "question": "Ordne die Gerichte der Arbeitsgerichtsbarkeit von der ersten Instanz (oben) bis zur letzten Instanz (unten).",
+              "items": [
+                "Arbeitsgericht",
+                "Landesarbeitsgericht",
+                "Bundesarbeitsgericht"
+              ],
+              "explanation": "Streitigkeiten aus dem Arbeitsverhältnis, etwa eine Kündigungsschutzklage, beginnen beim Arbeitsgericht. Dort steht am Anfang immer eine Güteverhandlung. Gegen das Urteil ist die Berufung zum Landesarbeitsgericht möglich, danach die Revision zum Bundesarbeitsgericht in Erfurt.",
+              "source": "§ 1 ArbGG"
+            },
+            {
+              "id": "ws-av-010",
+              "type": "single",
+              "question": "Welche Anforderungen muss ein Arbeitszeugnis inhaltlich erfüllen?",
+              "options": [
+                "Es muss wahr und zugleich wohlwollend formuliert sein.",
+                "Es darf ausschließlich positive Aussagen enthalten, auch wenn sie nicht zutreffen.",
+                "Es muss alle Abmahnungen und Krankheitstage aufführen.",
+                "Es muss den Kündigungsgrund nennen."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Das Zeugnis muss der Wahrheit entsprechen, darf das berufliche Fortkommen aber nicht unnötig erschweren. Es muss klar und verständlich sein und darf keine versteckten Botschaften enthalten. Bei Ende des Arbeitsverhältnisses besteht Anspruch auf ein einfaches, auf Verlangen auf ein qualifiziertes Zeugnis.",
+              "hints": {
+                "1": "Unwahre Aussagen sind unzulässig. Der Grundsatz der Wahrheit geht dem Wohlwollen vor.",
+                "3": "Der Beendigungsgrund steht nur auf Wunsch des Arbeitnehmers im Zeugnis."
+              },
+              "source": "§ 109 GewO"
+            }
+          ]
+        },
+        {
+          "id": "entgelt",
+          "title": "Entgeltabrechnung",
+          "notes": [
+            "Schema: Bruttoentgelt − Lohnsteuer − Solidaritätszuschlag − Kirchensteuer − Arbeitnehmeranteile zur Sozialversicherung = Nettoentgelt.",
+            "Kirchensteuer und Solidaritätszuschlag werden von der Lohnsteuer berechnet, nicht vom Bruttoentgelt.",
+            "Der Arbeitgeber behält Steuern und Beiträge ein. Die Lohnsteuer führt er an das Finanzamt ab, den Gesamtsozialversicherungsbeitrag an die Krankenkasse als Einzugsstelle.",
+            "Steuerklassen: I ledig, II alleinerziehend, III und V Ehepaare mit unterschiedlich hohem Einkommen, IV Ehepaare mit ähnlichem Einkommen, VI weiteres Arbeitsverhältnis.",
+            "Der Einkommensteuertarif ist progressiv: Bis zum Grundfreibetrag fällt keine Steuer an, darüber steigt der Steuersatz mit dem Einkommen.",
+            "Personalkosten des Arbeitgebers: Bruttoentgelt plus Arbeitgeberanteile zur Sozialversicherung. Einkommen über der Beitragsbemessungsgrenze bleibt beitragsfrei."
+          ],
+          "questions": [
+            {
+              "id": "ws-eg-001",
+              "type": "match",
+              "question": "Ordne jeder Person die passende Lohnsteuerklasse zu.",
+              "pairs": [
+                [
+                  "Ledige Arbeitnehmerin ohne Kind",
+                  "Steuerklasse I"
+                ],
+                [
+                  "Alleinerziehender Vater mit Kind im Haushalt",
+                  "Steuerklasse II"
+                ],
+                [
+                  "Verheiratete Alleinverdienerin",
+                  "Steuerklasse III"
+                ],
+                [
+                  "Ehepartner, beide mit etwa gleichem Einkommen",
+                  "Steuerklasse IV"
+                ],
+                [
+                  "Arbeitnehmer in seinem zweiten Arbeitsverhältnis",
+                  "Steuerklasse VI"
+                ]
+              ],
+              "explanation": "Die Steuerklasse bestimmt, wie viel Lohnsteuer monatlich einbehalten wird. In Klasse II wird der Entlastungsbetrag für Alleinerziehende berücksichtigt. Ehepaare wählen IV/IV oder III/V: Klasse III erhält der Partner mit dem deutlich höheren Einkommen, der andere Klasse V. In Klasse VI gibt es keine Freibeträge.",
+              "source": "§ 38b EStG"
+            },
+            {
+              "id": "ws-eg-002",
+              "type": "multiple",
+              "question": "Welche drei Abzüge auf einer Entgeltabrechnung sind Steuern?",
+              "options": [
+                "Lohnsteuer",
+                "Kirchensteuer",
+                "Solidaritätszuschlag",
+                "Beitrag zur Rentenversicherung",
+                "Beitrag zur Pflegeversicherung"
+              ],
+              "correct": [
+                0,
+                1,
+                2
+              ],
+              "explanation": "Die gesetzlichen Abzüge bestehen aus zwei Gruppen. Steuern sind die Lohnsteuer, die Kirchensteuer bei Kirchenmitgliedern und der Solidaritätszuschlag bei hohen Einkommen. Die zweite Gruppe sind die Arbeitnehmeranteile zur Kranken-, Pflege-, Renten- und Arbeitslosenversicherung.",
+              "hints": {
+                "3": "Das ist ein Sozialversicherungsbeitrag. Er fließt an die Rentenversicherung, nicht an das Finanzamt.",
+                "4": "Auch das ist ein Sozialversicherungsbeitrag."
+              }
+            },
+            {
+              "id": "ws-eg-003",
+              "type": "number",
+              "question": "Eine Anwendungsentwicklerin verdient 3.200 € brutto, ihre Lohnsteuer beträgt 400 €. Der Kirchensteuersatz in ihrem Bundesland ist 9 %. Wie viel Euro Kirchensteuer werden einbehalten?",
+              "answer": 36,
+              "unit": "€",
+              "explanation": "Die Kirchensteuer wird von der Lohnsteuer berechnet, nicht vom Bruttoentgelt: 400 € × 9 % = 36 €. Wer vom Brutto rechnet, käme fälschlich auf 288 €."
+            },
+            {
+              "id": "ws-eg-004",
+              "type": "number",
+              "question": "Ein Fachinformatiker verdient 2.800 € brutto. Abgezogen werden 300 € Lohnsteuer, 27 € Kirchensteuer und Arbeitnehmeranteile zur Sozialversicherung von zusammen 20 % des Bruttoentgelts. Ein Solidaritätszuschlag fällt nicht an. Wie hoch ist das Nettoentgelt in Euro?",
+              "answer": 1913,
+              "unit": "€",
+              "explanation": "Sozialversicherung: 2.800 € × 20 % = 560 €. Abzüge insgesamt: 300 € + 27 € + 560 € = 887 €. Netto: 2.800 € − 887 € = 1.913 €."
+            },
+            {
+              "id": "ws-eg-005",
+              "type": "single",
+              "question": "Wer führt die Lohnsteuer eines Arbeitnehmers an das Finanzamt ab?",
+              "options": [
+                "Der Arbeitgeber, der sie vom Entgelt einbehält",
+                "Der Arbeitnehmer selbst, jeweils zum Monatsende",
+                "Die Krankenkasse als Einzugsstelle",
+                "Die Hausbank des Arbeitnehmers"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Die Lohnsteuer ist eine Vorauszahlung auf die Einkommensteuer. Schuldner ist der Arbeitnehmer, der Arbeitgeber muss sie aber bei jeder Entgeltzahlung einbehalten und an das Finanzamt abführen. Mit der Einkommensteuererklärung wird später genau abgerechnet.",
+              "hints": {
+                "2": "Die Krankenkasse zieht die Sozialversicherungsbeiträge ein, nicht die Steuern."
+              },
+              "source": "§ 38 EStG"
+            },
+            {
+              "id": "ws-eg-006",
+              "type": "single",
+              "question": "An wen überweist der Arbeitgeber die Beiträge zur Kranken-, Pflege-, Renten- und Arbeitslosenversicherung?",
+              "options": [
+                "Als Gesamtsozialversicherungsbeitrag an die Krankenkasse des Arbeitnehmers",
+                "An jeden Versicherungsträger einzeln",
+                "An das Finanzamt",
+                "An die Berufsgenossenschaft"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Der Arbeitgeber zahlt die Arbeitnehmer- und Arbeitgeberanteile zusammen als Gesamtsozialversicherungsbeitrag an die Krankenkasse. Sie ist die Einzugsstelle und leitet die Anteile an Rentenversicherung, Bundesagentur für Arbeit und Pflegekasse weiter.",
+              "hints": {
+                "3": "Die Berufsgenossenschaft erhält nur den Beitrag zur Unfallversicherung, den der Arbeitgeber allein trägt."
+              },
+              "source": "§ 28d, § 28e und § 28h SGB IV"
+            },
+            {
+              "id": "ws-eg-007",
+              "type": "number",
+              "question": "Ein Mitarbeiter erhält 3.000 € Bruttoentgelt. Der Arbeitgeberanteil zur Sozialversicherung beträgt zusammen 21 % des Bruttoentgelts. Wie viel Euro Personalkosten entstehen dem Arbeitgeber für diesen Mitarbeiter im Monat?",
+              "answer": 3630,
+              "unit": "€",
+              "explanation": "Arbeitgeberanteil: 3.000 € × 21 % = 630 €. Personalkosten: 3.000 € + 630 € = 3.630 €. Die Arbeitnehmeranteile sind bereits im Bruttoentgelt enthalten und kommen nicht noch einmal dazu."
+            },
+            {
+              "id": "ws-eg-008",
+              "type": "single",
+              "question": "Was bedeutet es, dass der Einkommensteuertarif progressiv ist?",
+              "options": [
+                "Mit steigendem Einkommen steigt auch der Steuersatz.",
+                "Alle zahlen denselben Prozentsatz ihres Einkommens.",
+                "Alle zahlen denselben festen Betrag.",
+                "Mit steigendem Einkommen sinkt der Steuersatz."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Bis zum Grundfreibetrag bleibt das Einkommen steuerfrei. Darüber steigt der Steuersatz mit dem Einkommen an, bis der Spitzensteuersatz erreicht ist. So werden höhere Einkommen prozentual stärker belastet (Besteuerung nach Leistungsfähigkeit).",
+              "hints": {
+                "1": "Ein einheitlicher Prozentsatz wäre ein proportionaler Tarif."
+              },
+              "source": "§ 32a EStG"
+            },
+            {
+              "id": "ws-eg-009",
+              "type": "single",
+              "question": "Das Bruttoentgelt einer leitenden Entwicklerin liegt über der Beitragsbemessungsgrenze der Rentenversicherung. Was bedeutet das für ihren Rentenbeitrag?",
+              "options": [
+                "Der Beitrag wird nur bis zur Grenze berechnet, der darüberliegende Teil des Entgelts bleibt beitragsfrei.",
+                "Sie ist nicht mehr rentenversicherungspflichtig.",
+                "Für den darüberliegenden Teil gilt der doppelte Beitragssatz.",
+                "Der Arbeitgeber trägt den Beitrag ab der Grenze allein."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Die Beitragsbemessungsgrenze ist der Höchstbetrag, bis zu dem Entgelt für die Beitragsberechnung herangezogen wird. Was darüber liegt, bleibt beitragsfrei. Die Versicherungspflicht in der Rentenversicherung bleibt bestehen.",
+              "hints": {
+                "1": "Das verwechselt die Bemessungsgrenze mit der Versicherungspflichtgrenze der Krankenversicherung. Nur dort kann man oberhalb der Grenze in die private Versicherung wechseln."
+              }
             }
           ]
         }
@@ -959,6 +1538,168 @@
                 "4": "Die Wahl der Geschäftsbank betrifft die Beschäftigten nicht als soziale Angelegenheit und ist allein Sache des Arbeitgebers."
               },
               "source": "§ 87 BetrVG"
+            }
+          ]
+        },
+        {
+          "id": "jav",
+          "title": "JAV und Unternehmensmitbestimmung",
+          "notes": [
+            "JAV: wählbar in Betrieben mit Betriebsrat und mindestens 5 Arbeitnehmern unter 18 Jahren oder Auszubildenden. Amtszeit 2 Jahre.",
+            "Wahlberechtigt sind Arbeitnehmer unter 18 Jahren und alle Auszubildenden. Wählbar sind Arbeitnehmer unter 25 Jahren und alle Auszubildenden, aber keine Betriebsratsmitglieder.",
+            "Größe der JAV: bei 5 bis 20 Wahlberechtigten 1 Mitglied, bei 21 bis 50 sind es 3, bei 51 bis 150 sind es 5.",
+            "Die JAV verhandelt nicht selbst mit dem Arbeitgeber. Sie beantragt Maßnahmen beim Betriebsrat und stimmt dort mit, wenn ein Beschluss überwiegend Jugendliche und Auszubildende betrifft.",
+            "JAV-Mitglieder werden nach der Ausbildung unbefristet übernommen, wenn sie das in den letzten 3 Monaten vor dem Ende schriftlich verlangen.",
+            "Unternehmensmitbestimmung im Aufsichtsrat: ein Drittel Arbeitnehmervertreter bei mehr als 500, die Hälfte bei mehr als 2.000 Beschäftigten."
+          ],
+          "questions": [
+            {
+              "id": "ws-jav-001",
+              "type": "number",
+              "question": "Für wie viele Jahre wird die Jugend- und Auszubildendenvertretung gewählt?",
+              "answer": 2,
+              "unit": "Jahre",
+              "explanation": "Die regelmäßige Amtszeit der JAV beträgt zwei Jahre, halb so lang wie die des Betriebsrats. Gewählt wird jeweils zwischen dem 1. Oktober und dem 30. November.",
+              "source": "§ 64 BetrVG"
+            },
+            {
+              "id": "ws-jav-002",
+              "type": "single",
+              "question": "Wer kann in die Jugend- und Auszubildendenvertretung gewählt werden?",
+              "options": [
+                "Arbeitnehmer unter 25 Jahren und alle Auszubildenden, sofern sie nicht dem Betriebsrat angehören",
+                "Nur Auszubildende unter 18 Jahren",
+                "Alle Arbeitnehmer des Betriebs",
+                "Nur Mitglieder des Betriebsrats"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Wählbar sind alle Arbeitnehmer des Betriebs, die das 25. Lebensjahr noch nicht vollendet haben, und alle, die zu ihrer Berufsausbildung beschäftigt sind. Mitglieder des Betriebsrats können nicht gewählt werden. Wahlberechtigt sind die Arbeitnehmer unter 18 Jahren und alle Auszubildenden.",
+              "hints": {
+                "1": "Das ist zu eng. Auch volljährige Auszubildende und junge Arbeitnehmer unter 25 Jahren sind wählbar.",
+                "3": "Umgekehrt: Wer dem Betriebsrat angehört, kann gerade nicht in die JAV gewählt werden."
+              },
+              "source": "§ 61 BetrVG"
+            },
+            {
+              "id": "ws-jav-003",
+              "type": "number",
+              "question": "In einem Unternehmen mit Betriebsrat arbeiten 30 Auszubildende und Arbeitnehmer unter 18 Jahren. Aus wie vielen Mitgliedern besteht die JAV?",
+              "answer": 3,
+              "unit": "Mitglieder",
+              "explanation": "Die Größe der JAV richtet sich nach der Zahl der Jugendlichen und Auszubildenden: 5 bis 20 ergeben 1 Mitglied, 21 bis 50 ergeben 3 Mitglieder, 51 bis 150 ergeben 5 Mitglieder. 30 liegt in der zweiten Stufe.",
+              "source": "§ 62 BetrVG"
+            },
+            {
+              "id": "ws-jav-004",
+              "type": "single",
+              "question": "Die JAV möchte erreichen, dass die Auszubildenden neuere Notebooks bekommen. Welcher Weg ist richtig?",
+              "options": [
+                "Sie beantragt die Maßnahme beim Betriebsrat, der sie gegenüber dem Arbeitgeber vertritt.",
+                "Sie schließt darüber selbst eine Betriebsvereinbarung mit dem Arbeitgeber.",
+                "Sie ruft dazu die Auszubildenden zum Streik auf.",
+                "Sie beschwert sich bei der Gewerkschaft, die dann entscheidet."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Die JAV ist kein eigenständiges Mitbestimmungsorgan. Sie beantragt Maßnahmen beim Betriebsrat, und dieser verhandelt mit dem Arbeitgeber. Betriebsvereinbarungen kann nur der Betriebsrat abschließen.",
+              "hints": {
+                "2": "Zum Streik darf nur eine Gewerkschaft aufrufen, und nur um einen Tarifvertrag zu erreichen."
+              },
+              "source": "§ 70 BetrVG"
+            },
+            {
+              "id": "ws-jav-005",
+              "type": "multiple",
+              "question": "Welche drei Aufgaben hat die Jugend- und Auszubildendenvertretung?",
+              "options": [
+                "Beim Betriebsrat Maßnahmen beantragen, die den Jugendlichen und Auszubildenden dienen",
+                "Darüber wachen, dass Gesetze, Tarifverträge und Betriebsvereinbarungen zugunsten der Jugendlichen und Auszubildenden eingehalten werden",
+                "Anregungen der Jugendlichen und Auszubildenden entgegennehmen und beim Betriebsrat auf Erledigung hinwirken",
+                "Die Höhe der Ausbildungsvergütung mit dem Arbeitgeber aushandeln",
+                "Die Abschlussprüfungen der Auszubildenden bewerten"
+              ],
+              "correct": [
+                0,
+                1,
+                2
+              ],
+              "explanation": "Die JAV beantragt Maßnahmen, überwacht die Einhaltung der Schutzvorschriften, etwa des Jugendarbeitsschutzgesetzes und des Berufsbildungsgesetzes, und trägt Anregungen an den Betriebsrat weiter.",
+              "hints": {
+                "3": "Die Vergütung regeln Tarifvertrag oder Ausbildungsvertrag. Tarifverträge handelt die Gewerkschaft aus.",
+                "4": "Prüfungen bewertet der Prüfungsausschuss der IHK."
+              },
+              "source": "§ 70 BetrVG"
+            },
+            {
+              "id": "ws-jav-006",
+              "type": "single",
+              "question": "Wann haben die Mitglieder der JAV in einer Sitzung des Betriebsrats Stimmrecht?",
+              "options": [
+                "Wenn der Beschluss überwiegend Jugendliche und Auszubildende betrifft",
+                "Bei jedem Beschluss des Betriebsrats",
+                "Nie, sie dürfen nur zuhören",
+                "Nur wenn der Arbeitgeber zustimmt"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Zu jeder Betriebsratssitzung kann die JAV einen Vertreter entsenden. Betrifft ein Tagesordnungspunkt besonders die Jugendlichen und Auszubildenden, darf die gesamte JAV teilnehmen. Stimmrecht hat sie, soweit der Beschluss überwiegend diese Gruppe betrifft.",
+              "source": "§ 67 BetrVG"
+            },
+            {
+              "id": "ws-jav-007",
+              "type": "single",
+              "question": "Ein Mitglied der JAV möchte nach der Abschlussprüfung im Betrieb bleiben. Was sieht das Betriebsverfassungsgesetz vor?",
+              "options": [
+                "Verlangt es in den letzten drei Monaten vor Ausbildungsende schriftlich die Weiterbeschäftigung, entsteht ein unbefristetes Arbeitsverhältnis.",
+                "Es wird automatisch für ein Jahr befristet übernommen.",
+                "Es hat keinen besonderen Anspruch auf Übernahme.",
+                "Der Betriebsrat entscheidet allein über die Übernahme."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Der Schutz soll sichern, dass JAV-Mitglieder ihr Amt ohne Angst um die Übernahme ausüben können. Der Arbeitgeber muss drei Monate vor Ausbildungsende mitteilen, wenn er nicht übernehmen will. Verlangt das Mitglied schriftlich die Weiterbeschäftigung, gilt ein unbefristetes Arbeitsverhältnis als begründet. Der Arbeitgeber kann sich nur über das Arbeitsgericht davon befreien lassen.",
+              "source": "§ 78a BetrVG"
+            },
+            {
+              "id": "ws-jav-008",
+              "type": "match",
+              "question": "Welche Mitbestimmung im Aufsichtsrat gilt für welches Unternehmen?",
+              "pairs": [
+                [
+                  "Kapitalgesellschaft mit mehr als 500 Beschäftigten",
+                  "Ein Drittel der Sitze für Arbeitnehmervertreter"
+                ],
+                [
+                  "Kapitalgesellschaft mit mehr als 2.000 Beschäftigten",
+                  "Die Hälfte der Sitze, bei Stimmengleichheit entscheidet der Vorsitzende der Anteilseigner"
+                ],
+                [
+                  "Unternehmen der Montanindustrie mit mehr als 1.000 Beschäftigten",
+                  "Die Hälfte der Sitze und ein zusätzliches neutrales Mitglied"
+                ]
+              ],
+              "explanation": "Die Unternehmensmitbestimmung gibt den Beschäftigten Sitze im Aufsichtsrat. Nach dem Drittelbeteiligungsgesetz ist es ein Drittel. Nach dem Mitbestimmungsgesetz von 1976 ist der Aufsichtsrat zahlenmäßig gleich besetzt, der Vorsitzende hat aber ein doppeltes Stimmrecht. Nur in der Montanindustrie (Bergbau, Eisen und Stahl) ist die Mitbestimmung durch das neutrale Mitglied voll paritätisch.",
+              "source": "DrittelbG, MitbestG, MontanMitbestG"
+            },
+            {
+              "id": "ws-jav-009",
+              "type": "single",
+              "question": "Worin unterscheiden sich betriebliche Mitbestimmung und Unternehmensmitbestimmung?",
+              "options": [
+                "Die betriebliche läuft über den Betriebsrat, die Unternehmensmitbestimmung über Arbeitnehmervertreter im Aufsichtsrat.",
+                "Die betriebliche gilt nur für Auszubildende, die Unternehmensmitbestimmung für alle anderen.",
+                "Die betriebliche regelt das Grundgesetz, die Unternehmensmitbestimmung der Tarifvertrag.",
+                "Es gibt keinen Unterschied, beide Begriffe meinen den Betriebsrat."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Der Betriebsrat bestimmt auf der Ebene des Betriebs mit, zum Beispiel bei Arbeitszeit und Urlaubsplan. Die Unternehmensmitbestimmung setzt bei der Kontrolle der Unternehmensleitung an: Arbeitnehmervertreter sitzen im Aufsichtsrat großer Kapitalgesellschaften und wirken an dessen Entscheidungen mit."
             }
           ]
         }
@@ -1191,6 +1932,199 @@
                 "Auszahlungsbetrag"
               ],
               "explanation": "Vom Bruttoentgelt behält der Arbeitgeber die Lohnsteuer (gegebenenfalls mit Kirchensteuer und Solidaritätszuschlag) und die Arbeitnehmeranteile zur Sozialversicherung ein und führt sie ab. Übrig bleibt das Nettoentgelt. Erst davon gehen persönliche Abzüge wie ein Vorschuss ab, sodass der Auszahlungsbetrag niedriger sein kann als das Netto."
+            }
+          ]
+        },
+        {
+          "id": "vorsorge",
+          "title": "Private Vorsorge und Arbeitsschutz",
+          "notes": [
+            "Drei Säulen der Altersvorsorge: gesetzliche Rentenversicherung, betriebliche Altersversorgung, private Vorsorge.",
+            "Weil immer weniger Beitragszahler immer mehr Renten finanzieren, reicht die gesetzliche Rente allein oft nicht aus (Versorgungslücke).",
+            "Wichtige private Versicherungen: Privathaftpflicht (Schäden bei Dritten) und Berufsunfähigkeitsversicherung (Verlust der Arbeitskraft).",
+            "Arbeitsschutzgesetz: Der Arbeitgeber beurteilt die Gefährdungen, trifft Schutzmaßnahmen und unterweist die Beschäftigten.",
+            "Überwachung im dualen System: staatliche Arbeitsschutzbehörden (Gewerbeaufsicht) und Berufsgenossenschaften. Ein Arbeitsunfall mit mehr als 3 Tagen Arbeitsunfähigkeit ist der Berufsgenossenschaft zu melden.",
+            "Sicherheitszeichen: Verbot rund mit rotem Rand, Warnung gelbes Dreieck, Gebot blauer Kreis, Rettung grün, Brandschutz rot."
+          ],
+          "questions": [
+            {
+              "id": "ws-vo-001",
+              "type": "match",
+              "question": "Welche Form der Altersvorsorge gehört zu welcher Säule des Drei-Säulen-Modells?",
+              "pairs": [
+                [
+                  "Gesetzliche Rentenversicherung",
+                  "Erste Säule: gesetzliche Vorsorge"
+                ],
+                [
+                  "Betriebsrente über Entgeltumwandlung",
+                  "Zweite Säule: betriebliche Vorsorge"
+                ],
+                [
+                  "Riester-Vertrag oder private Rentenversicherung",
+                  "Dritte Säule: private Vorsorge"
+                ]
+              ],
+              "explanation": "Die gesetzliche Rente bildet die Grundlage. Sie wird durch die betriebliche Altersversorgung ergänzt, auf die Arbeitnehmer per Entgeltumwandlung einen Anspruch haben, und durch private Vorsorge, die der Staat teilweise fördert."
+            },
+            {
+              "id": "ws-vo-002",
+              "type": "single",
+              "question": "Warum wird empfohlen, zusätzlich zur gesetzlichen Rentenversicherung privat für das Alter vorzusorgen?",
+              "options": [
+                "Weil immer weniger Beitragszahler für immer mehr Rentner aufkommen und das Rentenniveau den Lebensstandard allein oft nicht sichert",
+                "Weil die gesetzliche Rente erst ab dem 75. Lebensjahr gezahlt wird",
+                "Weil Auszubildende nicht in der Rentenversicherung versichert sind",
+                "Weil die gesetzliche Rente nur fünf Jahre lang gezahlt wird"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Die gesetzliche Rente wird im Umlageverfahren finanziert. Durch niedrige Geburtenzahlen und steigende Lebenserwartung verschiebt sich das Verhältnis von Beitragszahlern zu Rentnern. Zwischen dem letzten Nettoeinkommen und der Rente entsteht deshalb eine Versorgungslücke.",
+              "hints": {
+                "2": "Auszubildende sind vom ersten Tag an in allen Zweigen der Sozialversicherung pflichtversichert."
+              }
+            },
+            {
+              "id": "ws-vo-003",
+              "type": "single",
+              "question": "Ein Auszubildender stößt bei einem Freund versehentlich dessen teures Notebook vom Tisch. Welche Versicherung kommt für den Schaden auf?",
+              "options": [
+                "Die Privathaftpflichtversicherung des Auszubildenden",
+                "Die gesetzliche Unfallversicherung",
+                "Die Hausratversicherung des Auszubildenden",
+                "Die gesetzliche Krankenversicherung"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Wer einem anderen fahrlässig einen Schaden zufügt, muss ihn ersetzen und haftet dafür mit seinem gesamten Vermögen. Die Privathaftpflicht übernimmt berechtigte Ansprüche und wehrt unberechtigte ab. Sie gilt deshalb als wichtigste freiwillige Versicherung.",
+              "hints": {
+                "1": "Die gesetzliche Unfallversicherung zahlt bei Arbeits- und Wegeunfällen für Körperschäden der Versicherten, nicht für Sachschäden in der Freizeit.",
+                "2": "Die Hausratversicherung ersetzt Schäden am eigenen Hausrat, etwa durch Feuer oder Einbruch."
+              },
+              "source": "§ 823 BGB"
+            },
+            {
+              "id": "ws-vo-004",
+              "type": "single",
+              "question": "Welches Risiko sichert eine private Berufsunfähigkeitsversicherung ab?",
+              "options": [
+                "Den Einkommensausfall, wenn man seinen Beruf aus gesundheitlichen Gründen dauerhaft nicht mehr ausüben kann",
+                "Die Kosten einer Kündigungsschutzklage",
+                "Den Einkommensausfall bei Arbeitslosigkeit",
+                "Schäden, die man im Beruf dem Arbeitgeber zufügt"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Die gesetzliche Erwerbsminderungsrente ist niedrig und setzt in der Regel fünf Jahre Versicherungszeit voraus. Sie fragt außerdem nur, ob man überhaupt noch irgendeine Arbeit leisten kann. Die Berufsunfähigkeitsversicherung zahlt eine vereinbarte Rente, wenn der zuletzt ausgeübte Beruf nicht mehr möglich ist.",
+              "hints": {
+                "2": "Bei Arbeitslosigkeit zahlt die gesetzliche Arbeitslosenversicherung."
+              }
+            },
+            {
+              "id": "ws-vo-005",
+              "type": "match",
+              "question": "Welche Versicherung ist für welchen Fall zuständig?",
+              "pairs": [
+                [
+                  "Einbrecher stehlen den privaten Fernseher aus der Wohnung",
+                  "Hausratversicherung"
+                ],
+                [
+                  "Beim Ausparken wird ein fremdes Auto beschädigt",
+                  "Kfz-Haftpflichtversicherung"
+                ],
+                [
+                  "Ein Entwickler kann wegen einer chronischen Erkrankung nicht mehr arbeiten",
+                  "Berufsunfähigkeitsversicherung"
+                ],
+                [
+                  "Ein Mitarbeiter verletzt sich beim Tragen eines Servers im Betrieb",
+                  "Gesetzliche Unfallversicherung"
+                ]
+              ],
+              "explanation": "Die Kfz-Haftpflicht ist für jeden Fahrzeughalter Pflicht. Hausrat- und Berufsunfähigkeitsversicherung sind freiwillige Individualversicherungen. Der Unfall bei der Arbeit ist ein Arbeitsunfall und damit ein Fall für die gesetzliche Unfallversicherung, die zur Sozialversicherung gehört."
+            },
+            {
+              "id": "ws-vo-006",
+              "type": "number",
+              "question": "Ein Arbeitsunfall muss der Berufsgenossenschaft gemeldet werden, wenn die verletzte Person mehr als wie viele Tage arbeitsunfähig ist?",
+              "answer": 3,
+              "unit": "Tage",
+              "explanation": "Der Unternehmer muss einen Arbeits- oder Wegeunfall anzeigen, wenn die versicherte Person getötet oder so verletzt wurde, dass sie mehr als drei Tage arbeitsunfähig ist. Die Anzeige ist innerhalb von drei Tagen nach Kenntnis zu erstatten.",
+              "source": "§ 193 SGB VII"
+            },
+            {
+              "id": "ws-vo-007",
+              "type": "multiple",
+              "question": "Welche zwei Pflichten hat der Arbeitgeber nach dem Arbeitsschutzgesetz?",
+              "options": [
+                "Die Gefährdungen an den Arbeitsplätzen beurteilen und die nötigen Schutzmaßnahmen festlegen",
+                "Die Beschäftigten über Sicherheit und Gesundheitsschutz bei der Arbeit unterweisen",
+                "Die Kosten der Schutzmaßnahmen anteilig auf die Beschäftigten umlegen",
+                "Jeden Beschäftigten privat gegen Unfälle versichern"
+              ],
+              "correct": [
+                0,
+                1
+              ],
+              "explanation": "Der Arbeitgeber ist für den Arbeitsschutz verantwortlich. Er führt die Gefährdungsbeurteilung durch, dokumentiert sie, trifft Schutzmaßnahmen und unterweist die Beschäftigten bei der Einstellung und bei Veränderungen. Die Beschäftigten müssen die Weisungen befolgen und Mängel melden.",
+              "hints": {
+                "2": "Die Kosten des Arbeitsschutzes darf der Arbeitgeber den Beschäftigten nicht auferlegen (§ 3 Abs. 3 ArbSchG)."
+              },
+              "source": "§ 5 und § 12 ArbSchG"
+            },
+            {
+              "id": "ws-vo-008",
+              "type": "match",
+              "question": "Wie sieht welches Sicherheitszeichen aus?",
+              "pairs": [
+                [
+                  "Verbotszeichen",
+                  "Rund, weißer Grund, roter Rand mit rotem Schrägbalken"
+                ],
+                [
+                  "Warnzeichen",
+                  "Dreieckig, gelber Grund, schwarzer Rand"
+                ],
+                [
+                  "Gebotszeichen",
+                  "Rund, blauer Grund, weißes Symbol"
+                ],
+                [
+                  "Rettungszeichen",
+                  "Rechteckig oder quadratisch, grüner Grund, weißes Symbol"
+                ],
+                [
+                  "Brandschutzzeichen",
+                  "Quadratisch, roter Grund, weißes Symbol"
+                ]
+              ],
+              "explanation": "Form und Farbe zeigen schon aus der Entfernung, worum es geht: Rot mit Schrägbalken verbietet, Gelb warnt, Blau schreibt ein Verhalten vor (etwa Gehörschutz tragen). Grün weist auf Fluchtwege und Erste Hilfe hin, Rot auf Feuerlöscher und Brandmelder.",
+              "source": "ASR A1.3"
+            },
+            {
+              "id": "ws-vo-009",
+              "type": "multiple",
+              "question": "Der Arbeitsschutz wird in Deutschland von zwei Seiten überwacht. Welche zwei Stellen sind das?",
+              "options": [
+                "Die staatlichen Arbeitsschutzbehörden der Länder (Gewerbeaufsicht)",
+                "Die Berufsgenossenschaften als Träger der Unfallversicherung",
+                "Die Industrie- und Handelskammern",
+                "Die Krankenkassen",
+                "Die Gewerkschaften"
+              ],
+              "correct": [
+                0,
+                1
+              ],
+              "explanation": "Man spricht vom dualen Arbeitsschutzsystem. Die Gewerbeaufsicht überwacht die staatlichen Vorschriften wie das Arbeitsschutzgesetz und das Arbeitszeitgesetz. Die Berufsgenossenschaften erlassen Unfallverhütungsvorschriften und prüfen deren Einhaltung in den Betrieben.",
+              "hints": {
+                "2": "Die IHK überwacht die Berufsausbildung, nicht den Arbeitsschutz."
+              },
+              "source": "§ 21 ArbSchG, § 17 SGB VII"
             }
           ]
         }
@@ -1666,6 +2600,1095 @@
                 "3": "Eine Garantie tritt zusätzlich neben die gesetzlichen Rechte und schränkt sie nicht ein."
               },
               "source": "§ 437, § 438 und § 443 BGB"
+            },
+            {
+              "id": "ws-kv-005",
+              "type": "single",
+              "question": "Ein Kunde unterschreibt am Montag den Kaufvertrag über einen Server, am Freitag wird der Server geliefert und bezahlt. Was geschieht rechtlich an welchem Tag?",
+              "options": [
+                "Montag: Verpflichtungsgeschäft. Freitag: Erfüllungsgeschäft, der Kunde wird Eigentümer.",
+                "Montag: Der Kunde wird Eigentümer. Freitag: Er wird zusätzlich Besitzer.",
+                "Montag: unverbindliche Anfrage. Freitag: Abschluss des Kaufvertrags.",
+                "An beiden Tagen wird jeweils ein eigener Kaufvertrag geschlossen."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Mit dem Kaufvertrag verpflichten sich beide Seiten nur: der Verkäufer zu Übergabe und Übereignung, der Käufer zu Zahlung und Abnahme. Eigentümer wird der Käufer erst durch das Erfüllungsgeschäft, also durch Einigung und Übergabe der Sache.",
+              "hints": {
+                "1": "Der Vertragsschluss allein überträgt noch kein Eigentum."
+              },
+              "source": "§ 433 und § 929 BGB"
+            },
+            {
+              "id": "ws-kv-006",
+              "type": "number",
+              "question": "Eine Verbraucherin bestellt in einem Onlineshop ein Headset. Wie viele Tage beträgt die gesetzliche Widerrufsfrist ab Erhalt der Ware, wenn der Händler ordnungsgemäß belehrt hat?",
+              "answer": 14,
+              "unit": "Tage",
+              "explanation": "Bei Fernabsatzverträgen können Verbraucher ihre Vertragserklärung innerhalb von 14 Tagen ohne Angabe von Gründen widerrufen. Die Frist beginnt mit dem Erhalt der Ware. Das Widerrufsrecht gilt nicht bei Käufen im Ladengeschäft und nicht zwischen zwei Unternehmen.",
+              "source": "§ 312g und § 355 BGB"
+            },
+            {
+              "id": "ws-kv-007",
+              "type": "single",
+              "question": "Ein Systemhaus liefert Notebooks „unter Eigentumsvorbehalt“. Was bedeutet das?",
+              "options": [
+                "Der Käufer wird Besitzer, Eigentümer bleibt der Verkäufer bis zur vollständigen Bezahlung.",
+                "Der Käufer wird sofort Eigentümer, darf die Ware aber nicht weiterverkaufen.",
+                "Der Verkäufer darf die Ware jederzeit ohne Grund zurückholen.",
+                "Der Käufer darf die Ware erst nach vollständiger Bezahlung benutzen."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Beim Eigentumsvorbehalt wird die Sache übergeben, das Eigentum geht aber erst mit der vollständigen Zahlung des Kaufpreises über. Zahlt der Käufer nicht, kann der Verkäufer vom Vertrag zurücktreten und die Ware herausverlangen. Das sichert ihn beim Kauf auf Rechnung ab.",
+              "hints": {
+                "2": "Zurückholen darf der Verkäufer die Ware erst, wenn der Käufer nicht zahlt und er vom Vertrag zurückgetreten ist."
+              },
+              "source": "§ 449 BGB"
+            },
+            {
+              "id": "ws-kv-008",
+              "type": "match",
+              "question": "Welcher Mangel liegt jeweils vor?",
+              "pairs": [
+                [
+                  "Bestellt sind Monitore mit 27 Zoll, geliefert werden 24 Zoll",
+                  "Falschlieferung"
+                ],
+                [
+                  "Bestellt sind 50 Tastaturen, geliefert werden 45",
+                  "Mengenmangel (Zuweniglieferung)"
+                ],
+                [
+                  "Der Lieferant baut das bestellte Serverrack fehlerhaft auf",
+                  "Montagemangel"
+                ],
+                [
+                  "Die gelieferte Software verletzt das Urheberrecht eines Dritten",
+                  "Rechtsmangel"
+                ]
+              ],
+              "explanation": "Eine Sache ist mangelhaft, wenn sie nicht die vereinbarte oder die übliche Beschaffenheit hat. Dem Sachmangel gleichgestellt sind die Lieferung einer anderen Sache, einer zu geringen Menge und die unsachgemäße Montage. Ein Rechtsmangel liegt vor, wenn Dritte Rechte an der Sache geltend machen können.",
+              "source": "§ 434 und § 435 BGB"
+            },
+            {
+              "id": "ws-kv-009",
+              "type": "single",
+              "question": "Ein Lieferant hat einen kalendermäßig fest vereinbarten Liefertermin schuldhaft überschritten. Der Kunde möchte vom Kaufvertrag zurücktreten. Was muss er dafür in der Regel tun?",
+              "options": [
+                "Dem Lieferanten eine angemessene Nachfrist setzen und deren Ablauf abwarten",
+                "Nichts, der Vertrag endet mit dem Verzug automatisch",
+                "Zuerst Klage beim Amtsgericht einreichen",
+                "Den Kaufpreis im Voraus zahlen"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Durch den fest vereinbarten Termin ist der Lieferant ohne Mahnung in Verzug. Der Kunde kann weiter auf Lieferung bestehen und den Verzugsschaden ersetzt verlangen. Für den Rücktritt oder Schadensersatz statt der Leistung muss er grundsätzlich erst eine angemessene Nachfrist setzen, die erfolglos abläuft.",
+              "hints": {
+                "1": "Der Verzug beendet den Vertrag nicht. Der Kunde muss den Rücktritt erklären."
+              },
+              "source": "§ 286, § 281 und § 323 BGB"
+            }
+          ]
+        },
+        {
+          "id": "vollmachten",
+          "title": "Rechtsgeschäfte und Vollmachten",
+          "notes": [
+            "Rechtsfähigkeit: Träger von Rechten und Pflichten sein können. Natürliche Personen ab der Geburt, juristische Personen ab der Eintragung.",
+            "Geschäftsfähigkeit: unter 7 Jahren geschäftsunfähig, von 7 bis unter 18 beschränkt geschäftsfähig, ab 18 voll geschäftsfähig.",
+            "Geschäfte beschränkt Geschäftsfähiger sind ohne Zustimmung der Eltern schwebend unwirksam. Ausnahmen: nur rechtlicher Vorteil und Taschengeldparagraf.",
+            "Nichtig ist ein Geschäft etwa bei Geschäftsunfähigkeit, Formmangel oder Sittenwidrigkeit. Anfechtbar ist es bei Irrtum, arglistiger Täuschung oder Drohung.",
+            "Prokura: umfassende Vollmacht, ausdrücklich erteilt, im Handelsregister eingetragen, Zusatz „ppa.“. Nicht gedeckt: Grundstücke verkaufen oder belasten, Bilanz unterschreiben, Prokura erteilen.",
+            "Handlungsvollmacht (Zusatz „i. V.“): nur gewöhnliche Geschäfte, als allgemeine Vollmacht, Artvollmacht oder Einzelvollmacht. Handelsregister beim Amtsgericht: Abteilung A für Einzelkaufleute und Personengesellschaften, Abteilung B für Kapitalgesellschaften."
+          ],
+          "questions": [
+            {
+              "id": "ws-vm-001",
+              "type": "match",
+              "question": "Welche Stufe der Geschäftsfähigkeit gilt in welchem Alter?",
+              "pairs": [
+                [
+                  "Jünger als 7 Jahre",
+                  "Geschäftsunfähig"
+                ],
+                [
+                  "7 bis unter 18 Jahre",
+                  "Beschränkt geschäftsfähig"
+                ],
+                [
+                  "Ab 18 Jahren",
+                  "Voll geschäftsfähig"
+                ]
+              ],
+              "explanation": "Geschäftsfähigkeit ist die Fähigkeit, Rechtsgeschäfte selbst wirksam abzuschließen. Kinder unter sieben Jahren können das gar nicht, ihre Erklärungen sind nichtig. Minderjährige ab sieben brauchen grundsätzlich die Zustimmung der gesetzlichen Vertreter. Mit 18 ist man voll geschäftsfähig.",
+              "source": "§ 2, § 104 und § 106 BGB"
+            },
+            {
+              "id": "ws-vm-002",
+              "type": "single",
+              "question": "Wann beginnt die Rechtsfähigkeit eines Menschen?",
+              "options": [
+                "Mit der Vollendung der Geburt",
+                "Mit dem 7. Geburtstag",
+                "Mit dem 18. Geburtstag",
+                "Mit dem ersten eigenen Einkommen"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Rechtsfähig ist, wer Träger von Rechten und Pflichten sein kann. Bei natürlichen Personen beginnt das mit der Geburt und endet mit dem Tod. Deshalb kann schon ein Säugling erben oder Eigentümer sein. Juristische Personen wie eine GmbH werden mit der Eintragung in das Register rechtsfähig.",
+              "hints": {
+                "1": "Mit sieben Jahren beginnt die beschränkte Geschäftsfähigkeit, nicht die Rechtsfähigkeit.",
+                "2": "Mit 18 beginnt die volle Geschäftsfähigkeit."
+              },
+              "source": "§ 1 BGB"
+            },
+            {
+              "id": "ws-vm-003",
+              "type": "single",
+              "question": "Ein 16-Jähriger schließt ohne Wissen seiner Eltern einen Ratenkaufvertrag über ein Notebook für 900 € ab. Wie ist der Vertrag rechtlich zu beurteilen?",
+              "options": [
+                "Er ist schwebend unwirksam, bis die Eltern ihn genehmigen oder ablehnen.",
+                "Er ist von Anfang an voll wirksam.",
+                "Er ist endgültig nichtig und kann nicht mehr genehmigt werden.",
+                "Er ist wirksam, kann aber vom Verkäufer angefochten werden."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Ein beschränkt Geschäftsfähiger braucht für Geschäfte, die ihm nicht nur einen rechtlichen Vorteil bringen, die Einwilligung der gesetzlichen Vertreter. Fehlt sie, hängt die Wirksamkeit von der nachträglichen Genehmigung ab. Verweigern die Eltern sie, ist der Vertrag endgültig unwirksam.",
+              "hints": {
+                "1": "Der Taschengeldparagraf hilft hier nicht: Ein Ratenkauf wird gerade nicht sofort mit eigenen Mitteln bewirkt.",
+                "2": "Nichtig wäre die Erklärung nur bei einem Kind unter sieben Jahren."
+              },
+              "source": "§ 107 und § 108 BGB"
+            },
+            {
+              "id": "ws-vm-004",
+              "type": "single",
+              "question": "Eine 15-Jährige kauft von ihrem Taschengeld ein Computerspiel für 40 € und bezahlt bar. Die Eltern wussten nichts davon. Ist der Kaufvertrag wirksam?",
+              "options": [
+                "Ja, weil sie die Leistung mit Mitteln bewirkt, die ihr zur freien Verfügung überlassen wurden.",
+                "Nein, Minderjährige können keine Kaufverträge schließen.",
+                "Nur, wenn die Eltern innerhalb von zwei Wochen schriftlich zustimmen.",
+                "Ja, weil ab 14 Jahren die volle Geschäftsfähigkeit gilt."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Das ist der sogenannte Taschengeldparagraf: Ein Vertrag eines Minderjährigen gilt als von Anfang an wirksam, wenn er die Leistung vollständig mit Mitteln bezahlt, die ihm zu diesem Zweck oder zur freien Verfügung überlassen wurden.",
+              "hints": {
+                "3": "Die volle Geschäftsfähigkeit beginnt erst mit 18 Jahren."
+              },
+              "source": "§ 110 BGB"
+            },
+            {
+              "id": "ws-vm-005",
+              "type": "multiple",
+              "question": "Welche zwei der folgenden Rechtsgeschäfte sind von Anfang an nichtig?",
+              "options": [
+                "Ein Sechsjähriger kauft ein Tablet.",
+                "Ein Grundstück wird ohne notarielle Beurkundung verkauft.",
+                "Ein Händler vertippt sich im Angebot und schreibt 190 € statt 910 €.",
+                "Ein Käufer wurde vom Verkäufer über einen Unfallschaden arglistig getäuscht."
+              ],
+              "correct": [
+                0,
+                1
+              ],
+              "explanation": "Nichtig heißt: Das Geschäft entfaltet von Anfang an keine Wirkung. Das gilt für Erklärungen Geschäftsunfähiger und bei Verstößen gegen eine gesetzliche Formvorschrift. Anfechtbare Geschäfte sind dagegen zunächst gültig und werden erst durch die Anfechtung rückwirkend unwirksam.",
+              "hints": {
+                "2": "Ein Erklärungsirrtum macht das Geschäft nur anfechtbar. Der Händler muss unverzüglich anfechten (§ 119 und § 121 BGB).",
+                "3": "Bei arglistiger Täuschung ist das Geschäft anfechtbar, und zwar innerhalb eines Jahres nach Entdeckung (§ 123 und § 124 BGB)."
+              },
+              "source": "§ 105 und § 125 BGB"
+            },
+            {
+              "id": "ws-vm-006",
+              "type": "single",
+              "question": "Was darf ein Prokurist ohne besondere Befugnis nicht?",
+              "options": [
+                "Ein Betriebsgrundstück verkaufen",
+                "Mitarbeiter einstellen und entlassen",
+                "Einen Kredit für das Unternehmen aufnehmen",
+                "Das Unternehmen vor Gericht vertreten"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Die Prokura ermächtigt zu allen gerichtlichen und außergerichtlichen Geschäften, die der Betrieb eines Handelsgewerbes mit sich bringt. Grundstücke veräußern oder belasten darf der Prokurist aber nur mit besonderer Befugnis. Ebenso wenig darf er die Bilanz unterschreiben, Prokura erteilen oder das Unternehmen verkaufen.",
+              "hints": {
+                "2": "Kredite aufnehmen ist von der Prokura gedeckt. Ein Handlungsbevollmächtigter bräuchte dafür eine besondere Befugnis."
+              },
+              "source": "§ 49 HGB"
+            },
+            {
+              "id": "ws-vm-007",
+              "type": "match",
+              "question": "Welche Vollmacht hat welchen Umfang?",
+              "pairs": [
+                [
+                  "Prokura",
+                  "Alle gerichtlichen und außergerichtlichen Geschäfte, die der Betrieb irgendeines Handelsgewerbes mit sich bringt"
+                ],
+                [
+                  "Allgemeine Handlungsvollmacht",
+                  "Alle gewöhnlichen Geschäfte, die der Betrieb dieses Handelsgewerbes mit sich bringt"
+                ],
+                [
+                  "Artvollmacht",
+                  "Eine bestimmte Art wiederkehrender Geschäfte, zum Beispiel der Einkauf"
+                ],
+                [
+                  "Einzelvollmacht",
+                  "Ein einzelnes, einmaliges Geschäft"
+                ]
+              ],
+              "explanation": "Die Prokura ist die weitestgehende Vollmacht und kann nach außen nicht beschränkt werden. Die Handlungsvollmacht deckt nur das Branchenübliche und Gewöhnliche und kommt in drei Abstufungen vor: allgemein, auf eine Art von Geschäften beschränkt oder für ein einzelnes Geschäft.",
+              "source": "§ 49 und § 54 HGB"
+            },
+            {
+              "id": "ws-vm-008",
+              "type": "single",
+              "question": "Mit welchem Zusatz unterschreibt ein Prokurist Geschäftsbriefe?",
+              "options": [
+                "ppa.",
+                "i. A.",
+                "i. V.",
+                "gez."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Der Prokurist zeichnet mit der Firma und einem Zusatz, der die Prokura andeutet, üblich ist „ppa.“ (per procura). Handlungsbevollmächtigte unterschreiben mit „i. V.“ (in Vollmacht), Beschäftigte mit Einzelauftrag üblicherweise mit „i. A.“ (im Auftrag).",
+              "source": "§ 51 und § 57 HGB"
+            },
+            {
+              "id": "ws-vm-009",
+              "type": "single",
+              "question": "In welche Abteilung des Handelsregisters wird eine GmbH eingetragen?",
+              "options": [
+                "Abteilung B (HRB)",
+                "Abteilung A (HRA)",
+                "In das Vereinsregister",
+                "In das Grundbuch"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Das Handelsregister wird beim Amtsgericht geführt und ist öffentlich einsehbar. Abteilung A enthält Einzelkaufleute und Personengesellschaften wie OHG und KG, Abteilung B die Kapitalgesellschaften wie GmbH, UG und AG. Eingetragen werden unter anderem Firma, Sitz, Vertretungsberechtigte und Prokuristen.",
+              "hints": {
+                "1": "In Abteilung A stehen Einzelkaufleute und Personengesellschaften."
+              },
+              "source": "§ 8 HGB"
+            },
+            {
+              "id": "ws-vm-010",
+              "type": "single",
+              "question": "Was versteht das Handelsgesetzbuch unter der „Firma“ eines Kaufmanns?",
+              "options": [
+                "Den Namen, unter dem er seine Geschäfte betreibt und unterschreibt",
+                "Das Gebäude, in dem das Unternehmen seinen Sitz hat",
+                "Die Gesamtheit der Beschäftigten",
+                "Das eingezahlte Stammkapital"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Umgangssprachlich meint „Firma“ das Unternehmen. Rechtlich ist die Firma nur der Name, unter dem der Kaufmann seine Geschäfte betreibt, die Unterschrift abgibt und klagen oder verklagt werden kann. Sie muss zur Kennzeichnung geeignet sein und darf nicht irreführen.",
+              "source": "§ 17 und § 18 HGB"
+            }
+          ]
+        },
+        {
+          "id": "organisation",
+          "title": "Unternehmensziele und Organisation",
+          "notes": [
+            "Unternehmensziele: ökonomisch (Gewinn, Umsatz, Marktanteil), ökologisch (Ressourcen schonen, Emissionen senken), sozial (sichere Arbeitsplätze, faire Bezahlung).",
+            "Ziele können sich fördern (Zielharmonie), behindern (Zielkonflikt) oder nicht berühren (Zielneutralität).",
+            "Produktivität = Ausbringungsmenge ÷ Einsatzmenge. Wirtschaftlichkeit = Ertrag ÷ Aufwand. Rentabilität = Gewinn ÷ eingesetztes Kapital (oder Umsatz) × 100.",
+            "Die Aufbauorganisation regelt Stellen, Zuständigkeiten und Hierarchie (Organigramm). Die Ablauforganisation regelt die Arbeitsprozesse.",
+            "Leitungssysteme: Einlinien-, Mehrlinien-, Stabliniensystem und Matrixorganisation. Stabsstellen beraten, haben aber keine Weisungsbefugnis.",
+            "Nachhaltigkeit verbindet drei Dimensionen: Ökonomie, Ökologie und Soziales."
+          ],
+          "questions": [
+            {
+              "id": "ws-org-001",
+              "type": "match",
+              "question": "Zu welcher Zielart gehört welches Unternehmensziel?",
+              "pairs": [
+                [
+                  "Den Gewinn im nächsten Jahr um 5 % steigern",
+                  "Ökonomisches Ziel"
+                ],
+                [
+                  "Den Stromverbrauch des Rechenzentrums um ein Fünftel senken",
+                  "Ökologisches Ziel"
+                ],
+                [
+                  "Alle Auszubildenden nach der Prüfung übernehmen",
+                  "Soziales Ziel"
+                ]
+              ],
+              "explanation": "Ökonomische Ziele betreffen den wirtschaftlichen Erfolg, ökologische den Schutz der Umwelt, soziale die Beschäftigten und die Gesellschaft. Viele Ziele wirken auf mehrere Bereiche: Wer Strom spart, senkt zugleich die Kosten."
+            },
+            {
+              "id": "ws-org-002",
+              "type": "single",
+              "question": "Ein Unternehmen will den Gewinn kurzfristig maximieren und zugleich in teure Abluftfilter investieren. In welcher Beziehung stehen die beiden Ziele?",
+              "options": [
+                "Zielkonflikt",
+                "Zielharmonie",
+                "Zielneutralität",
+                "Zielidentität"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Die Investition erhöht die Kosten und schmälert kurzfristig den Gewinn. Das eine Ziel lässt sich also nur auf Kosten des anderen erreichen, das nennt man Zielkonflikt. Fördern sich zwei Ziele gegenseitig, spricht man von Zielharmonie.",
+              "hints": {
+                "1": "Harmonie läge vor, wenn die Maßnahme beide Ziele fördert, etwa wenn Energiesparen zugleich die Kosten senkt."
+              }
+            },
+            {
+              "id": "ws-org-003",
+              "type": "number",
+              "question": "Ein IT-Dienstleister erzielt im Jahr Erträge von 600.000 € bei Aufwendungen von 480.000 €. Wie hoch ist die Wirtschaftlichkeit?",
+              "answer": 1.25,
+              "explanation": "Wirtschaftlichkeit = Ertrag ÷ Aufwand = 600.000 € ÷ 480.000 € = 1,25. Ein Wert über 1 bedeutet, dass das Unternehmen wirtschaftlich arbeitet: Jeder eingesetzte Euro bringt 1,25 € zurück."
+            },
+            {
+              "id": "ws-org-004",
+              "type": "number",
+              "question": "Ein Softwarehaus erwirtschaftet mit 400.000 € Eigenkapital einen Jahresgewinn von 60.000 €. Wie hoch ist die Eigenkapitalrentabilität in Prozent?",
+              "answer": 15,
+              "unit": "%",
+              "explanation": "Eigenkapitalrentabilität = Gewinn ÷ Eigenkapital × 100 = 60.000 € ÷ 400.000 € × 100 = 15 %. Das eingesetzte Eigenkapital hat sich also mit 15 % verzinst."
+            },
+            {
+              "id": "ws-org-005",
+              "type": "number",
+              "question": "Ein Unternehmen erzielt bei 900.000 € Umsatz einen Gewinn von 45.000 €. Wie hoch ist die Umsatzrentabilität in Prozent?",
+              "answer": 5,
+              "unit": "%",
+              "explanation": "Umsatzrentabilität = Gewinn ÷ Umsatz × 100 = 45.000 € ÷ 900.000 € × 100 = 5 %. Von jedem Euro Umsatz bleiben also 5 Cent als Gewinn."
+            },
+            {
+              "id": "ws-org-006",
+              "type": "number",
+              "question": "Ein Supportteam bearbeitet in 150 Arbeitsstunden 1.200 Tickets. Wie hoch ist die Arbeitsproduktivität in Tickets je Stunde?",
+              "answer": 8,
+              "unit": "Tickets je Stunde",
+              "explanation": "Arbeitsproduktivität = Ausbringungsmenge ÷ Arbeitsstunden = 1.200 Tickets ÷ 150 Stunden = 8 Tickets je Stunde. Die Produktivität ist eine reine Mengenkennzahl, Preise spielen anders als bei der Wirtschaftlichkeit keine Rolle."
+            },
+            {
+              "id": "ws-org-007",
+              "type": "single",
+              "question": "Was regelt die Aufbauorganisation eines Unternehmens?",
+              "options": [
+                "Die Gliederung in Stellen und Abteilungen mit ihren Zuständigkeiten und Weisungsbeziehungen",
+                "Die zeitliche und räumliche Abfolge der Arbeitsschritte",
+                "Die Höhe der Entgelte",
+                "Die Rechtsform des Unternehmens"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Die Aufbauorganisation legt fest, wer wofür zuständig ist und wer wem Weisungen erteilt. Dargestellt wird sie im Organigramm. Die Ablauforganisation beschreibt dagegen, wie die Arbeit abläuft, also die Prozesse.",
+              "hints": {
+                "1": "Das ist die Ablauforganisation."
+              }
+            },
+            {
+              "id": "ws-org-008",
+              "type": "match",
+              "question": "Ordne jedem Leitungssystem das passende Merkmal zu.",
+              "pairs": [
+                [
+                  "Einliniensystem",
+                  "Jede Stelle erhält Weisungen von genau einer vorgesetzten Stelle"
+                ],
+                [
+                  "Mehrliniensystem",
+                  "Eine Stelle erhält Weisungen von mehreren spezialisierten Vorgesetzten"
+                ],
+                [
+                  "Stabliniensystem",
+                  "Die Linie wird durch beratende Stellen ohne Weisungsbefugnis ergänzt"
+                ],
+                [
+                  "Matrixorganisation",
+                  "Gliederung gleichzeitig nach zwei Kriterien, zum Beispiel Funktion und Projekt"
+                ]
+              ],
+              "explanation": "Im Einliniensystem sind die Zuständigkeiten klar, die Dienstwege aber lang. Das Mehrliniensystem verkürzt die Wege, führt jedoch leicht zu widersprüchlichen Weisungen. Stäbe wie die Rechtsabteilung oder der Datenschutzbeauftragte entlasten die Leitung. In der Matrix teilen sich Fach- und Projektleitung die Weisungsbefugnis."
+            },
+            {
+              "id": "ws-org-009",
+              "type": "multiple",
+              "question": "Welche drei Dimensionen gehören zum Leitbild der Nachhaltigkeit?",
+              "options": [
+                "Ökonomie",
+                "Ökologie",
+                "Soziales",
+                "Technologie",
+                "Bürokratie"
+              ],
+              "correct": [
+                0,
+                1,
+                2
+              ],
+              "explanation": "Nachhaltig wirtschaftet, wer die Bedürfnisse der Gegenwart befriedigt, ohne die Möglichkeiten künftiger Generationen zu gefährden. Dazu müssen wirtschaftlicher Erfolg, Schutz der natürlichen Lebensgrundlagen und soziale Verantwortung zusammen betrachtet werden (Drei-Säulen-Modell)."
+            },
+            {
+              "id": "ws-org-010",
+              "type": "single",
+              "question": "Welche Aufgabe hat das Leitbild eines Unternehmens?",
+              "options": [
+                "Es beschreibt Selbstverständnis, Werte und grundlegende Ziele und gibt Beschäftigten und Öffentlichkeit Orientierung.",
+                "Es legt die Stellenbeschreibungen jeder Abteilung fest.",
+                "Es ist der gesetzlich vorgeschriebene Jahresabschluss.",
+                "Es regelt die Arbeitszeiten im Betrieb."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Das Leitbild fasst zusammen, wofür das Unternehmen steht und wohin es will. Nach innen gibt es den Beschäftigten Orientierung und fördert die Identifikation, nach außen prägt es das Bild bei Kunden und Öffentlichkeit. Aus ihm werden die konkreten Unternehmensziele abgeleitet.",
+              "hints": {
+                "3": "Arbeitszeiten regeln Arbeitsvertrag, Tarifvertrag oder Betriebsvereinbarung."
+              }
+            }
+          ]
+        },
+        {
+          "id": "konzentration",
+          "title": "Kooperation und Konzentration",
+          "notes": [
+            "Kooperation: Die Unternehmen bleiben rechtlich und im Wesentlichen auch wirtschaftlich selbstständig, zum Beispiel in einer Arbeitsgemeinschaft.",
+            "Kartell: Absprache selbstständiger Unternehmen, die den Wettbewerb beschränkt. Grundsätzlich verboten.",
+            "Konzern: rechtlich selbstständige Unternehmen unter einheitlicher Leitung. Fusion: Die Unternehmen verschmelzen und verlieren auch die rechtliche Selbstständigkeit.",
+            "Horizontal: gleiche Produktionsstufe. Vertikal: vor- oder nachgelagerte Stufe. Diagonal (anorganisch): verschiedene Branchen.",
+            "Das Gesetz gegen Wettbewerbsbeschränkungen (GWB) verbietet Kartelle und den Missbrauch einer marktbeherrschenden Stellung und sieht eine Fusionskontrolle vor.",
+            "Das Bundeskartellamt prüft große Zusammenschlüsse und kann sie untersagen. Bei EU-weiter Bedeutung ist die Europäische Kommission zuständig."
+          ],
+          "questions": [
+            {
+              "id": "ws-kon-001",
+              "type": "match",
+              "question": "Ordne jeder Form der Zusammenarbeit die passende Beschreibung zu.",
+              "pairs": [
+                [
+                  "Arbeitsgemeinschaft",
+                  "Selbstständige Unternehmen arbeiten für ein gemeinsames Projekt befristet zusammen"
+                ],
+                [
+                  "Kartell",
+                  "Selbstständige Unternehmen beschränken durch Absprachen den Wettbewerb"
+                ],
+                [
+                  "Konzern",
+                  "Rechtlich selbstständige Unternehmen stehen unter einheitlicher Leitung"
+                ],
+                [
+                  "Fusion",
+                  "Unternehmen verschmelzen zu einer einzigen rechtlichen Einheit"
+                ]
+              ],
+              "explanation": "Von der Arbeitsgemeinschaft bis zur Fusion nimmt die Selbstständigkeit ab. Im Kartell bleiben die Unternehmen selbstständig, schalten aber den Wettbewerb untereinander aus. Im Konzern geht die wirtschaftliche Selbstständigkeit verloren, bei der Fusion auch die rechtliche.",
+              "source": "§ 18 AktG, § 1 GWB"
+            },
+            {
+              "id": "ws-kon-002",
+              "type": "match",
+              "question": "Welche Art von Zusammenschluss liegt jeweils vor?",
+              "pairs": [
+                [
+                  "Zwei Softwarehäuser schließen sich zusammen",
+                  "Horizontaler Zusammenschluss"
+                ],
+                [
+                  "Ein Hardwarehersteller übernimmt seinen Chip-Zulieferer",
+                  "Vertikaler Zusammenschluss"
+                ],
+                [
+                  "Ein Softwarehaus kauft eine Bäckereikette",
+                  "Diagonaler Zusammenschluss"
+                ]
+              ],
+              "explanation": "Horizontal verbinden sich Unternehmen derselben Produktions- oder Handelsstufe, meist um Marktanteile zu gewinnen. Vertikal verbinden sich aufeinanderfolgende Stufen, um Beschaffung oder Absatz zu sichern. Diagonale (anorganische) Zusammenschlüsse verbinden verschiedene Branchen und streuen das Risiko."
+            },
+            {
+              "id": "ws-kon-003",
+              "type": "single",
+              "question": "Zwei große Anbieter von Unternehmenssoftware wollen fusionieren. Welche Befugnis hat das Bundeskartellamt?",
+              "options": [
+                "Es prüft den Zusammenschluss und kann ihn untersagen, wenn er den Wettbewerb erheblich behindern würde.",
+                "Es legt nach der Fusion die Verkaufspreise fest.",
+                "Es muss jeden Zusammenschluss genehmigen, wenn beide Unternehmen zustimmen.",
+                "Es hat keine Befugnis, Fusionen sind Sache der Unternehmen."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Zusammenschlüsse ab bestimmten Umsatzgrößen müssen vor dem Vollzug beim Bundeskartellamt angemeldet werden. Es untersagt sie, wenn dadurch wirksamer Wettbewerb erheblich behindert würde, vor allem wenn eine marktbeherrschende Stellung entsteht oder verstärkt wird.",
+              "source": "§ 35, § 36 und § 39 GWB"
+            },
+            {
+              "id": "ws-kon-004",
+              "type": "multiple",
+              "question": "Welche drei Ziele verfolgen Unternehmen typischerweise mit einem Zusammenschluss?",
+              "options": [
+                "Kosten senken, zum Beispiel durch gemeinsamen Einkauf und größere Stückzahlen",
+                "Die eigene Marktstellung stärken",
+                "Das unternehmerische Risiko auf mehrere Geschäftsfelder verteilen",
+                "Den Wettbewerb auf dem Markt verschärfen",
+                "Die Mitbestimmungsrechte des Betriebsrats erweitern"
+              ],
+              "correct": [
+                0,
+                1,
+                2
+              ],
+              "explanation": "Größere Einheiten können günstiger einkaufen und produzieren, Forschung und Entwicklung gemeinsam finanzieren und haben mehr Marktmacht. Wer in mehreren Branchen tätig ist, hängt weniger von einem einzelnen Markt ab.",
+              "hints": {
+                "3": "Zusammenschlüsse verringern die Zahl der Wettbewerber. Der Wettbewerb nimmt dadurch eher ab."
+              }
+            },
+            {
+              "id": "ws-kon-005",
+              "type": "single",
+              "question": "Welche Gefahr birgt eine starke Unternehmenskonzentration für die Verbraucher?",
+              "options": [
+                "Weniger Wettbewerb, dadurch tendenziell höhere Preise und geringere Auswahl",
+                "Sinkende Preise durch einen ruinösen Preiskampf",
+                "Ein Überangebot an gleichartigen Produkten",
+                "Den Wegfall der gesetzlichen Gewährleistung"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Je weniger Anbieter es gibt, desto geringer ist der Druck, mit Preis, Qualität und Neuerungen um Kunden zu werben. Marktbeherrschende Unternehmen können höhere Preise durchsetzen. Deshalb schützt der Staat den Wettbewerb durch das Kartellrecht."
+            },
+            {
+              "id": "ws-kon-006",
+              "type": "single",
+              "question": "Ein Softwarehersteller hat bei Bürosoftware einen Marktanteil von 80 %. Was verbietet ihm das Gesetz gegen Wettbewerbsbeschränkungen?",
+              "options": [
+                "Seine marktbeherrschende Stellung zu missbrauchen, etwa Wettbewerber gezielt zu behindern",
+                "Überhaupt einen so hohen Marktanteil zu haben",
+                "Seine Produkte weiterzuentwickeln",
+                "Gewinne zu erzielen"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Eine marktbeherrschende Stellung ist nicht verboten, wenn sie durch eigene Leistung entstanden ist. Verboten ist ihr Missbrauch: zum Beispiel unangemessen hohe Preise, die unbillige Behinderung von Wettbewerbern oder die sachlich nicht gerechtfertigte Ungleichbehandlung von Abnehmern.",
+              "hints": {
+                "1": "Größe allein ist nicht verboten. Erst der Missbrauch der Marktmacht ist es."
+              },
+              "source": "§ 19 GWB"
+            },
+            {
+              "id": "ws-kon-007",
+              "type": "single",
+              "question": "Worin liegt der wesentliche Unterschied zwischen Kooperation und Konzentration?",
+              "options": [
+                "Bei der Kooperation bleiben die Unternehmen wirtschaftlich selbstständig, bei der Konzentration geben sie diese Selbstständigkeit auf.",
+                "Kooperation ist immer verboten, Konzentration immer erlaubt.",
+                "Kooperation gibt es nur zwischen Unternehmen verschiedener Branchen.",
+                "Bei der Konzentration bleiben alle Beteiligten völlig unabhängig."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Kooperierende Unternehmen arbeiten in einzelnen Bereichen zusammen, entscheiden sonst aber weiter selbst. Bei der Konzentration unterstellt sich mindestens ein Unternehmen einer einheitlichen Leitung (Konzern) oder geht ganz in einem anderen auf (Fusion)."
+            },
+            {
+              "id": "ws-kon-008",
+              "type": "single",
+              "question": "Zwei weltweit tätige Konzerne mit Sitz in verschiedenen EU-Staaten wollen fusionieren. Der Zusammenschluss hat EU-weite Bedeutung. Wer führt die Fusionskontrolle durch?",
+              "options": [
+                "Die Europäische Kommission",
+                "Die Europäische Zentralbank",
+                "Der Europäische Gerichtshof",
+                "Die Industrie- und Handelskammer"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Überschreiten die Umsätze der beteiligten Unternehmen bestimmte Schwellen, hat der Zusammenschluss gemeinschaftsweite Bedeutung. Dann prüft nicht das Bundeskartellamt, sondern die Europäische Kommission nach der EU-Fusionskontrollverordnung.",
+              "hints": {
+                "1": "Die EZB ist für die Geldpolitik im Euroraum zuständig."
+              },
+              "source": "Verordnung (EG) Nr. 139/2004"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wirtschaftspolitik",
+      "title": "Wirtschaftsordnung & Politik",
+      "icon": "public",
+      "topics": [
+        {
+          "id": "ordnung",
+          "title": "Wirtschaftsordnung",
+          "notes": [
+            "Freie Marktwirtschaft: Der Markt steuert alles, der Staat setzt nur den rechtlichen Rahmen. Zentralverwaltungswirtschaft: Der Staat plant Produktion und Preise.",
+            "Soziale Marktwirtschaft: freier Markt mit Privateigentum und Wettbewerb, ergänzt um sozialen Ausgleich. Der Staat greift ein, wo der Markt zu unerwünschten Ergebnissen führt.",
+            "Bedürfnisse: Existenz-, Kultur- und Luxusbedürfnisse. Güter: freie und wirtschaftliche Güter, Konsum- und Produktionsgüter, Sachgüter, Dienstleistungen und Rechte.",
+            "Ökonomisches Prinzip: Maximalprinzip (gegebene Mittel, größtmöglicher Erfolg) und Minimalprinzip (gegebenes Ziel, geringstmöglicher Einsatz).",
+            "Einfacher Wirtschaftskreislauf: Haushalte liefern Arbeit und erhalten Einkommen, Unternehmen liefern Güter und erhalten Konsumausgaben. Geld- und Güterstrom laufen entgegengesetzt.",
+            "Das Bruttoinlandsprodukt (BIP) ist der Wert aller Waren und Dienstleistungen, die in einem Jahr im Inland für den Endverbrauch erzeugt werden. Real heißt preisbereinigt."
+          ],
+          "questions": [
+            {
+              "id": "ws-wo-001",
+              "type": "match",
+              "question": "Ordne jeder Wirtschaftsordnung die passende Rolle des Staates zu.",
+              "pairs": [
+                [
+                  "Freie Marktwirtschaft",
+                  "Der Staat schützt nur Eigentum, Sicherheit und Vertragsfreiheit"
+                ],
+                [
+                  "Soziale Marktwirtschaft",
+                  "Der Staat sichert den Wettbewerb und sorgt für sozialen Ausgleich"
+                ],
+                [
+                  "Zentralverwaltungswirtschaft",
+                  "Der Staat legt Produktion, Preise und Löhne in Plänen fest"
+                ]
+              ],
+              "explanation": "In der freien Marktwirtschaft hält sich der Staat aus dem Wirtschaftsgeschehen heraus („Nachtwächterstaat“). Die Zentralverwaltungswirtschaft ist das Gegenmodell mit staatlicher Planung. Die soziale Marktwirtschaft verbindet die Freiheit des Marktes mit sozialer Absicherung und Wettbewerbsschutz."
+            },
+            {
+              "id": "ws-wo-002",
+              "type": "multiple",
+              "question": "Welche drei Merkmale kennzeichnen die soziale Marktwirtschaft in Deutschland?",
+              "options": [
+                "Privateigentum an Produktionsmitteln",
+                "Preisbildung grundsätzlich durch Angebot und Nachfrage",
+                "Staatliche Wettbewerbs- und Sozialpolitik",
+                "Staatliche Produktionspläne für jede Branche",
+                "Verbot von Gewerkschaften"
+              ],
+              "correct": [
+                0,
+                1,
+                2
+              ],
+              "explanation": "Grundlage sind Privateigentum, Vertragsfreiheit, Gewerbefreiheit und freie Preisbildung. Der Staat greift ordnend ein: Er schützt den Wettbewerb durch das Kartellrecht und sichert die Menschen durch Sozialversicherung, Arbeitnehmerschutz und Umverteilung ab.",
+              "hints": {
+                "3": "Staatliche Produktionspläne sind das Merkmal der Zentralverwaltungswirtschaft.",
+                "4": "Die Koalitionsfreiheit ist im Grundgesetz garantiert, Tarifautonomie gehört zur sozialen Marktwirtschaft."
+              },
+              "source": "Art. 14 und Art. 20 GG"
+            },
+            {
+              "id": "ws-wo-003",
+              "type": "single",
+              "question": "Eine IT-Abteilung hat ein festes Budget von 5.000 € und soll damit einen möglichst leistungsfähigen Server beschaffen. Nach welchem Prinzip handelt sie?",
+              "options": [
+                "Maximalprinzip",
+                "Minimalprinzip",
+                "Solidaritätsprinzip",
+                "Äquivalenzprinzip"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Beim Maximalprinzip sind die Mittel vorgegeben (hier 5.000 €) und der Erfolg soll möglichst groß sein. Beim Minimalprinzip ist umgekehrt das Ziel vorgegeben und soll mit möglichst geringem Einsatz erreicht werden. Beides zugleich, also größter Erfolg mit geringstem Einsatz, ist logisch nicht möglich.",
+              "hints": {
+                "1": "Minimalprinzip wäre: Ein Server mit festgelegter Ausstattung soll so günstig wie möglich beschafft werden."
+              }
+            },
+            {
+              "id": "ws-wo-004",
+              "type": "single",
+              "question": "Was misst das Bruttoinlandsprodukt (BIP)?",
+              "options": [
+                "Den Wert aller Waren und Dienstleistungen, die in einem Jahr im Inland für den Endverbrauch hergestellt werden",
+                "Die Summe aller Löhne und Gehälter eines Jahres",
+                "Den Wert aller Exporte abzüglich der Importe",
+                "Die Steuereinnahmen des Staates in einem Jahr"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Das BIP ist die wichtigste Messgröße für die Wirtschaftsleistung eines Landes. Gezählt wird, was innerhalb der Landesgrenzen erzeugt wird, gleichgültig von wem. Vorleistungen werden abgezogen, damit nichts doppelt gezählt wird.",
+              "hints": {
+                "2": "Das ist der Außenbeitrag. Er ist nur ein Bestandteil des BIP."
+              }
+            },
+            {
+              "id": "ws-wo-005",
+              "type": "single",
+              "question": "Das nominale BIP eines Landes steigt um 4 %, im selben Jahr steigen die Preise um 4 %. Was folgt daraus für das reale BIP?",
+              "options": [
+                "Es ist praktisch unverändert, die Wirtschaftsleistung ist nicht gewachsen.",
+                "Es ist um 8 % gestiegen.",
+                "Es ist um 4 % gestiegen.",
+                "Es ist um 4 % gesunken."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Das nominale BIP wird in den Preisen des jeweiligen Jahres gemessen, das reale BIP ist preisbereinigt. Steigt das nominale BIP nur, weil alles teurer wurde, sind nicht mehr Güter erzeugt worden. Für das Wirtschaftswachstum zählt deshalb das reale BIP."
+            },
+            {
+              "id": "ws-wo-006",
+              "type": "match",
+              "question": "Zu welchem Wirtschaftssektor gehört welcher Betrieb?",
+              "pairs": [
+                [
+                  "Forstbetrieb",
+                  "Primärer Sektor (Urproduktion)"
+                ],
+                [
+                  "Hersteller von Netzwerkhardware",
+                  "Sekundärer Sektor (Industrie und Handwerk)"
+                ],
+                [
+                  "IT-Systemhaus",
+                  "Tertiärer Sektor (Dienstleistungen)"
+                ]
+              ],
+              "explanation": "Der primäre Sektor gewinnt Rohstoffe, etwa in Land- und Forstwirtschaft, Fischerei und Bergbau. Der sekundäre Sektor verarbeitet sie weiter. Der tertiäre Sektor erbringt Dienstleistungen wie Handel, Beratung und IT-Services. In Deutschland arbeiten heute die meisten Menschen im tertiären Sektor."
+            },
+            {
+              "id": "ws-wo-007",
+              "type": "single",
+              "question": "Welcher Geldstrom fließt im einfachen Wirtschaftskreislauf von den privaten Haushalten zu den Unternehmen?",
+              "options": [
+                "Konsumausgaben",
+                "Löhne und Gehälter",
+                "Subventionen",
+                "Steuern"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Im einfachen Kreislauf gibt es nur Haushalte und Unternehmen. Die Haushalte stellen Arbeit zur Verfügung und erhalten dafür Einkommen. Dieses Einkommen geben sie für Güter der Unternehmen aus, die Konsumausgaben fließen also zurück. Jedem Güterstrom steht ein Geldstrom in der Gegenrichtung gegenüber.",
+              "hints": {
+                "1": "Löhne fließen in der Gegenrichtung, von den Unternehmen an die Haushalte.",
+                "2": "Subventionen zahlt der Staat. Er kommt erst im erweiterten Kreislauf vor."
+              }
+            },
+            {
+              "id": "ws-wo-008",
+              "type": "match",
+              "question": "Ordne jedem Beispiel die passende Güterart zu.",
+              "pairs": [
+                [
+                  "Sonnenlicht",
+                  "Freies Gut"
+                ],
+                [
+                  "Fernseher im Wohnzimmer einer Familie",
+                  "Konsumgut"
+                ],
+                [
+                  "Server im Rechenzentrum eines Unternehmens",
+                  "Produktionsgut (Investitionsgut)"
+                ],
+                [
+                  "Fernwartung durch einen IT-Dienstleister",
+                  "Dienstleistung"
+                ],
+                [
+                  "Softwarelizenz",
+                  "Recht"
+                ]
+              ],
+              "explanation": "Freie Güter sind unbegrenzt vorhanden und kosten nichts. Wirtschaftliche Güter sind knapp und haben einen Preis. Sie werden nach der Verwendung unterschieden: Konsumgüter dienen dem privaten Verbrauch, Produktionsgüter der Herstellung anderer Güter. Immaterielle Güter sind Dienstleistungen und Rechte."
+            },
+            {
+              "id": "ws-wo-009",
+              "type": "multiple",
+              "question": "Welche drei gelten als die klassischen volkswirtschaftlichen Produktionsfaktoren?",
+              "options": [
+                "Arbeit",
+                "Boden (Natur)",
+                "Kapital",
+                "Gewinn",
+                "Nachfrage"
+              ],
+              "correct": [
+                0,
+                1,
+                2
+              ],
+              "explanation": "Die Volkswirtschaftslehre unterscheidet Arbeit, Boden und Kapital. Boden steht für die Natur mit Standort und Rohstoffen. Kapital meint hier Sachkapital wie Maschinen, Gebäude und Rechner. Oft wird Wissen (Bildung) als vierter Faktor ergänzt.",
+              "hints": {
+                "3": "Der Gewinn ist ein Ergebnis des Wirtschaftens, kein Faktor, der in die Produktion eingeht."
+              }
+            },
+            {
+              "id": "ws-wo-010",
+              "type": "match",
+              "question": "Welche Art von Bedürfnis liegt jeweils vor?",
+              "pairs": [
+                [
+                  "Nahrung, Kleidung und Wohnung",
+                  "Existenzbedürfnis"
+                ],
+                [
+                  "Konzertbesuch oder ein Buch",
+                  "Kulturbedürfnis"
+                ],
+                [
+                  "Sportwagen oder teurer Schmuck",
+                  "Luxusbedürfnis"
+                ]
+              ],
+              "explanation": "Existenzbedürfnisse müssen befriedigt werden, um zu leben. Kulturbedürfnisse entstehen aus dem Leben in der Gesellschaft, etwa der Wunsch nach Bildung und Unterhaltung. Luxusbedürfnisse gehen über den üblichen Lebensstandard hinaus. Die Grenzen verschieben sich mit dem Wohlstand einer Gesellschaft."
+            }
+          ]
+        },
+        {
+          "id": "konjunktur",
+          "title": "Konjunktur und Geldpolitik",
+          "notes": [
+            "Konjunkturphasen: Aufschwung (Expansion), Hochkonjunktur (Boom), Abschwung (Rezession), Tiefstand (Depression).",
+            "Magisches Viereck des Stabilitätsgesetzes: stabiles Preisniveau, hoher Beschäftigungsstand, außenwirtschaftliches Gleichgewicht, stetiges und angemessenes Wirtschaftswachstum.",
+            "Inflation: Das Preisniveau steigt anhaltend, die Kaufkraft des Geldes sinkt. Deflation: Das Preisniveau sinkt anhaltend.",
+            "Die Europäische Zentralbank (EZB) sichert die Preisstabilität im Euroraum. Höhere Leitzinsen verteuern Kredite und bremsen Nachfrage und Preise, niedrigere Leitzinsen beleben.",
+            "Antizyklische Fiskalpolitik: Der Staat gibt im Abschwung mehr aus oder senkt Steuern und hält sich im Boom zurück.",
+            "EU-Binnenmarkt: freier Verkehr von Waren, Personen, Dienstleistungen und Kapital."
+          ],
+          "questions": [
+            {
+              "id": "ws-kj-001",
+              "type": "order",
+              "question": "Bringe die Phasen eines Konjunkturzyklus in die richtige Reihenfolge, beginnend mit dem Aufschwung (oben).",
+              "items": [
+                "Aufschwung (Expansion)",
+                "Hochkonjunktur (Boom)",
+                "Abschwung (Rezession)",
+                "Tiefstand (Depression)"
+              ],
+              "explanation": "Im Aufschwung steigen Aufträge, Produktion und Beschäftigung. Im Boom sind die Kapazitäten voll ausgelastet, Preise und Löhne steigen. Im Abschwung gehen Nachfrage und Produktion zurück, im Tiefstand ist die Arbeitslosigkeit hoch. Danach beginnt der Zyklus von vorn."
+            },
+            {
+              "id": "ws-kj-002",
+              "type": "multiple",
+              "question": "Welche drei Merkmale sind typisch für die Hochkonjunktur (Boom)?",
+              "options": [
+                "Die Produktionskapazitäten sind voll ausgelastet.",
+                "Die Preise steigen spürbar.",
+                "Die Arbeitslosigkeit ist niedrig.",
+                "Die Unternehmen bauen in großem Umfang Personal ab.",
+                "Die Nachfrage nach Investitionsgütern bricht ein."
+              ],
+              "correct": [
+                0,
+                1,
+                2
+              ],
+              "explanation": "Im Boom ist die Nachfrage hoch, die Unternehmen arbeiten an der Kapazitätsgrenze und suchen Fachkräfte. Weil das Angebot kaum noch ausgeweitet werden kann, steigen Preise, Löhne und Zinsen.",
+              "hints": {
+                "3": "Personalabbau ist typisch für Abschwung und Tiefstand.",
+                "4": "Auch das kennzeichnet den Abschwung."
+              }
+            },
+            {
+              "id": "ws-kj-003",
+              "type": "multiple",
+              "question": "Welche vier Ziele bilden das magische Viereck des Stabilitätsgesetzes?",
+              "options": [
+                "Stabilität des Preisniveaus",
+                "Hoher Beschäftigungsstand",
+                "Außenwirtschaftliches Gleichgewicht",
+                "Stetiges und angemessenes Wirtschaftswachstum",
+                "Gerechte Einkommens- und Vermögensverteilung",
+                "Schutz der natürlichen Umwelt"
+              ],
+              "correct": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "explanation": "Das Stabilitätsgesetz von 1967 verpflichtet Bund und Länder, diese vier Ziele gleichzeitig anzustreben. Gerechte Verteilung und Umweltschutz sind ebenfalls wichtige Ziele der Wirtschaftspolitik. Mit ihnen wird das Viereck zum magischen Sechseck erweitert, im Gesetz stehen sie aber nicht.",
+              "hints": {
+                "4": "Dieses Ziel gehört erst zum erweiterten magischen Sechseck.",
+                "5": "Auch der Umweltschutz gehört erst zum magischen Sechseck."
+              },
+              "source": "§ 1 StabG"
+            },
+            {
+              "id": "ws-kj-004",
+              "type": "single",
+              "question": "Warum wird das Viereck der wirtschaftspolitischen Ziele „magisch“ genannt?",
+              "options": [
+                "Weil sich nicht alle vier Ziele gleichzeitig vollständig erreichen lassen",
+                "Weil die Ziele nur von der EZB erreicht werden können",
+                "Weil die Ziele geheim sind",
+                "Weil die Ziele jedes Jahr neu ausgelost werden"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Zwischen den Zielen bestehen Konflikte. Kurbelt der Staat zum Beispiel die Nachfrage an, um die Beschäftigung zu erhöhen, steigen häufig auch die Preise. Alle vier Ziele zugleich zu erreichen, bräuchte magische Kräfte."
+            },
+            {
+              "id": "ws-kj-005",
+              "type": "single",
+              "question": "Was versteht man unter Inflation?",
+              "options": [
+                "Einen anhaltenden Anstieg des allgemeinen Preisniveaus, durch den die Kaufkraft des Geldes sinkt",
+                "Einen einmaligen Preisanstieg bei einem einzelnen Produkt",
+                "Einen anhaltenden Rückgang des allgemeinen Preisniveaus",
+                "Einen Rückgang der Wirtschaftsleistung in zwei Quartalen in Folge"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Bei Inflation steigt das Preisniveau insgesamt und über längere Zeit. Für denselben Geldbetrag bekommt man weniger Güter, die Kaufkraft sinkt. Gemessen wird sie am Verbraucherpreisindex, der die Preise eines festen Warenkorbs verfolgt.",
+              "hints": {
+                "2": "Das ist die Deflation.",
+                "3": "Das beschreibt eine Rezession."
+              }
+            },
+            {
+              "id": "ws-kj-006",
+              "type": "number",
+              "question": "Der Warenkorb eines Haushalts kostete im Vorjahr 400 €, heute kostet derselbe Warenkorb 412 €. Wie hoch ist die Inflationsrate in Prozent?",
+              "answer": 3,
+              "unit": "%",
+              "explanation": "Preisanstieg: 412 € − 400 € = 12 €. Inflationsrate: 12 € ÷ 400 € × 100 = 3 %. Wer im selben Zeitraum weniger als 3 % mehr Lohn erhält, kann sich real weniger leisten."
+            },
+            {
+              "id": "ws-kj-007",
+              "type": "single",
+              "question": "Was ist das vorrangige Ziel der Europäischen Zentralbank (EZB)?",
+              "options": [
+                "Die Preisstabilität im Euroraum zu gewährleisten",
+                "Die Staatshaushalte der Mitgliedstaaten zu finanzieren",
+                "Die Steuersätze in der EU festzulegen",
+                "Die Gewinne der Geschäftsbanken zu sichern"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Die EZB ist unabhängig von den Regierungen und vorrangig der Preisstabilität verpflichtet. Sie strebt mittelfristig eine Inflationsrate von 2 % an. Ihr wichtigstes Werkzeug sind die Leitzinsen, zu denen sich Geschäftsbanken bei ihr Geld leihen oder Geld anlegen können.",
+              "hints": {
+                "1": "Die direkte Finanzierung von Staatshaushalten ist der EZB ausdrücklich verboten."
+              },
+              "source": "Art. 127 AEUV"
+            },
+            {
+              "id": "ws-kj-008",
+              "type": "single",
+              "question": "Die Inflationsrate im Euroraum ist deutlich zu hoch. Die EZB erhöht deshalb die Leitzinsen. Welche Wirkung soll das haben?",
+              "options": [
+                "Kredite werden teurer, Nachfrage und Investitionen gehen zurück, der Preisauftrieb lässt nach.",
+                "Kredite werden billiger, die Nachfrage steigt.",
+                "Die Löhne steigen automatisch im selben Umfang.",
+                "Die Staatsausgaben werden gesetzlich gedeckelt."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Höhere Leitzinsen geben die Banken an ihre Kunden weiter. Unternehmen investieren weniger auf Kredit, Verbraucher sparen eher, als zu konsumieren. Die sinkende Nachfrage dämpft die Preise. Umgekehrt senkt die EZB die Zinsen, um eine schwache Wirtschaft zu beleben.",
+              "hints": {
+                "1": "Das wäre die Wirkung einer Zinssenkung."
+              }
+            },
+            {
+              "id": "ws-kj-009",
+              "type": "single",
+              "question": "Was bedeutet antizyklische Fiskalpolitik in einer Rezession?",
+              "options": [
+                "Der Staat erhöht seine Ausgaben oder senkt Steuern, um die Nachfrage zu stützen.",
+                "Der Staat kürzt seine Ausgaben, weil auch die Steuereinnahmen sinken.",
+                "Die EZB senkt die Leitzinsen.",
+                "Der Staat verbietet Preiserhöhungen."
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Fiskalpolitik ist die Steuerung der Konjunktur über Staatseinnahmen und -ausgaben. Antizyklisch heißt: gegen den Konjunkturverlauf. Im Abschwung gleicht der Staat die fehlende private Nachfrage aus, im Boom bremst er und baut Schulden ab.",
+              "hints": {
+                "1": "Das wäre prozyklisch und würde den Abschwung verstärken.",
+                "2": "Zinsentscheidungen sind Geldpolitik und Sache der EZB, nicht des Staates."
+              },
+              "source": "§ 5 und § 6 StabG"
+            },
+            {
+              "id": "ws-kj-010",
+              "type": "multiple",
+              "question": "Welche vier Grundfreiheiten kennzeichnen den Europäischen Binnenmarkt?",
+              "options": [
+                "Freier Warenverkehr",
+                "Freier Personenverkehr",
+                "Freier Dienstleistungsverkehr",
+                "Freier Kapital- und Zahlungsverkehr",
+                "Freie Wahl der Landeswährung",
+                "Freie Festlegung von Zöllen durch jeden Mitgliedstaat"
+              ],
+              "correct": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "explanation": "Im Binnenmarkt können Waren ohne Zölle gehandelt werden, EU-Bürger dürfen in jedem Mitgliedstaat leben und arbeiten, Unternehmen dürfen ihre Dienste überall anbieten und Kapital darf frei fließen. Für einen deutschen IT-Dienstleister heißt das zum Beispiel: Er kann Kunden in Österreich ohne besondere Genehmigung betreuen.",
+              "hints": {
+                "5": "Zölle zwischen den Mitgliedstaaten sind abgeschafft, nach außen gilt ein gemeinsamer Zolltarif."
+              },
+              "source": "Art. 26 AEUV"
+            },
+            {
+              "id": "ws-kj-011",
+              "type": "match",
+              "question": "Welche Art von Arbeitslosigkeit liegt jeweils vor?",
+              "pairs": [
+                [
+                  "Im Winter ruhen viele Baustellen",
+                  "Saisonale Arbeitslosigkeit"
+                ],
+                [
+                  "In der Rezession fehlen den Unternehmen Aufträge",
+                  "Konjunkturelle Arbeitslosigkeit"
+                ],
+                [
+                  "Ein Berufsbild wird durch Automatisierung dauerhaft überflüssig",
+                  "Strukturelle Arbeitslosigkeit"
+                ],
+                [
+                  "Zwischen altem und neuem Arbeitsplatz liegen einige Wochen",
+                  "Friktionelle Arbeitslosigkeit"
+                ]
+              ],
+              "explanation": "Saisonale und friktionelle Arbeitslosigkeit sind kurzfristig und kaum zu vermeiden. Konjunkturelle Arbeitslosigkeit verschwindet im Aufschwung wieder. Am hartnäckigsten ist die strukturelle: Die Qualifikationen der Arbeitslosen passen nicht mehr zu den offenen Stellen. Dagegen helfen Weiterbildung und Umschulung."
+            },
+            {
+              "id": "ws-kj-012",
+              "type": "multiple",
+              "question": "Welche zwei Folgen der Globalisierung treffen auf die IT-Branche zu?",
+              "options": [
+                "Entwicklungs- und Supportleistungen können weltweit eingekauft und angeboten werden.",
+                "Der Wettbewerbsdruck steigt, weil Anbieter aus aller Welt konkurrieren.",
+                "Die Unternehmen sind nur noch an das Recht ihres Heimatlandes gebunden.",
+                "Internationale Lieferketten für Hardware verlieren an Bedeutung."
+              ],
+              "correct": [
+                0,
+                1
+              ],
+              "explanation": "Globalisierung meint die wachsende weltweite Verflechtung von Wirtschaft, Kommunikation und Arbeit. Für die IT bedeutet das größere Absatzmärkte und die Möglichkeit, Leistungen auszulagern (Offshoring), aber auch mehr Konkurrenz und die Abhängigkeit von internationalen Lieferketten.",
+              "hints": {
+                "2": "Im Gegenteil: Wer international tätig ist, muss zusätzlich das Recht der Zielländer beachten, etwa beim Datenschutz.",
+                "3": "Die Abhängigkeit von weltweiten Lieferketten nimmt zu, wie Engpässe bei Chips gezeigt haben."
+              }
             }
           ]
         }

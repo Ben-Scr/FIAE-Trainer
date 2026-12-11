@@ -681,6 +681,8 @@ IconData categoryIcon(String name) => switch (name) {
   'groups' => Icons.groups_rounded,
   'health' => Icons.health_and_safety_rounded,
   'business' => Icons.business_rounded,
+  'devices' => Icons.devices_rounded,
+  'public' => Icons.public_rounded,
   _ => Icons.menu_book_rounded,
 };
 

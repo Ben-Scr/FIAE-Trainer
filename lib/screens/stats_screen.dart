@@ -211,9 +211,9 @@ class _TileGrid extends StatelessWidget {
   }
 }
 
-/// Lernzeit der letzten sieben Tage als Säulen mit Ziellinie bei fünf
-/// Minuten. Tage mit erreichtem Tagesziel sind kräftig gefüllt, angefangene
-/// Tage blass, heute ist hervorgehoben.
+/// Lernzeit der letzten sieben Tage als Säulen. Tage mit erreichtem
+/// Tagesziel sind kräftig gefüllt, angefangene Tage blass, heute ist
+/// hervorgehoben.
 class _WeekChart extends StatelessWidget {
   const _WeekChart({required this.days, required this.now});
   final Map<String, DayActivity> days;
@@ -221,9 +221,6 @@ class _WeekChart extends StatelessWidget {
 
   static const _chartHeight = 132.0;
   static const _labelHeight = 20.0;
-
-  /// Breite des Randstreifens für die Beschriftung der Ziellinie.
-  static const _gutter = 44.0;
 
   static String _minutes(int seconds) {
     if (seconds == 0) return '';
@@ -240,13 +237,11 @@ class _WeekChart extends StatelessWidget {
     ];
     final seconds = [for (final d in week) days[dayKey(d)]?.seconds ?? 0];
     final total = seconds.fold<int>(0, (a, b) => a + b);
-    final reached = seconds.where((s) => s >= streakGoalSeconds).length;
-    // Die Ziellinie liegt nie höher als auf 60 % der Diagrammhöhe.
-    final top = math.max(
-      streakGoalSeconds / 0.6,
-      seconds.reduce(math.max) * 1.08,
-    );
-    final goalY = _chartHeight * streakGoalSeconds / top;
+    final goal = [for (final d in week) dayGoalReached(days[dayKey(d)])];
+    final reached = goal.where((r) => r).length;
+    // Kurze Tage füllen das Diagramm nicht aus: Die Skala reicht mindestens
+    // bis zehn Minuten.
+    final top = math.max(600.0, seconds.reduce(math.max) * 1.08);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -280,85 +275,54 @@ class _WeekChart extends StatelessWidget {
         const SizedBox(height: 18),
         SizedBox(
           height: _chartHeight + _labelHeight,
-          child: Stack(
-            children: [
-              // Die Ziellinie endet vor ihrer Beschriftung, die in einem
-              // eigenen Randstreifen rechts neben den Säulen steht.
-              Positioned(
-                left: 0,
-                right: _gutter,
-                bottom: goalY - 0.75,
-                child: CustomPaint(
-                  painter: _DashedLinePainter(muted.withValues(alpha: 0.45)),
-                  size: const Size(double.infinity, 1.5),
-                ),
-              ),
-              Positioned(
-                right: 0,
-                bottom: goalY - 7,
-                child: Text(
-                  '5 min',
-                  style: theme.textTheme.labelSmall!.copyWith(fontSize: 11),
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.only(right: _gutter),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    for (var i = 0; i < 7; i++)
-                      Expanded(
-                        child: Semantics(
-                          label:
-                              '${weekdayShort(context, week[i])}: ${formatDuration(seconds[i])}',
-                          child: _Bar(
-                            share: seconds[i] / top,
-                            label: _minutes(seconds[i]),
-                            reached: seconds[i] >= streakGoalSeconds,
-                            empty: seconds[i] == 0,
-                            maxHeight: _chartHeight,
-                          ),
-                        ),
-                      ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 8),
-        Padding(
-          padding: const EdgeInsets.only(right: _gutter),
           child: Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               for (var i = 0; i < 7; i++)
                 Expanded(
-                  child: Center(
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 8,
-                        vertical: 4,
-                      ),
-                      decoration: BoxDecoration(
-                        color: i == 6
-                            ? theme.colorScheme.primary.withValues(alpha: 0.14)
-                            : Colors.transparent,
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                      child: Text(
-                        weekdayShort(context, week[i]),
-                        style: theme.textTheme.labelSmall!.copyWith(
-                          color: i == 6 ? theme.colorScheme.primary : muted,
-                          fontWeight: i == 6
-                              ? FontWeight.w800
-                              : FontWeight.w600,
-                        ),
-                      ),
+                  child: Semantics(
+                    label:
+                        '${weekdayShort(context, week[i])}: ${formatDuration(seconds[i])}',
+                    child: _Bar(
+                      share: seconds[i] / top,
+                      label: _minutes(seconds[i]),
+                      reached: goal[i],
+                      empty: seconds[i] == 0,
+                      maxHeight: _chartHeight,
                     ),
                   ),
                 ),
             ],
           ),
+        ),
+        const SizedBox(height: 8),
+        Row(
+          children: [
+            for (var i = 0; i < 7; i++)
+              Expanded(
+                child: Center(
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 4,
+                    ),
+                    decoration: BoxDecoration(
+                      color: i == 6
+                          ? theme.colorScheme.primary.withValues(alpha: 0.14)
+                          : Colors.transparent,
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: Text(
+                      weekdayShort(context, week[i]),
+                      style: theme.textTheme.labelSmall!.copyWith(
+                        color: i == 6 ? theme.colorScheme.primary : muted,
+                        fontWeight: i == 6 ? FontWeight.w800 : FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+          ],
         ),
         const SizedBox(height: 14),
         Wrap(
@@ -371,7 +335,7 @@ class _WeekChart extends StatelessWidget {
             ),
             _LegendDot(
               color: AppColors.flame.withValues(alpha: 0.35),
-              label: context.l10n.under5Minutes,
+              label: context.l10n.dailyGoalOpen,
             ),
             Text(
               context.l10n.numbersMinutesPerDay,
@@ -459,32 +423,6 @@ class _LegendDot extends StatelessWidget {
       Text(label, style: Theme.of(context).textTheme.labelSmall),
     ],
   );
-}
-
-class _DashedLinePainter extends CustomPainter {
-  _DashedLinePainter(this.color);
-  final Color color;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = color
-      ..strokeWidth = size.height
-      ..strokeCap = StrokeCap.round;
-    const dash = 5.0;
-    const gap = 5.0;
-    final y = size.height / 2;
-    for (var x = 0.0; x < size.width; x += dash + gap) {
-      canvas.drawLine(
-        Offset(x, y),
-        Offset(math.min(x + dash, size.width), y),
-        paint,
-      );
-    }
-  }
-
-  @override
-  bool shouldRepaint(_DashedLinePainter old) => old.color != color;
 }
 
 class _CategoryRow extends StatelessWidget {

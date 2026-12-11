@@ -115,18 +115,16 @@ class AppStore extends Notifier<AppData> {
   /// Verbucht zusätzliche Lernzeit, etwa das Lesen der Erklärung.
   void addStudyTime(Question question, int seconds) {
     if (seconds <= 0) return;
-    final now = _now;
-    final wasGoalReached = _goalReached(state, now);
-    final next = state.copyWith(
-      days: _addActivity(
-        state.days,
-        now,
-        question.categoryKey,
-        CategoryActivity(seconds: seconds),
+    _commit(
+      state.copyWith(
+        days: _addActivity(
+          state.days,
+          _now,
+          question.categoryKey,
+          CategoryActivity(seconds: seconds),
+        ),
       ),
     );
-    _commit(next);
-    if (!wasGoalReached && _goalReached(next, now)) syncReminders();
   }
 
   /// Speichert eine abgegebene Testprüfung. Die Antworten fließen in den
@@ -230,7 +228,7 @@ class AppStore extends Notifier<AppData> {
   }
 
   static bool _goalReached(AppData data, DateTime now) =>
-      (data.days[dayKey(now)]?.seconds ?? 0) >= streakGoalSeconds;
+      dayGoalReached(data.days[dayKey(now)]);
 
   static Map<String, DayActivity> _addActivity(
     Map<String, DayActivity> days,

@@ -89,18 +89,20 @@ void main() {
     await tester.pump();
   }
 
-  test('Antworten zählen als Lernzeit und ab fünf Minuten für die Streak', () {
+  test('Antworten zählen als Lernzeit und ab zehn Fragen für die Streak', () {
     final store = container.read(appStoreProvider.notifier);
     final q = content.question('ws-bbig-001')!;
-    for (var i = 0; i < 4; i++) {
-      store.recordAnswer(q, correct: true, seconds: 60);
+    for (var i = 0; i < 9; i++) {
+      store.recordAnswer(q, correct: true, seconds: 30);
     }
+    // Lernzeit allein reicht nicht, es zählen nur beantwortete Fragen.
+    store.addStudyTime(q, 600);
     expect(currentStreak(container.read(appStoreProvider).days, now), 0);
-    store.addStudyTime(q, 60);
+    store.recordAnswer(q, correct: true, seconds: 30);
     final data = container.read(appStoreProvider);
     expect(currentStreak(data.days, now), 1);
-    expect(totalsByCategory(data.days)['wiso/ausbildung']!.seconds, 300);
-    expect(storage.data.days[dayKey(now)]!.answered, 4);
+    expect(totalsByCategory(data.days)['wiso/ausbildung']!.seconds, 900);
+    expect(storage.data.days[dayKey(now)]!.answered, 10);
   });
 
   test('eine Wiederholung in derselben Sitzung ändert den Lernplan nicht', () {
@@ -164,7 +166,7 @@ void main() {
           body: StreakCelebration(
             streak: 7,
             highlight: 'Eine ganze Woche am Stück!',
-            footer: 'Heute gelernt: 5:00 von 5:00 Minuten',
+            footer: 'Heute beantwortet: 10 von 10 Fragen',
           ),
         ),
       ),

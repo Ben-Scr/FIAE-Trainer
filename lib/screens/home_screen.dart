@@ -23,8 +23,8 @@ class HomeScreen extends ConsumerWidget {
     final now = ref.watch(clockProvider)();
 
     final streak = currentStreak(data.days, now);
-    final todaySeconds = data.days[dayKey(now)]?.seconds ?? 0;
-    final goalReached = todaySeconds >= streakGoalSeconds;
+    final todayAnswers = data.days[dayKey(now)]?.answered ?? 0;
+    final goalReached = todayAnswers >= streakGoalAnswers;
     final due = dueCount(content, data, now);
     final overall = weightedProgress(content, data.cards);
     final examDate = data.settings.examDate;
@@ -69,7 +69,7 @@ class HomeScreen extends ConsumerWidget {
             ),
             const SizedBox(height: 20),
             _TodayCard(
-              todaySeconds: todaySeconds,
+              todayAnswers: todayAnswers,
               goalReached: goalReached,
               due: due,
               streak: streak,
@@ -201,8 +201,8 @@ class _StreakSheet extends StatelessWidget {
     final muted = theme.colorScheme.onSurfaceVariant;
     final streak = currentStreak(days, now);
     final longest = longestStreak(days);
-    final today = days[dayKey(now)]?.seconds ?? 0;
-    final reachedToday = today >= streakGoalSeconds;
+    final today = days[dayKey(now)]?.answered ?? 0;
+    final reachedToday = today >= streakGoalAnswers;
     final week = [
       for (var i = 6; i >= 0; i--) DateTime(now.year, now.month, now.day - i),
     ];
@@ -211,11 +211,9 @@ class _StreakSheet extends StatelessWidget {
     if (reachedToday) {
       status = context.l10n.streakStatusReached;
     } else if (streak > 0) {
-      status = context.l10n.streakStatusAtRisk(
-        time: formatClock(streakGoalSeconds - today),
-      );
+      status = context.l10n.streakStatusAtRisk(n: streakGoalAnswers - today);
     } else {
-      status = context.l10n.streakStatusStart;
+      status = context.l10n.streakStatusStart(n: streakGoalAnswers);
     }
 
     return SafeArea(
@@ -261,7 +259,7 @@ class _StreakSheet extends StatelessWidget {
                   Expanded(
                     child: _DayMark(
                       label: weekdayShort(context, day),
-                      seconds: days[dayKey(day)]?.seconds ?? 0,
+                      answers: days[dayKey(day)]?.answered ?? 0,
                       today: i == 6,
                     ),
                   ),
@@ -270,8 +268,11 @@ class _StreakSheet extends StatelessWidget {
             const SizedBox(height: 22),
             const Divider(),
             _SheetRow(
-              label: context.l10n.studiedToday,
-              value: '${formatClock(today.clamp(0, 5999))} min',
+              label: context.l10n.answeredToday,
+              value: context.l10n.ofGoalQuestions(
+                n: today,
+                goal: streakGoalAnswers,
+              ),
             ),
             const Divider(),
             _SheetRow(
@@ -281,7 +282,7 @@ class _StreakSheet extends StatelessWidget {
             const Divider(),
             const SizedBox(height: 14),
             Text(
-              context.l10n.streakRule,
+              context.l10n.streakRule(n: streakGoalAnswers),
               style: theme.textTheme.bodySmall!.copyWith(color: muted),
             ),
           ],
@@ -294,18 +295,18 @@ class _StreakSheet extends StatelessWidget {
 class _DayMark extends StatelessWidget {
   const _DayMark({
     required this.label,
-    required this.seconds,
+    required this.answers,
     required this.today,
   });
   final String label;
-  final int seconds;
+  final int answers;
   final bool today;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final reached = seconds >= streakGoalSeconds;
-    final started = seconds > 0 && !reached;
+    final reached = answers >= streakGoalAnswers;
+    final started = answers > 0 && !reached;
     return Semantics(
       label:
           '$label: ${reached
@@ -370,13 +371,13 @@ class _SheetRow extends StatelessWidget {
 
 class _TodayCard extends StatelessWidget {
   const _TodayCard({
-    required this.todaySeconds,
+    required this.todayAnswers,
     required this.goalReached,
     required this.due,
     required this.streak,
   });
 
-  final int todaySeconds;
+  final int todayAnswers;
   final bool goalReached;
   final int due;
   final int streak;
@@ -392,8 +393,8 @@ class _TodayCard extends StatelessWidget {
           ? context.l10n.streakStartsToday
           : context.l10n.streakStandsAt(n: streak);
     } else {
-      headline = context.l10n.minutesLeft(
-        time: formatClock(streakGoalSeconds - todaySeconds),
+      headline = context.l10n.questionsLeft(
+        n: streakGoalAnswers - todayAnswers,
       );
       detail = context.l10n.thenDayCounts;
     }
@@ -405,12 +406,12 @@ class _TodayCard extends StatelessWidget {
           Row(
             children: [
               ProgressRing(
-                value: todaySeconds / streakGoalSeconds,
+                value: todayAnswers / streakGoalAnswers,
                 color: AppColors.flame,
                 size: 88,
                 stroke: 7,
                 child: Text(
-                  formatClock(todaySeconds.clamp(0, 5999)),
+                  '$todayAnswers/$streakGoalAnswers',
                   style: theme.textTheme.titleLarge!.copyWith(
                     fontSize: 21,
                     fontWeight: FontWeight.w800,

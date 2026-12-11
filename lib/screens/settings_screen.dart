@@ -525,18 +525,20 @@ class _LanguageDropdown extends StatelessWidget {
         offset: const Offset(0, 6),
         // Die Liste ist so breit wie das Feld.
         constraints: BoxConstraints.tightFor(width: constraints.maxWidth),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+        menuPadding: const EdgeInsets.symmetric(vertical: 6),
+        color: scheme.surface,
+        surfaceTintColor: Colors.transparent,
+        elevation: 6,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppSpace.radius),
+          side: BorderSide(color: scheme.outlineVariant),
+        ),
         itemBuilder: (context) => [
           for (final language in AppLanguage.values)
-            PopupMenuItem(
+            _LanguageMenuItem(
               value: language,
-              child: Row(
-                children: [
-                  Expanded(child: entry(language)),
-                  if (language == value)
-                    Icon(Icons.check_rounded, size: 20, color: scheme.primary),
-                ],
-              ),
+              selected: language == value,
+              child: entry(language),
             ),
         ],
         child: AppCard(
@@ -550,6 +552,58 @@ class _LanguageDropdown extends StatelessWidget {
                 color: scheme.onSurfaceVariant,
               ),
             ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Eintrag der Sprachliste: abgerundet und mit Abstand zum Rand des Menüs,
+/// passend zu den Karten. Der gewählte Eintrag ist abgehakt.
+class _LanguageMenuItem extends PopupMenuEntry<AppLanguage> {
+  const _LanguageMenuItem({
+    required this.value,
+    required this.selected,
+    required this.child,
+  });
+  final AppLanguage value;
+  final bool selected;
+  final Widget child;
+
+  @override
+  double get height => 50;
+
+  @override
+  bool represents(AppLanguage? value) => value == this.value;
+
+  @override
+  State<_LanguageMenuItem> createState() => _LanguageMenuItemState();
+}
+
+class _LanguageMenuItemState extends State<_LanguageMenuItem> {
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final radius = BorderRadius.circular(AppSpace.radiusSmall);
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+      child: Material(
+        color: Colors.transparent,
+        borderRadius: radius,
+        child: InkWell(
+          borderRadius: radius,
+          onTap: () => Navigator.pop(context, widget.value),
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 46),
+            padding: const EdgeInsets.symmetric(horizontal: 10),
+            child: Row(
+              children: [
+                Expanded(child: widget.child),
+                if (widget.selected)
+                  Icon(Icons.check_rounded, size: 20, color: scheme.primary),
+              ],
+            ),
           ),
         ),
       ),

@@ -122,8 +122,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen>
     _repeats.clear();
     _wrong.clear();
     _sessionSeconds = 0;
-    _goalReachedAtStart =
-        (data.days[dayKey(now)]?.seconds ?? 0) >= streakGoalSeconds;
+    _goalReachedAtStart = dayGoalReached(data.days[dayKey(now)]);
     if (_queue.isNotEmpty) _showQuestion();
   }
 
@@ -625,11 +624,12 @@ class _Summary extends ConsumerWidget {
     final total = firstTry.length;
     final right = firstTry.values.where((v) => v).length;
     final share = total == 0 ? 0.0 : right / total;
-    final todaySeconds = data.days[dayKey(now)]?.seconds ?? 0;
-    final goalReached = todaySeconds >= streakGoalSeconds;
+    final todayAnswers = data.days[dayKey(now)]?.answered ?? 0;
+    final goalReached = todayAnswers >= streakGoalAnswers;
     final streak = currentStreak(data.days, now);
     final todayLine = context.l10n.studiedTodayOf(
-      time: formatClock(todaySeconds),
+      n: todayAnswers,
+      goal: streakGoalAnswers,
     );
     final ringColor = share >= 0.5
         ? AppColors.successOf(context)
@@ -724,11 +724,10 @@ class _Summary extends ConsumerWidget {
                                     Text(
                                       goalReached
                                           ? context.l10n.streakLabel(n: streak)
-                                          : context.l10n.timeToGoal(
-                                              time: formatClock(
-                                                streakGoalSeconds -
-                                                    todaySeconds,
-                                              ),
+                                          : context.l10n.questionsToGoal(
+                                              n:
+                                                  streakGoalAnswers -
+                                                  todayAnswers,
                                             ),
                                       style: theme.textTheme.titleMedium,
                                     ),

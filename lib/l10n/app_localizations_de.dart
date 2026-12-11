@@ -177,26 +177,39 @@ class AppLocalizationsDe extends AppLocalizations {
       'Heute zählt bereits. Morgen geht es weiter.';
 
   @override
-  String streakStatusAtRisk({required Object time}) {
-    return 'Noch $time Minuten lernen, sonst endet die Streak heute.';
+  String streakStatusAtRisk({required num n}) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Fragen',
+      one: '1 Frage',
+    );
+    return 'Noch $_temp0 beantworten, sonst endet die Streak heute.';
   }
 
   @override
-  String get streakStatusStart =>
-      'Lerne heute 5 Minuten, um eine Streak zu starten.';
+  String streakStatusStart({required Object n}) {
+    return 'Beantworte heute $n Fragen, um eine Streak zu starten.';
+  }
 
   @override
   String get streakInARow => 'in Folge gelernt';
 
   @override
-  String get studiedToday => 'Heute gelernt';
+  String get answeredToday => 'Heute beantwortet';
+
+  @override
+  String ofGoalQuestions({required Object n, required Object goal}) {
+    return '$n von $goal Fragen';
+  }
 
   @override
   String get longestStreakLabel => 'Längste Streak';
 
   @override
-  String get streakRule =>
-      'Ein Tag zählt, sobald du mindestens 5 Minuten gelernt hast.';
+  String streakRule({required Object n}) {
+    return 'Ein Tag zählt, sobald du mindestens $n Fragen beantwortet hast.';
+  }
 
   @override
   String get dayGoalReached => 'Ziel erreicht';
@@ -220,8 +233,14 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String minutesLeft({required Object time}) {
-    return 'Noch $time Minuten';
+  String questionsLeft({required num n}) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Fragen',
+      one: '1 Frage',
+    );
+    return 'Noch $_temp0';
   }
 
   @override
@@ -778,8 +797,8 @@ class AppLocalizationsDe extends AppLocalizations {
   String get toTopics => 'Zu den Themen';
 
   @override
-  String studiedTodayOf({required Object time}) {
-    return 'Heute gelernt: $time von 5:00 Minuten';
+  String studiedTodayOf({required Object n, required Object goal}) {
+    return 'Heute beantwortet: $n von $goal Fragen';
   }
 
   @override
@@ -800,8 +819,14 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String timeToGoal({required Object time}) {
-    return 'Noch $time bis zum Tagesziel';
+  String questionsToGoal({required num n}) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Fragen',
+      one: '1 Frage',
+    );
+    return 'Noch $_temp0 bis zum Tagesziel';
   }
 
   @override
@@ -863,7 +888,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get under5Minutes => 'Unter 5 Minuten';
+  String get dailyGoalOpen => 'Tagesziel offen';
 
   @override
   String get numbersMinutesPerDay => 'Zahlen: Minuten pro Tag';
@@ -1122,11 +1147,12 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get reminderDefaultTitle => 'Zeit für 5 Minuten FIAE';
+  String get reminderDefaultTitle => 'Zeit für eine Runde FIAE';
 
   @override
-  String get reminderStreakBody =>
-      'Fünf Minuten lernen und die Serie läuft weiter.';
+  String reminderStreakBody({required Object n}) {
+    return '$n Fragen beantworten und die Serie läuft weiter.';
+  }
 
   @override
   String get reminderDefaultBody =>
